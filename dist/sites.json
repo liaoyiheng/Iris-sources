@@ -2253,7 +2253,7 @@
       "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "e2e 搜索 0 条（2026-12-03）；连续 2 轮未通过 → 转入观察名单，重新采集到再适配",
+      "note": "e2e 搜索 0 条（2026-12-03）；连续 3 轮未通过 → 转入观察名单，重新采集到再适配",
       "routes": {
         "home": {
           "url": "/",
@@ -2357,7 +2357,7 @@
       "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "e2e 搜索 0 条（2026-12-03）；连续 2 轮未通过 → 转入观察名单，重新采集到再适配",
+      "note": "e2e 搜索 0 条（2026-12-03）；连续 3 轮未通过 → 转入观察名单，重新采集到再适配",
       "routes": {
         "home": {
           "url": "/",
@@ -2459,7 +2459,7 @@
       "filterable": false,
       "enabled": true,
       "rulesPending": true,
-      "note": "e2e 搜索 0 条（2026-12-03）；连续 2 轮未通过 → 转入观察名单，重新采集到再适配",
+      "note": "e2e 搜索 0 条（2026-12-03）；连续 3 轮未通过 → 转入观察名单，重新采集到再适配",
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://sv.baidu.com/"
