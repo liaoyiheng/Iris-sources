@@ -2238,6 +2238,42 @@
       }
     },
     {
+      "key": "bpanso",
+      "name": "BP盘搜",
+      "group": "direct",
+      "dialect": "json",
+      "hosts": [
+        "https://www.melost.cn"
+      ],
+      "requiredPans": [],
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "rulesPending": true,
+      "note": "子代理逆向：POST /v1/search/disk {\"q\",\"page\",\"size\"} 无签名无 cookie，实测 3503 条；body 必须 UTF-8 无 BOM",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://img07.sogoucdn.com/"
+      },
+      "routes": {
+        "json": {
+          "searchUrl": "/v1/search/disk",
+          "searchMethod": "POST",
+          "searchBody": "{\"q\":\"{kw}\",\"page\":{pg},\"size\":15}",
+          "listPath": "data.list",
+          "titleField": "disk_name",
+          "linkField": "link",
+          "shareField": "link"
+        }
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
       "key": "ikanbot",
       "name": "爱看机器人",
       "group": "other",
