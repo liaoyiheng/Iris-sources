@@ -28,18 +28,12 @@
   "bundleMd5": "c2a9ce3185510147b95b853d11b4a691",
   "sitesMd5": "70ceb9cf2238398044574e645ae6b393",
   "health": {
-    "auditedAt": "2026-12-03T11:12:59.088Z",
-    "total": 60,
+    "auditedAt": "2026-12-03T11:18:57.518Z",
+    "total": 54,
     "playable": 46,
     "parse": 8,
-    "failed": 6,
-    "playableRate": 0.77,
-    "flaky": [
-      "jutou",
-      "libvio",
-      "sportaikanqiu",
-      "wexfengye4k",
-      "shorthaokan"
-    ]
+    "failed": 0,
+    "playableRate": 0.85,
+    "flaky": []
   }
 }
