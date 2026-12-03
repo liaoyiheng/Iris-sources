@@ -899,6 +899,97 @@
       }
     },
     {
+      "key": "mipan",
+      "name": "盘迷",
+      "group": "pansearch",
+      "requiredPans": [
+        "baidu",
+        "quark",
+        "aliyun"
+      ],
+      "hosts": [
+        "https://www.mipan.so"
+      ],
+      "dialect": "maccms",
+      "routes": {
+        "json": {
+          "searchUrl": "/api/search?q={kw}",
+          "listPath": "data",
+          "titleField": "name",
+          "linkField": "url",
+          "shareField": "url",
+          "pwdField": "password"
+        },
+        "search": {
+          "url": "/s/{kw}.html",
+          "list": "li, .public-list-box, .module-item, .stui-vodlist__box, article.row, .media",
+          "title": "a@title, img@alt, a",
+          "link": "a@href",
+          "pic": "img@data-original, img@data-src, img@src",
+          "remarks": ".pic-text, .module-item-note, .text-muted"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.mipan.so/"
+      },
+      "note": "程序包/探测接入（2026-12-03）：搜索页 /s/<kw>.html，30 条结果",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "kuleu",
+      "name": "酷乐网",
+      "group": "pansearch",
+      "requiredPans": [
+        "baidu",
+        "quark"
+      ],
+      "hosts": [
+        "https://api.kuleu.com"
+      ],
+      "dialect": "json",
+      "routes": {
+        "json": {
+          "searchUrl": "/api/action?text={kw}",
+          "listPath": "data",
+          "titleField": "name",
+          "linkField": "viewlink",
+          "shareField": "viewlink"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.kuleu.com/"
+      },
+      "note": "观察名单重探适配（2026-12-03）：GET /api/action?text=庆余年 → 200，{\"code\",\"msg\",\"data\":[5]}，首条 viewlink=h",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      },
+      "capabilities": {
+        "home": true,
+        "category": false,
+        "search": false,
+        "filter": false,
+        "detail": true,
+        "play": "unknown",
+        "playReason": "详情页无明确播放线索（可能是 JS 渲染/需登录）"
+      }
+    },
+    {
       "key": "kkpans",
       "name": "KK网盘",
       "group": "pansearch",
@@ -961,6 +1052,50 @@
         "detail": true,
         "play": "pan",
         "playReason": "网盘分享（2026-12-03）"
+      }
+    },
+    {
+      "key": "jike",
+      "name": "即刻短剧",
+      "group": "short",
+      "requiredPans": [
+        "quark"
+      ],
+      "hosts": [
+        "https://api.uuuka.com"
+      ],
+      "dialect": "json",
+      "routes": {
+        "json": {
+          "searchUrl": "/api/search?keyword={kw}",
+          "listPath": "data.items",
+          "titleField": "title",
+          "linkField": "source_link",
+          "shareField": "source_link"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.uuuka.com/"
+      },
+      "note": "观察名单重探适配（2026-12-03）：GET /api/search?keyword=庆余年 → 200，data.items n=12（total=12/page=1），首条 ",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      },
+      "capabilities": {
+        "home": true,
+        "category": false,
+        "search": false,
+        "filter": false,
+        "detail": false,
+        "play": "none",
+        "playReason": "未取到详情页"
       }
     },
     {
@@ -3010,6 +3145,40 @@
       }
     },
     {
+      "key": "nicooiio",
+      "name": "Nico影视",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://nico.oiio.fun"
+      ],
+      "dialect": "maccms",
+      "routes": {
+        "search": {
+          "url": "/index.php/ajax/suggest?mid=1&wd={kw}",
+          "list": "li, .public-list-box, .module-item, .stui-vodlist__box, article.row, .media",
+          "title": "a@title, img@alt, a",
+          "link": "a@href",
+          "pic": "img@data-original, img@data-src, img@src",
+          "remarks": ".pic-text, .module-item-note, .text-muted"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "note": "程序包/探测接入（2026-12-03）：suggest，2 条",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://nico.oiio.fun/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
       "key": "northpark",
       "name": "北公园盘搜",
       "group": "other",
@@ -3068,6 +3237,108 @@
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://pansou.app/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "p123panfx",
+      "name": "123盘分享",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://123panfx.com"
+      ],
+      "dialect": "maccms",
+      "routes": {
+        "search": {
+          "url": "/?search-{kw}.htm",
+          "list": "li, .public-list-box, .module-item, .stui-vodlist__box, article.row, .media",
+          "title": "a@title, img@alt, a",
+          "link": "a@href",
+          "pic": "img@data-original, img@data-src, img@src",
+          "remarks": ".pic-text, .module-item-note, .text-muted"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "note": "程序包/探测接入（2026-12-03）：Xiuno BBS，9 条",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://123panfx.com/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "mymifun",
+      "name": "米饭动漫",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://get.mymifun.com"
+      ],
+      "dialect": "maccms",
+      "routes": {
+        "search": {
+          "url": "/index.php/ajax/suggest?mid=1&wd={kw}",
+          "list": "li, .public-list-box, .module-item, .stui-vodlist__box, article.row, .media",
+          "title": "a@title, img@alt, a",
+          "link": "a@href",
+          "pic": "img@data-original, img@data-src, img@src",
+          "remarks": ".pic-text, .module-item-note, .text-muted"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "note": "程序包/探测接入（2026-12-03）：suggest 接口，8 条",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://get.mymifun.com/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "gugufan",
+      "name": "咕咕动漫",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://gugu.fan"
+      ],
+      "dialect": "maccms",
+      "routes": {
+        "search": {
+          "url": "/search?q={kw}",
+          "list": "li, .public-list-box, .module-item, .stui-vodlist__box, article.row, .media",
+          "title": "a@title, img@alt, a",
+          "link": "a@href",
+          "pic": "img@data-original, img@data-src, img@src",
+          "remarks": ".pic-text, .module-item-note, .text-muted"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "note": "程序包/探测接入（2026-12-03）：Next.js，动漫站",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://gugu.fan/"
       },
       "coverHint": {
         "portrait": "site",
