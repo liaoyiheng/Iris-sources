@@ -609,64 +609,6 @@
       }
     },
     {
-      "key": "jutou",
-      "name": "剧透社",
-      "group": "4k-pan",
-      "requiredPans": [
-        "quark"
-      ],
-      "hosts": [
-        "https://1.star2.cn"
-      ],
-      "dialect": "zdy",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item, .grid-item",
-          "title": ".module-item-text, .grid-item-name",
-          "link": "a@href",
-          "pic": ".module-item-pic img@data-src, img@data-src",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/vodsearch/{kw}----------1---.html",
-          "list": ".public-list-box, .module-item, .vodlist_item, li",
-          "title": "img@alt, a@title",
-          "link": "a@href",
-          "pic": "img@data-original, img@data-src, img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".video-info-header > .page-title, h1",
-          "rows": ".module-row-text",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "spider包提取（2026-12-03），实测 61 条结果，maccms 模板",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://1.star2.cn/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "pan",
-        "playReason": "2 个网盘分享链接"
-      }
-    },
-    {
       "key": "moli",
       "name": "茉莉HD",
       "group": "4k-pan",
@@ -725,65 +667,6 @@
         "detail": true,
         "play": "pan",
         "playReason": "网盘分享（2026-12-03）"
-      }
-    },
-    {
-      "key": "libvio",
-      "name": "立播",
-      "group": "4k-pan",
-      "requiredPans": [
-        "quark"
-      ],
-      "hosts": [
-        "https://www.libvio.pw",
-        "https://www.libvio.io"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": "ul.stui-vodlist li",
-          "title": "h4.title a@title",
-          "link": "a.stui-vodlist__thumb@href",
-          "pic": "a.stui-vodlist__thumb@data-original",
-          "remarks": ".pic-text"
-        },
-        "search": {
-          "url": "/search/-------------.html?wd={kw}&submit=",
-          "list": "ul.stui-vodlist li",
-          "title": "h4.title a@title",
-          "link": "a.stui-vodlist__thumb@href",
-          "pic": "a.stui-vodlist__thumb@data-original"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1.title, .stui-content__detail h1",
-          "share": "a[href*='pan.'], [data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/type/{tid}.html"
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "立播：真实域 libvio.pw/.io（.app 是发布页，000）；根路径 403 是 PoW 挑战",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.libvio.pw/"
-      },
-      "coverHint": {
-        "portrait": "none",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": false,
-        "category": true,
-        "search": false,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "搜索被 CDN 挑战/无结果"
       }
     },
     {
@@ -1197,46 +1080,6 @@
         "detail": true,
         "play": "m3u8",
         "playReason": "实测 958 分片（2026-12-03）"
-      }
-    },
-    {
-      "key": "cj-api-maoyanapi-top",
-      "name": "猫眼资源",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.maoyanapi.top"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "；站名按域名品牌词推断，待复核",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.maoyanapi.top/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "site",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 477 分片（2026-12-03）"
       }
     },
     {
@@ -2240,57 +2083,6 @@
       }
     },
     {
-      "key": "sportaikanqiu",
-      "name": "88看球",
-      "group": "sport",
-      "dialect": "maccms",
-      "hosts": [
-        "https://www.88kanqiu.us",
-        "http://88kanqiu.one"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "e2e 搜索 0 条（2026-12-03）；连续 3 轮未通过 → 转入观察名单，重新采集到再适配",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": "li.list-group-item.group-game-item",
-          "title": "a.btn@title, .team-name",
-          "link": "a[href*='/live/']@href"
-        },
-        "search": {
-          "url": "/index.php/vod/search/wd/{kw}.html",
-          "list": ".module-item, ul.stui-vodlist li"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1, .match-title"
-        },
-        "category": "/replay"
-      },
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://www.88kanqiu.us/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": false,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "无搜索引擎（站点仅提供分类页）"
-      }
-    },
-    {
       "key": "wexaiwencai",
       "name": "金牌影院",
       "group": "direct",
@@ -2345,58 +2137,6 @@
       }
     },
     {
-      "key": "wexfengye4k",
-      "name": "枫叶影院",
-      "group": "direct",
-      "dialect": "maccms",
-      "hosts": [
-        "https://maihaolian.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "e2e 搜索 0 条（2026-12-03）；连续 3 轮未通过 → 转入观察名单，重新采集到再适配",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".public-list-box",
-          "title": "a.public-list-exp@title",
-          "link": "a.public-list-exp@href",
-          "pic": "img@data-src, img@src"
-        },
-        "search": {
-          "url": "/cupfox-search/{kw}-----------1---.html",
-          "list": ".public-list-box"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1",
-          "share": "a[href*='pan.'], [data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/type/{tid}.html"
-      },
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://maihaolian.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": false,
-        "category": false,
-        "search": false,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "该关键词无结果"
-      }
-    },
-    {
       "key": "appfox",
       "name": "网页无法打开",
       "group": "direct",
@@ -2443,54 +2183,6 @@
         "detail": false,
         "play": "none",
         "playReason": "未取到详情页"
-      }
-    },
-    {
-      "key": "shorthaokan",
-      "name": "好看视频",
-      "group": "short",
-      "dialect": "direct",
-      "hosts": [
-        "https://sv.baidu.com"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "rulesPending": true,
-      "note": "e2e 搜索 0 条（2026-12-03）；连续 3 轮未通过 → 转入观察名单，重新采集到再适配",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://sv.baidu.com/"
-      },
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": "div[class*='videoList_videolist-item']",
-          "title": "[class*='videoitem-bottom-title']",
-          "link": "a[href*='/v?vid=']@href",
-          "pic": "img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1",
-          "share": "video@src, source@src"
-        }
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": false,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "该关键词无结果"
       }
     },
     {
