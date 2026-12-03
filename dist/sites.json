@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.03.7",
+  "version": "2026.12.03.12",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -778,6 +778,46 @@
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.guangsuapi.com/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "cj-tyyszyapi-com",
+      "name": "天云资源(HTML)",
+      "group": "direct",
+      "dialect": "maccms",
+      "hosts": [
+        "https://www.tyyszy.com"
+      ],
+      "requiredPans": [],
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/",
+          "homePath": "?ac=detail&pg={pg}"
+        },
+        "search": {
+          "url": "/index.php/vod/search/wd/{kw}.html",
+          "list": "a.movie-card, .movie-grid a"
+        },
+        "detail": {
+          "url": "{link}",
+          "title": "h1, .movie-title, .title",
+          "rows": "a@href",
+          "share": "a@href"
+        }
+      },
+      "note": "API 不支持搜索，HTML 站搜索页有 4 条结果 → 改用 maccms 方言（2026-12-04）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://tyyszyapi.com/"
       },
       "coverHint": {
         "portrait": "site",
@@ -1566,6 +1606,44 @@
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://img07.sogoucdn.com/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "iqiyi-official",
+      "name": "爱奇艺(官源)",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.iqiyi.com"
+      ],
+      "dialect": "drpy",
+      "routes": {
+        "drpy": {
+          "searchUrl": "https://search.video.iqiyi.com/o?if=html5&key=**&pageNum=fypage&pos=1&pageSize=24&site=iqiyi",
+          "list": "data.docinfos",
+          "title": "albumDocInfo.albumTitle",
+          "pic": "albumDocInfo.albumVImage",
+          "remarks": "albumDocInfo.channel",
+          "link": "albumDocInfo.albumLink",
+          "jx": 1,
+          "searchHeaders": {
+            "Referer": "https://www.iqiyi.com/"
+          }
+        }
+      },
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "规则直接取自 TVBox 生态 drpy2 规则（js/奇珍异兽.js）：searchUrl 用 ** 占位关键词、fypage 占位页码，字段映射照抄。官链 → play 返回 parse:1,jx:1（2026-12-04）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.iqiyi.com/"
       },
       "coverHint": {
         "portrait": "site",

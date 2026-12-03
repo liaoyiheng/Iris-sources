@@ -2,38 +2,38 @@
   "schemaVersion": 1,
   "packId": "irisoptic-sources-official",
   "version": "0.1.0",
-  "sitesVersion": "2026.12.03.7",
-  "publishedAt": "2026-12-03T22:07:08Z",
-  "releaseNotes": "sites=39 enabled=39",
+  "sitesVersion": "2026.12.03.12",
+  "publishedAt": "2026-12-03T22:39:14Z",
+  "releaseNotes": "sites=41 enabled=41",
   "files": [
     {
       "name": "bundle.js",
-      "size": 95913,
-      "md5": "1f27e68bba033005c8b114fb54e8ee6b",
-      "sha256": "ba2f8198b3af54e1616cd741f3ab2d86c579f3cdbcf6ef81740ee05b6d224c53"
+      "size": 98146,
+      "md5": "f9bf721959ba668e18fcc253379963b2",
+      "sha256": "c8d93d406e8530cabf67fb3aff486a468444f5cd55b90ea71b34f6fd7f9742b8"
     },
     {
       "name": "sites.json",
-      "size": 44143,
-      "md5": "87d95f04b68e87927c953cbf767eeb49",
-      "sha256": "2eacd0f288199e66f4ee5ac16d451c8fd371ec637b44889227468501d06a0496"
+      "size": 46473,
+      "md5": "d8355f03f55ac94db6f50482ad5ef8be",
+      "sha256": "c672d752563c40f7775b25630dabd82a251eff4a6363c6603a145a4b6c956295"
     },
     {
       "name": "manifest.json",
-      "size": 794,
-      "md5": "c45487d4289a3c5e2c5f90a100c23297",
-      "sha256": "a8d65ce8d32e5821e4a4457b3d2c636cb530fcdef42d21af77cc3ae44fd46e7c"
+      "size": 795,
+      "md5": "276bf79515877c36ef453d68a5f9f320",
+      "sha256": "2042d11a9ddea3936b54cb721a869d20c3d5305aa7710a8720501fd127384bf9"
     }
   ],
-  "bundleMd5": "1f27e68bba033005c8b114fb54e8ee6b",
-  "sitesMd5": "87d95f04b68e87927c953cbf767eeb49",
+  "bundleMd5": "f9bf721959ba668e18fcc253379963b2",
+  "sitesMd5": "d8355f03f55ac94db6f50482ad5ef8be",
   "health": {
-    "auditedAt": "2026-12-03T22:06:55.762Z",
-    "total": 39,
-    "playable": 39,
+    "auditedAt": "2026-12-03T22:39:07.471Z",
+    "total": 42,
+    "playable": 41,
     "parse": 0,
-    "failed": 0,
-    "playableRate": 1,
+    "failed": 1,
+    "playableRate": 0.98,
     "flaky": []
   }
 }
