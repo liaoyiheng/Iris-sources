@@ -415,6 +415,55 @@
       }
     },
     {
+      "key": "jutou",
+      "name": "剧透社",
+      "group": "4k-pan",
+      "requiredPans": [
+        "quark"
+      ],
+      "hosts": [
+        "https://1.star2.cn"
+      ],
+      "dialect": "zdy",
+      "routes": {
+        "home": {
+          "url": "/",
+          "list": ".module-item, .grid-item",
+          "title": ".module-item-text, .grid-item-name",
+          "link": "a@href",
+          "pic": ".module-item-pic img@data-src, img@data-src",
+          "remarks": ".module-item-text"
+        },
+        "search": {
+          "url": "/vodsearch/{kw}----------1---.html",
+          "list": ".public-list-box, .module-item, .vodlist_item, li",
+          "title": "img@alt, a@title",
+          "link": "a@href",
+          "pic": "img@data-original, img@data-src, img@src"
+        },
+        "detail": {
+          "url": "{link}",
+          "title": ".video-info-header > .page-title, h1",
+          "rows": ".module-row-text",
+          "share": "[data-clipboard-text]@data-clipboard-text"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "note": "曾有 42 条结果，最后一次失败是「有搜索/无线路」，属限流波动 → 恢复启用（新规则下需连败 4 轮才下线）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://1.star2.cn/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
       "key": "moli",
       "name": "茉莉HD",
       "group": "4k-pan",
