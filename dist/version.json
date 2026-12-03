@@ -3,7 +3,7 @@
   "packId": "irisoptic-sources-official",
   "version": "0.1.0",
   "sitesVersion": "2026.12.03.1",
-  "publishedAt": "2026-12-03T11:47:38Z",
+  "publishedAt": "2026-12-03T11:58:30Z",
   "releaseNotes": "sites=55 enabled=55",
   "files": [
     {
@@ -21,14 +21,14 @@
     {
       "name": "manifest.json",
       "size": 794,
-      "md5": "fe60684061ee7b2c2e1260badd399653",
-      "sha256": "ad9731d22dbd3bcfe3f64066397983a2bdb6be912129927527b887f0a876ae5e"
+      "md5": "e98539df9840e06ee97b57add7ed6ed2",
+      "sha256": "0a38c58c917c2666087f0b92225e86757245fade2ff4b22d7ee77af275dbd461"
     }
   ],
   "bundleMd5": "a46d300799b37819dc9ce504d9ca064c",
   "sitesMd5": "4d1e857527bed79ce65ffbeadfc83970",
   "health": {
-    "auditedAt": "2026-12-03T11:44:40.394Z",
+    "auditedAt": "2026-12-03T12:05:33.355Z",
     "total": 55,
     "playable": 46,
     "parse": 8,
