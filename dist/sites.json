@@ -1625,41 +1625,6 @@
       }
     },
     {
-      "key": "pansou",
-      "name": "盘搜聚合",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://so.252035.xyz"
-      ],
-      "dialect": "pansearch",
-      "routes": {
-        "pansearch": {
-          "base": "/api/search",
-          "kwParam": "kw",
-          "resMode": "results",
-          "hotKeyword": "热门电影"
-        },
-        "json": {
-          "base": "/api/search"
-        }
-      },
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "PanSou 聚合：一次搜索覆盖夸克/UC/阿里/百度/115/123/天翼/迅雷，背后数百个来源插件（含玩偶/多多）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://so.252035.xyz/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
       "key": "soaihaiyin",
       "name": "海音盘搜",
       "group": "other",
