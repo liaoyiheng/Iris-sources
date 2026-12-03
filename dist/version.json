@@ -28,12 +28,12 @@
   "bundleMd5": "30528960d0304eef7b037d91a8c7ca4d",
   "sitesMd5": "fd58b5bd8ef1c545ac220a1120668d5b",
   "health": {
-    "auditedAt": "2026-12-03T12:56:41.148Z",
-    "total": 53,
-    "playable": 44,
-    "parse": 8,
-    "failed": 1,
-    "playableRate": 0.83,
+    "auditedAt": "2026-12-03T16:34:46.565Z",
+    "total": 48,
+    "playable": 48,
+    "parse": 0,
+    "failed": 0,
+    "playableRate": 1,
     "flaky": []
   }
 }
