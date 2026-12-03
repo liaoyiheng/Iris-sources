@@ -39,12 +39,11 @@
           "share": "[data-clipboard-text]@data-clipboard-text, a@href",
           "pic": ".video-info-pic img@data-src, .module-item-pic img@data-src",
           "picLandscape": ".module-item-bg img@data-original, .module-item-bg img@data-src, .video-info-bg@data-background"
-        },
-        "category": "/vodtype/1-{pg}.html"
+        }
       },
       "searchable": true,
       "quickSearch": true,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "客户端直连 403（我们侧可访问）→ 补浏览器头与镜像；若仍 403 则视作区域性封锁；已合并 ainewwogg（同域名，2026-12-02）；已合并 ainewwogg（同域名，2026-12-02）",
       "headers": {
@@ -62,146 +61,7 @@
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
-        "hd": true
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
-      }
-    },
-    {
-      "key": "muou",
-      "name": "木偶4K",
-      "group": "4k-pan",
-      "requiredPans": [
-        "quark",
-        "uc",
-        "baidu"
-      ],
-      "hosts": [
-        "https://123.666291.xyz",
-        "http://333.333291.xyz",
-        "https://666.666291.xyz",
-        "https://www.muoua.top",
-        "https://muou.asia"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".module-item-text, .module-item-titlebox > a",
-          "link": "a@href",
-          "pic": ".module-item-pic img@data-src, img@data-original",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search/wd/{kw}.html",
-          "list": ".module-search-item",
-          "title": "h3 a@title, .video-serial@title, img@alt",
-          "link": "h3 a@href, a[href*='detail']@href",
-          "pic": "img@data-src, img@data-original",
-          "remarks": ".video-serial@text"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".video-info-header > .page-title, h1",
-          "rows": ".module-row-text",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/index.php/vod/type/id/25/page/{pg}.html"
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "已合并 ainewmuou（同域名，2026-12-02）；已合并 ainewmuou（同域名，2026-12-02）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://123.666291.xyz/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
-      }
-    },
-    {
-      "key": "labi",
-      "name": "蜡笔4K",
-      "group": "4k-pan",
-      "requiredPans": [
-        "quark",
-        "uc"
-      ],
-      "hosts": [
-        "https://www.mmpanpan.site",
-        "http://tvpanpan.site",
-        "https://www.fmcf.fun",
-        "https://www.labi88.sbs"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".module-item-text, .module-item-titlebox > a",
-          "link": "a@href",
-          "pic": ".module-item-pic img@data-src, img@data-original",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search/wd/{kw}.html",
-          "list": ".module-search-item",
-          "title": "h3 a@title, .video-serial@title, img@alt",
-          "link": "h3 a@href, a[href*='detail']@href",
-          "pic": "img@data-src, img@data-original",
-          "remarks": ".video-serial@text"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".video-info-header > .page-title, h1",
-          "rows": ".module-row-text",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/index.php/vod/type/id/1/page/{pg}.html"
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "已合并 ainewlabi（同域名，2026-12-02）；已合并 ainewlabi（同域名，2026-12-02）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.mmpanpan.site/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
       }
     },
     {
@@ -247,15 +107,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": false,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "未取到详情页"
       }
     },
     {
@@ -347,15 +198,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
       }
     },
     {
@@ -400,15 +242,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": false,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "未取到详情页"
       }
     },
     {
@@ -457,15 +290,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": true,
-        "detail": true,
-        "play": "parse",
-        "playReason": "详情给播放页，真实地址需客户端嗅探"
       }
     },
     {
@@ -537,15 +361,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
       }
     },
     {
@@ -597,15 +412,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
       }
     },
     {
@@ -658,15 +464,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": true,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
       }
     },
     {
@@ -710,15 +507,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "播放按钮是 javascript:，地址由 JS 异步取（需逆向接口）"
       }
     },
     {
@@ -755,15 +543,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": false,
-        "filter": false,
-        "detail": true,
-        "play": "unknown",
-        "playReason": "详情页无明确播放线索（可能是 JS 渲染/需登录）"
       }
     },
     {
@@ -817,18 +596,9 @@
         }
       ],
       "coverHint": {
-        "portrait": "none",
+        "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": true,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
       }
     },
     {
@@ -864,15 +634,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": false,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "未取到详情页"
       }
     },
     {
@@ -921,15 +682,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": true,
-        "detail": true,
-        "play": "pan",
-        "playReason": "8 个网盘分享链接"
       }
     },
     {
@@ -977,15 +729,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "parse",
-        "playReason": "Next.js 播放页，视频地址由 XHR 加载，需嗅探"
       }
     },
     {
@@ -1028,18 +771,9 @@
         "picReferer": "https://xunlei8.me/"
       },
       "coverHint": {
-        "portrait": "none",
+        "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
       }
     },
     {
@@ -1059,8 +793,7 @@
         "json": {
           "base": "/api.php/provide/vod/",
           "homePath": "?ac=detail&pg={pg}"
-        },
-        "category": "/vodtype/1-{pg}.html"
+        }
       },
       "note": "；站名按域名品牌词推断，待复核",
       "panPassthrough": true,
@@ -1071,15 +804,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 958 分片（2026-12-03）"
       }
     },
     {
@@ -1110,15 +834,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 4551 分片（2026-12-03）"
       }
     },
     {
@@ -1150,15 +865,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "parse",
-        "playReason": "返回分享页 {cdn}/share/{hash}，需嗅探"
       }
     },
     {
@@ -1189,15 +895,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 551 分片（2026-12-03）"
       }
     },
     {
@@ -1229,15 +926,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 1217 分片（2026-12-03）"
       }
     },
     {
@@ -1257,8 +945,7 @@
         "json": {
           "base": "/api.php/provide/vod/",
           "homePath": "?ac=detail&pg={pg}"
-        },
-        "category": "/index.php/vod/type/id/1/page/{pg}.html"
+        }
       },
       "note": "一手采集API total=49888 class=54（1 个镜像）｜不支持关键词搜索",
       "panPassthrough": true,
@@ -1269,15 +956,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 1309 分片（2026-12-03）"
       }
     },
     {
@@ -1311,15 +989,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 32 分片（2026-12-03）"
       }
     },
     {
@@ -1340,8 +1009,7 @@
         "json": {
           "base": "/api.php/provide/vod/",
           "homePath": "?ac=detail&pg={pg}"
-        },
-        "category": "/index.php/vod/type/id/1/page/{pg}.html"
+        }
       },
       "note": "一手采集API total=126570 class=59（4 个镜像）｜不支持关键词搜索",
       "panPassthrough": true,
@@ -1352,15 +1020,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 4830 分片（2026-12-03）"
       }
     },
     {
@@ -1391,15 +1050,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 687 分片（2026-12-03）"
       }
     },
     {
@@ -1433,15 +1083,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "parse",
-        "playReason": "返回分享页 {cdn}/share/{hash}，需嗅探"
       }
     },
     {
@@ -1473,15 +1114,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 625 分片（2026-12-03）"
       }
     },
     {
@@ -1512,15 +1144,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": true,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 664 分片（2026-12-03）"
       }
     },
     {
@@ -1541,8 +1164,7 @@
         "json": {
           "base": "/api.php/provide/vod/",
           "homePath": "?ac=detail&pg={pg}"
-        },
-        "category": "/index.php/vod/type/id/74/page/{pg}.html"
+        }
       },
       "note": "一手采集API total=124631 class=59（2 个镜像）｜不支持关键词搜索",
       "panPassthrough": true,
@@ -1553,15 +1175,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 4551 分片（2026-12-03）"
       }
     },
     {
@@ -1582,8 +1195,7 @@
           "base": "/api.php/provide/vod/",
           "homePath": "?ac=detail&pg={pg}",
           "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        },
-        "category": "/index.php/vod/type/id/1/page/{pg}.html"
+        }
       },
       "note": "一手采集API total=119791 class=44｜搜索参数=wd",
       "panPassthrough": true,
@@ -1594,15 +1206,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 625 分片（2026-12-03）"
       }
     },
     {
@@ -1635,15 +1238,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 3633 分片（2026-12-03）"
       }
     },
     {
@@ -1675,15 +1269,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 625 分片（2026-12-03）"
       }
     },
     {
@@ -1714,15 +1299,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 568 分片（2026-12-03）"
       }
     },
     {
@@ -1753,18 +1329,9 @@
         "picReferer": "https://jyzyapi.com/"
       },
       "coverHint": {
-        "portrait": "none",
+        "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 551 分片（2026-12-03）"
       }
     },
     {
@@ -1792,18 +1359,9 @@
         "picReferer": "https://sdzyapi.com/"
       },
       "coverHint": {
-        "portrait": "none",
+        "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 4551 分片（2026-12-03）"
       }
     },
     {
@@ -1835,15 +1393,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 970 分片（2026-12-03）"
       }
     },
     {
@@ -1875,15 +1424,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 551 分片（2026-12-03）"
       }
     },
     {
@@ -1915,15 +1455,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 1733 分片（2026-12-03）"
       }
     },
     {
@@ -1950,322 +1481,6 @@
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.okzyw.net/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "m3u8",
-        "playReason": "实测 4551 分片（2026-12-03）"
-      }
-    },
-    {
-      "key": "animejiongciyuan",
-      "name": "囧次元",
-      "group": "anime",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://jciyuan.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "子代理适配（2026-12-03）：输入 host jcy.jciyuan.com 全路径 404（Go 空壳），apex https://jciyuan.com 才是真站。m",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item, .grid-item, ul.stui-vodlist li"
-        },
-        "search": {
-          "url": "/api.php/provide/vod/?ac=list&wd={kw}",
-          "list": "list[]",
-          "title": "vod_name",
-          "link": "vod_id",
-          "pic": "vod_pic"
-        },
-        "detail": {
-          "url": "/acgdetail/{id}.html"
-        },
-        "json": {
-          "base": "/api.php/provide/vod/"
-        }
-      },
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://jcy.jciyuan.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "soaihaiyin",
-      "name": "海音盘搜",
-      "group": "pansearch",
-      "dialect": "pansearch",
-      "hosts": [
-        "http://tcg0925.cn:8086"
-      ],
-      "requiredPans": [
-        "quark",
-        "aliyun",
-        "uc"
-      ],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "PanSou 实例（merged_by_type 格式），实测 total=242",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": "a@title, .module-item-text",
-          "link": "a[href*='/vod/detail/']@href, a@href",
-          "pic": ".module-item-pic img@data-src, img@src"
-        },
-        "search": {
-          "url": "/index.php/vod/search/wd/{kw}.html",
-          "list": ".module-item, ul.stui-vodlist li"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1.page-title, h1",
-          "share": "a[href*='pan.quark.cn'], a[href*='pan.baidu.com'], a[href*='alipan.com']"
-        },
-        "category": "/index.php/vod/type/id/{tid}/page/{pg}.html",
-        "pansearch": {
-          "base": "/api/search",
-          "kwParam": "kw",
-          "resMode": "",
-          "hotKeyword": "热门电影"
-        },
-        "json": {
-          "base": "/api/search"
-        }
-      },
-      "gate": {
-        "url": "/",
-        "tokenField": "csrf_token",
-        "fields": {
-          "human_check": "on"
-        },
-        "ttlSec": 3600
-      },
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://tcg0925.cn:8086/"
-      },
-      "coverHint": {
-        "portrait": "none",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": false,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
-      }
-    },
-    {
-      "key": "wexaiwencai",
-      "name": "金牌影院",
-      "group": "direct",
-      "dialect": "maccms",
-      "hosts": [
-        "https://www.sizhengxt.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "客户端第 4 批实测可用，保留启用",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".CardContent",
-          "title": ".title-name, .title-names",
-          "link": "a@href",
-          "pic": "img@src",
-          "remarks": ".remarks"
-        },
-        "search": {
-          "url": "/vod/search/{kw}",
-          "list": ".CardContent",
-          "title": ".title-name, .title-names",
-          "link": "a@href"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1"
-        },
-        "category": "/vod/show/id/{tid}/page/{pg}"
-      },
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.sizhengxt.com/"
-      },
-      "coverHint": {
-        "portrait": "none",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": true,
-        "detail": true,
-        "play": "parse",
-        "playReason": "同荐片模板，需嗅探"
-      }
-    },
-    {
-      "key": "appfox",
-      "name": "网页无法打开",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://www.kanzurm65ak.top"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "rulesPending": true,
-      "note": "子代理适配（2026-12-03）：HTML 层全坏（首页返回 936B 的“网页无法打开/net::ERR_NAME_NOT_RESOLVED”静态错误页；/index.ph",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.kanzurm65ak.top/"
-      },
-      "routes": {
-        "search": {
-          "url": "/api.php/provide/vod/?ac=detail&wd={kw}",
-          "list": "list[]",
-          "title": "vod_name",
-          "link": "vod_id",
-          "pic": "vod_pic"
-        },
-        "detail": {
-          "url": "/api.php/provide/vod/?ac=detail&ids={id}"
-        },
-        "json": {
-          "base": "/api.php/provide/vod/"
-        }
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": false,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "未取到详情页"
-      }
-    },
-    {
-      "key": "t4",
-      "name": "电影天堂资源",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "http://api.dyttcj.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "rulesPending": true,
-      "note": "子代理适配（2026-12-03）：API 搜索 ac=detail&wd=庆余年 返回 total=7 条，vod_play_url 非空（如 35200 首集 https:",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://api.dyttcj.com/"
-      },
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}",
-          "detailPath": "?ac=detail&ids={id}"
-        },
-        "search": {
-          "url": "/api.php/provide/vod/?ac=detail&wd={kw}&pg={pg}",
-          "list": "list",
-          "title": "vod_name",
-          "link": "vod_id",
-          "pic": "vod_pic"
-        },
-        "detail": {
-          "url": "/api.php/provide/vod/?ac=detail&ids={id}"
-        }
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": true,
-        "detail": true,
-        "play": "unknown",
-        "playReason": "详情页无明确播放线索（可能是 JS 渲染/需登录）"
-      }
-    },
-    {
-      "key": "bpanso",
-      "name": "BP盘搜",
-      "group": "direct",
-      "dialect": "json",
-      "hosts": [
-        "https://www.melost.cn"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "rulesPending": true,
-      "note": "子代理逆向：POST /v1/search/disk {\"q\",\"page\",\"size\"} 无签名无 cookie，实测 3503 条；body 必须 UTF-8 无 BOM",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://img07.sogoucdn.com/"
-      },
-      "routes": {
-        "json": {
-          "searchUrl": "/v1/search/disk",
-          "searchMethod": "POST",
-          "searchBody": "{\"q\":\"{kw}\",\"page\":{pg},\"size\":15}",
-          "listPath": "data.list",
-          "titleField": "disk_name",
-          "linkField": "link",
-          "shareField": "link"
-        }
       },
       "coverHint": {
         "portrait": "site",
@@ -2316,15 +1531,51 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      }
+    },
+    {
+      "key": "wexaiwencai",
+      "name": "金牌影院",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.sizhengxt.com"
+      ],
+      "dialect": "maccms",
+      "routes": {
+        "home": {
+          "url": "/",
+          "list": ".CardContent",
+          "title": ".title-name, .title-names",
+          "link": "a@href",
+          "pic": "img@src",
+          "remarks": ".remarks"
+        },
+        "search": {
+          "url": "/vod/search/{kw}",
+          "list": ".CardContent",
+          "title": ".title-name, .title-names",
+          "link": "a@href"
+        },
+        "detail": {
+          "url": "{link}",
+          "title": "h1"
+        },
+        "category": "/vod/show/id/{tid}/page/{pg}"
       },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "video.js 空壳，播放地址由 JS 异步取（需逆向接口）"
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "note": "客户端第 4 批实测可用，保留启用",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.sizhengxt.com/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
       }
     },
     {
@@ -2371,15 +1622,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "parse",
-        "playReason": "iframe + JS 播放器，需嗅探"
       }
     },
     {
@@ -2415,15 +1657,62 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      }
+    },
+    {
+      "key": "soaihaiyin",
+      "name": "海音盘搜",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://tcg0925.cn:8086"
+      ],
+      "dialect": "pansearch",
+      "routes": {
+        "pansearch": {
+          "base": "/api/search",
+          "kwParam": "kw",
+          "resMode": "",
+          "hotKeyword": "热门电影"
+        },
+        "json": {
+          "base": "/api/search"
+        },
+        "home": {
+          "url": "/",
+          "list": ".module-item",
+          "title": "a@title, .module-item-text",
+          "link": "a[href*='/vod/detail/']@href, a@href",
+          "pic": ".module-item-pic img@data-src, img@src"
+        },
+        "detail": {
+          "url": "{link}",
+          "title": "h1.page-title, h1",
+          "share": "a[href*='pan.quark.cn'], a[href*='pan.baidu.com'], a[href*='alipan.com']"
+        },
+        "category": "/index.php/vod/type/id/{tid}/page/{pg}.html"
       },
-      "capabilities": {
-        "home": false,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "pan",
-        "playReason": "网盘分享（2026-12-03）"
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "PanSou 实例（merged_by_type 格式），实测 total=242",
+      "gate": {
+        "url": "/",
+        "tokenField": "csrf_token",
+        "fields": {
+          "human_check": "on"
+        },
+        "ttlSec": 3600
+      },
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://tcg0925.cn:8086/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
       }
     },
     {
@@ -2600,6 +1889,161 @@
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://so.northpark.cn/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "appfox",
+      "name": "网页无法打开",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.kanzurm65ak.top"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "search": {
+          "url": "/api.php/provide/vod/?ac=detail&wd={kw}",
+          "list": "list[]",
+          "title": "vod_name",
+          "link": "vod_id",
+          "pic": "vod_pic"
+        },
+        "detail": {
+          "url": "/api.php/provide/vod/?ac=detail&ids={id}"
+        },
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "note": "子代理适配（2026-12-03）：HTML 层全坏（首页返回 936B 的“网页无法打开/net::ERR_NAME_NOT_RESOLVED”静态错误页；/index.ph",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.kanzurm65ak.top/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "t4",
+      "name": "电影天堂资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://api.dyttcj.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/",
+          "homePath": "?ac=detail&pg={pg}",
+          "searchPath": "?ac=detail&wd={kw}&pg={pg}",
+          "detailPath": "?ac=detail&ids={id}"
+        },
+        "search": {
+          "url": "/api.php/provide/vod/?ac=detail&wd={kw}&pg={pg}",
+          "list": "list",
+          "title": "vod_name",
+          "link": "vod_id",
+          "pic": "vod_pic"
+        },
+        "detail": {
+          "url": "/api.php/provide/vod/?ac=detail&ids={id}"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "note": "子代理适配（2026-12-03）：API 搜索 ac=detail&wd=庆余年 返回 total=7 条，vod_play_url 非空（如 35200 首集 https:",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://api.dyttcj.com/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "animejiongciyuan",
+      "name": "囧次元",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://jciyuan.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "search": {
+          "url": "/api.php/provide/vod/?ac=list&wd={kw}",
+          "list": "list[]",
+          "title": "vod_name",
+          "link": "vod_id",
+          "pic": "vod_pic"
+        },
+        "detail": {
+          "url": "/acgdetail/{id}.html"
+        },
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "note": "子代理适配（2026-12-03）：输入 host jcy.jciyuan.com 全路径 404（Go 空壳），apex https://jciyuan.com 才是真站。m",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://jciyuan.com/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "bpanso",
+      "name": "BP盘搜",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.melost.cn"
+      ],
+      "dialect": "json",
+      "routes": {
+        "json": {
+          "searchUrl": "/v1/search/disk",
+          "searchMethod": "POST",
+          "searchBody": "{\"q\":\"{kw}\",\"page\":{pg},\"size\":15}",
+          "listPath": "data.list",
+          "titleField": "disk_name",
+          "linkField": "link",
+          "shareField": "link"
+        }
+      },
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "子代理逆向：POST /v1/search/disk {\"q\",\"page\",\"size\"} 无签名无 cookie，实测 3503 条；body 必须 UTF-8 无 BOM",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://img07.sogoucdn.com/"
       },
       "coverHint": {
         "portrait": "site",

@@ -3,8 +3,8 @@
   "packId": "irisoptic-sources-official",
   "version": "0.1.0",
   "sitesVersion": "2026.12.03.1",
-  "publishedAt": "2026-12-03T11:58:30Z",
-  "releaseNotes": "sites=55 enabled=55",
+  "publishedAt": "2026-12-03T12:10:07Z",
+  "releaseNotes": "sites=53 enabled=53",
   "files": [
     {
       "name": "bundle.js",
@@ -14,19 +14,19 @@
     },
     {
       "name": "sites.json",
-      "size": 71518,
-      "md5": "4d1e857527bed79ce65ffbeadfc83970",
-      "sha256": "c66960d0d85d96e7b13a061eee5b725812dccf028fe82fd5988a114f5f7c0965"
+      "size": 56109,
+      "md5": "a1fea0b1c23853ab072df92668bd2988",
+      "sha256": "0b63a16a91a1c3dfaaf0a08df34d90f5225e7160e88531ff8862f7a0ebc4d973"
     },
     {
       "name": "manifest.json",
       "size": 794,
-      "md5": "e98539df9840e06ee97b57add7ed6ed2",
-      "sha256": "0a38c58c917c2666087f0b92225e86757245fade2ff4b22d7ee77af275dbd461"
+      "md5": "afb45fa9f5cf3f5f545373f67dc6a138",
+      "sha256": "4a035e934330647cc92ad85291ce42e8ee582f775e951c33b84c70a4b8105582"
     }
   ],
   "bundleMd5": "a46d300799b37819dc9ce504d9ca064c",
-  "sitesMd5": "4d1e857527bed79ce65ffbeadfc83970",
+  "sitesMd5": "a1fea0b1c23853ab072df92668bd2988",
   "health": {
     "auditedAt": "2026-12-03T12:05:33.355Z",
     "total": 55,
