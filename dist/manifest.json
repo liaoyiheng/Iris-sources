@@ -5,20 +5,20 @@
   "version": "0.1.0",
   "minHostVersion": "0.1.0",
   "hostApiVersion": 1,
-  "publishedAt": "2026-12-03T16:34:54Z",
-  "releaseNotes": "sites=48 enabled=48",
+  "publishedAt": "2026-12-03T22:07:08Z",
+  "releaseNotes": "sites=39 enabled=39",
   "bundle": {
     "url": "./bundle.js",
-    "sha256": "b7d0bebb3f727e20eee52995452ebccd77451a370675d79ac8c8f71d35f07891",
-    "md5": "30528960d0304eef7b037d91a8c7ca4d",
-    "size": 95326
+    "sha256": "ba2f8198b3af54e1616cd741f3ab2d86c579f3cdbcf6ef81740ee05b6d224c53",
+    "md5": "1f27e68bba033005c8b114fb54e8ee6b",
+    "size": 95913
   },
   "sitesConfig": {
     "url": "./sites.json",
-    "sha256": "87fe67b6038674188cab5085ecf693044b01f77a9d82dedf8b77c43a1cce67e7",
-    "md5": "fd58b5bd8ef1c545ac220a1120668d5b",
-    "size": 52112,
-    "version": "2026.12.03.5"
+    "sha256": "2eacd0f288199e66f4ee5ac16d451c8fd371ec637b44889227468501d06a0496",
+    "md5": "87d95f04b68e87927c953cbf767eeb49",
+    "size": 44143,
+    "version": "2026.12.03.7"
   },
   "pans": [
     "quark",

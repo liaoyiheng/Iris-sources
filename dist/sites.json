@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.03.5",
+  "version": "2026.12.03.7",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -415,56 +415,6 @@
       }
     },
     {
-      "key": "jutou",
-      "name": "剧透社",
-      "group": "4k-pan",
-      "requiredPans": [
-        "quark"
-      ],
-      "hosts": [
-        "https://1.star2.cn"
-      ],
-      "dialect": "zdy",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item, .grid-item",
-          "title": ".module-item-text, .grid-item-name",
-          "link": "a@href",
-          "pic": ".module-item-pic img@data-src, img@data-src",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/search/?keyword={kw}",
-          "list": "ul.erx-list > li.item, li.item",
-          "title": "a.main",
-          "link": "a.main@href",
-          "pic": "img@data-original, img@data-src, img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "article.erx-article > h1, h1",
-          "rows": "a.dlipp-dl-btn",
-          "share": "a.dlipp-dl-btn@href, a[href*='pan.quark.cn'], a[href*='pan.baidu.com'], a[href*='drive.uc.cn']",
-          "pic": ".erx-article img@src"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "2026-12-03 实测：真搜索入口是 GET /search/?keyword=（旧 /vodsearch/… 302 回首页，42 条全是首页最新条目）；详情路径 /ju/{id}.html，网盘链接在 a.dlipp-dl-btn@href（夸克/UC/百度）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://1.star2.cn/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
       "key": "moli",
       "name": "茉莉HD",
       "group": "4k-pan",
@@ -806,36 +756,6 @@
       }
     },
     {
-      "key": "cj-api-niuniuzy-me",
-      "name": "牛牛资源网",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.niuniuzy.me"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "牛牛资源：API 正常（2765 分片），2026-12-03 恢复（原探活误判）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.niuniuzy.me/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
       "key": "cj-api-guangsuapi-com",
       "name": "光速资源站",
       "group": "direct",
@@ -866,37 +786,6 @@
       }
     },
     {
-      "key": "cj-tyyszyapi-com",
-      "name": "天涯影视资源",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://tyyszyapi.com",
-        "https://tyyszy.com"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=77906 class=39（3 个镜像）｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://tyyszyapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
       "key": "cj-api-apibdzy-com",
       "name": "百度资源",
       "group": "direct",
@@ -919,37 +808,6 @@
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.apibdzy.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-api-zuidapi-com",
-      "name": "最大资源采集网",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.zuidapi.com",
-        "https://zuida.xyz"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=126570 class=59（4 个镜像）｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.zuidapi.com/"
       },
       "coverHint": {
         "portrait": "site",
@@ -1044,67 +902,6 @@
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.hongniuzy2.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-ckzy-me",
-      "name": "CK资源采集网",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://ckzy.me"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=7719 class=2（1 个镜像）｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://ckzy.me/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-yayazy2-com",
-      "name": "丫丫资源网",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://yayazy2.com",
-        "https://cj.yayazy.net"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=124631 class=59（2 个镜像）｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://yayazy2.com/"
       },
       "coverHint": {
         "portrait": "site",
@@ -1270,36 +1067,6 @@
       }
     },
     {
-      "key": "cj-sdzyapi-com",
-      "name": "闪电资源",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://sdzyapi.com"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "SD资源：API 正常（2765 分片），2026-12-03 恢复（原探活误判）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://sdzyapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
       "key": "cj-360zyzz-com",
       "name": "采集·360zyzz.com",
       "group": "direct",
@@ -1354,68 +1121,6 @@
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.huyaapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-api-wsyzy-net",
-      "name": "采集·api.wsyzy.net",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.wsyzy.net"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=128611 class=80｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.wsyzy.net/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-api-okzyw-net",
-      "name": "采集·api.okzyw.net",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.okzyw.net"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=126553 class=79｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.okzyw.net/"
       },
       "coverHint": {
         "portrait": "site",
