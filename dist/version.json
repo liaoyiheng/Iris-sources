@@ -28,12 +28,19 @@
   "bundleMd5": "c2a9ce3185510147b95b853d11b4a691",
   "sitesMd5": "e9193268ddb21e956c4d28475bffcfd6",
   "health": {
-    "auditedAt": "2026-12-03T08:51:35.914Z",
+    "auditedAt": "2026-12-03T09:08:39.473Z",
     "total": 60,
     "playable": 39,
     "parse": 8,
     "failed": 13,
     "playableRate": 0.65,
-    "flaky": []
+    "flaky": [
+      "libvio",
+      "cj-woog-nxog-eu-org",
+      "sportaikanqiu",
+      "wexfengye4k",
+      "shorthaokan",
+      "pansouapp"
+    ]
   }
 }
