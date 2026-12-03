@@ -3,7 +3,7 @@
   "packId": "irisoptic-sources-official",
   "version": "0.1.0",
   "sitesVersion": "2026.12.03.1",
-  "publishedAt": "2026-12-03T08:42:28Z",
+  "publishedAt": "2026-12-03T09:10:01Z",
   "releaseNotes": "sites=262 enabled=60",
   "files": [
     {
@@ -21,19 +21,19 @@
     {
       "name": "manifest.json",
       "size": 796,
-      "md5": "f129fbe5e06fd918e4b9a8c826889738",
-      "sha256": "7883acc5f69d3e3afc4f2d70f89894455be9fb19c1c7a2822451cd57fb2f6345"
+      "md5": "0723eaa5d5d65466f6d53a6b51e9f6a5",
+      "sha256": "4e6fa5e8f41382f4e74f20dc9d715d96d3bf79a33f0962e82ff35bc7a0b9502c"
     }
   ],
   "bundleMd5": "c2a9ce3185510147b95b853d11b4a691",
   "sitesMd5": "e9193268ddb21e956c4d28475bffcfd6",
   "health": {
-    "auditedAt": "2026-12-03T09:08:39.473Z",
+    "auditedAt": "2026-12-03T09:22:11.769Z",
     "total": 60,
-    "playable": 39,
+    "playable": 41,
     "parse": 8,
-    "failed": 13,
-    "playableRate": 0.65,
+    "failed": 11,
+    "playableRate": 0.68,
     "flaky": [
       "libvio",
       "cj-woog-nxog-eu-org",
