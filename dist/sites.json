@@ -728,66 +728,6 @@
       }
     },
     {
-      "key": "zhinan",
-      "name": "4K指南",
-      "group": "4k-pan",
-      "requiredPans": [
-        "baidu",
-        "aliyun",
-        "p115"
-      ],
-      "hosts": [
-        "https://4kzn.com",
-        "https://4kxc.com",
-        "https://4kzn.cc"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": "article.posts-item, .posts-item",
-          "title": ".post-title a, h2 a",
-          "link": "a@href",
-          "pic": "img@data-src, img@src"
-        },
-        "search": {
-          "url": "/?post_type=book&s={kw}",
-          "list": "article.posts-item, .posts-item, .book-item",
-          "title": ".post-title a, h2 a",
-          "link": "a@href"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1",
-          "share": "a[href*='pan.quark'], a[href*='pan.'], [data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/books/zuixin/page/{pg}"
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "诊断：4kzn.cc→4kzn.com，WordPress+onenav 主题，已重配规则（2026-12-02）；已合并 ainewzhinan4k（同域名，2026-12-02）；已合并 ainewzhinan4k（同域名，2026-12-02）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://4kzn.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": true,
-        "search": false,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "该关键词无结果（书籍站，需按书名检索）"
-      }
-    },
-    {
       "key": "libvio",
       "name": "立播",
       "group": "4k-pan",
@@ -1220,47 +1160,6 @@
       }
     },
     {
-      "key": "cj-woog-nxog-eu-org",
-      "name": "玩偶资源",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://woog.nxog.eu.org"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        },
-        "category": "/index.php/vod/type/id/1/page/{pg}.html"
-      },
-      "note": "；站名按域名品牌词推断，待复核",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://woog.nxog.eu.org/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": false,
-        "play": "none",
-        "playReason": "源站 API 的 vod_play_url 为空（源站不提供播放数据）"
-      }
-    },
-    {
       "key": "cj-360zy-com",
       "name": "360资源",
       "group": "direct",
@@ -1377,45 +1276,6 @@
         "detail": true,
         "play": "m3u8",
         "playReason": "实测 4551 分片（2026-12-03）"
-      }
-    },
-    {
-      "key": "cj-caiji-maotaizy-cc",
-      "name": "茅台资源站",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://caiji.maotaizy.cc"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=153926 class=54｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://caiji.maotaizy.cc/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "none",
-        "playReason": "源站 CDN 域名 vodcnd16.tix8opu.cn 已失效（DNS 无解析）"
       }
     },
     {
@@ -2264,84 +2124,6 @@
       }
     },
     {
-      "key": "cj-154-219-117-232-9981",
-      "name": "采集·154.219.117.232:9981",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "http://154.219.117.232:9981/jacloudapi.php/provide/vod"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/jacloudapi.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=65728 class=41｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://154.219.117.232:9981/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": true,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "none",
-        "playReason": "返回 B站 CDN 地址，需要 B站 Referer 与时效参数"
-      }
-    },
-    {
-      "key": "col-mtzy-me",
-      "name": "茅台资源站",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "http://mtzy.me"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/"
-        }
-      },
-      "note": "一手采集API：total=153926 pagecount=7697 class=54；ac=list + ac=detail&pg/ids 双验证通过；分类页 ac=detail&t=38 返回 20 条",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://mtzy.me/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "home": false,
-        "category": false,
-        "search": true,
-        "filter": false,
-        "detail": true,
-        "play": "none",
-        "playReason": "源站 CDN 域名 vodcnd16.tix8opu.cn 已失效（DNS 无解析）"
-      }
-    },
-    {
       "key": "animejiongciyuan",
       "name": "囧次元",
       "group": "anime",
@@ -2471,7 +2253,7 @@
       "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "已合并 sokaka（同域名，2026-12-02）；已合并 sokaka（同域名，2026-12-02）",
+      "note": "e2e 搜索 0 条（2026-12-03）；连续 2 轮未通过 → 转入观察名单，重新采集到再适配",
       "routes": {
         "home": {
           "url": "/",
@@ -2575,7 +2357,7 @@
       "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "已合并 fy（同域名，2026-12-02）；已合并 fy（同域名，2026-12-02）",
+      "note": "e2e 搜索 0 条（2026-12-03）；连续 2 轮未通过 → 转入观察名单，重新采集到再适配",
       "routes": {
         "home": {
           "url": "/",
@@ -2677,7 +2459,7 @@
       "filterable": false,
       "enabled": true,
       "rulesPending": true,
-      "note": "域名已从配置 ext 回收，规则待校准",
+      "note": "e2e 搜索 0 条（2026-12-03）；连续 2 轮未通过 → 转入观察名单，重新采集到再适配",
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://sv.baidu.com/"
