@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "packId": "irisoptic-sources-official",
+  "name": "Irisoptic Official Sources",
+  "version": "0.1.0",
+  "minHostVersion": "0.1.0",
+  "hostApiVersion": 1,
+  "publishedAt": "2026-12-03T08:42:28Z",
+  "releaseNotes": "sites=262 enabled=60",
+  "bundle": {
+    "url": "./bundle.js",
+    "sha256": "8d325f1e0a3beab2c747a8dfbdbd6d9eae05cfee96b9d57d11e830f2160c6c38",
+    "md5": "c2a9ce3185510147b95b853d11b4a691",
+    "size": 89606
+  },
+  "sitesConfig": {
+    "url": "./sites.json",
+    "sha256": "5c69ad2e559c76d77a8f78c3c611fb1aba16563155c6e85b92dfb66516194fb7",
+    "md5": "e9193268ddb21e956c4d28475bffcfd6",
+    "size": 264411,
+    "version": "2026.12.03.1"
+  },
+  "pans": [
+    "quark",
+    "uc",
+    "aliyun",
+    "p189",
+    "p115",
+    "p123"
+  ],
+  "signature": null
+}
