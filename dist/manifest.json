@@ -5,20 +5,20 @@
   "version": "0.1.0",
   "minHostVersion": "0.1.0",
   "hostApiVersion": 1,
-  "publishedAt": "2026-12-03T22:39:14Z",
-  "releaseNotes": "sites=41 enabled=41",
+  "publishedAt": "2026-12-04T01:00:15Z",
+  "releaseNotes": "sites=60 enabled=60",
   "bundle": {
     "url": "./bundle.js",
-    "sha256": "c8d93d406e8530cabf67fb3aff486a468444f5cd55b90ea71b34f6fd7f9742b8",
-    "md5": "f9bf721959ba668e18fcc253379963b2",
-    "size": 98146
+    "sha256": "c767d538ab744098d9cbb81d4518efcdca2583648984954acde4a1fdbf1e8b2d",
+    "md5": "2dabf1d99fed41c83f34ea147821a139",
+    "size": 98704
   },
   "sitesConfig": {
     "url": "./sites.json",
-    "sha256": "c672d752563c40f7775b25630dabd82a251eff4a6363c6603a145a4b6c956295",
-    "md5": "d8355f03f55ac94db6f50482ad5ef8be",
-    "size": 46473,
-    "version": "2026.12.03.12"
+    "sha256": "f3bd012f01ee22cd73b6f305d58a18fecf1c4ced48db609ffecf0bafdc42f2bd",
+    "md5": "2558ab483ea3f137d65e5ea9f62b24d6",
+    "size": 72683,
+    "version": "2026.12.04.3"
   },
   "pans": [
     "quark",
@@ -28,5 +28,37 @@
     "p115",
     "p123"
   ],
-  "signature": null
+  "signature": null,
+  "parses": [
+    {
+      "name": "聚合解析",
+      "type": 1,
+      "url": "https://jx.xmflv.com/?url=",
+      "ext": {
+        "flag": [
+          "qq",
+          "qiyi",
+          "youku",
+          "mgtv",
+          "bilibili",
+          "sohu"
+        ],
+        "header": {}
+      }
+    },
+    {
+      "name": "备用解析",
+      "type": 1,
+      "url": "https://jx.playerjy.com/?url=",
+      "ext": {
+        "flag": [
+          "qq",
+          "qiyi",
+          "youku",
+          "mgtv"
+        ],
+        "header": {}
+      }
+    }
+  ]
 }
