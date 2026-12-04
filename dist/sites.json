@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.04.3",
+  "version": "2026.12.04.6",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -342,29 +342,27 @@
       }
     },
     {
-      "key": "cj-woog-nxog-eu-org",
-      "name": "采集·woog.nxog.eu.org",
+      "key": "appwl",
+      "name": "未来影视",
       "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://woog.nxog.eu.org"
-      ],
       "requiredPans": [],
+      "hosts": [
+        "http://110.42.66.100:12678"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/from/kl/"
+        }
+      },
       "searchable": true,
       "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=30254 class=6（5 个镜像）｜搜索参数=wd",
+      "note": "苹果CMS API，直返 vod_play_url",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://woog.nxog.eu.org/"
+        "picReferer": "http://110.42.66.100:12678/"
       },
       "coverHint": {
         "portrait": "site",
@@ -395,6 +393,37 @@
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://360zy.com/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "cj-api-maoyanapi-top",
+      "name": "采集·api.maoyanapi.top",
+      "group": "direct",
+      "dialect": "maccmsApi",
+      "hosts": [
+        "https://api.maoyanapi.top"
+      ],
+      "requiredPans": [],
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/",
+          "homePath": "?ac=detail&pg={pg}",
+          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
+        }
+      },
+      "note": "一手采集API total=34748 class=53｜搜索参数=wd",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.maoyanapi.top/"
       },
       "coverHint": {
         "portrait": "site",
@@ -721,6 +750,38 @@
       }
     },
     {
+      "key": "cj-hongniuzy3-com",
+      "name": "采集·hongniuzy3.com",
+      "group": "direct",
+      "dialect": "maccmsApi",
+      "hosts": [
+        "https://hongniuzy3.com",
+        "https://hongniuzy2.com"
+      ],
+      "requiredPans": [],
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": false,
+      "enabled": true,
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/",
+          "homePath": "?ac=detail&pg={pg}",
+          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
+        }
+      },
+      "note": "一手采集API total=119218 class=44（1 个镜像）｜搜索参数=wd",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://hongniuzy3.com/"
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
       "key": "cj-api-wujinapi-cc",
       "name": "采集·api.wujinapi.cc",
       "group": "direct",
@@ -964,211 +1025,6 @@
       "irisMeta": {
         "picReferer": "https://api.okzyw.net/"
       },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "ysj-up",
-      "name": "Ysj",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "www.lldm.net"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "search": {
-          "url": "https:///index.php/vod/search.html",
-          "list": ".module-item, ul.stui-vodlist li, .module-search-item"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1, .module-info-title h1, .title, title",
-          "rows": "a@href",
-          "share": "a@href"
-        },
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "来源：反编译 Ysj（docs/upstream-sites/src/Ysj.java）",
-      "panPassthrough": true,
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "qxitv-up",
-      "name": "QxiTv",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "www.7xi.tv"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "search": {
-          "url": "https:///vodsearch/page/1/wd/{kw}/",
-          "list": ".module-item, ul.stui-vodlist li, .module-search-item"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1, .module-info-title h1, .title, title",
-          "rows": "a@href",
-          "share": "a@href"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "来源：反编译 QxiTv（docs/upstream-sites/src/QxiTv.java）",
-      "panPassthrough": true,
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "zxzj-up",
-      "name": "Zxzj",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "zxzj.shop"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "search": {
-          "url": "http:///vodsearch/-------------.html?wd={kw}",
-          "list": ".module-item, ul.stui-vodlist li, .module-search-item"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1, .module-info-title h1, .title, title",
-          "rows": "a@href",
-          "share": "a@href"
-        },
-        "headers": {
-          "Referer": "http://zxzj.shop/",
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "来源：反编译 Zxzj（docs/upstream-sites/src/Zxzj.java）",
-      "panPassthrough": true,
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "appwl-up",
-      "name": "AppWL",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "110.42.66.100:12678",
-        "110.42.66.100:5666"
-      ],
-      "dialect": "maccmsApi",
-      "routes": {
-        "json": {
-          "base": "110.42.66.100:12678"
-        }
-      },
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "来源：反编译 AppWL（docs/upstream-sites/src/AppWL.java）",
-      "panPassthrough": true,
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cokemv-up",
-      "name": "Cokemv",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "cd.cokeby.com",
-        "cokeby.com"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "search": {
-          "url": "https://cokeby.com/vodsearch/-------------.html?wd={kw}",
-          "list": ".module-item, ul.stui-vodlist li, .module-search-item"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1, .module-info-title h1, .title, title",
-          "rows": "a@href",
-          "share": "a@href"
-        },
-        "headers": {
-          "User-Agent": " Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.114 Safari/537.36",
-          "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
-          "Referer": "https://cokeby.com"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "来源：反编译 Cokemv（docs/upstream-sites/src/Cokemv.java）",
-      "panPassthrough": true,
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "tangrenjie-up",
-      "name": "Tangrenjie",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "www.tangrenjie.tv"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "search": {
-          "url": "https:///vod/search.html?wd={kw}",
-          "list": ".module-item, ul.stui-vodlist li, .module-search-item"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1, .module-info-title h1, .title, title",
-          "rows": "a@href",
-          "share": "a@href"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "来源：反编译 Tangrenjie（docs/upstream-sites/src/Tangrenjie.java）",
-      "panPassthrough": true,
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1472,57 +1328,6 @@
       }
     },
     {
-      "key": "ysj-lldm",
-      "name": "Ysj动漫(lldm)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.lldm.net"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": "li.vodlist_item",
-          "title": "a@title",
-          "link": "a@href",
-          "pic": "a@data-original",
-          "remarks": "span.pic_text"
-        },
-        "search": {
-          "url": "/index.php/vod/search.html?wd={kw}&submit=",
-          "list": "li.searchlist_item",
-          "title": "a@title",
-          "link": "a@href",
-          "pic": "a@data-original",
-          "remarks": "span.pic_text"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h2.title",
-          "pic": "a.vodlist_thumb@data-original"
-        },
-        "category": "/index.php/vod/show/class/{tid}/id/20/page/{pg}.html",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "标准苹果CMS HTML 结构（搜索走 /index.php/vod/search.html?wd=，不是 vodsearch），现有 maccms 方言能整站表达；{kw} 由 fillTemplate 自动 encodeURIComponent（Java 侧是 URLEncoder，空格会变 %20 而非 +，两法 maccms 都吃）。详情页是自研模板（li.data / div.conte｜source=Ysj",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.lldm.net/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
       "key": "duoduo-666291",
       "name": "多多影库(666291)",
       "group": "other",
@@ -1625,261 +1430,6 @@
       }
     },
     {
-      "key": "nabi-duopan",
-      "name": "NaBi影视(多盘)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://duopan.fun"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".video-name",
-          "link": ".video-name a@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search/page/{pg}/wd/{kw}.html",
-          "list": ".module-search-item",
-          "title": ".video-serial@title",
-          "link": ".video-serial@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".video-tag-icon"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".page-title, h1",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/index.php/vod/show/id/{tid}/page/{pg}.html",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "与 DuoDuo/Mogg 同一套 Apple CMS module 模板，只是 o 为 final、host 固定。详情是网盘分享，按网盘站接入。｜source=NaBi",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://duopan.fun/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "shandian-195",
-      "name": "闪电影视(1.95.79.193)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "http://1.95.79.193"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".video-name",
-          "link": ".video-name a@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search/page/{pg}/wd/{kw}.html",
-          "list": ".module-search-item",
-          "title": ".video-serial@title",
-          "link": ".video-serial@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".video-tag-icon"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".page-title, h1",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/index.php/vod/show/id/{tid}/page/{pg}.html",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "与 NaBi 逐行同构（仅 host 不同）。注意 host 是裸 IP+http，客户端可能受网络策略影响，但语法层面 maccms 方言完全覆盖。｜source=ShanDian",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://1.95.79.193/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "texiafan-xn",
-      "name": "特色番",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "http://www.xn--ghqy10g1w0a.xyz"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".video-name",
-          "link": ".video-name a@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search/page/{pg}/wd/{kw}.html",
-          "list": ".module-search-item",
-          "title": ".video-serial@title",
-          "link": ".video-serial@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".video-tag-icon"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".page-title, h1",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/index.php/vod/show/id/{tid}/page/{pg}.html",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "与 NaBi/ShanDian 逐行同构。host 是 punycode（www.xn--ghqy10g1w0a.xyz），配置里保留 punycode 原样，别手动转中文域，避免 IDN 解析差异。｜source=TeXiaFan",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://www.xn--ghqy10g1w0a.xyz/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "xiaomi-milvdou",
-      "name": "小米影视(米粒豆)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://milvdou.fun"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".video-name",
-          "link": ".video-name a@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search/page/{pg}/wd/{kw}.html",
-          "list": ".module-search-item",
-          "title": ".video-serial@title",
-          "link": ".video-serial@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".video-tag-icon"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".page-title, h1",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/index.php/vod/show/id/{tid}/page/{pg}.html",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "与 NaBi/ShanDian 逐行同构（类名叫 XiaoMi，内容源是自建 maccms 站 milvdou.fun，与官方小米/天猫魔盒接口无关）。｜source=XiaoMi",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://milvdou.fun/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "zhizhen-mihdr",
-      "name": "知真影视(mihdr)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://mihdr.top"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".video-name",
-          "link": ".video-name a@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search/page/{pg}/wd/{kw}.html",
-          "list": ".module-search-item",
-          "title": ".video-serial@title",
-          "link": ".video-serial@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".video-tag-icon"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".page-title, h1",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/index.php/vod/show/id/{tid}/page/{pg}.html",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "与 NaBi/ShanDian/XiaoMi 逐行同构。至此这一族（DuoDuo/Mogg/NaBi/ShanDian/TeXiaFan/XiaoMi/ZhiZhen）共 7 个类只差 host，可合并成一条带 hosts 列表的站点配置，但按类各留一条便于回溯。｜source=ZhiZhen",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://mihdr.top/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
       "key": "appwl-kl",
       "name": "AppWL(可乐采集)",
       "group": "other",
@@ -1941,218 +1491,6 @@
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.mdzyapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "bili-ys",
-      "name": "B站(官源)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.bilibili.com",
-        "https://www.bilibili.com"
-      ],
-      "dialect": "drpy",
-      "routes": {
-        "drpy": {
-          "searchUrl": "https://api.bilibili.com/x/web-interface/search/type?search_type=video&keyword=**&order=totalrank&duration=0&page=fypage",
-          "list": "data.result",
-          "title": "title",
-          "pic": "pic",
-          "remarks": "author",
-          "link": "arcurl",
-          "jx": 1
-        },
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-          "Referer": "https://www.bilibili.com"
-        }
-      },
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "drpy 能整条表达搜索：**=关键词、fypage=页码，list=data.result，字段见图。三个坑：①pic 是协议相对 //i0.hdslb.com/bfs/archive/...，drpy 不补 scheme，展示侧要补 https:；②title 带 <em class=\"keyword\"> 高亮标签，drpy 不去标签（json 方言会剥），要干净标题可改走 json 方言（l｜source=Bili",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.bilibili.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "eighteen-mjv",
-      "name": "18AV(mjv002)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://mjv002.com"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "search": {
-          "url": "/zh/searchform_search/all/{pg}.html?search_keyword={kw}&search_type=fc&op=search",
-          "list": "div.post",
-          "title": "h3",
-          "link": "a@href",
-          "pic": "a > img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "div.archive-title > h1",
-          "pic": "div.player-wrap > img@src"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "HTML 站但不是苹果 CMS：搜索路径 /zh/searchform_search/all/{pg}.html + query(search_keyword / search_type=fc / op=search)，用 maccms 方言的通用 HTML 选择器能整条表达（{kw} 自动 encodeURIComponent，{pg} 落在路径里）。两个注意：①引擎 maccms 只认「详情形｜source=Eighteen",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://mjv002.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "firstaid-youlai",
-      "name": "有来医生(急救)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://m.youlai.cn"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "search": {
-          "url": "/cse/search?q={kw}",
-          "list": ".search-video-li.list-br2",
-          "title": "h5.line-clamp1",
-          "link": "a@href",
-          "pic": "dt.logo-bg img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".video-title.h1-title",
-          "pic": ".video-cover.list-flex-in img@src"
-        },
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "不是影视站但是内容站（有来医生急救视频库，8 个分类 + 可搜可播），不该判 unsuitable。maccms 方言直接可用：搜索无分页参数（源码 L79 是 2 参重载，页码被忽略），配置里不要写 {pg}；封面是协议相对 //... 源码手工补 https:，配置侧靠引擎 normalizePic/upgradePic 兜底，若出现空图把 pic 改备选 dt.logo-bg img@dat｜source=FirstAid",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://m.youlai.cn/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "jable-tv",
-      "name": "Jable",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://jable.tv"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "search": {
-          "url": "/search/{kw}/",
-          "list": "div.video-img-box",
-          "title": "div.detail > h6",
-          "link": "a@href",
-          "pic": "img@data-src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "meta[property=og:title]@content",
-          "pic": "meta[property=og:image]@content"
-        },
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "标准 HTML 选择器站，maccms 能整条表达。源码只把 href 第 5 段当 id，回拼 /videos/{slug}/ 才能进详情 → 配置里 link 直接给 a@href，引擎 absId 会补成绝对 https://jable.tv/videos/{slug}/，detail.url 用 {link} 正好对上（DETAIL_HREF 白名单含 /videos?/）。搜索不分页，别｜source=Jable",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://jable.tv/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "didahd",
-      "name": "嘀嗒影视(didahd)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.didahd.xyz",
-        "https://www.didahd.pro"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": "div.myui-vodlist__box",
-          "title": "h4 > a",
-          "link": "a@href",
-          "pic": "img@src, a@data-original"
-        },
-        "search": {
-          "url": "/search?q={kw}",
-          "list": "a.cover-link",
-          "title": "img@alt, @title",
-          "link": "@href",
-          "pic": "img@data-src, img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1",
-          "pic": "a.myui-vodlist__thumb > img@src, a.myui-vodlist__thumb > img@data-original",
-          "content": "p.data",
-          "share": "div.myui-panel_bd.clearfix > p > a@href"
-        },
-        "category": "/show/{tid}--------{pg}---.html",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "HTML 站、搜索是 `/search?q=` 的卡片流（a.cover-link 自带 img[data-src][alt]），maccms 方言吃得下：{kw} 自动 encode（源码用 Charset.defaultCharset()，中文同 UTF-8），列表项 = a.cover-link、link 用 `@href` 取节点自身属性（fetch.ts value() 对空 selec｜source=diDa",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.didahd.xyz/"
       },
       "coverHint": {
         "portrait": "site",
@@ -2279,41 +1617,39 @@
       }
     },
     {
-      "key": "hunhepan",
-      "name": "混合盘(hunhepan.com)",
+      "key": "dida-hd",
+      "name": "大大的HD(didahd)",
       "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://hunhepan.com"
+        "https://www.didahd.xyz"
       ],
-      "dialect": "json",
+      "dialect": "maccms",
       "routes": {
-        "json": {
-          "searchUrl": "https://hunhepan.com/v1/search",
-          "searchMethod": "POST",
-          "searchBody": "{\"q\":\"{kw}\",\"exact\":false,\"page\":{pg},\"size\":15,\"type\":\"\",\"time\":\"\",\"from\":\"web\",\"user_id\":0,\"filter\":true}",
-          "searchHeaders": {
-            "Referer": "https://hunhepan.com/",
-            "Accept": "application/json, text/plain, */*"
-          },
-          "listPath": "data.list",
-          "titleField": "disk_name",
-          "linkField": "link",
-          "shareField": "link",
-          "remarksField": "update_time"
+        "search": {
+          "url": "https://www.didahd.xyz/?search/-------------.html?wd={kw}&submit=",
+          "list": "a.myui-vodlist__thumb",
+          "title": "a.myui-vodlist__thumb@title",
+          "link": "a.myui-vodlist__thumb@href",
+          "pic": "a.myui-vodlist__thumb img@src",
+          "remarks": ""
         },
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        "detail": {
+          "url": "{link}",
+          "title": "div.myui-content__detail > h1",
+          "pic": "div.myui-content__thumb img@data-original",
+          "content": "div.myui-panel  p",
+          "rows": "div.myui-panel_bd  a"
         }
       },
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "POST + 固定 JSON body + data.list 平铺 + 字段直取，正好是 json 方言的能力范围（src/engine/dialect/json.ts:120-145 支持 searchMethod/searchBody/searchHeaders，{kw} 原样替换、{pg} 填页码，与源码“关键词不转义直接拼 JSON”一致；titleField 里的 `<em>` 也由方｜source=hunHePan",
+      "note": "反编译 C0000Dida｜play=m3u8｜search：站点根+\"?search/-------------.html?wd=**&submit=\"，列 a.myui-vodlist__thumb；detail 取 __detail h1 与",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://hunhepan.com/"
+        "picReferer": "https://www.didahd.xyz/"
       },
       "coverHint": {
         "portrait": "site",
@@ -2322,47 +1658,38 @@
       }
     },
     {
-      "key": "libvio-up",
-      "name": "libvio(www.libvio.link)",
+      "key": "shuangxing",
+      "name": "双星影视(1.star2.cn)",
       "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://www.libvio.link"
+        "https://1.star2.cn"
       ],
       "dialect": "maccms",
       "routes": {
-        "home": {
-          "url": "/",
-          "list": "ul.stui-vodlist > li",
-          "title": "a@title",
-          "link": "a@href",
-          "pic": "a@data-original"
-        },
         "search": {
-          "url": "/search/-------------.html?wd={kw}",
-          "list": "ul.stui-vodlist > li",
-          "title": "a@title",
+          "url": "/search/?keyword={kw}",
+          "list": "ul.erx-list > li.item",
+          "title": "a",
           "link": "a@href",
-          "pic": "a@data-original"
+          "pic": "",
+          "remarks": "span.erx-num-font.time"
         },
         "detail": {
           "url": "{link}",
           "title": "h1",
-          "pic": "div.stui-content__thumb > a > img@data-original"
-        },
-        "category": "/{tid}-{pg}.html",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Linux; Android 11; M2007J3SC Build/RKQ1.200826.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/77.0.3865.120 MQQBrowser/6.2 TBS/045714 Mobile Safari/537.36"
+          "rows": "a.dlipp-dl-btn",
+          "share": "a.dlipp-dl-btn@href"
         }
       },
       "searchable": true,
       "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "典型 stui 模板苹果 CMS 站，搜索/分类/详情全部能被 maccms 方言表达（列表取 li、条目标题走 a@title、封面 a@data-original，{kw} 自动 encode；源码用 Android UA，headers 照抄）。注意两点：①搜索路径的 13 个短横线要与源码逐字一致（`/search/-------------.html?wd=`）；②播放链路表达不了：源码｜source=libvio",
+      "note": "反编译 ShuangXing｜play=pan｜search：GET /search/?keyword=**，切 ul.erx-list 的 li.item：a@href 作 id、a 文本（去【】）作名、span.erx-num-font.tim",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://www.libvio.link/"
+        "picReferer": "https://1.star2.cn/"
       },
       "coverHint": {
         "portrait": "site",
