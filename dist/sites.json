@@ -1,138 +1,31 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.04.6",
+  "version": "2026.12.05.4",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
-      "key": "huban",
-      "name": "虎斑4K",
+      "key": "ai-new-duo-duo",
+      "name": "💓多多┃4K💓",
       "group": "4k-pan",
-      "requiredPans": [
-        "quark",
-        "uc",
-        "baidu"
-      ],
+      "requiredPans": [],
       "hosts": [
-        "http://103.40.14.172:16968"
+        "https://tv.yydsys.top"
       ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".module-item-text, .module-item-titlebox > a",
-          "link": "a@href",
-          "pic": ".module-item-pic img@data-src, img@data-original",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/ajax/suggest?mid=1&wd={kw}"
-        },
-        "detail": {
-          "url": "/index.php/vod/detail/id/{id}.html"
-        },
-        "category": "/index.php/vod/type/id/{tid}/page/{pg}.html"
-      },
+      "dialect": "ported",
+      "routes": {},
       "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "suggest 接口已标定（10 条，详情 45565B 含播放线索），2026-12-03 重新启用",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://103.40.14.172:16968/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "huajuan",
-      "name": "花卷4K",
-      "group": "4k-pan",
-      "requiredPans": [
-        "quark",
-        "uc"
-      ],
-      "hosts": [
-        "https://www.hjzhencai.top"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".module-item-text, .module-item-titlebox > a",
-          "link": "a@href",
-          "pic": ".module-item-pic img@data-src, img@data-original",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/ajax/suggest?mid=1&wd={kw}"
-        },
-        "detail": {
-          "url": "/index.php/vod/detail/id/{id}.html"
-        },
-        "category": "/index.php/vod/type/id/{tid}/page/{pg}.html"
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "suggest 接口已标定（3 条，详情 35573B 含播放线索），2026-12-03 重新启用",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.hjzhencai.top/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "duoduo",
-      "name": "多多影音",
-      "group": "4k-pan",
-      "requiredPans": [
-        "quark"
-      ],
-      "hosts": [
-        "https://tv.yydsys.top",
-        "https://tv.214521.xyz"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-items .module-item, .module-item",
-          "title": "a@title, .module-item-text",
-          "link": "a[href*='/vod/detail/']@href, a@href",
-          "pic": ".module-item-pic img@data-src, img@src",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search/wd/{kw}.html",
-          "list": ".module-search-item, .module-item"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1.page-title, h1",
-          "share": "a[href*='pan.quark.cn'], a[href*='pan.baidu.com'], a[href*='drive.uc.cn'], a[href*='pan.xunlei.com'], a[href*='alipan.com']"
-        },
-        "category": "/index.php/vod/show/id/{tid}/page/{pg}.html"
-      },
-      "searchable": true,
-      "quickSearch": true,
+      "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "首页有诱饵文档，服务端 HTML 完整；分类必须带 /page/{pg}.html（2026-12-02 诊断）",
+      "note": "由诊断结果直接建档（patches.json）",
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://tv.yydsys.top/"
       },
+      "module": "AiNewDuoDuo",
+      "limits": {
+        "timeoutMs": 30000
+      },
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -140,43 +33,25 @@
       }
     },
     {
-      "key": "kuaiying",
-      "name": "快映4K",
+      "key": "ai-new-hu-ban",
+      "name": "💓虎斑┃4K💓",
       "group": "4k-pan",
-      "requiredPans": [
-        "quark",
-        "uc"
-      ],
+      "requiredPans": [],
       "hosts": [
-        "http://38.76.197.172:12521"
+        "http://103.40.14.172:16968"
       ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".module-item-text, .module-item-titlebox > a",
-          "link": "a@href",
-          "pic": ".module-item-pic img@data-src, img@data-original",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/ajax/suggest?mid=1&wd={kw}"
-        },
-        "detail": {
-          "url": "/index.php/vod/detail/id/{id}.html"
-        },
-        "category": "/index.php/vod/type/id/{tid}/page/{pg}.html"
-      },
+      "dialect": "ported",
+      "routes": {},
       "searchable": true,
-      "quickSearch": true,
+      "quickSearch": false,
       "filterable": false,
       "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "http://38.76.197.172:12521/"
+        "picReferer": "http://103.40.14.172:16968/"
       },
-      "note": "suggest 接口已标定（10 条，详情 44938B 含播放线索），2026-12-03 重新启用",
+      "module": "AiNewHuBan",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -184,1194 +59,25 @@
       }
     },
     {
-      "key": "shandian",
-      "name": "闪电优汐",
+      "key": "ai-new-mu-ou",
+      "name": "💓木偶┃4K💓",
       "group": "4k-pan",
-      "requiredPans": [
-        "quark"
-      ],
-      "hosts": [
-        "http://oo.sduc.site",
-        "http://sd.sduc.site"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".module-item-text, .module-item-titlebox > a",
-          "link": "a@href",
-          "pic": ".module-item-pic img@data-src, img@data-original",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search.html?wd={kw}",
-          "list": ".module-item, .module-item-pic, .public-list-box",
-          "title": "a@title",
-          "link": "a@href",
-          "pic": "img@data-src, img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".video-info-header > .page-title, h1",
-          "rows": ".module-row-text",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/index.php/vod/type/id/{tid}/page/{pg}.html"
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://shandian.blog/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "moli",
-      "name": "茉莉HD",
-      "group": "4k-pan",
-      "requiredPans": [
-        "quark",
-        "uc"
-      ],
-      "hosts": [
-        "https://www.hdmoli.com",
-        "https://www.hdmoli.pro",
-        "https://www.hdmoli.me",
-        "https://hdmoli.org"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".myui-vodlist__box",
-          "title": "a.myui-vodlist__thumb@title",
-          "link": "a.myui-vodlist__thumb@href",
-          "pic": "img@data-original, img@src"
-        },
-        "search": {
-          "url": "/search.php?searchkey={kw}",
-          "list": ".myui-panel_bd li, .myui-vodlist__media li",
-          "title": "h4.title a",
-          "link": "h4.title a@href",
-          "pic": "img@data-original, img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1, .myui-content__detail h1",
-          "share": "a[href*='pan.'], [data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/vodtype/{tid}.html"
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.hdmoli.me/"
-      },
-      "note": "截图核实：hdmoli.com/search.php?searchkey= 可搜（结果 .myui-panel_bd li > h4.title a）",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "kkpans",
-      "name": "KK网盘",
-      "group": "pansearch",
-      "requiredPans": [
-        "quark"
-      ],
-      "hosts": [
-        "https://www.kkpans.com"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": "a[href^='/resources/'][title]",
-          "title": "self@title",
-          "link": "self@href",
-          "pic": "img@src"
-        },
-        "search": {
-          "url": "/?search={kw}",
-          "list": "a[href^='/resources/'][title]",
-          "title": "self@title",
-          "link": "self@href"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1"
-        },
-        "category": "/categories/{tid}?page={pg}"
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "SSR 站，非 maccms 模板（诊断 2026-12-02）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.kkpans.com/"
-      },
-      "classSeed": [
-        {
-          "type_id": "top-250",
-          "type_name": "Top250"
-        },
-        {
-          "type_id": "short-drama",
-          "type_name": "短剧"
-        }
-      ],
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "appwl",
-      "name": "未来影视",
-      "group": "direct",
-      "requiredPans": [],
-      "hosts": [
-        "http://110.42.66.100:12678"
-      ],
-      "dialect": "maccmsApi",
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/from/kl/"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "苹果CMS API，直返 vod_play_url",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://110.42.66.100:12678/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-360zy-com",
-      "name": "采集·360zy.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://360zy.com"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=76269 class=51（1 个镜像）｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://360zy.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-api-maoyanapi-top",
-      "name": "采集·api.maoyanapi.top",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.maoyanapi.top"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=34748 class=53｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.maoyanapi.top/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-api-ukuapi88-com",
-      "name": "采集·api.ukuapi88.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.ukuapi88.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=61497 class=29｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.ukuapi88.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-api-guangsuapi-com",
-      "name": "采集·api.guangsuapi.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.guangsuapi.com"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=119806 class=44｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.guangsuapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-tyyszyapi-com",
-      "name": "天云资源(HTML)",
-      "group": "direct",
-      "dialect": "maccms",
-      "hosts": [
-        "https://www.tyyszy.com"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        },
-        "search": {
-          "url": "/index.php/vod/search/wd/{kw}.html",
-          "list": "a.movie-card, .movie-grid a"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1, .movie-title, .title",
-          "rows": "a@href",
-          "share": "a@href"
-        }
-      },
-      "note": "API 不支持搜索，HTML 站搜索页有 4 条结果 → 改用 maccms 方言（2026-12-04）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://tyyszyapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-api-apibdzy-com",
-      "name": "采集·api.apibdzy.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.apibdzy.com"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=49888 class=54（1 个镜像）｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.apibdzy.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-caiji-moduapi-cc",
-      "name": "采集·caiji.moduapi.cc",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://caiji.moduapi.cc"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=92716 class=42｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://caiji.moduapi.cc/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-iqiyizyapi-com",
-      "name": "采集·iqiyizyapi.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://iqiyizyapi.com"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=71744 class=43（1 个镜像）｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://iqiyizyapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-ffzy-tv",
-      "name": "采集·ffzy.tv",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://ffzy.tv",
-        "https://ffzy5.tv",
-        "https://api.ffzyapi.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=99378 class=31（2 个镜像）｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://ffzy.tv/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-hongniuzy2-com",
-      "name": "采集·hongniuzy2.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://hongniuzy3.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=119213 class=44（1 个镜像）｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.hongniuzy2.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-yayazy2-com",
-      "name": "采集·yayazy2.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://yayazy2.com",
-        "https://cj.yayazy.net"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=124631 class=59（2 个镜像）｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://yayazy2.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-jinyingzy-com",
-      "name": "采集·jinyingzy.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://jinyingzy.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=119791 class=44｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://jinyingzy.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-hongniuzy3-com",
-      "name": "采集·hongniuzy3.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://hongniuzy3.com",
-        "https://hongniuzy2.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=119218 class=44（1 个镜像）｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://hongniuzy3.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-api-wujinapi-cc",
-      "name": "采集·api.wujinapi.cc",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.wujinapi.com",
-        "https://api.wujinapi.net",
-        "https://api.wujinapi.me"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=126432 class=63（2 个镜像）｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.wujinapi.cc/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-hhzyapi-com",
-      "name": "采集·hhzyapi.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://hhzyapi.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=118906 class=48｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://hhzyapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-jszyapi-com",
-      "name": "采集·jszyapi.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://jszyapi.com"
-      ],
-      "requiredPans": [],
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=118147 class=48｜不支持关键词搜索",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://jszyapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-jyzyapi-com",
-      "name": "金鹰资源",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://jyzyapi.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=list&pg={pg}",
-          "searchPath": "?ac=detail&w%64={kw}&pg={pg}",
-          "categoryPath": "?ac=detail&t={tid}&pg={pg}",
-          "detailPath": "?ac=detail&ids={ids}"
-        }
-      },
-      "note": "同上：CN 出口全链路 200，保留。注意其 API 在 CN 被 Cloudflare Managed Challenge 拦，search/detail 需走中继",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://jyzyapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-360zyzz-com",
-      "name": "采集·360zyzz.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://360zyzz.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=76210 class=71｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://360zyzz.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-huyaapi-com",
-      "name": "采集·huyaapi.com",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://www.huyaapi.com"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=118788 class=64｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.huyaapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-api-wsyzy-net",
-      "name": "采集·api.wsyzy.net",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.wsyzy.net"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=128611 class=80｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.wsyzy.net/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cj-api-okzyw-net",
-      "name": "采集·api.okzyw.net",
-      "group": "direct",
-      "dialect": "maccmsApi",
-      "hosts": [
-        "https://api.okzyw.net"
-      ],
-      "requiredPans": [],
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}"
-        }
-      },
-      "note": "一手采集API total=126553 class=79｜搜索参数=wd",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.okzyw.net/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "dbku",
-      "name": "独播库",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.dbku.tv"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".myui-vodlist__box",
-          "title": "a.myui-vodlist__thumb@title",
-          "link": "a.myui-vodlist__thumb@href",
-          "pic": "img@data-original, img@src"
-        },
-        "search": {
-          "url": "/vodsearch/-------------.html?wd={kw}",
-          "list": "ul#searchList > li",
-          "title": "a.myui-vodlist__thumb@title",
-          "link": "a.myui-vodlist__thumb@href",
-          "pic": "img@data-original, img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1, .myui-content__detail h1",
-          "share": "a[href*='pan.'], video@src, source@src"
-        },
-        "category": "/vodtype/{tid}.html"
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "｜客户端确认 CDP 可嗅探，保留；play 已带 Referer",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.dbku.tv/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "soaihaiyin",
-      "name": "海音盘搜",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "http://tcg0925.cn:8086"
-      ],
-      "dialect": "pansearch",
-      "routes": {
-        "pansearch": {
-          "base": "/api/search",
-          "kwParam": "kw",
-          "resMode": "",
-          "hotKeyword": "热门电影"
-        },
-        "json": {
-          "base": "/api/search"
-        },
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": "a@title, .module-item-text",
-          "link": "a[href*='/vod/detail/']@href, a@href",
-          "pic": ".module-item-pic img@data-src, img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1.page-title, h1",
-          "share": "a[href*='pan.quark.cn'], a[href*='pan.baidu.com'], a[href*='alipan.com']"
-        },
-        "category": "/index.php/vod/type/id/{tid}/page/{pg}.html"
-      },
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "PanSou 实例（merged_by_type 格式），实测 total=242",
-      "gate": {
-        "url": "/",
-        "tokenField": "csrf_token",
-        "fields": {
-          "human_check": "on"
-        },
-        "ttlSec": 3600
-      },
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://tcg0925.cn:8086/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "118-89-172-248-22776",
-      "name": "知真盘",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "http://118.89.172.248:22776"
-      ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".module-item-text, .module-item-titlebox > a, a@title",
-          "link": "a[href*='/index.php/vod/detail/id/']@href, a@href",
-          "pic": ".module-item-pic img@data-src, img@data-src"
-        },
-        "search": {
-          "url": "/index.php/vod/search/wd/{kw}.html",
-          "list": ".module-search-item",
-          "title": ".video-info-header h3 a@title, h3 a@title",
-          "link": ".video-info-header h3 a@href",
-          "pic": ".module-item-pic img@data-src, .module-item-pic img@src"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".video-info-header h1, h1",
-          "share": "[data-clipboard-text]@data-clipboard-text, a[href*='pan.baidu.com'], a[href*='pan.quark.cn']"
-        },
-        "category": "/index.php/vod/type/id/{tid}/page/{pg}.html"
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "子代理适配（2026-12-03）：搜索 /index.php/vod/search/wd/{kw}.html 实测两次：庆余年→2 条、斗罗→4 条唯一 /index.php",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://118.89.172.248:22776/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "northpark",
-      "name": "北公园盘搜",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://so.northpark.cn"
-      ],
-      "dialect": "pansearch",
-      "routes": {
-        "json": {
-          "base": "/api/search"
-        },
-        "search": {
-          "kwParam": "kw",
-          "resMode": "merged"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "程序包/探测接入（2026-12-03）：14 条",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://so.northpark.cn/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "t4",
-      "name": "t4",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "http://api.dyttcj.com"
-      ],
-      "dialect": "maccmsApi",
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "homePath": "?ac=detail&pg={pg}",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}",
-          "detailPath": "?ac=detail&ids={id}"
-        },
-        "search": {
-          "url": "/api.php/provide/vod/?ac=detail&wd={kw}&pg={pg}",
-          "list": "list",
-          "title": "vod_name",
-          "link": "vod_id",
-          "pic": "vod_pic"
-        },
-        "detail": {
-          "url": "/api.php/provide/vod/?ac=detail&ids={id}"
-        }
-      },
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "子代理适配（2026-12-03）：API 搜索 ac=detail&wd=庆余年 返回 total=7 条，vod_play_url 非空（如 35200 首集 https:｜客户端确认 CDP 可嗅探，保留；play 已带 Referer",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://api.dyttcj.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "bpanso",
-      "name": "BP盘搜",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.melost.cn"
-      ],
-      "dialect": "json",
-      "routes": {
-        "json": {
-          "searchUrl": "/v1/search/disk",
-          "searchMethod": "POST",
-          "searchBody": "{\"q\":\"{kw}\",\"page\":{pg},\"size\":15}",
-          "listPath": "data.list",
-          "titleField": "disk_name",
-          "linkField": "link",
-          "shareField": "link"
-        }
-      },
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "子代理逆向：POST /v1/search/disk {\"q\",\"page\",\"size\"} 无签名无 cookie，实测 3503 条；body 必须 UTF-8 无 BOM",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.melost.cn/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "iqiyi-official",
-      "name": "爱奇艺(官源)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.iqiyi.com"
-      ],
-      "dialect": "drpy",
-      "routes": {
-        "drpy": {
-          "searchUrl": "https://search.video.iqiyi.com/o?if=html5&key=**&pageNum=fypage&pos=1&pageSize=24&site=iqiyi",
-          "list": "data.docinfos",
-          "title": "albumDocInfo.albumTitle",
-          "pic": "albumDocInfo.albumVImage",
-          "remarks": "albumDocInfo.channel",
-          "link": "albumDocInfo.albumLink",
-          "jx": 1,
-          "searchHeaders": {
-            "Referer": "https://www.iqiyi.com/"
-          }
-        }
-      },
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "规则直接取自 TVBox 生态 drpy2 规则（js/奇珍异兽.js）：searchUrl 用 ** 占位关键词、fypage 占位页码，字段映射照抄。官链 → play 返回 parse:1,jx:1（2026-12-04）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.iqiyi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "duoduo-666291",
-      "name": "多多影库(666291)",
-      "group": "other",
       "requiredPans": [],
       "hosts": [
         "http://123.666291.xyz"
       ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".video-name",
-          "link": ".video-name a@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search/page/{pg}/wd/{kw}.html",
-          "list": ".module-search-item",
-          "title": ".video-serial@title",
-          "link": ".video-serial@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".video-tag-icon"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".page-title, h1",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/index.php/vod/show/id/{tid}/page/{pg}.html",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
+      "dialect": "ported",
+      "routes": {},
       "searchable": true,
-      "quickSearch": true,
+      "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "搜索路径是苹果CMS10 的 /vod/search/page/{pg}/wd/{kw}.html 形态（不是 /vodsearch/），用 maccms 方言 + {pg} 占位即可。继承 Cloud：详情页正文是网盘分享（.module-row-text@data-clipboard-text），按网盘站接入（panPassthrough 交给客户端）。L157-172 init 会用站点配置｜source=DuoDuo",
+      "note": "直译自 guard1/AiNewMuOu.java：只覆写 mo25e()=muou / mo26g()=http://123.666291.xyz/ / mo30n()，其余全部继承 AiMacPanSite",
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://123.666291.xyz/"
       },
+      "module": "AiNewMuOu",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1379,49 +85,27 @@
       }
     },
     {
-      "key": "mogg-woog",
-      "name": "Mogg影视(woog)",
-      "group": "other",
+      "key": "ai-new-pian-ku",
+      "name": "💓盘库┃4K💓",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
-        "https://woog.nxog.eu.org"
+        "https://4k01.pianku.online"
       ],
-      "dialect": "maccms",
-      "routes": {
-        "home": {
-          "url": "/",
-          "list": ".module-item",
-          "title": ".video-name",
-          "link": ".video-name a@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".module-item-text"
-        },
-        "search": {
-          "url": "/index.php/vod/search/page/{pg}/wd/{kw}.html",
-          "list": ".module-search-item",
-          "title": ".video-serial@title",
-          "link": ".video-serial@href",
-          "pic": ".module-item-pic img@data-src",
-          "remarks": ".video-tag-icon"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": ".page-title, h1",
-          "share": "[data-clipboard-text]@data-clipboard-text"
-        },
-        "category": "/index.php/vod/show/id/{tid}/page/{pg}.html",
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
+      "dialect": "ported",
+      "routes": {},
       "searchable": true,
       "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "代码与 DuoDuo 逐行同构（仅 host 与 init 细节不同），可直接复用同一套 routes。L157-173 init 同样会用 site 配置里含「电影」的地址覆盖 this.o（可多域轮换）。详情是网盘分享文本，走 pan 直通。｜source=Mogg",
+      "note": "直译自 guard1/AiNewPianKu.java（独立类，继承 Spider，自己实现 searchContent/detailContent/playerContent）。hosts 即 Java L17/L726 的站点初值 https://4k01.pianku.online：原版 init（L724 m134x）先取 siteconfig 的 panku/pianku 域名池竞速探测，池空则回落到这个常量；本包里没有 siteconfig，故沿用该常量（模块内仍会按 hosts 顺序做同样的 \"vod-item\"/\"/voddetail/\" 标记探测）。网盘解析与原版一致地留给外部：原版 f78a=C0246j(2, m1255u()) 与 Push，本类只做页面解析，分享链接由客户端接管（panPassthrough）。key/name 取自 step4_sites.json 的 class=AiNewPianKu。",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://woog.nxog.eu.org/"
+        "picReferer": "https://4k01.pianku.online/"
+      },
+      "module": "AiNewPianKu",
+      "limits": {
+        "timeoutMs": 30000
       },
       "coverHint": {
         "portrait": "site",
@@ -1430,186 +114,29 @@
       }
     },
     {
-      "key": "appwl-kl",
-      "name": "AppWL(可乐采集)",
-      "group": "other",
+      "key": "ai-new-wogg",
+      "name": "💓‍玩偶┃4K💓‍",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
-        "http://110.42.66.100:12678"
+        "https://www.wogg.net",
+        "https://www.wogg.live",
+        "https://wogg.xxooo.cf",
+        "https://woggpan.xxooo.cf",
+        "https://woggpan.888484.xyz"
       ],
-      "dialect": "maccmsApi",
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/from/kl/",
-          "searchPath": "?ac=detail&wd={kw}&pg={pg}",
-          "detailPath": "?ac=detail&ids={ids}",
-          "categoryPath": "?ac=detail&t={tid}&pg={pg}",
-          "homePath": "?ac=detail&pg={pg}"
-        }
-      },
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "标准苹果CMS v10 采集接口，只是 base 多了 /from/kl/ 这一段（采集源标识），maccmsApi 的 routes.json.base 正好能表达。两处偏差：源码搜索写死 pg=1，配置用 {pg} 占位（更通用，不改语义）；源码 b() 不设 UA，配置留空走 DEFAULT_UA。播放解析是独立 jx 服务（:5666 + key），不属于搜索配置。｜source=AppWL",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://110.42.66.100:12678/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "modu-mdzy",
-      "name": "MoDu动漫(mdzyapi)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.mdzyapi.com"
-      ],
-      "dialect": "maccmsApi",
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/",
-          "searchPath": "?ac=detail&pg={pg}&wd={kw}",
-          "detailPath": "?ac=detail&ids={ids}",
-          "categoryPath": "?ac=detail&t={tid}&pg={pg}",
-          "homePath": "?ac=detail&pg={pg}"
-        },
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/116.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "纯苹果CMS v10 采集 API，maccmsApi 直吃。两点差异：源码 homeContent 是硬编码分类（国产/日韩/欧美/港台/动漫电影 type_id 1-5），若要和源码一致可在 class 列表写死这 5 项，接口 homePath 也能取到站点真实分类；详情不抓 HTML，vod_play_from/vod_play_url 由接口直出，正是 maccmsApi 的原生能力。｜source=MoDu",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.mdzyapi.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "guiguiya",
-      "name": "鬼鬼短剧(api.guiguiya.com)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.guiguiya.com"
-      ],
-      "dialect": "json",
-      "routes": {
-        "json": {
-          "searchUrl": "https://api.guiguiya.com/api/video/duanju?act=search&name={kw}",
-          "listPath": "data",
-          "titleField": "name",
-          "linkField": "url",
-          "shareField": "url",
-          "picField": "cover",
-          "remarksField": "episodes"
-        },
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-        }
-      },
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "JSON + 平铺 data 数组，字段名与 json 方言的 titleField/linkField/shareField/picField/remarksField 一一对得上，可直接用。三处降级（都是展示层、不影响搜索可用）：①remarks 源码拼 \"共N集\"，json 方言只取原值（会显示 90 而不是 共90集），要原样可先备注后续给 remarks 加 format；②源码有 `n｜source=guiGui",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.guiguiya.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "kkpans-up",
-      "name": "KK网盘(www.kkpans.com)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.kkpans.com"
-      ],
-      "dialect": "json",
-      "routes": {
-        "json": {
-          "searchUrl": "https://www.kkpans.com/api/resources/public?page=1&limit=24&search={kw}&sort=featured",
-          "listPath": "data",
-          "titleField": "file_name",
-          "linkField": "share_link",
-          "shareField": "share_link",
-          "remarksField": "updated_at"
-        },
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
-          "Referer": "https://www.kkpans.com/",
-          "Accept": "application/json, text/plain, */*"
-        }
-      },
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "JSON 平铺数组 + share_link 就是网盘直链，json 方言能直接吃，sites/sites.json 里已有 kkpans 条目（2026-12-03 恢复），本批复核：2026-12-04 实测 `search=庆余年` → total 5，条目 {file_name, file_type:\"video\", target_platform:\"quark\", share_link:｜source=kkPan",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.kkpans.com/"
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "ikanbot-v",
-      "name": "爱看机器人(v.ikanbot.com)",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://v.ikanbot.com"
-      ],
-      "dialect": "ikanbot",
-      "routes": {
-        "search": {
-          "url": "/search?q={kw}",
-          "list": ".media",
-          "title": ".media-heading a",
-          "link": "a[href*='/play/']@href",
-          "pic": "img@data-original, img@src"
-        },
-        "detail": {
-          "url": "/play/{id}",
-          "title": "h1",
-          "pic": "meta[property=og:image]@content"
-        },
-        "headers": {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-        }
-      },
+      "dialect": "ported",
+      "routes": {},
       "searchable": true,
       "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "站内已有 ikanbot 原生方言（search + e_token 签名 detail + play），本类只是同域的新一版源码，verdict=ready；routes 里列的选择器仅是记录源码，实际执行由 src/engine/dialect/ikanbot.ts 写死（该方言的 search()/detail() 不读 site.routes）。2026-12-04 实测：v.ikanbo｜source=ikanbot",
+      "note": "直译自 guard1/AiNewWogg.java（独立类，继承 Spider，自己实现 searchContent/detailContent/playerContent）。key/name 取自 step4_sites.json 的 class=AiNewWogg。hosts 首项是 Java L8 的 f92a 初值 https://www.wogg.net；原版 init（L159-168）先用 AbstractC0751e.m2321J(\"wogg\") 读 siteconfig 域名池再竞速，本包没有 siteconfig，故以 hosts 充当池（模块内做同样的 6000ms 竞速探测，回调恒返回 \"ok\"，即能连通即命中）。其余域名为 step1 域名池里 wogg 系候选。网盘解析枢纽 C0244h（quark/uc/baidu/115/123/139/189/guangya/thunder/direct）不在本类：模块以 configure({ pan }) 注入，未注入时 detail 回「没有找到可播放的网盘资源」、play 回 Unsupported provider。homeContent/categoryContent 未导出（引擎 ported 契约无对应出口）。",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://v.ikanbot.com/"
+        "picReferer": "https://www.wogg.net/"
       },
+      "module": "AiNewWogg",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1617,40 +144,25 @@
       }
     },
     {
-      "key": "dida-hd",
-      "name": "大大的HD(didahd)",
-      "group": "other",
+      "key": "man-ju-ai-xi-fan",
+      "name": "🍉漫短┃小喜🍉",
+      "group": "short",
       "requiredPans": [],
       "hosts": [
-        "https://www.didahd.xyz"
+        "https://tube.e.kuaishou.com"
       ],
-      "dialect": "maccms",
-      "routes": {
-        "search": {
-          "url": "https://www.didahd.xyz/?search/-------------.html?wd={kw}&submit=",
-          "list": "a.myui-vodlist__thumb",
-          "title": "a.myui-vodlist__thumb@title",
-          "link": "a.myui-vodlist__thumb@href",
-          "pic": "a.myui-vodlist__thumb img@src",
-          "remarks": ""
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "div.myui-content__detail > h1",
-          "pic": "div.myui-content__thumb img@data-original",
-          "content": "div.myui-panel  p",
-          "rows": "div.myui-panel_bd  a"
-        }
-      },
+      "dialect": "ported",
+      "routes": {},
       "searchable": true,
-      "quickSearch": true,
+      "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "反编译 C0000Dida｜play=m3u8｜search：站点根+\"?search/-------------.html?wd=**&submit=\"，列 a.myui-vodlist__thumb；detail 取 __detail h1 与",
+      "note": "直译自 guard1/com/github/catvod/spider/ManJuAiXiFan.java；所有上游请求地址由签名服务 /sign/v1/xifan/<action> 下发（父类 m411f），hosts 只能填 Java 里唯一的域名原文 —— XiFan.java:294 的播放 Referer https://tube.e.kuaishou.com/",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://www.didahd.xyz/"
+        "picReferer": "https://tube.e.kuaishou.com/"
       },
+      "module": "ManJuAiXiFan",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1658,39 +170,77 @@
       }
     },
     {
-      "key": "shuangxing",
-      "name": "双星影视(1.star2.cn)",
+      "key": "music-ai163",
+      "name": "🎼易听┃音乐🎼",
+      "group": "music",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.4c44.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/MusicAi163.java：只覆写 mo447c/mo448d/mo449e/mo450g/mo451h/mo452i/mo453k，其余全部继承 MusicAiHtmlBase",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.4c44.com/"
+      },
+      "module": "MusicAi163",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "so-ai-hai-yin",
+      "name": "🎠盘搜┃综合🎠",
+      "group": "pansearch",
+      "requiredPans": [],
+      "hosts": [
+        "https://tcg0925.cn:8086"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/com/github/catvod/spider/SoAiHaiYin.java（父类 Push，_bases/Push.ts）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://tcg0925.cn:8086/"
+      },
+      "module": "SoAiHaiYin",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "wex-ai-jian-pian",
+      "name": "💥贱片┃秒播💥",
       "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://1.star2.cn"
+        "https://ev5356.970xw.com"
       ],
-      "dialect": "maccms",
-      "routes": {
-        "search": {
-          "url": "/search/?keyword={kw}",
-          "list": "ul.erx-list > li.item",
-          "title": "a",
-          "link": "a@href",
-          "pic": "",
-          "remarks": "span.erx-num-font.time"
-        },
-        "detail": {
-          "url": "{link}",
-          "title": "h1",
-          "rows": "a.dlipp-dl-btn",
-          "share": "a.dlipp-dl-btn@href"
-        }
-      },
+      "dialect": "ported",
+      "routes": {},
       "searchable": true,
       "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "反编译 ShuangXing｜play=pan｜search：GET /search/?keyword=**，切 ul.erx-list 的 li.item：a@href 作 id、a 文本（去【】）作名、span.erx-num-font.tim",
+      "note": "直译自 guard1/WexAiJianPian.java（独立类，只实现 init/searchContent/detailContent/playerContent）。主域不是写死的：init 用 DoH 查 TXT swrdsfeiujo25sw.cc → https://wangerniu.<段> 并发探 /api/v2/settings/resourceDomainConfig 定域；hosts 只是 f556a 的初值 L8/兜底。key/name 取自 step4_sites.json 的 class=WexAiJianPian",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://1.star2.cn/"
+        "picReferer": "https://ev5356.970xw.com/"
       },
+      "module": "WexAiJianPian",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",

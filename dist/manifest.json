@@ -4,31 +4,65 @@
   "name": "Irisoptic Official Sources",
   "version": "0.1.0",
   "minHostVersion": "0.1.0",
-  "hostApiVersion": 1,
-  "publishedAt": "2026-12-04T01:55:29Z",
-  "releaseNotes": "sites=45 enabled=45",
+  "hostApiVersion": 2,
+  "publishedAt": "2026-12-06T01:21:12Z",
+  "releaseNotes": "sites=9 enabled=9",
   "bundle": {
     "url": "./bundle.js",
-    "sha256": "c767d538ab744098d9cbb81d4518efcdca2583648984954acde4a1fdbf1e8b2d",
-    "md5": "2dabf1d99fed41c83f34ea147821a139",
-    "size": 98704
+    "sha256": "af5fc13b9e7b74ce66b9184b21772e35567928d43c3708856586463188b2e874",
+    "md5": "89f4eadc1128523ba9588fdee3ff27cd",
+    "size": 362985
   },
   "sitesConfig": {
     "url": "./sites.json",
-    "sha256": "7a4ec04f376aae29349ee2c98d5f7760cb391d08edf7da4920620341d0f9aa3d",
-    "md5": "e97b55f4b69ba5f5ae6e892d176eb1af",
-    "size": 49576,
-    "version": "2026.12.04.6"
+    "sha256": "4a1d6077a04f013c504350a46df71eb82aba88400f99ed1411ead0845db24470",
+    "md5": "f4a2e310096f416a68af35409bf92cd0",
+    "size": 8426,
+    "version": "2026.12.05.4"
   },
   "pans": [
     "quark",
+    "baidu",
     "uc",
     "aliyun",
     "p189",
     "p115",
-    "p123"
+    "p123",
+    "p139",
+    "thunder",
+    "guangya"
   ],
   "signature": null,
+  "playMode": "pack",
+  "proxyPlugin": {
+    "abiVersion": 1,
+    "artifacts": [
+      {
+        "abi": "windows-x86_64",
+        "path": "./plugin/packproxy-windows-x86_64.dll",
+        "size": 4878336,
+        "sha256": "288ea47466cec42cccdbdd4899ff631da60b088cc1a16c2c67db89a0b8cb3e6e"
+      },
+      {
+        "abi": "android-arm64-v8a",
+        "path": "./plugin/libpackproxy-android-arm64-v8a.so",
+        "size": 3298480,
+        "sha256": "9c0e1bcc5c038a789f3484ac6789be4b23863e8d9452ba4c63a2bc888bf3147d"
+      },
+      {
+        "abi": "android-x86_64",
+        "path": "./plugin/libpackproxy-android-x86_64.so",
+        "size": 3688560,
+        "sha256": "ed41666788bbdfcf7572799988458afca74fa828e6afbb6e3c9e38625e626f74"
+      },
+      {
+        "abi": "android-armeabi-v7a",
+        "path": "./plugin/libpackproxy-android-armeabi-v7a.so",
+        "size": 1998440,
+        "sha256": "ebf7b14757efae4a0167b55d61d35d44f017a6241d372890d18680301d04b363"
+      }
+    ]
+  },
   "parses": [
     {
       "name": "聚合解析",
