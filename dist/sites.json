@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.06.4",
+  "version": "2026.12.06.5",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -33,6 +33,32 @@
       }
     },
     {
+      "key": "AiNewGuanYing",
+      "name": "💓‍观影┃4K💓‍",
+      "group": "4k-pan",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.xn--10vr61a3xc5x3b.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/AiNewGuanYing.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.xn--10vr61a3xc5x3b.com/"
+      },
+      "module": "AiNewGuanYing",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
       "key": "ai-new-hu-ban",
       "name": "💓虎斑┃4K💓",
       "group": "4k-pan",
@@ -52,6 +78,136 @@
         "picReferer": "http://103.40.14.172:16968/"
       },
       "module": "AiNewHuBan",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "花卷",
+      "name": "💓花卷┃4K💓‍",
+      "group": "4k-pan",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.hjzhencai.top"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/AiNewHuaJuan.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.hjzhencai.top/"
+      },
+      "module": "AiNewHuaJuan",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "AiNewJuTou",
+      "name": "💓剧透┃4K💓",
+      "group": "4k-pan",
+      "requiredPans": [],
+      "hosts": [
+        "https://1.star2.cn"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/AiNewJuTou.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://1.star2.cn/"
+      },
+      "module": "AiNewJuTou",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "AiNewKuaiYing",
+      "name": "💓快影┃4K💓",
+      "group": "4k-pan",
+      "requiredPans": [],
+      "hosts": [
+        "http://38.76.197.172:12521"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/AiNewKuaiYing.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://38.76.197.172:12521/"
+      },
+      "module": "AiNewKuaiYing",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "AiNewLaBi",
+      "name": "💓蜡笔┃4K💓",
+      "group": "4k-pan",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.mmpanpan.site"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/AiNewLaBi.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.mmpanpan.site/"
+      },
+      "module": "AiNewLaBi",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "AiNewLibvio",
+      "name": "💓立播┃4K💓",
+      "group": "4k-pan",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.libvio.pw"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/AiNewLibvio.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.libvio.pw/"
+      },
+      "module": "AiNewLibvio",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -114,400 +270,6 @@
       }
     },
     {
-      "key": "ai-new-wogg",
-      "name": "💓‍玩偶┃4K💓‍",
-      "group": "4k-pan",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.wogg.net",
-        "https://www.wogg.live",
-        "https://wogg.xxooo.cf",
-        "https://woggpan.xxooo.cf",
-        "https://woggpan.888484.xyz"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/AiNewWogg.java（独立类，继承 Spider，自己实现 searchContent/detailContent/playerContent）。key/name 取自 step4_sites.json 的 class=AiNewWogg。hosts 首项是 Java L8 的 f92a 初值 https://www.wogg.net；原版 init（L159-168）先用 AbstractC0751e.m2321J(\"wogg\") 读 siteconfig 域名池再竞速，本包没有 siteconfig，故以 hosts 充当池（模块内做同样的 6000ms 竞速探测，回调恒返回 \"ok\"，即能连通即命中）。其余域名为 step1 域名池里 wogg 系候选。网盘解析枢纽 C0244h（quark/uc/baidu/115/123/139/189/guangya/thunder/direct）不在本类：模块以 configure({ pan }) 注入，未注入时 detail 回「没有找到可播放的网盘资源」、play 回 Unsupported provider。homeContent/categoryContent 未导出（引擎 ported 契约无对应出口）。",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.wogg.net/"
-      },
-      "module": "AiNewWogg",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "man-ju-ai-xi-fan",
-      "name": "🍉漫短┃小喜🍉",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "https://tube.e.kuaishou.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/com/github/catvod/spider/ManJuAiXiFan.java；所有上游请求地址由签名服务 /sign/v1/xifan/<action> 下发（父类 m411f），hosts 只能填 Java 里唯一的域名原文 —— XiFan.java:294 的播放 Referer https://tube.e.kuaishou.com/",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://tube.e.kuaishou.com/"
-      },
-      "module": "ManJuAiXiFan",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "music-ai163",
-      "name": "🎼易听┃音乐🎼",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.4c44.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAi163.java：只覆写 mo447c/mo448d/mo449e/mo450g/mo451h/mo452i/mo453k，其余全部继承 MusicAiHtmlBase",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.4c44.com/"
-      },
-      "module": "MusicAi163",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "so-ai-hai-yin",
-      "name": "🎠盘搜┃综合🎠",
-      "group": "pansearch",
-      "requiredPans": [],
-      "hosts": [
-        "https://tcg0925.cn:8086"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/com/github/catvod/spider/SoAiHaiYin.java（父类 Push，_bases/Push.ts）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://tcg0925.cn:8086/"
-      },
-      "module": "SoAiHaiYin",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "wex-ai-jian-pian",
-      "name": "💥贱片┃秒播💥",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://ev5356.970xw.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/WexAiJianPian.java（独立类，只实现 init/searchContent/detailContent/playerContent）。主域不是写死的：init 用 DoH 查 TXT swrdsfeiujo25sw.cc → https://wangerniu.<段> 并发探 /api/v2/settings/resourceDomainConfig 定域；hosts 只是 f556a 的初值 L8/兜底。key/name 取自 step4_sites.json 的 class=WexAiJianPian",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://ev5356.970xw.com/"
-      },
-      "module": "WexAiJianPian",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "Douban",
-      "name": "🐮【免费分享】🐮",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://frodo.douban.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/NewDouBan.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://frodo.douban.com/"
-      },
-      "module": "NewDouBan",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "Doubanaaaa",
-      "name": "🐮【更新日期:20261205】🐮",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://frodo.douban.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/NewDouBan.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://frodo.douban.com/"
-      },
-      "module": "NewDouBan",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "花卷",
-      "name": "💓花卷┃4K💓‍",
-      "group": "4k-pan",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.hjzhencai.top"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/AiNewHuaJuan.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.hjzhencai.top/"
-      },
-      "module": "AiNewHuaJuan",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "AiNewGuanYing",
-      "name": "💓‍观影┃4K💓‍",
-      "group": "4k-pan",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.xn--10vr61a3xc5x3b.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/AiNewGuanYing.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.xn--10vr61a3xc5x3b.com/"
-      },
-      "module": "AiNewGuanYing",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "AiQwMkv",
-      "name": "💓‍七味┃4K💓‍",
-      "group": "4k-pan",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.qwmkv.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/AiQwMkv.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.qwmkv.com/"
-      },
-      "module": "AiQwMkv",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "AiNewKuaiYing",
-      "name": "💓快影┃4K💓",
-      "group": "4k-pan",
-      "requiredPans": [],
-      "hosts": [
-        "http://38.76.197.172:12521"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/AiNewKuaiYing.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://38.76.197.172:12521/"
-      },
-      "module": "AiNewKuaiYing",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "AiNewLaBi",
-      "name": "💓蜡笔┃4K💓",
-      "group": "4k-pan",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.mmpanpan.site"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/AiNewLaBi.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.mmpanpan.site/"
-      },
-      "module": "AiNewLaBi",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "AiNewJuTou",
-      "name": "💓剧透┃4K💓",
-      "group": "4k-pan",
-      "requiredPans": [],
-      "hosts": [
-        "https://1.star2.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/AiNewJuTou.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://1.star2.cn/"
-      },
-      "module": "AiNewJuTou",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "AiNewLibvio",
-      "name": "💓立播┃4K💓",
-      "group": "4k-pan",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.libvio.pw"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/AiNewLibvio.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.libvio.pw/"
-      },
-      "module": "AiNewLibvio",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "原盘",
-      "name": "💓‍原盘┃4K💓‍",
-      "group": "4k-pan",
-      "requiredPans": [],
-      "hosts": [
-        "https://4kzn.cc"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/AiNewZhiNan4K.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://4kzn.cc/"
-      },
-      "module": "AiNewZhiNan4K",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
       "key": "蜗牛",
       "name": "💓‍蜗牛┃4K💓‍",
       "group": "4k-pan",
@@ -534,25 +296,29 @@
       }
     },
     {
-      "key": "AiPan1Me",
-      "name": "💓盘迷┃4K💓",
-      "group": "pansearch",
+      "key": "ai-new-wogg",
+      "name": "💓‍玩偶┃4K💓‍",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
-        "https://123panfx.com"
+        "https://www.wogg.net",
+        "https://www.wogg.live",
+        "https://wogg.xxooo.cf",
+        "https://woggpan.xxooo.cf",
+        "https://woggpan.888484.xyz"
       ],
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/AiPan1Me.java",
+      "note": "直译自 guard1/AiNewWogg.java（独立类，继承 Spider，自己实现 searchContent/detailContent/playerContent）。key/name 取自 step4_sites.json 的 class=AiNewWogg。hosts 首项是 Java L8 的 f92a 初值 https://www.wogg.net；原版 init（L159-168）先用 AbstractC0751e.m2321J(\"wogg\") 读 siteconfig 域名池再竞速，本包没有 siteconfig，故以 hosts 充当池（模块内做同样的 6000ms 竞速探测，回调恒返回 \"ok\"，即能连通即命中）。其余域名为 step1 域名池里 wogg 系候选。网盘解析枢纽 C0244h（quark/uc/baidu/115/123/139/189/guangya/thunder/direct）不在本类：模块以 configure({ pan }) 注入，未注入时 detail 回「没有找到可播放的网盘资源」、play 回 Unsupported provider。homeContent/categoryContent 未导出（引擎 ported 契约无对应出口）。",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://123panfx.com/"
+        "picReferer": "https://www.wogg.net/"
       },
-      "module": "AiPan1Me",
+      "module": "AiNewWogg",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -586,12 +352,12 @@
       }
     },
     {
-      "key": "WexHanXiaoQuan",
-      "name": "💥韩剧┃秒播💥",
-      "group": "other",
+      "key": "原盘",
+      "name": "💓‍原盘┃4K💓‍",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
-        "https://hxqapi.hiyun.tv"
+        "https://4kzn.cc"
       ],
       "dialect": "ported",
       "routes": {},
@@ -599,12 +365,714 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/WexAiHanXiaoQuan.java",
+      "note": "直译自 guard1/AiNewZhiNan4K.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://hxqapi.hiyun.tv/"
+        "picReferer": "https://4kzn.cc/"
       },
-      "module": "WexAiHanXiaoQuan",
+      "module": "AiNewZhiNan4K",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "AiQwMkv",
+      "name": "💓‍七味┃4K💓‍",
+      "group": "4k-pan",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.qwmkv.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/AiQwMkv.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.qwmkv.com/"
+      },
+      "module": "AiQwMkv",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "AnimeAiGongHeGuo",
+      "name": "🤡共和┃动漫🤡",
+      "group": "anime",
+      "requiredPans": [],
+      "hosts": [
+        "https://bkbfdm.cenmo.fun"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/AnimeAiGongHeGuo.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://bkbfdm.cenmo.fun/"
+      },
+      "module": "AnimeAiGongHeGuo",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "AnimeAiMoDu",
+      "name": "🤡魔都┃动漫🤡",
+      "group": "anime",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.mdzyapi.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/AnimeAiMoDu.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.mdzyapi.com/"
+      },
+      "module": "AnimeAiMoDu",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "少儿教育",
+      "name": "📚少儿┃教育📚",
+      "group": "anime",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.bilibili.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/Bili.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.bilibili.com/"
+      },
+      "module": "Bili",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "小学课堂",
+      "name": "📚小学┃课堂📚",
+      "group": "anime",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.bilibili.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/Bili.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.bilibili.com/"
+      },
+      "module": "Bili",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "初中课堂",
+      "name": "📚初中┃课堂📚",
+      "group": "anime",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.bilibili.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/Bili.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.bilibili.com/"
+      },
+      "module": "Bili",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "高中教育",
+      "name": "📚高中┃课堂📚",
+      "group": "anime",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.bilibili.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/Bili.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.bilibili.com/"
+      },
+      "module": "Bili",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "bilibili",
+      "name": " 🅱‍哔哩┃合集🅱‍",
+      "group": "anime",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.bilibili.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/Bili.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.bilibili.com/"
+      },
+      "module": "Bili",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "bilixiqu",
+      "name": " 🅱‍哔哩┃戏曲🅱‍",
+      "group": "anime",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.bilibili.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/Bili.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.bilibili.com/"
+      },
+      "module": "Bili",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "biliych",
+      "name": " 🅱‍哔哩┃歌曲🅱‍",
+      "group": "anime",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.bilibili.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/Bili.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.bilibili.com/"
+      },
+      "module": "Bili",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "biliys",
+      "name": "🅱哔哩┃影视🅱",
+      "group": "anime",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.bilibili.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/BiliYs.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.bilibili.com/"
+      },
+      "module": "BiliYs",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "BookAiYueTing",
+      "name": "🎃‍悦庭┃听书🎃",
+      "group": "book",
+      "requiredPans": [],
+      "hosts": [
+        "https://json.tingyou8.vip"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/BookAiYueTing.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://json.tingyou8.vip/"
+      },
+      "module": "BookAiYueTing",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "BookAi23TingShu",
+      "name": "🎃‍爱上┃听书🎃",
+      "group": "book",
+      "requiredPans": [],
+      "hosts": [
+        "http://www.23ts.net"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/BookAi23TingShu.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://www.23ts.net/"
+      },
+      "module": "BookAi23TingShu",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "LiveAiBiLi",
+      "name": "🅱️哔哩┃直播🅱️",
+      "group": "live",
+      "requiredPans": [],
+      "hosts": [
+        "https://live.bilibili.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/LiveAiBiLi.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://live.bilibili.com/"
+      },
+      "module": "LiveAiBiLi",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "LiveAiDouYu",
+      "name": "🐳斗鱼┃直播🐳",
+      "group": "live",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.douyu.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/LiveAiDouYu.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.douyu.com/"
+      },
+      "module": "LiveAiDouYu",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "LiveAiHuYa",
+      "name": "🐯‍虎牙┃直播🐯‍",
+      "group": "live",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.huya.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/LiveAiHuYa.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.huya.com/"
+      },
+      "module": "LiveAiHuYa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "MusicAiIKtv",
+      "name": "🎼KTV┃音乐🎼",
+      "group": "music",
+      "requiredPans": [],
+      "hosts": [
+        "http://103.36.222.35:9595"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/MusicAiIKtv.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://103.36.222.35:9595/"
+      },
+      "module": "MusicAiIKtv",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "MusicAiKuWo",
+      "name": "🎼酷听┃音乐🎼",
+      "group": "music",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.45hk.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/MusicAiKuWo.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.45hk.com/"
+      },
+      "module": "MusicAiKuWo",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "MusicAiKuWoa",
+      "name": "🎼小酷┃音乐🎼",
+      "group": "music",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.kuwo.cn"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/MusicAiKuWoa.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.kuwo.cn/"
+      },
+      "module": "MusicAiKuWoa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "MusicAiLiYuan",
+      "name": "🎎戏曲┃秒播🎎",
+      "group": "music",
+      "requiredPans": [],
+      "hosts": [
+        "http://103.36.222.35:9595"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/MusicAiLiYuan.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://103.36.222.35:9595/"
+      },
+      "module": "MusicAiLiYuan",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "MusicAiLunHui",
+      "name": "🎼轮回┃舞曲🎼",
+      "group": "music",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.dj92.cc"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/MusicAiLunHui.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.dj92.cc/"
+      },
+      "module": "MusicAiLunHui",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "MusicAiQingTing",
+      "name": "🎼蜻蜓┃电台🎼",
+      "group": "music",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.qtfm.cn"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/MusicAiQingTing.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.qtfm.cn/"
+      },
+      "module": "MusicAiQingTing",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "MusicAiTangDou",
+      "name": "💃跳舞┃教学💃",
+      "group": "music",
+      "requiredPans": [],
+      "hosts": [
+        "http://103.36.222.35:9595"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/MusicAiTangDou.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://103.36.222.35:9595/"
+      },
+      "module": "MusicAiTangDou",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "music-ai163",
+      "name": "🎼易听┃音乐🎼",
+      "group": "music",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.4c44.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/MusicAi163.java：只覆写 mo447c/mo448d/mo449e/mo450g/mo451h/mo452i/mo453k，其余全部继承 MusicAiHtmlBase",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.4c44.com/"
+      },
+      "module": "MusicAi163",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "WexAiBoBo",
+      "name": "🎇伯伯┃秒播🎇",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://vip.wwgz.cn:5200"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAiBoBo.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://vip.wwgz.cn:5200/"
+      },
+      "module": "WexAiBoBo",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "WexAiDuBoKu",
+      "name": "💥独播┃秒播💥",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.dbokutv.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAiDuBoKu.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.dbokutv.com/"
+      },
+      "module": "WexAiDuBoKu",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "WexAiGuLu",
+      "name": "💥咕噜┃秒播💥",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://103.45.132.22:19987"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAiGuLu.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://103.45.132.22:19987/"
+      },
+      "module": "WexAiGuLu",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -642,12 +1110,12 @@
       }
     },
     {
-      "key": "WexAiGuLu",
-      "name": "💥咕噜┃秒播💥",
+      "key": "WexHanXiaoQuan",
+      "name": "💥韩剧┃秒播💥",
       "group": "other",
       "requiredPans": [],
       "hosts": [
-        "http://103.45.132.22:19987"
+        "https://hxqapi.hiyun.tv"
       ],
       "dialect": "ported",
       "routes": {},
@@ -655,12 +1123,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/WexAiGuLu.java",
+      "note": "直译自 guard1/WexAiHanXiaoQuan.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "http://103.45.132.22:19987/"
+        "picReferer": "https://hxqapi.hiyun.tv/"
       },
-      "module": "WexAiGuLu",
+      "module": "WexAiHanXiaoQuan",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -668,12 +1136,12 @@
       }
     },
     {
-      "key": "WexAiDuBoKu",
-      "name": "💥独播┃秒播💥",
+      "key": "WexAiIkanBot",
+      "name": "🎇爱看┃采集🎇",
       "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://api.dbokutv.com"
+        "https://ikanbot.eu.org"
       ],
       "dialect": "ported",
       "routes": {},
@@ -681,12 +1149,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/WexAiDuBoKu.java",
+      "note": "直译自 guard1/WexAiIkanBot.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://api.dbokutv.com/"
+        "picReferer": "https://ikanbot.eu.org/"
       },
-      "module": "WexAiDuBoKu",
+      "module": "WexAiIkanBot",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -694,129 +1162,25 @@
       }
     },
     {
-      "key": "WexAiYueYue",
-      "name": "💥闪电┃秒播💥",
+      "key": "wex-ai-jian-pian",
+      "name": "💥贱片┃秒播💥",
       "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://u.yyxdmn.com"
+        "https://ev5356.970xw.com"
       ],
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/WexAiYueYue.java",
+      "note": "直译自 guard1/WexAiJianPian.java（独立类，只实现 init/searchContent/detailContent/playerContent）。主域不是写死的：init 用 DoH 查 TXT swrdsfeiujo25sw.cc → https://wangerniu.<段> 并发探 /api/v2/settings/resourceDomainConfig 定域；hosts 只是 f556a 的初值 L8/兜底。key/name 取自 step4_sites.json 的 class=WexAiJianPian",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://u.yyxdmn.com/"
+        "picReferer": "https://ev5356.970xw.com/"
       },
-      "module": "WexAiYueYue",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "WexAiWenCai",
-      "name": "💥文才┃秒播💥",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.sizhengxt.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/WexAiWenCai.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.sizhengxt.com/"
-      },
-      "module": "WexAiWenCai",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "WexFengYe4K",
-      "name": "💥小枫┃秒播💥",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.maihaolian.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/WexFengYe4K.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.maihaolian.com/"
-      },
-      "module": "WexFengYe4K",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "WexAiPingGuo",
-      "name": "💥苹果┃秒播💥",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/WexAiPingGuo.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/"
-      },
-      "module": "WexAiPingGuo",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "WexAiJuZhi",
-      "name": "💥橘汁┃秒播💥",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://1848463092.cdn.123clouddisk.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/WexAiJuZhi.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://1848463092.cdn.123clouddisk.com/"
-      },
-      "module": "WexAiJuZhi",
+      "module": "WexAiJianPian",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -850,6 +1214,162 @@
         "picReferer": "http://manian.juxiafan.com/"
       },
       "module": "WexAiJuXiaFan",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "WexAiJuZhi",
+      "name": "💥橘汁┃秒播💥",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://1848463092.cdn.123clouddisk.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAiJuZhi.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://1848463092.cdn.123clouddisk.com/"
+      },
+      "module": "WexAiJuZhi",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "WexAiPingGuo",
+      "name": "💥苹果┃秒播💥",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAiPingGuo.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/"
+      },
+      "module": "WexAiPingGuo",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "WexAiReBo",
+      "name": "💥热播┃秒播💥",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://v.rbotv.cn"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAiReBo.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://v.rbotv.cn/"
+      },
+      "module": "WexAiReBo",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "WexAiWenCai",
+      "name": "💥文才┃秒播💥",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.sizhengxt.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAiWenCai.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.sizhengxt.com/"
+      },
+      "module": "WexAiWenCai",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "WexAiYiYs",
+      "name": "💥伊影┃秒播💥",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://aleig4ah.yiys05.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAiYiYs.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://aleig4ah.yiys05.com/"
+      },
+      "module": "WexAiYiYs",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "WexAiYueYue",
+      "name": "💥闪电┃秒播💥",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://u.yyxdmn.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAiYueYue.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://u.yyxdmn.com/"
+      },
+      "module": "WexAiYueYue",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1013,12 +1533,12 @@
       }
     },
     {
-      "key": "WexAiYiYs",
-      "name": "💥伊影┃秒播💥",
+      "key": "WexFengYe4K",
+      "name": "💥小枫┃秒播💥",
       "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://aleig4ah.yiys05.com"
+        "https://www.maihaolian.com"
       ],
       "dialect": "ported",
       "routes": {},
@@ -1026,12 +1546,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/WexAiYiYs.java",
+      "note": "直译自 guard1/WexFengYe4K.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://aleig4ah.yiys05.com/"
+        "picReferer": "https://www.maihaolian.com/"
       },
-      "module": "WexAiYiYs",
+      "module": "WexFengYe4K",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1039,12 +1559,12 @@
       }
     },
     {
-      "key": "WexAiReBo",
-      "name": "💥热播┃秒播💥",
-      "group": "other",
+      "key": "AiPan1Me",
+      "name": "💓盘迷┃4K💓",
+      "group": "pansearch",
       "requiredPans": [],
       "hosts": [
-        "http://v.rbotv.cn"
+        "https://123panfx.com"
       ],
       "dialect": "ported",
       "routes": {},
@@ -1052,12 +1572,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/WexAiReBo.java",
+      "note": "直译自 guard1/AiPan1Me.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "http://v.rbotv.cn/"
+        "picReferer": "https://123panfx.com/"
       },
-      "module": "WexAiReBo",
+      "module": "AiPan1Me",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1065,12 +1585,12 @@
       }
     },
     {
-      "key": "WexAiBoBo",
-      "name": "🎇伯伯┃秒播🎇",
-      "group": "other",
+      "key": "SoAiAiPanSo",
+      "name": "🎠爱盘┃综合🎠",
+      "group": "pansearch",
       "requiredPans": [],
       "hosts": [
-        "https://vip.wwgz.cn:5200"
+        "https://aipanso.com"
       ],
       "dialect": "ported",
       "routes": {},
@@ -1078,12 +1598,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/WexAiBoBo.java",
+      "note": "直译自 guard1/SoAiAiPanSo.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://vip.wwgz.cn:5200/"
+        "picReferer": "https://aipanso.com/"
       },
-      "module": "WexAiBoBo",
+      "module": "SoAiAiPanSo",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1091,12 +1611,12 @@
       }
     },
     {
-      "key": "WexAiIkanBot",
-      "name": "🎇爱看┃采集🎇",
-      "group": "other",
+      "key": "so-ai-hai-yin",
+      "name": "🎠盘搜┃综合🎠",
+      "group": "pansearch",
       "requiredPans": [],
       "hosts": [
-        "https://ikanbot.eu.org"
+        "https://tcg0925.cn:8086"
       ],
       "dialect": "ported",
       "routes": {},
@@ -1104,12 +1624,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/WexAiIkanBot.java",
+      "note": "直译自 guard1/com/github/catvod/spider/SoAiHaiYin.java（父类 Push，_bases/Push.ts）",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://ikanbot.eu.org/"
+        "picReferer": "https://tcg0925.cn:8086/"
       },
-      "module": "WexAiIkanBot",
+      "module": "SoAiHaiYin",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1117,12 +1637,12 @@
       }
     },
     {
-      "key": "LiveAiHuYa",
-      "name": "🐯‍虎牙┃直播🐯‍",
-      "group": "live",
+      "key": "SoAiPanSoo",
+      "name": "🎠九七┃综合🎠",
+      "group": "pansearch",
       "requiredPans": [],
       "hosts": [
-        "https://www.huya.com"
+        "https://pansoo.cn"
       ],
       "dialect": "ported",
       "routes": {},
@@ -1130,12 +1650,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/LiveAiHuYa.java",
+      "note": "直译自 guard1/SoAiPanSoo.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://www.huya.com/"
+        "picReferer": "https://pansoo.cn/"
       },
-      "module": "LiveAiHuYa",
+      "module": "SoAiPanSoo",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1143,12 +1663,12 @@
       }
     },
     {
-      "key": "LiveAiDouYu",
-      "name": "🐳斗鱼┃直播🐳",
-      "group": "live",
+      "key": "SoAiQuanPanGuard",
+      "name": "🎠全盘┃综合🎠",
+      "group": "pansearch",
       "requiredPans": [],
       "hosts": [
-        "https://www.douyu.com"
+        "https://quanpan.xyz"
       ],
       "dialect": "ported",
       "routes": {},
@@ -1156,12 +1676,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/LiveAiDouYu.java",
+      "note": "直译自 guard1/SoAiQuanPan.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://www.douyu.com/"
+        "picReferer": "https://quanpan.xyz/"
       },
-      "module": "LiveAiDouYu",
+      "module": "SoAiQuanPan",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1169,12 +1689,12 @@
       }
     },
     {
-      "key": "LiveAiBiLi",
-      "name": "🅱️哔哩┃直播🅱️",
-      "group": "live",
+      "key": "SoKaKa",
+      "name": "🎠卡卡┃综合🎠",
+      "group": "pansearch",
       "requiredPans": [],
       "hosts": [
-        "https://live.bilibili.com"
+        "https://zreso.cn"
       ],
       "dialect": "ported",
       "routes": {},
@@ -1182,38 +1702,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/LiveAiBiLi.java",
+      "note": "直译自 guard1/SoKaKa.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://live.bilibili.com/"
+        "picReferer": "https://zreso.cn/"
       },
-      "module": "LiveAiBiLi",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "ManJuAiHeMa",
-      "name": "🍉漫短┃小马🍉",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "https://freevideo.zqqds.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/ManJuAiHeMa.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://freevideo.zqqds.cn/"
-      },
-      "module": "ManJuAiHeMa",
+      "module": "SoKaKa",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1273,32 +1767,6 @@
       }
     },
     {
-      "key": "DuanJuAiXingYa",
-      "name": "🍉短剧┃星星🍉",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "https://app.whjzjx.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/DuanJuAiXingYa.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://app.whjzjx.cn/"
-      },
-      "module": "DuanJuAiXingYa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
       "key": "DuanJuAiWeiGuan",
       "name": "🍉短剧┃小薇🍉",
       "group": "short",
@@ -1325,12 +1793,12 @@
       }
     },
     {
-      "key": "AnimeAiGongHeGuo",
-      "name": "🤡共和┃动漫🤡",
-      "group": "anime",
+      "key": "DuanJuAiXingYa",
+      "name": "🍉短剧┃星星🍉",
+      "group": "short",
       "requiredPans": [],
       "hosts": [
-        "https://bkbfdm.cenmo.fun"
+        "https://app.whjzjx.cn"
       ],
       "dialect": "ported",
       "routes": {},
@@ -1338,12 +1806,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/AnimeAiGongHeGuo.java",
+      "note": "直译自 guard1/DuanJuAiXingYa.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://bkbfdm.cenmo.fun/"
+        "picReferer": "https://app.whjzjx.cn/"
       },
-      "module": "AnimeAiGongHeGuo",
+      "module": "DuanJuAiXingYa",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1351,12 +1819,12 @@
       }
     },
     {
-      "key": "AnimeAiMoDu",
-      "name": "🤡魔都┃动漫🤡",
-      "group": "anime",
+      "key": "ManJuAiHeMa",
+      "name": "🍉漫短┃小马🍉",
+      "group": "short",
       "requiredPans": [],
       "hosts": [
-        "https://www.mdzyapi.com"
+        "https://freevideo.zqqds.cn"
       ],
       "dialect": "ported",
       "routes": {},
@@ -1364,12 +1832,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/AnimeAiMoDu.java",
+      "note": "直译自 guard1/ManJuAiHeMa.java",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://www.mdzyapi.com/"
+        "picReferer": "https://freevideo.zqqds.cn/"
       },
-      "module": "AnimeAiMoDu",
+      "module": "ManJuAiHeMa",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1377,12 +1845,12 @@
       }
     },
     {
-      "key": "BookAiYueTing",
-      "name": "🎃‍悦庭┃听书🎃",
-      "group": "book",
+      "key": "man-ju-ai-xi-fan",
+      "name": "🍉漫短┃小喜🍉",
+      "group": "short",
       "requiredPans": [],
       "hosts": [
-        "https://json.tingyou8.vip"
+        "https://tube.e.kuaishou.com"
       ],
       "dialect": "ported",
       "routes": {},
@@ -1390,220 +1858,12 @@
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/BookAiYueTing.java",
+      "note": "直译自 guard1/com/github/catvod/spider/ManJuAiXiFan.java；所有上游请求地址由签名服务 /sign/v1/xifan/<action> 下发（父类 m411f），hosts 只能填 Java 里唯一的域名原文 —— XiFan.java:294 的播放 Referer https://tube.e.kuaishou.com/",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://json.tingyou8.vip/"
+        "picReferer": "https://tube.e.kuaishou.com/"
       },
-      "module": "BookAiYueTing",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "BookAi23TingShu",
-      "name": "🎃‍爱上┃听书🎃",
-      "group": "book",
-      "requiredPans": [],
-      "hosts": [
-        "http://www.23ts.net"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/BookAi23TingShu.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://www.23ts.net/"
-      },
-      "module": "BookAi23TingShu",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "MusicAiTangDou",
-      "name": "💃跳舞┃教学💃",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "http://103.36.222.35:9595"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiTangDou.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://103.36.222.35:9595/"
-      },
-      "module": "MusicAiTangDou",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "MusicAiLiYuan",
-      "name": "🎎戏曲┃秒播🎎",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "http://103.36.222.35:9595"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiLiYuan.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://103.36.222.35:9595/"
-      },
-      "module": "MusicAiLiYuan",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "MusicAiQingTing",
-      "name": "🎼蜻蜓┃电台🎼",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.qtfm.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiQingTing.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.qtfm.cn/"
-      },
-      "module": "MusicAiQingTing",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "MusicAiIKtv",
-      "name": "🎼KTV┃音乐🎼",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "http://103.36.222.35:9595"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiIKtv.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://103.36.222.35:9595/"
-      },
-      "module": "MusicAiIKtv",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "MusicAiKuWoa",
-      "name": "🎼小酷┃音乐🎼",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.kuwo.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiKuWoa.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.kuwo.cn/"
-      },
-      "module": "MusicAiKuWoa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "MusicAiKuWo",
-      "name": "🎼酷听┃音乐🎼",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.45hk.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiKuWo.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.45hk.com/"
-      },
-      "module": "MusicAiKuWo",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "MusicAiLunHui",
-      "name": "🎼轮回┃舞曲🎼",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.dj92.cc"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiLunHui.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.dj92.cc/"
-      },
-      "module": "MusicAiLunHui",
+      "module": "ManJuAiXiFan",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -1663,6 +1923,32 @@
       }
     },
     {
+      "key": "SportAiKaFei",
+      "name": "🌐咖啡┃体育🌐",
+      "group": "sport",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.kafeizhibo.cc"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/SportAiKaFei.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.kafeizhibo.cc/"
+      },
+      "module": "SportAiKaFei",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
       "key": "SportAiKanQiuTong",
       "name": "🌐球通┃体育🌐",
       "group": "sport",
@@ -1715,32 +2001,6 @@
       }
     },
     {
-      "key": "SportAiKaFei",
-      "name": "🌐咖啡┃体育🌐",
-      "group": "sport",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.kafeizhibo.cc"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SportAiKaFei.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.kafeizhibo.cc/"
-      },
-      "module": "SportAiKaFei",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
       "key": "SportAiWwe",
       "name": "🌐WWE┃体育🌐",
       "group": "sport",
@@ -1760,318 +2020,6 @@
         "picReferer": "https://mp.weixin.qq.com/"
       },
       "module": "SportAiWwe",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "biliys",
-      "name": "🅱哔哩┃影视🅱",
-      "group": "anime",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.bilibili.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/BiliYs.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.bilibili.com/"
-      },
-      "module": "BiliYs",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "bilibili",
-      "name": " 🅱‍哔哩┃合集🅱‍",
-      "group": "anime",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.bilibili.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/Bili.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.bilibili.com/"
-      },
-      "module": "Bili",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "bilixiqu",
-      "name": " 🅱‍哔哩┃戏曲🅱‍",
-      "group": "anime",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.bilibili.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/Bili.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.bilibili.com/"
-      },
-      "module": "Bili",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "biliych",
-      "name": " 🅱‍哔哩┃歌曲🅱‍",
-      "group": "anime",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.bilibili.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/Bili.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.bilibili.com/"
-      },
-      "module": "Bili",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "少儿教育",
-      "name": "📚少儿┃教育📚",
-      "group": "anime",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.bilibili.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/Bili.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.bilibili.com/"
-      },
-      "module": "Bili",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "小学课堂",
-      "name": "📚小学┃课堂📚",
-      "group": "anime",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.bilibili.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/Bili.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.bilibili.com/"
-      },
-      "module": "Bili",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "初中课堂",
-      "name": "📚初中┃课堂📚",
-      "group": "anime",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.bilibili.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/Bili.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.bilibili.com/"
-      },
-      "module": "Bili",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "高中教育",
-      "name": "📚高中┃课堂📚",
-      "group": "anime",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.bilibili.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/Bili.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.bilibili.com/"
-      },
-      "module": "Bili",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "SoAiPanSoo",
-      "name": "🎠九七┃综合🎠",
-      "group": "pansearch",
-      "requiredPans": [],
-      "hosts": [
-        "https://pansoo.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SoAiPanSoo.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://pansoo.cn/"
-      },
-      "module": "SoAiPanSoo",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "SoAiAiPanSo",
-      "name": "🎠爱盘┃综合🎠",
-      "group": "pansearch",
-      "requiredPans": [],
-      "hosts": [
-        "https://aipanso.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SoAiAiPanSo.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://aipanso.com/"
-      },
-      "module": "SoAiAiPanSo",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "SoKaKa",
-      "name": "🎠卡卡┃综合🎠",
-      "group": "pansearch",
-      "requiredPans": [],
-      "hosts": [
-        "https://zreso.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SoKaKa.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://zreso.cn/"
-      },
-      "module": "SoKaKa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "SoAiQuanPanGuard",
-      "name": "🎠全盘┃综合🎠",
-      "group": "pansearch",
-      "requiredPans": [],
-      "hosts": [
-        "https://quanpan.xyz"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SoAiQuanPan.java",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://quanpan.xyz/"
-      },
-      "module": "SoAiQuanPan",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
