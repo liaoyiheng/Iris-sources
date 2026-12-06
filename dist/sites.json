@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.06.5",
+  "version": "2026.12.06.6",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
       "key": "ai-new-duo-duo",
-      "name": "💓多多┃4K💓",
+      "name": "多多 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -33,8 +33,8 @@
       }
     },
     {
-      "key": "AiNewGuanYing",
-      "name": "💓‍观影┃4K💓‍",
+      "key": "ai-new-guan-ying",
+      "name": "观影 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -60,7 +60,7 @@
     },
     {
       "key": "ai-new-hu-ban",
-      "name": "💓虎斑┃4K💓",
+      "name": "虎斑 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -85,8 +85,8 @@
       }
     },
     {
-      "key": "花卷",
-      "name": "💓花卷┃4K💓‍",
+      "key": "ai-new-hua-juan",
+      "name": "花卷 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -111,8 +111,8 @@
       }
     },
     {
-      "key": "AiNewJuTou",
-      "name": "💓剧透┃4K💓",
+      "key": "ai-new-ju-tou",
+      "name": "剧透 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -137,8 +137,8 @@
       }
     },
     {
-      "key": "AiNewKuaiYing",
-      "name": "💓快影┃4K💓",
+      "key": "ai-new-kuai-ying",
+      "name": "快影 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -163,8 +163,8 @@
       }
     },
     {
-      "key": "AiNewLaBi",
-      "name": "💓蜡笔┃4K💓",
+      "key": "ai-new-la-bi",
+      "name": "蜡笔 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -189,8 +189,8 @@
       }
     },
     {
-      "key": "AiNewLibvio",
-      "name": "💓立播┃4K💓",
+      "key": "ai-new-libvio",
+      "name": "立播 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -216,7 +216,7 @@
     },
     {
       "key": "ai-new-mu-ou",
-      "name": "💓木偶┃4K💓",
+      "name": "木偶 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -242,7 +242,7 @@
     },
     {
       "key": "ai-new-pian-ku",
-      "name": "💓盘库┃4K💓",
+      "name": "盘库 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -270,8 +270,8 @@
       }
     },
     {
-      "key": "蜗牛",
-      "name": "💓‍蜗牛┃4K💓‍",
+      "key": "ai-new-wo-niu4k",
+      "name": "蜗牛 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -297,7 +297,7 @@
     },
     {
       "key": "ai-new-wogg",
-      "name": "💓‍玩偶┃4K💓‍",
+      "name": "玩偶 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -326,8 +326,8 @@
       }
     },
     {
-      "key": "AiNewYiDong4K",
-      "name": "💓逸动┃4K💓",
+      "key": "ai-new-yi-dong4k",
+      "name": "逸动 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -352,8 +352,8 @@
       }
     },
     {
-      "key": "原盘",
-      "name": "💓‍原盘┃4K💓‍",
+      "key": "ai-new-zhi-nan4k",
+      "name": "原盘 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -378,8 +378,8 @@
       }
     },
     {
-      "key": "AiQwMkv",
-      "name": "💓‍七味┃4K💓‍",
+      "key": "ai-qw-mkv",
+      "name": "七味 4K",
       "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
@@ -404,8 +404,8 @@
       }
     },
     {
-      "key": "AnimeAiGongHeGuo",
-      "name": "🤡共和┃动漫🤡",
+      "key": "anime-ai-gong-he-guo",
+      "name": "共和 动漫",
       "group": "anime",
       "requiredPans": [],
       "hosts": [
@@ -430,8 +430,8 @@
       }
     },
     {
-      "key": "AnimeAiMoDu",
-      "name": "🤡魔都┃动漫🤡",
+      "key": "anime-ai-mo-du",
+      "name": "魔都 动漫",
       "group": "anime",
       "requiredPans": [],
       "hosts": [
@@ -456,8 +456,8 @@
       }
     },
     {
-      "key": "少儿教育",
-      "name": "📚少儿┃教育📚",
+      "key": "bili",
+      "name": "少儿 教育",
       "group": "anime",
       "requiredPans": [],
       "hosts": [
@@ -482,8 +482,8 @@
       }
     },
     {
-      "key": "小学课堂",
-      "name": "📚小学┃课堂📚",
+      "key": "bili-2",
+      "name": "小学 课堂",
       "group": "anime",
       "requiredPans": [],
       "hosts": [
@@ -508,8 +508,8 @@
       }
     },
     {
-      "key": "初中课堂",
-      "name": "📚初中┃课堂📚",
+      "key": "bili-3",
+      "name": "初中 课堂",
       "group": "anime",
       "requiredPans": [],
       "hosts": [
@@ -534,8 +534,8 @@
       }
     },
     {
-      "key": "高中教育",
-      "name": "📚高中┃课堂📚",
+      "key": "bili-4",
+      "name": "高中 课堂",
       "group": "anime",
       "requiredPans": [],
       "hosts": [
@@ -561,7 +561,7 @@
     },
     {
       "key": "bilibili",
-      "name": " 🅱‍哔哩┃合集🅱‍",
+      "name": "哔哩 合集",
       "group": "anime",
       "requiredPans": [],
       "hosts": [
@@ -587,7 +587,7 @@
     },
     {
       "key": "bilixiqu",
-      "name": " 🅱‍哔哩┃戏曲🅱‍",
+      "name": "哔哩 戏曲",
       "group": "anime",
       "requiredPans": [],
       "hosts": [
@@ -613,7 +613,7 @@
     },
     {
       "key": "biliych",
-      "name": " 🅱‍哔哩┃歌曲🅱‍",
+      "name": "哔哩 歌曲",
       "group": "anime",
       "requiredPans": [],
       "hosts": [
@@ -639,7 +639,7 @@
     },
     {
       "key": "biliys",
-      "name": "🅱哔哩┃影视🅱",
+      "name": "哔哩 影视",
       "group": "anime",
       "requiredPans": [],
       "hosts": [
@@ -664,8 +664,8 @@
       }
     },
     {
-      "key": "BookAiYueTing",
-      "name": "🎃‍悦庭┃听书🎃",
+      "key": "book-ai-yue-ting",
+      "name": "悦庭 听书",
       "group": "book",
       "requiredPans": [],
       "hosts": [
@@ -690,8 +690,8 @@
       }
     },
     {
-      "key": "BookAi23TingShu",
-      "name": "🎃‍爱上┃听书🎃",
+      "key": "book-ai23ting-shu",
+      "name": "爱上 听书",
       "group": "book",
       "requiredPans": [],
       "hosts": [
@@ -716,8 +716,8 @@
       }
     },
     {
-      "key": "LiveAiBiLi",
-      "name": "🅱️哔哩┃直播🅱️",
+      "key": "live-ai-bi-li",
+      "name": "哔哩 直播",
       "group": "live",
       "requiredPans": [],
       "hosts": [
@@ -742,8 +742,8 @@
       }
     },
     {
-      "key": "LiveAiDouYu",
-      "name": "🐳斗鱼┃直播🐳",
+      "key": "live-ai-dou-yu",
+      "name": "斗鱼 直播",
       "group": "live",
       "requiredPans": [],
       "hosts": [
@@ -768,8 +768,8 @@
       }
     },
     {
-      "key": "LiveAiHuYa",
-      "name": "🐯‍虎牙┃直播🐯‍",
+      "key": "live-ai-hu-ya",
+      "name": "虎牙 直播",
       "group": "live",
       "requiredPans": [],
       "hosts": [
@@ -794,8 +794,8 @@
       }
     },
     {
-      "key": "MusicAiIKtv",
-      "name": "🎼KTV┃音乐🎼",
+      "key": "music-ai-iktv",
+      "name": "KTV 音乐",
       "group": "music",
       "requiredPans": [],
       "hosts": [
@@ -820,8 +820,8 @@
       }
     },
     {
-      "key": "MusicAiKuWo",
-      "name": "🎼酷听┃音乐🎼",
+      "key": "music-ai-ku-wo",
+      "name": "酷听 音乐",
       "group": "music",
       "requiredPans": [],
       "hosts": [
@@ -846,8 +846,8 @@
       }
     },
     {
-      "key": "MusicAiKuWoa",
-      "name": "🎼小酷┃音乐🎼",
+      "key": "music-ai-ku-woa",
+      "name": "小酷 音乐",
       "group": "music",
       "requiredPans": [],
       "hosts": [
@@ -872,8 +872,8 @@
       }
     },
     {
-      "key": "MusicAiLiYuan",
-      "name": "🎎戏曲┃秒播🎎",
+      "key": "music-ai-li-yuan",
+      "name": "戏曲 秒播",
       "group": "music",
       "requiredPans": [],
       "hosts": [
@@ -898,8 +898,8 @@
       }
     },
     {
-      "key": "MusicAiLunHui",
-      "name": "🎼轮回┃舞曲🎼",
+      "key": "music-ai-lun-hui",
+      "name": "轮回 舞曲",
       "group": "music",
       "requiredPans": [],
       "hosts": [
@@ -924,8 +924,8 @@
       }
     },
     {
-      "key": "MusicAiQingTing",
-      "name": "🎼蜻蜓┃电台🎼",
+      "key": "music-ai-qing-ting",
+      "name": "蜻蜓 电台",
       "group": "music",
       "requiredPans": [],
       "hosts": [
@@ -950,8 +950,8 @@
       }
     },
     {
-      "key": "MusicAiTangDou",
-      "name": "💃跳舞┃教学💃",
+      "key": "music-ai-tang-dou",
+      "name": "跳舞 教学",
       "group": "music",
       "requiredPans": [],
       "hosts": [
@@ -977,7 +977,7 @@
     },
     {
       "key": "music-ai163",
-      "name": "🎼易听┃音乐🎼",
+      "name": "易听 音乐",
       "group": "music",
       "requiredPans": [],
       "hosts": [
@@ -1002,8 +1002,8 @@
       }
     },
     {
-      "key": "WexAiBoBo",
-      "name": "🎇伯伯┃秒播🎇",
+      "key": "wex-ai-bo-bo",
+      "name": "伯伯 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1028,8 +1028,8 @@
       }
     },
     {
-      "key": "WexAiDuBoKu",
-      "name": "💥独播┃秒播💥",
+      "key": "wex-ai-du-bo-ku",
+      "name": "独播 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1054,8 +1054,8 @@
       }
     },
     {
-      "key": "WexAiGuLu",
-      "name": "💥咕噜┃秒播💥",
+      "key": "wex-ai-gu-lu",
+      "name": "咕噜 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1080,8 +1080,8 @@
       }
     },
     {
-      "key": "WexAiGuaZi",
-      "name": "💥瓜子┃秒播💥",
+      "key": "wex-ai-gua-zi",
+      "name": "瓜子 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1110,8 +1110,8 @@
       }
     },
     {
-      "key": "WexHanXiaoQuan",
-      "name": "💥韩剧┃秒播💥",
+      "key": "wex-han-xiao-quan",
+      "name": "韩剧 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1136,8 +1136,8 @@
       }
     },
     {
-      "key": "WexAiIkanBot",
-      "name": "🎇爱看┃采集🎇",
+      "key": "wex-ai-ikan-bot",
+      "name": "爱看 采集",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1163,7 +1163,7 @@
     },
     {
       "key": "wex-ai-jian-pian",
-      "name": "💥贱片┃秒播💥",
+      "name": "贱片 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1188,8 +1188,8 @@
       }
     },
     {
-      "key": "下饭",
-      "name": "💥下饭┃秒播💥",
+      "key": "wex-ai-ju-xia-fan",
+      "name": "下饭 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1221,8 +1221,8 @@
       }
     },
     {
-      "key": "WexAiJuZhi",
-      "name": "💥橘汁┃秒播💥",
+      "key": "wex-ai-ju-zhi",
+      "name": "橘汁 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1247,8 +1247,8 @@
       }
     },
     {
-      "key": "WexAiPingGuo",
-      "name": "💥苹果┃秒播💥",
+      "key": "wex-ai-ping-guo",
+      "name": "苹果 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1273,8 +1273,8 @@
       }
     },
     {
-      "key": "WexAiReBo",
-      "name": "💥热播┃秒播💥",
+      "key": "wex-ai-re-bo",
+      "name": "热播 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1299,8 +1299,8 @@
       }
     },
     {
-      "key": "WexAiWenCai",
-      "name": "💥文才┃秒播💥",
+      "key": "wex-ai-wen-cai",
+      "name": "文才 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1325,8 +1325,8 @@
       }
     },
     {
-      "key": "WexAiYiYs",
-      "name": "💥伊影┃秒播💥",
+      "key": "wex-ai-yi-ys",
+      "name": "伊影 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1351,8 +1351,8 @@
       }
     },
     {
-      "key": "WexAiYueYue",
-      "name": "💥闪电┃秒播💥",
+      "key": "wex-ai-yue-yue",
+      "name": "闪电 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1377,8 +1377,8 @@
       }
     },
     {
-      "key": "AppV7 | 大师兄",
-      "name": "💥师兄┃秒播💥",
+      "key": "app-v7",
+      "name": "师兄 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1403,8 +1403,8 @@
       }
     },
     {
-      "key": "AppV7 | 粉猪追剧",
-      "name": "💥粉猪┃秒播💥",
+      "key": "app-v7-2",
+      "name": "粉猪 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1429,8 +1429,8 @@
       }
     },
     {
-      "key": "AppV7 | 追剧达人",
-      "name": "💥追剧┃秒播💥",
+      "key": "app-v7-3",
+      "name": "追剧 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1455,8 +1455,8 @@
       }
     },
     {
-      "key": "AppV7 | 小柚子",
-      "name": "💥柚子┃秒播💥",
+      "key": "app-v7-4",
+      "name": "柚子 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1481,8 +1481,8 @@
       }
     },
     {
-      "key": "AppV7 | 蒙太奇",
-      "name": "💥太奇┃秒播💥",
+      "key": "app-v7-5",
+      "name": "太奇 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1507,8 +1507,8 @@
       }
     },
     {
-      "key": "AppV7 | 小黄人",
-      "name": "💥黄人┃秒播💥",
+      "key": "app-v7-6",
+      "name": "黄人 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1533,8 +1533,8 @@
       }
     },
     {
-      "key": "WexFengYe4K",
-      "name": "💥小枫┃秒播💥",
+      "key": "wex-feng-ye4k",
+      "name": "小枫 秒播",
       "group": "other",
       "requiredPans": [],
       "hosts": [
@@ -1559,8 +1559,8 @@
       }
     },
     {
-      "key": "AiPan1Me",
-      "name": "💓盘迷┃4K💓",
+      "key": "ai-pan1me",
+      "name": "盘迷 4K",
       "group": "pansearch",
       "requiredPans": [],
       "hosts": [
@@ -1585,8 +1585,8 @@
       }
     },
     {
-      "key": "SoAiAiPanSo",
-      "name": "🎠爱盘┃综合🎠",
+      "key": "so-ai-ai-pan-so",
+      "name": "爱盘 综合",
       "group": "pansearch",
       "requiredPans": [],
       "hosts": [
@@ -1612,7 +1612,7 @@
     },
     {
       "key": "so-ai-hai-yin",
-      "name": "🎠盘搜┃综合🎠",
+      "name": "盘搜 综合",
       "group": "pansearch",
       "requiredPans": [],
       "hosts": [
@@ -1637,8 +1637,8 @@
       }
     },
     {
-      "key": "SoAiPanSoo",
-      "name": "🎠九七┃综合🎠",
+      "key": "so-ai-pan-soo",
+      "name": "九七 综合",
       "group": "pansearch",
       "requiredPans": [],
       "hosts": [
@@ -1663,8 +1663,8 @@
       }
     },
     {
-      "key": "SoAiQuanPanGuard",
-      "name": "🎠全盘┃综合🎠",
+      "key": "so-ai-quan-pan-guard",
+      "name": "全盘 综合",
       "group": "pansearch",
       "requiredPans": [],
       "hosts": [
@@ -1689,8 +1689,8 @@
       }
     },
     {
-      "key": "SoKaKa",
-      "name": "🎠卡卡┃综合🎠",
+      "key": "so-ka-ka",
+      "name": "卡卡 综合",
       "group": "pansearch",
       "requiredPans": [],
       "hosts": [
@@ -1715,8 +1715,8 @@
       }
     },
     {
-      "key": "DuanJuAiHaoKan",
-      "name": "🍉短剧┃好看🍉",
+      "key": "duan-ju-ai-hao-kan",
+      "name": "短剧 好看",
       "group": "short",
       "requiredPans": [],
       "hosts": [
@@ -1741,8 +1741,8 @@
       }
     },
     {
-      "key": "DuanJuAiQiMiao",
-      "name": "🍉短剧┃小猫🍉",
+      "key": "duan-ju-ai-qi-miao",
+      "name": "短剧 小猫",
       "group": "short",
       "requiredPans": [],
       "hosts": [
@@ -1767,8 +1767,8 @@
       }
     },
     {
-      "key": "DuanJuAiWeiGuan",
-      "name": "🍉短剧┃小薇🍉",
+      "key": "duan-ju-ai-wei-guan",
+      "name": "短剧 小薇",
       "group": "short",
       "requiredPans": [],
       "hosts": [
@@ -1793,8 +1793,8 @@
       }
     },
     {
-      "key": "DuanJuAiXingYa",
-      "name": "🍉短剧┃星星🍉",
+      "key": "duan-ju-ai-xing-ya",
+      "name": "短剧 星星",
       "group": "short",
       "requiredPans": [],
       "hosts": [
@@ -1819,8 +1819,8 @@
       }
     },
     {
-      "key": "ManJuAiHeMa",
-      "name": "🍉漫短┃小马🍉",
+      "key": "man-ju-ai-he-ma",
+      "name": "漫短 小马",
       "group": "short",
       "requiredPans": [],
       "hosts": [
@@ -1846,7 +1846,7 @@
     },
     {
       "key": "man-ju-ai-xi-fan",
-      "name": "🍉漫短┃小喜🍉",
+      "name": "漫短 小喜",
       "group": "short",
       "requiredPans": [],
       "hosts": [
@@ -1871,8 +1871,8 @@
       }
     },
     {
-      "key": "SportAiFeiQiu",
-      "name": "🌐飞球┃体育🌐",
+      "key": "sport-ai-fei-qiu",
+      "name": "飞球 体育",
       "group": "sport",
       "requiredPans": [],
       "hosts": [
@@ -1897,8 +1897,8 @@
       }
     },
     {
-      "key": "SportAiGuaZi",
-      "name": "🌐瓜子┃体育🌐",
+      "key": "sport-ai-gua-zi",
+      "name": "瓜子 体育",
       "group": "sport",
       "requiredPans": [],
       "hosts": [
@@ -1923,8 +1923,8 @@
       }
     },
     {
-      "key": "SportAiKaFei",
-      "name": "🌐咖啡┃体育🌐",
+      "key": "sport-ai-ka-fei",
+      "name": "咖啡 体育",
       "group": "sport",
       "requiredPans": [],
       "hosts": [
@@ -1949,8 +1949,8 @@
       }
     },
     {
-      "key": "SportAiKanQiuTong",
-      "name": "🌐球通┃体育🌐",
+      "key": "sport-ai-kan-qiu-tong",
+      "name": "球通 体育",
       "group": "sport",
       "requiredPans": [],
       "hosts": [
@@ -1975,8 +1975,8 @@
       }
     },
     {
-      "key": "SportAiKanqiu",
-      "name": "🌐八八┃体育🌐",
+      "key": "sport-ai-kanqiu",
+      "name": "八八 体育",
       "group": "sport",
       "requiredPans": [],
       "hosts": [
@@ -2001,8 +2001,8 @@
       }
     },
     {
-      "key": "SportAiWwe",
-      "name": "🌐WWE┃体育🌐",
+      "key": "sport-ai-wwe",
+      "name": "WWE 体育",
       "group": "sport",
       "requiredPans": [],
       "hosts": [
