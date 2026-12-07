@@ -1,98 +1,22 @@
 {
-  "schemaVersion": 1,
   "packId": "irisoptic-sources-official",
   "name": "Irisoptic Official Sources",
-  "version": "0.1.0",
-  "minHostVersion": "0.1.0",
+  "version": "2026.12.7",
+  "requires": [],
   "hostApiVersion": 2,
-  "publishedAt": "2026-12-07T00:31:58Z",
+  "publishedAt": "2026-12-07T02:21:43Z",
   "releaseNotes": "sites=77 enabled=77",
   "bundle": {
-    "url": "./bundle.js",
-    "sha256": "e6cd03389eccc4e141c2b28df36d1e6166a29ce90f34cb9c19a3d08a7960f57f",
-    "md5": "f9547aab84c1ac51f4c6d2cc386ce7c2",
-    "size": 870977
+    "url": "./2026.12.7/bundle.js",
+    "sha256": "353fcb6fe5032270fe4d9051af83b16e674759c9dfde72d7cbe4e1afaf80ea67",
+    "md5": "7c2e19d1a9f6b3c9285dbd133abd5079",
+    "size": 869952
   },
   "sitesConfig": {
-    "url": "./sites.json",
+    "url": "./2026.12.7/sites.json",
     "sha256": "b4c63cf6d8529f6e82a4e5d7524d7de1098a250d7e2038b54c2ee6a408b9609f",
     "md5": "f174a1d6355278507b87ec186721420f",
     "size": 51669,
     "version": "2026.12.06.6"
-  },
-  "pans": [
-    "quark",
-    "baidu",
-    "uc",
-    "aliyun",
-    "p189",
-    "p115",
-    "p123",
-    "p139",
-    "thunder",
-    "guangya"
-  ],
-  "signature": null,
-  "playMode": "pack",
-  "proxyPlugin": {
-    "abiVersion": 1,
-    "artifacts": [
-      {
-        "abi": "windows-x86_64",
-        "path": "./plugin/packproxy-windows-x86_64.dll",
-        "size": 4878336,
-        "sha256": "288ea47466cec42cccdbdd4899ff631da60b088cc1a16c2c67db89a0b8cb3e6e"
-      },
-      {
-        "abi": "android-arm64-v8a",
-        "path": "./plugin/libpackproxy-android-arm64-v8a.so",
-        "size": 3298480,
-        "sha256": "9c0e1bcc5c038a789f3484ac6789be4b23863e8d9452ba4c63a2bc888bf3147d"
-      },
-      {
-        "abi": "android-x86_64",
-        "path": "./plugin/libpackproxy-android-x86_64.so",
-        "size": 3688560,
-        "sha256": "ed41666788bbdfcf7572799988458afca74fa828e6afbb6e3c9e38625e626f74"
-      },
-      {
-        "abi": "android-armeabi-v7a",
-        "path": "./plugin/libpackproxy-android-armeabi-v7a.so",
-        "size": 1998440,
-        "sha256": "ebf7b14757efae4a0167b55d61d35d44f017a6241d372890d18680301d04b363"
-      }
-    ]
-  },
-  "parses": [
-    {
-      "name": "聚合解析",
-      "type": 1,
-      "url": "https://jx.xmflv.com/?url=",
-      "ext": {
-        "flag": [
-          "qq",
-          "qiyi",
-          "youku",
-          "mgtv",
-          "bilibili",
-          "sohu"
-        ],
-        "header": {}
-      }
-    },
-    {
-      "name": "备用解析",
-      "type": 1,
-      "url": "https://jx.playerjy.com/?url=",
-      "ext": {
-        "flag": [
-          "qq",
-          "qiyi",
-          "youku",
-          "mgtv"
-        ],
-        "header": {}
-      }
-    }
-  ]
+  }
 }
