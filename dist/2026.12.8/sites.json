@@ -1,44 +1,41 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.08.3",
+  "version": "2026.12.08.7",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
-      "key": "live-ai-bi-li",
-      "name": "哔哩 直播",
-      "group": "live",
+      "key": "2",
+      "name": "暴风资源2",
+      "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://live.bilibili.com"
+        "http://bf.xoxowin86cisyap.com"
       ],
-      "dialect": "ported",
-      "routes": {},
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
       "searchable": true,
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/LiveAiBiLi.java",
+      "note": "由诊断结果直接建档（patches.json）",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://live.bilibili.com/"
+        "picReferer": "http://bf.xoxowin86cisyap.com/"
       },
-      "module": "LiveAiBiLi",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
       },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
       "_probe": {
         "stage": "play-ok",
-        "search": 42,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "search": 20,
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -47,41 +44,38 @@
       }
     },
     {
-      "key": "live-ai-dou-yu",
-      "name": "斗鱼 直播",
-      "group": "live",
+      "key": "123",
+      "name": "123 网盘搜索",
+      "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://www.douyu.com"
+        "https://so.yinpai.xyz"
       ],
-      "dialect": "ported",
-      "routes": {},
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/"
+        }
+      },
       "searchable": true,
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/LiveAiDouYu.java",
+      "note": "由诊断结果直接建档（patches.json）",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://www.douyu.com/"
+        "picReferer": "https://so.yinpai.xyz/"
       },
-      "module": "LiveAiDouYu",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
       },
+      "_from": "directapi",
+      "_sub": "dcb6a5b1c3.json",
       "_probe": {
         "stage": "play-ok",
-        "search": 24,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "search": 10,
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -90,41 +84,38 @@
       }
     },
     {
-      "key": "live-ai-hu-ya",
-      "name": "虎牙 直播",
-      "group": "live",
+      "key": "155",
+      "name": "155 采集",
+      "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://www.huya.com"
+        "https://155api.com"
       ],
-      "dialect": "ported",
-      "routes": {},
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
       "searchable": true,
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/LiveAiHuYa.java",
+      "note": "由诊断结果直接建档（patches.json）",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://www.huya.com/"
+        "picReferer": "https://155api.com/"
       },
-      "module": "LiveAiHuYa",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
       },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
       "_probe": {
         "stage": "play-ok",
-        "search": 6,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "search": 20,
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -133,41 +124,38 @@
       }
     },
     {
-      "key": "music-ai-qing-ting",
-      "name": "蜻蜓 电台",
-      "group": "music",
+      "key": "360",
+      "name": "360 采集",
+      "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://www.qtfm.cn"
+        "https://360zy.com"
       ],
-      "dialect": "ported",
-      "routes": {},
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
       "searchable": true,
       "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "直译自 guard1/MusicAiQingTing.java",
+      "note": "由诊断结果直接建档（patches.json）",
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://www.qtfm.cn/"
+        "picReferer": "https://360zy.com/"
       },
-      "module": "MusicAiQingTing",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
       },
+      "_from": "directapi",
+      "_sub": "9a7437b72a.json",
       "_probe": {
         "stage": "play-ok",
-        "search": 15,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "search": 20,
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -217,13 +205,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -273,13 +255,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -329,13 +305,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -386,13 +356,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -444,13 +408,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -504,13 +462,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -563,13 +515,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -614,13 +560,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 19,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 12
       },
       "coverHint": {
         "portrait": "site",
@@ -665,13 +605,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 40,
-        "episodes": 5,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 19
       },
       "coverHint": {
         "portrait": "site",
@@ -716,257 +650,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 40,
-        "episodes": 5,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "1080p-d",
-      "name": "苹果 1080P",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "http://122.228.193.199:30399"
-      ],
-      "dialect": "ported",
-      "routes": {
-        "json": {
-          "appName": "小苹果",
-          "commonKey": "ed5fdsgucxumegqa",
-          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
-          "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
-          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-          "pkg": "com.juechufsh.android.xpg1",
-          "host": "http://122.228.193.199:30399",
-          "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
-          "version": "1.0.0.3",
-          "decrypt": "1",
-          "danmu": true,
-          "danmu_api": "https://dm.211.li/nonay",
-          "__host": "http://122.228.193.199:30399"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://122.228.193.199:30399/"
-      },
-      "module": "AppDrama",
-      "limits": {
-        "timeoutMs": 30000
-      },
-      "_from": "appdrama",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "play-ok",
-        "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "appdrama",
-      "name": "橘子 影视",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "http://vip1.hzhcbkj.cn"
-      ],
-      "dialect": "ported",
-      "routes": {
-        "json": {
-          "appName": "橘汁",
-          "commonKey": "ed5fdsgucxumegqa",
-          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCr8SzZhjYy+rsya1K09t8d2K50pWFoBkgUqMpKOiW+3IEVKd4eTdvg9RSOjQ82kypL6R9BnsmrS1V8s4PVDwjQbUtYhTPPC9Hz16qY7rpD6m0d2vr09/UpWQ5uOy9PR0QTrsioveZ+DIe9jc3C+zBCu/kZSY/R8stwJoiitki3gwIDAQAB",
-          "dataKey": "ZU1DSFFWNENKMDYXVUQRN0ZJDUC4PQ==",
-          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-          "pkg": "com.asjdhjhd.mgd.p3",
-          "site": "https://1848463092.cdn.123clouddisk.com/1848463092/cct/az.txt",
-          "version": "3.0.7.0",
-          "decrypt": "1",
-          "__host": "http://vip1.hzhcbkj.cn",
-          "host": "http://vip1.hzhcbkj.cn"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://vip1.hzhcbkj.cn/"
-      },
-      "module": "AppDrama",
-      "limits": {
-        "timeoutMs": 30000
-      },
-      "_from": "appdrama",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "play-ok",
-        "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "app-d",
-      "name": "天堂 APP",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "http://122.228.193.199:30399"
-      ],
-      "dialect": "ported",
-      "routes": {
-        "json": {
-          "appName": "电影天堂",
-          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
-          "dataKey": "D2KREWRIBVNAUJJYEDL4VFHOY2Q0PQ==",
-          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-          "pkg": "com.dytiantang.one",
-          "host": "http://122.228.193.199:30399",
-          "site": "https://dyttandroid04-1372779881.cos.ap-shanghai.myqcloud.com/app_dyttandroid.txt",
-          "version": "3.0.0.7",
-          "decrypt": "1",
-          "__host": "http://122.228.193.199:30399"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://122.228.193.199:30399/"
-      },
-      "module": "AppDrama",
-      "limits": {
-        "timeoutMs": 30000
-      },
-      "_from": "appdrama",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "play-ok",
-        "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "app-d3",
-      "name": "橘汁 APP",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "http://vip1.hzhcbkj.cn"
-      ],
-      "dialect": "ported",
-      "routes": {
-        "json": {
-          "appName": "橘汁",
-          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCr8SzZhjYy+rsya1K09t8d2K50pWFoBkgUqMpKOiW+3IEVKd4eTdvg9RSOjQ82kypL6R9BnsmrS1V8s4PVDwjQbUtYhTPPC9Hz16qY7rpD6m0d2vr09/UpWQ5uOy9PR0QTrsioveZ+DIe9jc3C+zBCu/kZSY/R8stwJoiitki3gwIDAQAB",
-          "dataKey": "ZU1DSFFWNENKMDYXVUQRN0ZJDUC4PQ==",
-          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-          "pkg": "com.asjdhjhd.mgd.p3",
-          "host": "http://vip1.hzhcbkj.cn",
-          "site": "https://1848463092.cdn.123clouddisk.com/1848463092/cct/az.txt",
-          "version": "3.0.7.0",
-          "decrypt": "1",
-          "__host": "http://vip1.hzhcbkj.cn"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://vip1.hzhcbkj.cn/"
-      },
-      "module": "AppDrama",
-      "limits": {
-        "timeoutMs": 30000
-      },
-      "_from": "appdrama",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "play-ok",
-        "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 19
       },
       "coverHint": {
         "portrait": "site",
@@ -1020,194 +704,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "app-d5",
-      "name": "苹果 APP",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "http://122.228.193.199:30399"
-      ],
-      "dialect": "ported",
-      "routes": {
-        "json": {
-          "appName": "小苹果",
-          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
-          "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
-          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-          "pkg": "com.juechufsh.android.xpg1",
-          "host": "http://122.228.193.199:30399",
-          "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
-          "version": "1.0.0.3",
-          "decrypt": "1",
-          "__host": "http://122.228.193.199:30399"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://122.228.193.199:30399/"
-      },
-      "module": "AppDrama",
-      "limits": {
-        "timeoutMs": 30000
-      },
-      "_from": "appdrama",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "play-ok",
-        "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "appdrama-d",
-      "name": "天堂 免扫",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "http://122.228.193.199:30399"
-      ],
-      "dialect": "ported",
-      "routes": {
-        "json": {
-          "appName": "电影天堂",
-          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
-          "dataKey": "D2KREWRIBVNAUJJYEDL4VFHOY2Q0PQ==",
-          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-          "pkg": "com.dytiantang.one",
-          "host": "http://122.228.193.199:30399",
-          "site": "https://dyttandroid04-1372779881.cos.ap-shanghai.myqcloud.com/app_dyttandroid.txt",
-          "version": "3.0.0.7",
-          "decrypt": "0",
-          "__host": "http://122.228.193.199:30399"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://122.228.193.199:30399/"
-      },
-      "module": "AppDrama",
-      "limits": {
-        "timeoutMs": 30000
-      },
-      "_from": "appdrama",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "play-ok",
-        "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "appdrama-d3",
-      "name": "苹果 免扫",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "http://122.228.193.199:30399"
-      ],
-      "dialect": "ported",
-      "routes": {
-        "json": {
-          "appName": "小苹果",
-          "commonKey": "ed5fdsgucxumegqa",
-          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
-          "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
-          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-          "pkg": "com.juechufsh.android.xpg1",
-          "host": "http://122.228.193.199:30399",
-          "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
-          "version": "1.0.0.3",
-          "decrypt": "0",
-          "__host": "http://122.228.193.199:30399"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://122.228.193.199:30399/"
-      },
-      "module": "AppDrama",
-      "limits": {
-        "timeoutMs": 30000
-      },
-      "_from": "appdrama",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "play-ok",
-        "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -1261,196 +758,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "appdrama-d5",
-      "name": "橘汁 免扫",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "http://vip1.hzhcbkj.cn"
-      ],
-      "dialect": "ported",
-      "routes": {
-        "json": {
-          "appName": "橘汁",
-          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCr8SzZhjYy+rsya1K09t8d2K50pWFoBkgUqMpKOiW+3IEVKd4eTdvg9RSOjQ82kypL6R9BnsmrS1V8s4PVDwjQbUtYhTPPC9Hz16qY7rpD6m0d2vr09/UpWQ5uOy9PR0QTrsioveZ+DIe9jc3C+zBCu/kZSY/R8stwJoiitki3gwIDAQAB",
-          "dataKey": "ZU1DSFFWNENKMDYXVUQRN0ZJDUC4PQ==",
-          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-          "pkg": "com.asjdhjhd.mgd.p3",
-          "host": "http://vip1.hzhcbkj.cn",
-          "site": "https://1848463092.cdn.123clouddisk.com/1848463092/cct/az.txt",
-          "version": "3.0.7.0",
-          "decrypt": "1",
-          "__host": "http://vip1.hzhcbkj.cn"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://vip1.hzhcbkj.cn/"
-      },
-      "module": "AppDrama",
-      "limits": {
-        "timeoutMs": 30000
-      },
-      "_from": "appdrama",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "play-ok",
-        "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "app-d6",
-      "name": "苹果 APP 追剧",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "http://122.228.193.199:30399"
-      ],
-      "dialect": "ported",
-      "routes": {
-        "json": {
-          "appName": "小苹果",
-          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
-          "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
-          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-          "pkg": "com.juechufsh.android.xpg1",
-          "host": "http://122.228.193.199:30399",
-          "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
-          "version": "1.0.0.3",
-          "decrypt": "0",
-          "__host": "http://122.228.193.199:30399"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://122.228.193.199:30399/"
-      },
-      "module": "AppDrama",
-      "limits": {
-        "timeoutMs": 30000
-      },
-      "_from": "appdrama",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "play-ok",
-        "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "appdrama-d6",
-      "name": "苹果 影视",
-      "group": "short",
-      "requiredPans": [],
-      "hosts": [
-        "http://122.228.193.199:30399"
-      ],
-      "dialect": "ported",
-      "routes": {
-        "json": {
-          "appName": "小苹果",
-          "commonKey": "ed5fdsgucxumegqa",
-          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
-          "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
-          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
-          "pkg": "com.juechufsh.android.xpg1",
-          "host": "http://122.228.193.199:30399",
-          "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
-          "version": "1.0.0.3",
-          "decrypt": "1",
-          "danmu": true,
-          "danmu_api": "https://dm.211.li/nonay",
-          "__host": "http://122.228.193.199:30399"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://122.228.193.199:30399/"
-      },
-      "module": "AppDrama",
-      "limits": {
-        "timeoutMs": 30000
-      },
-      "_from": "appdrama",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "play-ok",
-        "search": 21,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -1498,13 +806,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -1551,13 +853,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -1604,13 +900,7 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",
@@ -1658,13 +948,4407 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1,
-        "at": "merged",
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-ffzy5-tv",
+      "name": "非凡 资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://ffzy5.tv"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://ffzy5.tv/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "2da8f8e5fa.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-so-yinpai-xyz",
+      "name": "夸克 网盘搜索",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://so.yinpai.xyz"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://so.yinpai.xyz/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "dcb6a5b1c3.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 10,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-so-yinpai-xyz-2",
+      "name": "百度 网盘搜索",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://so.yinpai.xyz"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://so.yinpai.xyz/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "dcb6a5b1c3.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 10,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-so-yinpai-xyz-3",
+      "name": "天翼 网盘推送",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://so.yinpai.xyz"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://so.yinpai.xyz/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "dcb6a5b1c3.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 10,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-so-yinpai-xyz-4",
+      "name": "阿里 网盘搜索",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://so.yinpai.xyz"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://so.yinpai.xyz/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "dcb6a5b1c3.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 10,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-so-yinpai-xyz-5",
+      "name": "移动 网盘搜索",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://so.yinpai.xyz"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://so.yinpai.xyz/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "dcb6a5b1c3.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 10,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-so-yinpai-xyz-6",
+      "name": "迅雷 网盘搜索",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://so.yinpai.xyz"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://so.yinpai.xyz/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "dcb6a5b1c3.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 10,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-niuniuzy-me",
+      "name": "牛牛影视",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.niuniuzy.me"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/from/nnm3u8/at/json/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.niuniuzy.me/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "8b0ccc0025.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-hhzyapi-com",
+      "name": "豪华 影视",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://hhzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://hhzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "8b0ccc0025.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "360-3",
+      "name": "360 直连",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://360zy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://360zy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "8b0ccc0025.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "360-4",
+      "name": "360资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://360zy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/at/json/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://360zy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "8b0ccc0025.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-caiji-maotaizy-cc",
+      "name": "茅台影视",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://caiji.maotaizy.cc"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/from/mtm3u8/at/json/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://caiji.maotaizy.cc/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "8b0ccc0025.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-maoyanapi-top",
+      "name": "猫眼影视",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.maoyanapi.top"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/from/mym3u8/at/json/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.maoyanapi.top/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "8b0ccc0025.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 30,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "360-5",
+      "name": "360",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://360zy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://360zy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "8b0ccc0025.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-tyyszy-com",
+      "name": "影视 天涯",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://tyyszy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://tyyszy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "a03e43ab81.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-ffzy-tv",
+      "name": "影视 非凡 直连",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://ffzy.tv"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://ffzy.tv/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "a03e43ab81.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-jszyapi-com",
+      "name": "影视 极速 直连",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://jszyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://jszyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "a03e43ab81.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-apibdzy-com",
+      "name": "百度",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.apibdzy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.apibdzy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "a03e43ab81.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "360-zz",
+      "name": "360资源ZZ",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://360zyzz.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://360zyzz.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "360-360zy-com",
+      "name": "360资源 360zy.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://360zy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://360zy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-iqiyizyapi-com",
+      "name": "爱奇艺资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://iqiyizyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://iqiyizyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-apibdzy-com-2",
+      "name": "百度资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.apibdzy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.apibdzy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-ffzyapi-com-2",
+      "name": "非凡资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://api.ffzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://api.ffzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "2-3",
+      "name": "非凡资源2",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://ffzy5.tv"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://ffzy5.tv/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-guangsuapi-com",
+      "name": "光速资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://api.guangsuapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://api.guangsuapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "2-4",
+      "name": "光速资源2",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.guangsuapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.guangsuapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-hhzyapi-com-2",
+      "name": "海豚资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://hhzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://hhzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-jyzyapi-com-2",
+      "name": "金鹰资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://jyzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://jyzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-maoyanapi-top-2",
+      "name": "猫眼资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.maoyanapi.top"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.maoyanapi.top/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 30,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api",
+      "name": "闪电API",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://sdzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://sdzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-2",
+      "name": "天涯API",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://tyyszyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://tyyszyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "tyyszy-com",
+      "name": "天涯资源 tyyszy.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://tyyszy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://tyyszy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "cc",
+      "name": "无尽CC",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.wujinapi.cc"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.wujinapi.cc/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "me",
+      "name": "无尽ME",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.wujinapi.me"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.wujinapi.me/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "net",
+      "name": "无尽NET",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.wujinapi.net"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.wujinapi.net/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "com",
+      "name": "无尽COM",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.wujinapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.wujinapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-cj-yayazy-net",
+      "name": "鸭鸭资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://cj.yayazy.net"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://cj.yayazy.net/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-zuidapi-com",
+      "name": "最大资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.zuidapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.zuidapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "d43d5f2348.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-apibdzy-com-3",
+      "name": "烂大街！",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.apibdzy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.apibdzy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-www-huyaapi-com",
+      "name": "烂大街",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.huyaapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.huyaapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-wsyzy-net",
+      "name": "裤佬 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.wsyzy.net"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.wsyzy.net/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-360zy-com",
+      "name": "三六零",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://360zy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://360zy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-wsyzy-net-2",
+      "name": "旺旺",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.wsyzy.net"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.wsyzy.net/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-guangsuapi-com-2",
+      "name": "光速 资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.guangsuapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.guangsuapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-www-huyaapi-com-2",
+      "name": "虎牙 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.huyaapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/from/hym3u8/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.huyaapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-apibdzy-com-4",
+      "name": "百度 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.apibdzy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.apibdzy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-caiji-maotaizy-cc-3",
+      "name": "茅台 影视",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://caiji.maotaizy.cc"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://caiji.maotaizy.cc/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-jszyapi-com-3",
+      "name": "极速 资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://jszyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://jszyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-jyzyapi-com-3",
+      "name": "金鹰 资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://jyzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/provide/vod/from/jinyingm3u8/at/json/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://jyzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "e786028f63.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-niuniuzy-me",
+      "name": "牛牛资源 api.niuniuzy.me",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.niuniuzy.me"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.niuniuzy.me/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "tyyszy-com-3",
+      "name": "天涯资源 tyyszy.com 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://tyyszy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://tyyszy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "ffzy5-tv",
+      "name": "非凡影视 ffzy5.tv",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://ffzy5.tv"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://ffzy5.tv/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "360-360zy-com-3",
+      "name": "360资源 360zy.com 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://360zy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://360zy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "caiji-maotaizy-cc",
+      "name": "茅台资源 caiji.maotaizy.cc",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://caiji.maotaizy.cc"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://caiji.maotaizy.cc/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "jszyapi-com",
+      "name": "极速资源 jszyapi.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://jszyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://jszyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-zuidapi-com",
+      "name": "最大资源 api.zuidapi.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.zuidapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.zuidapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-ukuapi88-com",
+      "name": "樱花资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.ukuapi88.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.ukuapi88.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-wujinapi-me",
+      "name": "无尽资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.wujinapi.me"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.wujinapi.me/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-www-huyaapi-com-3",
+      "name": "虎牙资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.huyaapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.huyaapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "hongniuzy2-com",
+      "name": "索尼资源 hongniuzy2.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.hongniuzy2.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.hongniuzy2.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-hhzyapi-com-3",
+      "name": "火狐资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://hhzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://hhzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-apibdzy-com",
+      "name": "百度资源 api.apibdzy.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.apibdzy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.apibdzy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "sdzyapi-com",
+      "name": "闪电资源 sdzyapi.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://sdzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://sdzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-cj-yayazy-net-2",
+      "name": "丫丫资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://cj.yayazy.net"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://cj.yayazy.net/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-hhzyapi-com-4",
+      "name": "豪华资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://hhzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://hhzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "7b77da60b8.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "souav",
+      "name": "souav 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.souavzy.vip"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.souavzy.vip/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "av",
+      "name": "AV 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.souavzy.vip"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/at/json/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.souavzy.vip/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-apidanaizi-com",
+      "name": "大奶子 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://apidanaizi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://apidanaizi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-fhapi9-com",
+      "name": "番号 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://fhapi9.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://fhapi9.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-jkunzyapi-com",
+      "name": "鸡坤 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://jkunzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://jkunzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-ddapi-cc",
+      "name": "滴滴 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.ddapi.cc"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.ddapi.cc/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-slapibf-com",
+      "name": "森林 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://slapibf.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://slapibf.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-huosuapi-cc",
+      "name": "火速 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.huosuapi.cc"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.huosuapi.cc/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-api-heiapi-cc",
+      "name": "嘿嘿 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.heiapi.cc"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.heiapi.cc/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-www-hongniuzy2-com",
+      "name": "红牛资源",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.hongniuzy2.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.hongniuzy2.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "87b629acdb.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-wujinapi-me",
+      "name": "无尽资源 api.wujinapi.me",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.wujinapi.me"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.wujinapi.me/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "87b629acdb.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-guangsuapi-com",
+      "name": "光速资源 api.guangsuapi.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.guangsuapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/from/gsm3u8/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.guangsuapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "87b629acdb.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-apibdzy-com-2",
+      "name": "百度 api.apibdzy.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.apibdzy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.apibdzy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "87b629acdb.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "sdzyapi-com-3",
+      "name": "闪电资源 sdzyapi.com 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://sdzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://sdzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "87b629acdb.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "ckzy",
+      "name": "ckzy",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://ckzy.me"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://ckzy.me/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "87b629acdb.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-niuniuzy-me-3",
+      "name": "牛牛资源 api.niuniuzy.me 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.niuniuzy.me"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.niuniuzy.me/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "tyyszy-com-4",
+      "name": "天涯资源 tyyszy.com 4",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://tyyszy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://tyyszy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "ffzy5-tv-3",
+      "name": "非凡影视 ffzy5.tv 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://ffzy5.tv"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://ffzy5.tv/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "360-360zy-com-4",
+      "name": "360资源 360zy.com 4",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://360zy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://360zy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "caiji-maotaizy-cc-3",
+      "name": "茅台资源 caiji.maotaizy.cc 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://caiji.maotaizy.cc"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://caiji.maotaizy.cc/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "jszyapi-com-3",
+      "name": "极速资源 jszyapi.com 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://jszyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://jszyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-zuidapi-com-3",
+      "name": "最大资源 api.zuidapi.com 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.zuidapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.zuidapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-ukuapi88-com",
+      "name": "樱花资源 api.ukuapi88.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.ukuapi88.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.ukuapi88.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-wujinapi-me-3",
+      "name": "无尽资源 api.wujinapi.me 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.wujinapi.me"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.wujinapi.me/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "huyaapi-com",
+      "name": "虎牙资源 huyaapi.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.huyaapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.huyaapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "hongniuzy2-com-3",
+      "name": "索尼资源 hongniuzy2.com 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.hongniuzy2.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.hongniuzy2.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "hhzyapi-com",
+      "name": "火狐资源 hhzyapi.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://hhzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://hhzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-apibdzy-com-3",
+      "name": "百度资源 api.apibdzy.com 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.apibdzy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.apibdzy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "sdzyapi-com-4",
+      "name": "闪电资源 sdzyapi.com 4",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://sdzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://sdzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "cj-yayazy-net",
+      "name": "丫丫资源 cj.yayazy.net",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://cj.yayazy.net"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://cj.yayazy.net/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "hhzyapi-com-2",
+      "name": "豪华资源 hhzyapi.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://hhzyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://hhzyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "f9b3c846c6.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "tyyszy-com-2",
+      "name": "影视 天涯 tyyszy.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://tyyszy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://tyyszy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "29b44fd7cf.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "ffzy-tv",
+      "name": "影视 非凡 直连 ffzy.tv",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://ffzy.tv"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://ffzy.tv/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "29b44fd7cf.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "jszyapi-com-2",
+      "name": "影视 极速 直连 jszyapi.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://jszyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://jszyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "29b44fd7cf.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-apibdzy-com-3-2",
+      "name": "百度 api.apibdzy.com 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.apibdzy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.apibdzy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "29b44fd7cf.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "tyyszy-com-5",
+      "name": "天涯资源 tyyszy.com 5",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://tyyszy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://tyyszy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "c782a9328a.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "ffzy5-tv-4",
+      "name": "非凡影视 ffzy5.tv 4",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://ffzy5.tv"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://ffzy5.tv/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "c782a9328a.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "360-360zy-com-5",
+      "name": "360资源 360zy.com 5",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://360zy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://360zy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "c782a9328a.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "caiji-maotaizy-cc-4",
+      "name": "茅台资源 caiji.maotaizy.cc 4",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://caiji.maotaizy.cc"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://caiji.maotaizy.cc/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "c782a9328a.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "jszyapi-com-4",
+      "name": "极速资源 jszyapi.com 4",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://jszyapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://jszyapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "c782a9328a.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-zuidapi-com-4",
+      "name": "最大资源 api.zuidapi.com 4",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.zuidapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.zuidapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "c782a9328a.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-ukuapi88-com-3",
+      "name": "樱花资源 api.ukuapi88.com 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.ukuapi88.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.ukuapi88.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "c782a9328a.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-wujinapi-me-4",
+      "name": "无尽资源 api.wujinapi.me 4",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.wujinapi.me"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.wujinapi.me/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "c782a9328a.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "huyaapi-com-3",
+      "name": "虎牙资源 huyaapi.com 3",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.huyaapi.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.huyaapi.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "c782a9328a.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-apibdzy-com-4",
+      "name": "索尼资源 api.apibdzy.com",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://api.apibdzy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://api.apibdzy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "c782a9328a.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 1
       },
       "coverHint": {
         "portrait": "site",

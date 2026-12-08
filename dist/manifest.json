@@ -4,8 +4,8 @@
   "version": "2026.12.8",
   "requires": [],
   "hostApiVersion": 2,
-  "publishedAt": "2026-12-08T02:46:22Z",
-  "releaseNotes": "sites=30 enabled=30",
+  "publishedAt": "2026-12-08T03:52:18Z",
+  "releaseNotes": "sites=130 enabled=130",
   "bundle": {
     "url": "./2026.12.8/bundle.js",
     "sha256": "d8c94ff2262a585d541cced234c044ae248881da97000c7ebf14404768f4b6db",
@@ -14,9 +14,9 @@
   },
   "sitesConfig": {
     "url": "./2026.12.8/sites.json",
-    "sha256": "73100e0b77536df3ee70c8fe169e9fe0d82477f6aed115d251686d79f73b348d",
-    "md5": "74b8302b359b2ec580af91b41744d79e",
-    "size": 44550,
-    "version": "2026.12.08.3"
+    "sha256": "f110f16a2a5ab051299f37fbe9296b249ee44aa786f9b6eac326a190d6060bc7",
+    "md5": "c7276ec72490cc92ec95a0bd040daa0a",
+    "size": 126604,
+    "version": "2026.12.08.7"
   }
 }
