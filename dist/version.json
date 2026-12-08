@@ -1,39 +1,39 @@
 {
   "schemaVersion": 1,
   "packId": "irisoptic-sources-official",
-  "version": "2026.12.7",
-  "sitesVersion": "2026.12.06.6",
-  "publishedAt": "2026-12-07T02:24:01Z",
-  "releaseNotes": "sites=77 enabled=77",
+  "version": "2026.12.8",
+  "sitesVersion": "2026.12.08.2",
+  "publishedAt": "2026-12-08T00:57:04Z",
+  "releaseNotes": "sites=188 enabled=188",
   "files": [
     {
-      "name": "2026.12.7/bundle.js",
-      "size": 870020,
-      "md5": "1304396cf59524cc2c6fd6f2af92ca4a",
-      "sha256": "88f35a594a5b2da9897ea293e828cf596b3538bf01b8006a125e66ff153b9b0b"
+      "name": "2026.12.8/bundle.js",
+      "size": 1154555,
+      "md5": "c6408cbd54c478ba7f49ee371c8fe7d2",
+      "sha256": "d8c94ff2262a585d541cced234c044ae248881da97000c7ebf14404768f4b6db"
     },
     {
-      "name": "2026.12.7/sites.json",
-      "size": 51669,
-      "md5": "f174a1d6355278507b87ec186721420f",
-      "sha256": "b4c63cf6d8529f6e82a4e5d7524d7de1098a250d7e2038b54c2ee6a408b9609f"
+      "name": "2026.12.8/sites.json",
+      "size": 177310,
+      "md5": "28cf3330332dcf7def43d710d00ebe69",
+      "sha256": "0bb5f4bdcd89d32f2e67720e0023abdc16f6cefea84f42b283aa08cab5f836e5"
     },
     {
       "name": "manifest.json",
-      "size": 676,
-      "md5": "ab8a291895bbf527163c90420deca550",
-      "sha256": "3cd4ccb79796ae5eba500bf9824cb67f63559a49760f0672faf52cb1c279f180"
+      "size": 680,
+      "md5": "b9aa97294c2d06efbd8052ff65a6c81b",
+      "sha256": "0fb2e89fb767d401b8777a1c8b5dcdc995f3f4312b428d8291e6a21406e392c5"
     }
   ],
-  "bundleMd5": "1304396cf59524cc2c6fd6f2af92ca4a",
-  "sitesMd5": "f174a1d6355278507b87ec186721420f",
+  "bundleMd5": "c6408cbd54c478ba7f49ee371c8fe7d2",
+  "sitesMd5": "28cf3330332dcf7def43d710d00ebe69",
   "health": {
-    "auditedAt": "2026-12-06T12:55:47.544Z",
-    "total": 9,
-    "playable": 4,
+    "auditedAt": "2026-12-07T23:16:07.588Z",
+    "total": 3,
+    "playable": 1,
     "parse": 0,
-    "failed": 5,
-    "playableRate": 0.44,
+    "failed": 2,
+    "playableRate": 0.33,
     "flaky": []
   }
 }
