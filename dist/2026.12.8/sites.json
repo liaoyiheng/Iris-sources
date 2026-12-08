@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.08.15",
+  "version": "2026.12.08.16",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -19,6 +19,12 @@
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "duoduo",
+      "pool": [
+        "https://tv.yydsys.top",
+        "https://tv.yydsys.cc",
+        "https://tv.214521.xyz"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://tv.yydsys.cc/"
@@ -74,6 +80,15 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewGuanYing.java",
+      "poolKey": "guanying",
+      "pool": [
+        "https://www.xn--rhqp87dfoiv9a830g.com",
+        "https://www.xn--74qy8dk4drvg29x.com",
+        "https://www.xn--wcv59z.com",
+        "https://www.xn--vcsx1ip8b8w4i.com",
+        "https://www.xn--74qz10cqsltibh40akss.com",
+        "https://www.hgeme.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.xn--wcv59z.com/"
@@ -123,6 +138,10 @@
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "huban",
+      "pool": [
+        "http://103.40.14.172:16968"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.40.14.172:16968/"
@@ -173,6 +192,11 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewHuaJuan.java",
+      "poolKey": "huajuan",
+      "pool": [
+        "https://www.hjzhencai.top",
+        "https://www.huanjuanwp.shop"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.hjzhencai.top/"
@@ -222,6 +246,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewJuTou.java",
+      "poolKey": "jutou",
+      "pool": [
+        "https://1.star2.cn"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://1.star2.cn/"
@@ -271,6 +299,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewKuaiYing.java",
+      "poolKey": "kuaiying",
+      "pool": [
+        "http://38.76.197.172:12521"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://38.76.197.172:12521/"
@@ -320,6 +352,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewLaBi.java",
+      "poolKey": "labi",
+      "pool": [
+        "https://www.mmpanpan.site"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.mmpanpan.site/"
@@ -366,6 +402,12 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewLibvio.java",
+      "poolKey": "libvio",
+      "pool": [
+        "https://www.libvio.pw",
+        "https://www.libvio.io",
+        "https://libviobd.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.libvio.pw/"
@@ -417,6 +459,12 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewMuOu.java：只覆写 mo25e()=muou / mo26g()=http://123.666291.xyz/ / mo30n()，其余全部继承 AiMacPanSite",
+      "poolKey": "muou",
+      "pool": [
+        "http://333.333291.xyz",
+        "https://666.666291.xyz",
+        "https://www.muoua.top"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://333.333291.xyz/"
@@ -468,6 +516,13 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewPianKu.java（独立类，继承 Spider，自己实现 searchContent/detailContent/playerContent）。hosts 即 Java L17/L726 的站点初值 https://4k01.pianku.online：原版 init（L724 m134x）先取 siteconfig 的 panku/pianku 域名池竞速探测，池空则回落到这个常量；本包里没有 siteconfig，故沿用该常量（模块内仍会按 hosts 顺序做同样的 \"vod-item\"/\"/voddetail/\" 标记探测）。网盘解析与原版一致地留给外部：原版 f78a=C0246j(2, m1255u()) 与 Push，本类只做页面解析，分享链接由客户端接管（panPassthrough）。key/name 取自 step4_sites.json 的 class=AiNewPianKu。",
+      "poolKey": "panku",
+      "pool": [
+        "https://4k.pianku.online",
+        "https://4k01.pianku.online",
+        "https://4k02.pianku.online",
+        "https://4k03.pianku.online"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://4k.pianku.online/"
@@ -520,6 +575,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewWoNiu4K.java",
+      "poolKey": "site:ai-new-wo-niu4k",
+      "pool": [
+        "https://wn4k.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://wn4k.com/"
@@ -566,6 +625,13 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewWogg.java（独立类，继承 Spider，自己实现 searchContent/detailContent/playerContent）。key/name 取自 step4_sites.json 的 class=AiNewWogg。hosts 首项是 Java L8 的 f92a 初值 https://www.wogg.net；原版 init（L159-168）先用 AbstractC0751e.m2321J(\"wogg\") 读 siteconfig 域名池再竞速，本包没有 siteconfig，故以 hosts 充当池（模块内做同样的 6000ms 竞速探测，回调恒返回 \"ok\"，即能连通即命中）。其余域名为 step1 域名池里 wogg 系候选。网盘解析枢纽 C0244h（quark/uc/baidu/115/123/139/189/guangya/thunder/direct）不在本类：模块以 configure({ pan }) 注入，未注入时 detail 回「没有找到可播放的网盘资源」、play 回 Unsupported provider。homeContent/categoryContent 未导出（引擎 ported 契约无对应出口）。",
+      "poolKey": "wogg",
+      "pool": [
+        "https://www.wogg.net",
+        "https://www.wogg.live",
+        "https://woggpan.888484.xyz",
+        "https://woggpan.333232.xyz"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.wogg.net/"
@@ -615,6 +681,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewYiDong4K.java",
+      "poolKey": "site:ai-new-yi-dong4k",
+      "pool": [
+        "https://vidsite.cloudseekr.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://vidsite.cloudseekr.com/"
@@ -659,6 +729,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewZhiNan4K.java",
+      "poolKey": "site:ai-new-zhi-nan4k",
+      "pool": [
+        "https://4kzn.cc"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://4kzn.cc/"
@@ -703,6 +777,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiQwMkv.java",
+      "poolKey": "site:ai-qw-mkv",
+      "pool": [
+        "https://www.qwmkv.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.qwmkv.com/"
@@ -747,6 +825,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AnimeAiGongHeGuo.java",
+      "poolKey": "site:anime-ai-gong-he-guo",
+      "pool": [
+        "https://bkbfdm.cenmo.fun"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://bkbfdm.cenmo.fun/"
@@ -790,6 +872,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AnimeAiMoDu.java",
+      "poolKey": "site:anime-ai-mo-du",
+      "pool": [
+        "https://www.mdzyapi.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.mdzyapi.com/"
@@ -833,6 +919,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
+      "poolKey": "site:bili",
+      "pool": [
+        "https://api.bilibili.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.bilibili.com/"
@@ -876,6 +966,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
+      "poolKey": "site:bili-2",
+      "pool": [
+        "https://api.bilibili.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.bilibili.com/"
@@ -919,6 +1013,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
+      "poolKey": "site:bili-3",
+      "pool": [
+        "https://api.bilibili.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.bilibili.com/"
@@ -962,6 +1060,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
+      "poolKey": "site:bili-4",
+      "pool": [
+        "https://api.bilibili.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.bilibili.com/"
@@ -1005,6 +1107,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
+      "poolKey": "site:bilibili",
+      "pool": [
+        "https://api.bilibili.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.bilibili.com/"
@@ -1048,6 +1154,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
+      "poolKey": "site:bilixiqu",
+      "pool": [
+        "https://api.bilibili.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.bilibili.com/"
@@ -1091,6 +1201,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
+      "poolKey": "site:biliych",
+      "pool": [
+        "https://api.bilibili.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.bilibili.com/"
@@ -1134,6 +1248,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/BiliYs.java",
+      "poolKey": "site:biliys",
+      "pool": [
+        "https://api.bilibili.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.bilibili.com/"
@@ -1177,6 +1295,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/BookAiYueTing.java",
+      "poolKey": "site:book-ai-yue-ting",
+      "pool": [
+        "https://json.tingyou8.vip"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://json.tingyou8.vip/"
@@ -1220,6 +1342,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/BookAi23TingShu.java",
+      "poolKey": "site:book-ai23ting-shu",
+      "pool": [
+        "http://www.23ts.net"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://www.23ts.net/"
@@ -1263,6 +1389,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/LiveAiBiLi.java",
+      "poolKey": "site:live-ai-bi-li",
+      "pool": [
+        "https://live.bilibili.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://live.bilibili.com/"
@@ -1306,6 +1436,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/LiveAiDouYu.java",
+      "poolKey": "site:live-ai-dou-yu",
+      "pool": [
+        "https://www.douyu.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.douyu.com/"
@@ -1349,6 +1483,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/LiveAiHuYa.java",
+      "poolKey": "site:live-ai-hu-ya",
+      "pool": [
+        "https://www.huya.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.huya.com/"
@@ -1392,6 +1530,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiIKtv.java",
+      "poolKey": "site:music-ai-iktv",
+      "pool": [
+        "http://103.36.222.35:9595"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.36.222.35:9595/"
@@ -1435,6 +1577,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiKuWo.java",
+      "poolKey": "site:music-ai-ku-wo",
+      "pool": [
+        "https://www.45hk.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.45hk.com/"
@@ -1478,6 +1624,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiKuWoa.java",
+      "poolKey": "site:music-ai-ku-woa",
+      "pool": [
+        "https://www.kuwo.cn"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.kuwo.cn/"
@@ -1521,6 +1671,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiLiYuan.java",
+      "poolKey": "site:music-ai-li-yuan",
+      "pool": [
+        "http://103.36.222.35:9595"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.36.222.35:9595/"
@@ -1564,6 +1718,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiLunHui.java",
+      "poolKey": "site:music-ai-lun-hui",
+      "pool": [
+        "https://www.dj92.cc"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.dj92.cc/"
@@ -1607,6 +1765,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiQingTing.java",
+      "poolKey": "site:music-ai-qing-ting",
+      "pool": [
+        "https://www.qtfm.cn"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.qtfm.cn/"
@@ -1650,6 +1812,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiTangDou.java",
+      "poolKey": "site:music-ai-tang-dou",
+      "pool": [
+        "http://103.36.222.35:9595"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.36.222.35:9595/"
@@ -1693,6 +1859,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAi163.java：只覆写 mo447c/mo448d/mo449e/mo450g/mo451h/mo452i/mo453k，其余全部继承 MusicAiHtmlBase",
+      "poolKey": "site:music-ai163",
+      "pool": [
+        "https://www.4c44.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.4c44.com/"
@@ -1736,6 +1906,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiBoBo.java",
+      "poolKey": "site:wex-ai-bo-bo",
+      "pool": [
+        "https://vip.wwgz.cn:5200"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://vip.wwgz.cn:5200/"
@@ -1780,6 +1954,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiDuBoKu.java",
+      "poolKey": "site:wex-ai-du-bo-ku",
+      "pool": [
+        "https://api.dbokutv.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.dbokutv.com/"
@@ -1824,6 +2002,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiGuLu.java",
+      "poolKey": "site:wex-ai-gu-lu",
+      "pool": [
+        "http://103.45.132.22:19987"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.45.132.22:19987/"
@@ -1872,6 +2054,14 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiGuaZi.java",
+      "poolKey": "site:wex-ai-gua-zi",
+      "pool": [
+        "https://apinew.uozvr.com",
+        "https://api.h27sq4f.com",
+        "https://api.wbhxjjv.com",
+        "https://sdapi.e2wu4ht.com",
+        "https://sdapi.7wstgq6.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://apinew.uozvr.com/"
@@ -1916,6 +2106,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiHanXiaoQuan.java",
+      "poolKey": "site:wex-ai-han-xiao-quan",
+      "pool": [
+        "https://hxqapi.hiyun.tv"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://hxqapi.hiyun.tv/"
@@ -1960,6 +2154,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiIkanBot.java",
+      "poolKey": "site:wex-ai-ikan-bot",
+      "pool": [
+        "https://ikanbot.eu.org"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://ikanbot.eu.org/"
@@ -2004,6 +2202,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiJianPian.java（独立类，只实现 init/searchContent/detailContent/playerContent）。主域不是写死的：init 用 DoH 查 TXT swrdsfeiujo25sw.cc → https://wangerniu.<段> 并发探 /api/v2/settings/resourceDomainConfig 定域；hosts 只是 f556a 的初值 L8/兜底。key/name 取自 step4_sites.json 的 class=WexAiJianPian",
+      "poolKey": "site:wex-ai-jian-pian",
+      "pool": [
+        "https://ev5356.970xw.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://ev5356.970xw.com/"
@@ -2055,6 +2257,17 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiJuXiaFan.java",
+      "poolKey": "site:wex-ai-ju-xia-fan",
+      "pool": [
+        "http://manian.juxiafan.com",
+        "http://194.147.100.155:7744",
+        "http://jumianfei.com",
+        "http://zhuiju666.com",
+        "http://juyongjiu.com",
+        "http://jugaoqing.com",
+        "http://kuailezhuiju2.com",
+        "http://195.225.24.128:6213"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://manian.juxiafan.com/"
@@ -2099,6 +2312,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiJuZhi.java",
+      "poolKey": "site:wex-ai-ju-zhi",
+      "pool": [
+        "https://1848463092.cdn.123clouddisk.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://1848463092.cdn.123clouddisk.com/"
@@ -2143,6 +2360,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiPingGuo.java",
+      "poolKey": "site:wex-ai-ping-guo",
+      "pool": [
+        "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/"
@@ -2187,6 +2408,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiReBo.java",
+      "poolKey": "site:wex-ai-re-bo",
+      "pool": [
+        "http://v.rbotv.cn"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://v.rbotv.cn/"
@@ -2231,6 +2456,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiWenCai.java",
+      "poolKey": "site:wex-ai-wen-cai",
+      "pool": [
+        "https://www.sizhengxt.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.sizhengxt.com/"
@@ -2275,6 +2504,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiYiYs.java",
+      "poolKey": "site:wex-ai-yi-ys",
+      "pool": [
+        "https://aleig4ah.yiys05.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://aleig4ah.yiys05.com/"
@@ -2319,6 +2552,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiYueYue.java",
+      "poolKey": "site:wex-ai-yue-yue",
+      "pool": [
+        "https://u.yyxdmn.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://u.yyxdmn.com/"
@@ -2363,6 +2600,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
+      "poolKey": "site:wex-app-v7",
+      "pool": [
+        "http://103.36.222.35:9595"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.36.222.35:9595/"
@@ -2407,6 +2648,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
+      "poolKey": "site:wex-app-v7-2",
+      "pool": [
+        "http://103.36.222.35:9595"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.36.222.35:9595/"
@@ -2451,6 +2696,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
+      "poolKey": "site:wex-app-v7-3",
+      "pool": [
+        "http://103.36.222.35:9595"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.36.222.35:9595/"
@@ -2495,6 +2744,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
+      "poolKey": "site:wex-app-v7-4",
+      "pool": [
+        "http://103.36.222.35:9595"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.36.222.35:9595/"
@@ -2539,6 +2792,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
+      "poolKey": "site:wex-app-v7-5",
+      "pool": [
+        "http://103.36.222.35:9595"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.36.222.35:9595/"
@@ -2583,6 +2840,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
+      "poolKey": "site:wex-app-v7-6",
+      "pool": [
+        "http://103.36.222.35:9595"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://103.36.222.35:9595/"
@@ -2627,6 +2888,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexFengYe4K.java",
+      "poolKey": "site:wex-feng-ye4k",
+      "pool": [
+        "https://www.maihaolian.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.maihaolian.com/"
@@ -2671,6 +2936,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiPan1Me.java",
+      "poolKey": "site:ai-pan1me",
+      "pool": [
+        "https://123panfx.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://123panfx.com/"
@@ -2715,6 +2984,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SoAiAiPanSo.java",
+      "poolKey": "site:so-ai-ai-pan-so",
+      "pool": [
+        "https://aipanso.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://aipanso.com/"
@@ -2758,6 +3031,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/com/github/catvod/spider/SoAiHaiYin.java（父类 Push，_bases/Push.ts）",
+      "poolKey": "site:so-ai-hai-yin",
+      "pool": [
+        "https://tcg0925.cn:8086"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://tcg0925.cn:8086/"
@@ -2801,6 +3078,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SoAiPanSoo.java",
+      "poolKey": "site:so-ai-pan-soo",
+      "pool": [
+        "https://pansoo.cn"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://pansoo.cn/"
@@ -2844,6 +3125,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SoAiQuanPan.java",
+      "poolKey": "site:so-ai-quan-pan",
+      "pool": [
+        "https://quanpan.xyz"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://quanpan.xyz/"
@@ -2887,6 +3172,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SoKaKa.java",
+      "poolKey": "site:so-ka-ka",
+      "pool": [
+        "https://zreso.cn"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://zreso.cn/"
@@ -2930,6 +3219,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/DuanJuAiHaoKan.java",
+      "poolKey": "site:duan-ju-ai-hao-kan",
+      "pool": [
+        "https://sv.baidu.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://sv.baidu.com/"
@@ -2973,6 +3266,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/DuanJuAiQiMiao.java",
+      "poolKey": "site:duan-ju-ai-qi-miao",
+      "pool": [
+        "https://neptune.qmplaylet.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://neptune.qmplaylet.com/"
@@ -3016,6 +3313,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/DuanJuAiWeiGuan.java",
+      "poolKey": "site:duan-ju-ai-wei-guan",
+      "pool": [
+        "https://api.drama.9ddm.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.drama.9ddm.com/"
@@ -3059,6 +3360,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/DuanJuAiXingYa.java",
+      "poolKey": "site:duan-ju-ai-xing-ya",
+      "pool": [
+        "https://app.whjzjx.cn"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://app.whjzjx.cn/"
@@ -3102,6 +3407,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/ManJuAiHeMa.java",
+      "poolKey": "site:man-ju-ai-he-ma",
+      "pool": [
+        "https://freevideo.zqqds.cn"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://freevideo.zqqds.cn/"
@@ -3145,6 +3454,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/com/github/catvod/spider/ManJuAiXiFan.java；所有上游请求地址由签名服务 /sign/v1/xifan/<action> 下发（父类 m411f），hosts 只能填 Java 里唯一的域名原文 —— XiFan.java:294 的播放 Referer https://tube.e.kuaishou.com/",
+      "poolKey": "site:man-ju-ai-xi-fan",
+      "pool": [
+        "https://tube.e.kuaishou.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://tube.e.kuaishou.com/"
@@ -3188,6 +3501,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SportAiFeiQiu.java",
+      "poolKey": "site:sport-ai-fei-qiu",
+      "pool": [
+        "http://api.j9y5m8k8w7q9h8a.xyz"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://api.j9y5m8k8w7q9h8a.xyz/"
@@ -3231,6 +3548,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SportAiGuaZi.java",
+      "poolKey": "site:sport-ai-gua-zi",
+      "pool": [
+        "https://api.46d5umpk.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://api.46d5umpk.com/"
@@ -3274,6 +3595,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SportAiKaFei.java",
+      "poolKey": "site:sport-ai-ka-fei",
+      "pool": [
+        "https://www.kafeizhibo.cc"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://www.kafeizhibo.cc/"
@@ -3317,6 +3642,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SportAiKanQiuTong.java",
+      "poolKey": "site:sport-ai-kan-qiu-tong",
+      "pool": [
+        "https://aapi20.xbncs.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://aapi20.xbncs.com/"
@@ -3360,6 +3689,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SportAiKanqiu.java",
+      "poolKey": "site:sport-ai-kanqiu",
+      "pool": [
+        "http://www.88kanqiu.us"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "http://www.88kanqiu.us/"
@@ -3403,6 +3736,10 @@
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SportAiWwe.java",
+      "poolKey": "site:sport-ai-wwe",
+      "pool": [
+        "https://mp.weixin.qq.com"
+      ],
       "panPassthrough": true,
       "irisMeta": {
         "picReferer": "https://mp.weixin.qq.com/"
