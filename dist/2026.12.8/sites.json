@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.08.7",
+  "version": "2026.12.08.11",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -35,7 +35,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 720,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -75,7 +80,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 10,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -115,7 +125,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -155,7 +170,434 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 12,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "wex-ai-ju-zhi",
+      "name": "橘汁 秒播",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://1848463092.cdn.123clouddisk.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAiJuZhi.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://1848463092.cdn.123clouddisk.com/"
+      },
+      "module": "WexAiJuZhi",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 36,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
+      "needsCred": true,
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-v7",
+      "name": "师兄 秒播",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://103.36.222.35:9595"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAppV7.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://103.36.222.35:9595/"
+      },
+      "module": "WexAppV7",
+      "_liveness": {
+        "ok": false,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "blocked status=403"
+      },
+      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 56,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "needsCred": true,
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-v7-2",
+      "name": "粉猪 秒播",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://103.36.222.35:9595"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAppV7.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://103.36.222.35:9595/"
+      },
+      "module": "WexAppV7",
+      "_liveness": {
+        "ok": false,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "blocked status=403"
+      },
+      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 56,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "needsCred": true,
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-v7-3",
+      "name": "追剧 秒播",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://103.36.222.35:9595"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAppV7.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://103.36.222.35:9595/"
+      },
+      "module": "WexAppV7",
+      "_liveness": {
+        "ok": false,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "blocked status=403"
+      },
+      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 56,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "needsCred": true,
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-v7-4",
+      "name": "柚子 秒播",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://103.36.222.35:9595"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAppV7.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://103.36.222.35:9595/"
+      },
+      "module": "WexAppV7",
+      "_liveness": {
+        "ok": false,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "blocked status=403"
+      },
+      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 56,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "needsCred": true,
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-v7-5",
+      "name": "太奇 秒播",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://103.36.222.35:9595"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAppV7.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://103.36.222.35:9595/"
+      },
+      "module": "WexAppV7",
+      "_liveness": {
+        "ok": false,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "blocked status=403"
+      },
+      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 56,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "needsCred": true,
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-v7-6",
+      "name": "黄人 秒播",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://103.36.222.35:9595"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "直译自 guard1/WexAppV7.java",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://103.36.222.35:9595/"
+      },
+      "module": "WexAppV7",
+      "_liveness": {
+        "ok": false,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "blocked status=403"
+      },
+      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 56,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "needsCred": true,
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-vsx032",
+      "name": "元咲丨动漫",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://cic.aicg.fun"
+      ],
+      "dialect": "appapi",
+      "routes": {
+        "json": {
+          "base": "/api.php/getappapi.index",
+          "initPath": "/initV119",
+          "listPath": "/typeFilterVodList",
+          "detailPath": "/vodDetail",
+          "parsePath": "/vodParse",
+          "dataKey": "2c4h36abd96se10u",
+          "dataIv": "2c4h36abd96se10u",
+          "method": "POST",
+          "headers": "{\"Content-Type\":\"application/x-www-form-urlencoded\",\"app-user-device-id\":\"web\",\"app-version-code\":\"200\",\"app-api-verify-time\":\"$time\",\"app-ui-mode\":\"light\"}"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）；v1 不启用：App 接口站播放走广告/VIP 门禁（回执 C1）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://cic.aicg.fun/"
+      },
+      "module": "AppApi",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appapi",
+      "_liveness": {
+        "ok": false,
+        "why": "模块未实现",
+        "source": "probe"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 185,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-5igvze",
+      "name": "幻方 弹幕",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.douy32mf.top"
+      ],
+      "dialect": "appapi",
+      "routes": {
+        "json": {
+          "base": "/api.php/getappapi.index",
+          "initPath": "/initV119",
+          "listPath": "/typeFilterVodList",
+          "detailPath": "/vodDetail",
+          "parsePath": "/vodParse",
+          "dataKey": "1234567887654321",
+          "dataIv": "1234567887654321",
+          "method": "POST",
+          "headers": "{\"Content-Type\":\"application/x-www-form-urlencoded\",\"app-user-device-id\":\"web\",\"app-version-code\":\"200\",\"app-api-verify-time\":\"$time\",\"app-ui-mode\":\"light\"}"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）；v1 不启用：App 接口站播放走广告/VIP 门禁（回执 C1）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.douy32mf.top/"
+      },
+      "module": "AppApi",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appapi",
+      "_liveness": {
+        "ok": false,
+        "why": "模块未实现",
+        "source": "probe"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 11,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -205,7 +647,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1
+        "episodes": 4,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -255,7 +702,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1
+        "episodes": 20,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -305,7 +757,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1
+        "episodes": 20,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -356,7 +813,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1
+        "episodes": 4,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -408,7 +870,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -462,7 +929,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1
+        "episodes": 4,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -515,7 +987,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1
+        "episodes": 20,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -560,7 +1037,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 12
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -605,7 +1087,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 40,
-        "episodes": 19
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -650,7 +1137,252 @@
       "_probe": {
         "stage": "play-ok",
         "search": 40,
-        "episodes": 19
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "1080p-d",
+      "name": "苹果 1080P",
+      "group": "short",
+      "requiredPans": [],
+      "hosts": [
+        "http://122.228.193.199:30399"
+      ],
+      "dialect": "ported",
+      "routes": {
+        "json": {
+          "appName": "小苹果",
+          "commonKey": "ed5fdsgucxumegqa",
+          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
+          "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
+          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+          "pkg": "com.juechufsh.android.xpg1",
+          "host": "http://122.228.193.199:30399",
+          "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
+          "version": "1.0.0.3",
+          "decrypt": "1",
+          "danmu": true,
+          "danmu_api": "https://dm.211.li/nonay",
+          "__host": "http://122.228.193.199:30399"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://122.228.193.199:30399/"
+      },
+      "module": "AppDrama",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appdrama",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 184,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "appdrama",
+      "name": "橘子 影视",
+      "group": "short",
+      "requiredPans": [],
+      "hosts": [
+        "http://vip1.hzhcbkj.cn"
+      ],
+      "dialect": "ported",
+      "routes": {
+        "json": {
+          "appName": "橘汁",
+          "commonKey": "ed5fdsgucxumegqa",
+          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCr8SzZhjYy+rsya1K09t8d2K50pWFoBkgUqMpKOiW+3IEVKd4eTdvg9RSOjQ82kypL6R9BnsmrS1V8s4PVDwjQbUtYhTPPC9Hz16qY7rpD6m0d2vr09/UpWQ5uOy9PR0QTrsioveZ+DIe9jc3C+zBCu/kZSY/R8stwJoiitki3gwIDAQAB",
+          "dataKey": "ZU1DSFFWNENKMDYXVUQRN0ZJDUC4PQ==",
+          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+          "pkg": "com.asjdhjhd.mgd.p3",
+          "site": "https://1848463092.cdn.123clouddisk.com/1848463092/cct/az.txt",
+          "version": "3.0.7.0",
+          "decrypt": "1",
+          "__host": "http://vip1.hzhcbkj.cn",
+          "host": "http://vip1.hzhcbkj.cn"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://vip1.hzhcbkj.cn/"
+      },
+      "module": "AppDrama",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appdrama",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 252,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-d",
+      "name": "天堂 APP",
+      "group": "short",
+      "requiredPans": [],
+      "hosts": [
+        "http://122.228.193.199:30399"
+      ],
+      "dialect": "ported",
+      "routes": {
+        "json": {
+          "appName": "电影天堂",
+          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
+          "dataKey": "D2KREWRIBVNAUJJYEDL4VFHOY2Q0PQ==",
+          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+          "pkg": "com.dytiantang.one",
+          "host": "http://122.228.193.199:30399",
+          "site": "https://dyttandroid04-1372779881.cos.ap-shanghai.myqcloud.com/app_dyttandroid.txt",
+          "version": "3.0.0.7",
+          "decrypt": "1",
+          "__host": "http://122.228.193.199:30399"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://122.228.193.199:30399/"
+      },
+      "module": "AppDrama",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appdrama",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 184,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-d3",
+      "name": "橘汁 APP",
+      "group": "short",
+      "requiredPans": [],
+      "hosts": [
+        "http://vip1.hzhcbkj.cn"
+      ],
+      "dialect": "ported",
+      "routes": {
+        "json": {
+          "appName": "橘汁",
+          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCr8SzZhjYy+rsya1K09t8d2K50pWFoBkgUqMpKOiW+3IEVKd4eTdvg9RSOjQ82kypL6R9BnsmrS1V8s4PVDwjQbUtYhTPPC9Hz16qY7rpD6m0d2vr09/UpWQ5uOy9PR0QTrsioveZ+DIe9jc3C+zBCu/kZSY/R8stwJoiitki3gwIDAQAB",
+          "dataKey": "ZU1DSFFWNENKMDYXVUQRN0ZJDUC4PQ==",
+          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+          "pkg": "com.asjdhjhd.mgd.p3",
+          "host": "http://vip1.hzhcbkj.cn",
+          "site": "https://1848463092.cdn.123clouddisk.com/1848463092/cct/az.txt",
+          "version": "3.0.7.0",
+          "decrypt": "1",
+          "__host": "http://vip1.hzhcbkj.cn"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://vip1.hzhcbkj.cn/"
+      },
+      "module": "AppDrama",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appdrama",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 252,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -704,7 +1436,190 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1
+        "episodes": 180,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-d5",
+      "name": "苹果 APP",
+      "group": "short",
+      "requiredPans": [],
+      "hosts": [
+        "http://122.228.193.199:30399"
+      ],
+      "dialect": "ported",
+      "routes": {
+        "json": {
+          "appName": "小苹果",
+          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
+          "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
+          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+          "pkg": "com.juechufsh.android.xpg1",
+          "host": "http://122.228.193.199:30399",
+          "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
+          "version": "1.0.0.3",
+          "decrypt": "1",
+          "__host": "http://122.228.193.199:30399"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://122.228.193.199:30399/"
+      },
+      "module": "AppDrama",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appdrama",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 184,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "appdrama-d",
+      "name": "天堂 免扫",
+      "group": "short",
+      "requiredPans": [],
+      "hosts": [
+        "http://122.228.193.199:30399"
+      ],
+      "dialect": "ported",
+      "routes": {
+        "json": {
+          "appName": "电影天堂",
+          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
+          "dataKey": "D2KREWRIBVNAUJJYEDL4VFHOY2Q0PQ==",
+          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+          "pkg": "com.dytiantang.one",
+          "host": "http://122.228.193.199:30399",
+          "site": "https://dyttandroid04-1372779881.cos.ap-shanghai.myqcloud.com/app_dyttandroid.txt",
+          "version": "3.0.0.7",
+          "decrypt": "0",
+          "__host": "http://122.228.193.199:30399"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://122.228.193.199:30399/"
+      },
+      "module": "AppDrama",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appdrama",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 184,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "appdrama-d3",
+      "name": "苹果 免扫",
+      "group": "short",
+      "requiredPans": [],
+      "hosts": [
+        "http://122.228.193.199:30399"
+      ],
+      "dialect": "ported",
+      "routes": {
+        "json": {
+          "appName": "小苹果",
+          "commonKey": "ed5fdsgucxumegqa",
+          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
+          "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
+          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+          "pkg": "com.juechufsh.android.xpg1",
+          "host": "http://122.228.193.199:30399",
+          "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
+          "version": "1.0.0.3",
+          "decrypt": "0",
+          "__host": "http://122.228.193.199:30399"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://122.228.193.199:30399/"
+      },
+      "module": "AppDrama",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appdrama",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 184,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -758,7 +1673,192 @@
       "_probe": {
         "stage": "play-ok",
         "search": 21,
-        "episodes": 1
+        "episodes": 180,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "appdrama-d5",
+      "name": "橘汁 免扫",
+      "group": "short",
+      "requiredPans": [],
+      "hosts": [
+        "http://vip1.hzhcbkj.cn"
+      ],
+      "dialect": "ported",
+      "routes": {
+        "json": {
+          "appName": "橘汁",
+          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCr8SzZhjYy+rsya1K09t8d2K50pWFoBkgUqMpKOiW+3IEVKd4eTdvg9RSOjQ82kypL6R9BnsmrS1V8s4PVDwjQbUtYhTPPC9Hz16qY7rpD6m0d2vr09/UpWQ5uOy9PR0QTrsioveZ+DIe9jc3C+zBCu/kZSY/R8stwJoiitki3gwIDAQAB",
+          "dataKey": "ZU1DSFFWNENKMDYXVUQRN0ZJDUC4PQ==",
+          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+          "pkg": "com.asjdhjhd.mgd.p3",
+          "host": "http://vip1.hzhcbkj.cn",
+          "site": "https://1848463092.cdn.123clouddisk.com/1848463092/cct/az.txt",
+          "version": "3.0.7.0",
+          "decrypt": "1",
+          "__host": "http://vip1.hzhcbkj.cn"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://vip1.hzhcbkj.cn/"
+      },
+      "module": "AppDrama",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appdrama",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 252,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "app-d6",
+      "name": "苹果 APP 追剧",
+      "group": "short",
+      "requiredPans": [],
+      "hosts": [
+        "http://122.228.193.199:30399"
+      ],
+      "dialect": "ported",
+      "routes": {
+        "json": {
+          "appName": "小苹果",
+          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
+          "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
+          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+          "pkg": "com.juechufsh.android.xpg1",
+          "host": "http://122.228.193.199:30399",
+          "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
+          "version": "1.0.0.3",
+          "decrypt": "0",
+          "__host": "http://122.228.193.199:30399"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://122.228.193.199:30399/"
+      },
+      "module": "AppDrama",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appdrama",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 184,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "appdrama-d6",
+      "name": "苹果 影视",
+      "group": "short",
+      "requiredPans": [],
+      "hosts": [
+        "http://122.228.193.199:30399"
+      ],
+      "dialect": "ported",
+      "routes": {
+        "json": {
+          "appName": "小苹果",
+          "commonKey": "ed5fdsgucxumegqa",
+          "publicKey": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCduNEnfxGaLuQRk5ABzXHhPV43zi00sCHjLo8BYc+Wi6xXm2b4v0i28Sq4WlNCKhseft9fz8kO/qLr6/022o1RcuOU7e4GFL3U9WnNODwRBYSYWd+K8nqpI/tAUDmZEBGRWqjrc7x6aMl3A+xpnWkLbPCLsuhbuuUE3tv09oeOpwIDAQAB",
+          "dataKey": "S0VNDTJHOFHHCNMRAW5IV2TOS2PBPQ==",
+          "dataIv": "OC1A06E197EF10CF3F6058CA7A803B5E",
+          "pkg": "com.juechufsh.android.xpg1",
+          "host": "http://122.228.193.199:30399",
+          "site": "https://xpgandroid03-1372779881.cos.ap-beijing.myqcloud.com/app_xpg_android.txt",
+          "version": "1.0.0.3",
+          "decrypt": "1",
+          "danmu": true,
+          "danmu_api": "https://dm.211.li/nonay",
+          "__host": "http://122.228.193.199:30399"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://122.228.193.199:30399/"
+      },
+      "module": "AppDrama",
+      "limits": {
+        "timeoutMs": 30000
+      },
+      "_from": "appdrama",
+      "_liveness": {
+        "ok": true,
+        "at": "2026-12-08T00:39:54.926Z",
+        "source": "fast",
+        "why": "alive status=200"
+      },
+      "_probe": {
+        "stage": "play-ok",
+        "search": 21,
+        "episodes": 184,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -806,7 +1906,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 10,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -853,7 +1958,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 185,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -900,7 +2010,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 11,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -948,7 +2063,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 10,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -988,7 +2108,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 804,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1028,7 +2153,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 10,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1068,7 +2198,57 @@
       "_probe": {
         "stage": "play-ok",
         "search": 10,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "uc",
+      "name": "UC 网盘搜索",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://so.yinpai.xyz"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://so.yinpai.xyz/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "dcb6a5b1c3.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 10,
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1108,7 +2288,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 10,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1148,7 +2333,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 10,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1188,7 +2378,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 10,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1228,7 +2423,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 10,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1268,7 +2468,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 7,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1308,7 +2513,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 50,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1348,7 +2558,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 12,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1388,7 +2603,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 12,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1428,7 +2648,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 2,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1468,7 +2693,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 30,
-        "episodes": 1
+        "episodes": 2,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1508,7 +2738,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 12,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1548,7 +2783,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 365,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1588,7 +2828,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 804,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1628,7 +2873,57 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 401,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-154-219-117-232-9981",
+      "name": "影视 建安",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://154.219.117.232:9981"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/jacloudapi.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://154.219.117.232:9981/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "a03e43ab81.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 83,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1668,7 +2963,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1708,7 +3008,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 12,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1748,7 +3053,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 12,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1788,7 +3098,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1828,7 +3143,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1868,7 +3188,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 804,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1908,7 +3233,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 804,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1948,7 +3278,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -1988,7 +3323,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2028,7 +3368,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2068,7 +3413,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 8,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2108,7 +3458,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 30,
-        "episodes": 1
+        "episodes": 2,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2148,7 +3503,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 7,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2188,7 +3548,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 365,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2228,47 +3593,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "cc",
-      "name": "无尽CC",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.wujinapi.cc"
-      ],
-      "dialect": "maccmsApi",
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.wujinapi.cc/"
-      },
-      "module": "",
-      "limits": {
-        "timeoutMs": 15000
-      },
-      "_from": "directapi",
-      "_sub": "d43d5f2348.json",
-      "_probe": {
-        "stage": "play-ok",
-        "search": 20,
-        "episodes": 1
+        "episodes": 365,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2308,7 +3638,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 18,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2348,7 +3683,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 18,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2388,7 +3728,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 18,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2428,7 +3773,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 14,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2468,7 +3818,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 10,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2508,7 +3863,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2548,7 +3908,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 48,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2588,7 +3953,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 18,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2628,7 +3998,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 12,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2668,7 +4043,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 18,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2708,7 +4088,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2748,7 +4133,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 30,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2788,7 +4178,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 73,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2828,7 +4223,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 2,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2868,7 +4268,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 401,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2908,7 +4313,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2948,7 +4358,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 23,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -2988,7 +4403,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 365,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3028,7 +4448,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 804,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3068,7 +4493,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 12,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3108,47 +4538,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      }
-    },
-    {
-      "key": "jszyapi-com",
-      "name": "极速资源 jszyapi.com",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://jszyapi.com"
-      ],
-      "dialect": "maccmsApi",
-      "routes": {
-        "json": {
-          "base": "/api.php/provide/vod/"
-        }
-      },
-      "searchable": true,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://jszyapi.com/"
-      },
-      "module": "",
-      "limits": {
-        "timeoutMs": 15000
-      },
-      "_from": "directapi",
-      "_sub": "7b77da60b8.json",
-      "_probe": {
-        "stage": "play-ok",
-        "search": 20,
-        "episodes": 1
+        "episodes": 2,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3188,7 +4583,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 10,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3228,7 +4628,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3268,7 +4673,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 18,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3308,7 +4718,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3348,7 +4763,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 48,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3388,7 +4808,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 50,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3428,7 +4853,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3468,7 +4898,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 7,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3508,7 +4943,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 14,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3548,7 +4988,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3588,7 +5033,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3628,7 +5078,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3668,7 +5123,57 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "api-aosikazy-com",
+      "name": "奥斯卡 采集",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://aosikazy.com"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/api.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://aosikazy.com/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "478986a750.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 40,
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3708,7 +5213,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3748,7 +5258,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3788,7 +5303,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3828,7 +5348,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3868,7 +5393,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3908,7 +5438,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3948,7 +5483,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -3988,7 +5528,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 18,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4028,7 +5573,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4068,7 +5618,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4108,7 +5663,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 7,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4148,7 +5708,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4188,7 +5753,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 7,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4228,7 +5798,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 365,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4268,7 +5843,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 804,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4308,7 +5888,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 12,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4348,7 +5933,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 2,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4388,7 +5978,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 401,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4428,7 +6023,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 7,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4468,7 +6068,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4508,7 +6113,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 18,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4548,7 +6158,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4588,7 +6203,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4628,7 +6248,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4668,7 +6293,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 19,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4708,7 +6338,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 7,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4748,7 +6383,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 14,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4788,7 +6428,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4828,7 +6473,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 365,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4868,7 +6518,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 804,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4908,7 +6563,57 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 401,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
+      },
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "154-219-117-232-9981",
+      "name": "影视 建安 154.219.117.232:9981",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://154.219.117.232:9981"
+      ],
+      "dialect": "maccmsApi",
+      "routes": {
+        "json": {
+          "base": "/jacloudapi.php/provide/vod/"
+        }
+      },
+      "searchable": true,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://154.219.117.232:9981/"
+      },
+      "module": "",
+      "limits": {
+        "timeoutMs": 15000
+      },
+      "_from": "directapi",
+      "_sub": "29b44fd7cf.json",
+      "_probe": {
+        "stage": "play-ok",
+        "search": 20,
+        "episodes": 222,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4948,7 +6653,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 19,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -4988,7 +6698,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 365,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -5028,7 +6743,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 804,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -5068,7 +6788,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 12,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -5108,7 +6833,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 2,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -5148,7 +6878,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 401,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -5188,7 +6923,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 10,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -5228,7 +6968,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 5,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -5268,7 +7013,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 18,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -5308,7 +7058,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
@@ -5348,7 +7103,12 @@
       "_probe": {
         "stage": "play-ok",
         "search": 20,
-        "episodes": 1
+        "episodes": 1,
+        "kws": [
+          "1",
+          "爱",
+          "我"
+        ]
       },
       "coverHint": {
         "portrait": "site",
