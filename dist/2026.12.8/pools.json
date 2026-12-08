@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T12:30:38.153Z",
+ "at": "2026-12-08T16:32:06.880Z",
  "pools": {
   "duoduo": {
    "key": "duoduo",
@@ -96,7 +96,8 @@
     "https://libviobd.com"
    ],
    "sites": [
-    "ai-new-libvio"
+    "ai-new-libvio",
+    "libvio"
    ]
   },
   "muou": {
@@ -145,10 +146,12 @@
     "https://www.wogg.net",
     "https://www.wogg.live",
     "https://woggpan.888484.xyz",
-    "https://woggpan.333232.xyz"
+    "https://woggpan.333232.xyz",
+    "https://tvfan.xxooo.cf"
    ],
    "sites": [
-    "ai-new-wogg"
+    "ai-new-wogg",
+    "wogg"
    ]
   },
   "site:ai-new-yi-dong4k": {
@@ -875,6 +878,746 @@
    ],
    "sites": [
     "sport-ai-wwe"
+   ]
+  },
+  "site:douban": {
+   "key": "site:douban",
+   "source": "site",
+   "module": "Douban",
+   "hosts": [
+    "https://servicewechat.com",
+    "https://frodo.douban.com"
+   ],
+   "sites": [
+    "douban"
+   ]
+  },
+  "site:config": {
+   "key": "site:config",
+   "source": "site",
+   "module": "Config",
+   "hosts": [
+    "http://127.0.0.1:5266"
+   ],
+   "sites": [
+    "config"
+   ]
+  },
+  "site:local-file": {
+   "key": "site:local-file",
+   "source": "site",
+   "module": "LocalFile",
+   "hosts": [
+    "https://cc-im-kefu-cos.7moor-fs2.com"
+   ],
+   "sites": [
+    "local-file"
+   ]
+  },
+  "site:ygp": {
+   "key": "site:ygp",
+   "source": "site",
+   "module": "YGP",
+   "hosts": [
+    "https://www.6huo.com",
+    "https://www.douban.com"
+   ],
+   "sites": [
+    "ygp"
+   ]
+  },
+  "site:app-yqk": {
+   "key": "site:app-yqk",
+   "source": "site",
+   "module": "AppYQK",
+   "hosts": [
+    "https://yzy0916.n0z6fkpuk.com",
+    "https://yqk1.app"
+   ],
+   "sites": [
+    "app-yqk"
+   ]
+  },
+  "site:gulu": {
+   "key": "site:gulu",
+   "source": "site",
+   "module": "Gulu",
+   "hosts": [
+    "http://103.45.132.22:19987",
+    "https://co4k.1ljx.com:32010",
+    "https://jf.hxx2023.cc"
+   ],
+   "sites": [
+    "gulu"
+   ]
+  },
+  "site:hxq": {
+   "key": "site:hxq",
+   "source": "site",
+   "module": "Hxq",
+   "hosts": [
+    "https://voldn-ser01.51touxiang.com"
+   ],
+   "sites": [
+    "hxq"
+   ]
+  },
+  "site:acfun": {
+   "key": "site:acfun",
+   "source": "site",
+   "module": "ACFun",
+   "hosts": [
+    "https://www.acfun.cn"
+   ],
+   "sites": [
+    "acfun"
+   ]
+  },
+  "site:sp360": {
+   "key": "site:sp360",
+   "source": "site",
+   "module": "SP360",
+   "hosts": [
+    "https://www.360kan.com",
+    "https://v.youku.com",
+    "https://so.360kan.com"
+   ],
+   "sites": [
+    "sp360"
+   ]
+  },
+  "site:pan-web-share": {
+   "key": "site:pan-web-share",
+   "source": "site",
+   "module": "PanWebShare",
+   "hosts": [
+    "https://www.douban.com"
+   ],
+   "sites": [
+    "pan-web-share"
+   ]
+  },
+  "site:pan-web-share-hj": {
+   "key": "site:pan-web-share-hj",
+   "source": "site",
+   "module": "PanWebShareHJ",
+   "hosts": [
+    "https://www.douban.com"
+   ],
+   "sites": [
+    "pan-web-share-hj"
+   ]
+  },
+  "qiwei": {
+   "key": "qiwei",
+   "source": "remote:config_site",
+   "module": "Qiwei",
+   "hosts": [
+    "https://www.qwmp4.com",
+    "https://www.qwmkv.com",
+    "https://www.qwfilm.com",
+    "https://www.qwfun.com"
+   ],
+   "sites": [
+    "qiwei"
+   ]
+  },
+  "site:ban-yun-dao": {
+   "key": "site:ban-yun-dao",
+   "source": "site",
+   "module": "BanYunDao",
+   "hosts": [
+    "https://so.movedaos.com",
+    "https://pan.movedaos.com"
+   ],
+   "sites": [
+    "ban-yun-dao"
+   ]
+  },
+  "site:ai-pan": {
+   "key": "site:ai-pan",
+   "source": "site",
+   "module": "AiPan",
+   "hosts": [
+    "https://www.aipan.me"
+   ],
+   "sites": [
+    "ai-pan"
+   ]
+  },
+  "site:yidong4-k": {
+   "key": "site:yidong4-k",
+   "source": "site",
+   "module": "Yidong4K",
+   "hosts": [
+    "https://vidsite.cloudseekr.com"
+   ],
+   "sites": [
+    "yidong4-k"
+   ]
+  },
+  "site:shuang-xing": {
+   "key": "site:shuang-xing",
+   "source": "site",
+   "module": "ShuangXing",
+   "hosts": [
+    "https://1.star2.cn"
+   ],
+   "sites": [
+    "shuang-xing"
+   ]
+  },
+  "site:kkpan": {
+   "key": "site:kkpan",
+   "source": "site",
+   "module": "KKPan",
+   "hosts": [
+    "https://www.kkpans.com"
+   ],
+   "sites": [
+    "kkpan"
+   ]
+  },
+  "site:short-qimao": {
+   "key": "site:short-qimao",
+   "source": "site",
+   "module": "ShortQimao",
+   "hosts": [
+    "https://api-store.qmplaylet.com",
+    "https://api-read.qmplaylet.com",
+    "https://neptune.qmplaylet.com"
+   ],
+   "sites": [
+    "short-qimao"
+   ]
+  },
+  "site:short-haokan": {
+   "key": "site:short-haokan",
+   "source": "site",
+   "module": "ShortHaokan",
+   "hosts": [
+    "https://sv.baidu.com"
+   ],
+   "sites": [
+    "short-haokan"
+   ]
+  },
+  "site:short-xingya": {
+   "key": "site:short-xingya",
+   "source": "site",
+   "module": "ShortXingya",
+   "hosts": [
+    "https://u.shytkjgs.com",
+    "https://app.whjzjx.cn"
+   ],
+   "sites": [
+    "short-xingya"
+   ]
+  },
+  "site:kan-ju-ai": {
+   "key": "site:kan-ju-ai",
+   "source": "site",
+   "module": "KanJuAI",
+   "hosts": [
+    "https://kanju18.com"
+   ],
+   "sites": [
+    "kan-ju-ai"
+   ]
+  },
+  "site:xing-chen": {
+   "key": "site:xing-chen",
+   "source": "site",
+   "module": "XingChen",
+   "hosts": [
+    "https://www.ixcyy.tv"
+   ],
+   "sites": [
+    "xing-chen"
+   ]
+  },
+  "site:duboku": {
+   "key": "site:duboku",
+   "source": "site",
+   "module": "Duboku",
+   "hosts": [
+    "https://www.duboku.tv",
+    "https://w.duboku.io"
+   ],
+   "sites": [
+    "duboku"
+   ]
+  },
+  "site:gz360": {
+   "key": "site:gz360",
+   "source": "site",
+   "module": "Gz360",
+   "hosts": [
+    "http://WJiZxLXA2.com",
+    "https://apinew.uozvr.com"
+   ],
+   "sites": [
+    "gz360"
+   ]
+  },
+  "site:sao-huo": {
+   "key": "site:sao-huo",
+   "source": "site",
+   "module": "SaoHuo",
+   "hosts": [
+    "http://shapp.us"
+   ],
+   "sites": [
+    "sao-huo"
+   ]
+  },
+  "site:web1905": {
+   "key": "site:web1905",
+   "source": "site",
+   "module": "Web1905",
+   "hosts": [
+    "https://www.1905.com",
+    "https://profile.m1905.com"
+   ],
+   "sites": [
+    "web1905"
+   ]
+  },
+  "site:anime-tsukimi": {
+   "key": "site:anime-tsukimi",
+   "source": "site",
+   "module": "AnimeTsukimi",
+   "hosts": [
+    "https://tsukimi.cc",
+    "https://i0.wp.com"
+   ],
+   "sites": [
+    "anime-tsukimi"
+   ]
+  },
+  "site:anime-bashi": {
+   "key": "site:anime-bashi",
+   "source": "site",
+   "module": "AnimeBashi",
+   "hosts": [
+    "https://dmbus.cc",
+    "https://hhjx.hhplayer.com"
+   ],
+   "sites": [
+    "anime-bashi"
+   ]
+  },
+  "site:anime-giri": {
+   "key": "site:anime-giri",
+   "source": "site",
+   "module": "AnimeGiri",
+   "hosts": [
+    "https://girigirilove.com",
+    "https://m3u8.girigirilove.com"
+   ],
+   "sites": [
+    "anime-giri"
+   ]
+  },
+  "site:anime-huazi": {
+   "key": "site:anime-huazi",
+   "source": "site",
+   "module": "AnimeHuazi",
+   "hosts": [
+    "https://www.huazidm.com"
+   ],
+   "sites": [
+    "anime-huazi"
+   ]
+  },
+  "site:anime-ghg": {
+   "key": "site:anime-ghg",
+   "source": "site",
+   "module": "AnimeGHG",
+   "hosts": [
+    "https://bkbfdm.cenmo.fun"
+   ],
+   "sites": [
+    "anime-ghg"
+   ]
+  },
+  "site:new6v": {
+   "key": "site:new6v",
+   "source": "site",
+   "module": "New6v",
+   "hosts": [
+    "http://www.xb6v.com",
+    "https://www.xb6v.org"
+   ],
+   "sites": [
+    "new6v"
+   ]
+  },
+  "site:meiju-mi": {
+   "key": "site:meiju-mi",
+   "source": "site",
+   "module": "MeijuMi",
+   "hosts": [
+    "https://www.meijumi.net"
+   ],
+   "sites": [
+    "meiju-mi"
+   ]
+  },
+  "site:xunlei8": {
+   "key": "site:xunlei8",
+   "source": "site",
+   "module": "Xunlei8",
+   "hosts": [
+    "https://xunlei8.cc"
+   ],
+   "sites": [
+    "xunlei8"
+   ]
+  },
+  "site:dian-ying-g": {
+   "key": "site:dian-ying-g",
+   "source": "site",
+   "module": "DianYingG",
+   "hosts": [
+    "https://www.dyg123.net"
+   ],
+   "sites": [
+    "dian-ying-g"
+   ]
+  },
+  "site:pan-ali": {
+   "key": "site:pan-ali",
+   "source": "site",
+   "module": "PanAli",
+   "hosts": [
+    "https://images.cnblogs.com"
+   ],
+   "sites": [
+    "pan-ali"
+   ]
+  },
+  "site:pan-quark": {
+   "key": "site:pan-quark",
+   "source": "site",
+   "module": "PanQuark",
+   "hosts": [
+    "https://images.cnblogs.com"
+   ],
+   "sites": [
+    "pan-quark"
+   ]
+  },
+  "site:pan-uc": {
+   "key": "site:pan-uc",
+   "source": "site",
+   "module": "PanUC",
+   "hosts": [
+    "https://images.cnblogs.com",
+    "https://image.uc.cn"
+   ],
+   "sites": [
+    "pan-uc"
+   ]
+  },
+  "site:pan-baidu": {
+   "key": "site:pan-baidu",
+   "source": "site",
+   "module": "PanBaidu",
+   "hosts": [
+    "https://images.cnblogs.com",
+    "https://img1.baidu.com"
+   ],
+   "sites": [
+    "pan-baidu"
+   ]
+  },
+  "site:pan-xunlei": {
+   "key": "site:pan-xunlei",
+   "source": "site",
+   "module": "PanXunlei",
+   "hosts": [
+    "https://api-pan.xunlei.com",
+    "https://images.cnblogs.com"
+   ],
+   "sites": [
+    "pan-xunlei"
+   ]
+  },
+  "site:pan-guangya": {
+   "key": "site:pan-guangya",
+   "source": "site",
+   "module": "PanGuangya",
+   "hosts": [
+    "https://images.cnblogs.com"
+   ],
+   "sites": [
+    "pan-guangya"
+   ]
+  },
+  "site:pan-tianyi": {
+   "key": "site:pan-tianyi",
+   "source": "site",
+   "module": "PanTianyi",
+   "hosts": [
+    "https://cloud.189.cn",
+    "https://images.cnblogs.com"
+   ],
+   "sites": [
+    "pan-tianyi"
+   ]
+  },
+  "site:pan123": {
+   "key": "site:pan123",
+   "source": "site",
+   "module": "Pan123",
+   "hosts": [
+    "https://www.123pan.cn",
+    "https://yun.123pan.com",
+    "https://images.cnblogs.com"
+   ],
+   "sites": [
+    "pan123"
+   ]
+  },
+  "site:mi-pan": {
+   "key": "site:mi-pan",
+   "source": "site",
+   "module": "MiPan",
+   "hosts": [
+    "https://www.mipan.so"
+   ],
+   "sites": [
+    "mi-pan"
+   ]
+  },
+  "site:pan-sou": {
+   "key": "site:pan-sou",
+   "source": "site",
+   "module": "PanSou",
+   "hosts": [
+    "https://www.alipansou.com"
+   ],
+   "sites": [
+    "pan-sou"
+   ]
+  },
+  "site:qu-pan-so": {
+   "key": "site:qu-pan-so",
+   "source": "site",
+   "module": "QuPanSo",
+   "hosts": [
+    "https://b.funletu.com"
+   ],
+   "sites": [
+    "qu-pan-so"
+   ]
+  },
+  "site:sports88": {
+   "key": "site:sports88",
+   "source": "site",
+   "module": "Sports88",
+   "hosts": [
+    "http://www.88kanqiu.la",
+    "https://pic.imgdb.cn"
+   ],
+   "sites": [
+    "sports88"
+   ]
+  },
+  "site:sports-feiqiu": {
+   "key": "site:sports-feiqiu",
+   "source": "site",
+   "module": "SportsFeiqiu",
+   "hosts": [
+    "https://pullcfg.butueaa.cn"
+   ],
+   "sites": [
+    "sports-feiqiu"
+   ]
+  },
+  "site:sports-guazi": {
+   "key": "site:sports-guazi",
+   "source": "site",
+   "module": "SportsGuazi",
+   "hosts": [
+    "http://WJiZxLXA2.com"
+   ],
+   "sites": [
+    "sports-guazi"
+   ]
+  },
+  "site:sports-kafei": {
+   "key": "site:sports-kafei",
+   "source": "site",
+   "module": "SportsKafei",
+   "hosts": [
+    "https://kafeizhibo.cc"
+   ],
+   "sites": [
+    "sports-kafei"
+   ]
+  },
+  "site:sport-qiutong": {
+   "key": "site:sport-qiutong",
+   "source": "site",
+   "module": "SportQiutong",
+   "hosts": [
+    "https://aapi20.xbncs.com"
+   ],
+   "sites": [
+    "sport-qiutong"
+   ]
+  },
+  "site:djuu": {
+   "key": "site:djuu",
+   "source": "site",
+   "module": "Djuu",
+   "hosts": [
+    "https://m.djuu.com"
+   ],
+   "sites": [
+    "djuu"
+   ]
+  },
+  "site:qingting-fm": {
+   "key": "site:qingting-fm",
+   "source": "site",
+   "module": "QingtingFM",
+   "hosts": [
+    "https://www.qtfm.cn",
+    "https://webbff.qtfm.cn",
+    "https://lhttp-hw.qtfm.cn"
+   ],
+   "sites": [
+    "qingting-fm"
+   ]
+  },
+  "site:ting-tingyou": {
+   "key": "site:ting-tingyou",
+   "source": "site",
+   "module": "TingTingyou",
+   "hosts": [
+    "https://www.tingyou.fm",
+    "https://api-preview.toulaopao.cc"
+   ],
+   "sites": [
+    "ting-tingyou"
+   ]
+  },
+  "site:ting-jinxia": {
+   "key": "site:ting-jinxia",
+   "source": "site",
+   "module": "TingJinxia",
+   "hosts": [
+    "https://m.ting15.com"
+   ],
+   "sites": [
+    "ting-jinxia"
+   ]
+  },
+  "site:ting-bokan": {
+   "key": "site:ting-bokan",
+   "source": "site",
+   "module": "TingBokan",
+   "hosts": [
+    "https://es.bookan.com.cn"
+   ],
+   "sites": [
+    "ting-bokan"
+   ]
+  },
+  "site:app-ly": {
+   "key": "site:app-ly",
+   "source": "site",
+   "module": "AppLY",
+   "hosts": [
+    "https://fly.daoran.tv",
+    "https://ottphoto.daoran.tv"
+   ],
+   "sites": [
+    "app-ly"
+   ]
+  },
+  "site:tong-qu": {
+   "key": "site:tong-qu",
+   "source": "site",
+   "module": "TongQu",
+   "hosts": [
+    "https://gslb.boosj.com",
+    "https://www.boosj.com",
+    "https://search.boosj.com"
+   ],
+   "sites": [
+    "tong-qu"
+   ]
+  },
+  "site:tu-xiao-bei": {
+   "key": "site:tu-xiao-bei",
+   "source": "site",
+   "module": "TuXiaoBei",
+   "hosts": [
+    "https://bd.tuxiaobei.com",
+    "https://www.tuxiaobei.com"
+   ],
+   "sites": [
+    "tu-xiao-bei"
+   ]
+  },
+  "site:bei-le-hu": {
+   "key": "site:bei-le-hu",
+   "source": "site",
+   "module": "BeiLeHu",
+   "hosts": [
+    "https://vd.ubestkid.com"
+   ],
+   "sites": [
+    "bei-le-hu"
+   ]
+  },
+  "site:first-aid": {
+   "key": "site:first-aid",
+   "source": "site",
+   "module": "FirstAid",
+   "hosts": [
+    "https://m.youlai.cn"
+   ],
+   "sites": [
+    "first-aid"
+   ]
+  },
+  "site:yst": {
+   "key": "site:yst",
+   "source": "site",
+   "module": "YST",
+   "hosts": [
+    "https://www.btime.com"
+   ],
+   "sites": [
+    "yst"
+   ]
+  },
+  "site:dong-pian": {
+   "key": "site:dong-pian",
+   "source": "site",
+   "module": "DongPian",
+   "hosts": [
+    "https://dongpian17.com"
+   ],
+   "sites": [
+    "dong-pian"
+   ]
+  },
+  "site:ikanbot": {
+   "key": "site:ikanbot",
+   "source": "site",
+   "module": "Ikanbot",
+   "hosts": [
+    "https://www.ikanbot.com",
+    "https://www.douban.com"
+   ],
+   "sites": [
+    "ikanbot"
    ]
   }
  }

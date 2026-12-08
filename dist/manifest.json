@@ -4,19 +4,19 @@
   "version": "2026.12.8",
   "requires": [],
   "hostApiVersion": 2,
-  "publishedAt": "2026-12-08T12:33:03Z",
-  "releaseNotes": "sites=77 enabled=77",
+  "publishedAt": "2026-12-08T16:32:08Z",
+  "releaseNotes": "sites=141 enabled=141",
   "bundle": {
     "url": "./2026.12.8/bundle.js",
-    "sha256": "ceb3c3dae3535acd0f6f6b4933daf4c5dc390e1cb2250920f466a0c02a41cecf",
-    "md5": "0ce2dd0802ab317c0f0dfa99358cf809",
-    "size": 1180794
+    "sha256": "dc9a20ae389828eab415d6002794a0c64aafcdddf5229b60db5421210e596b69",
+    "md5": "c90bfcc47901a9be86837b49ad946b35",
+    "size": 1745474
   },
   "sitesConfig": {
     "url": "./2026.12.8/sites.json",
-    "sha256": "50e672bd08bb8d7cb88c88bba3282896da92010e237c47802fc2f8b281d1ec5b",
-    "md5": "4ba92ef1135e828971fd41f2e8c86365",
-    "size": 95634,
-    "version": "2026.12.08.16"
+    "sha256": "3bd2f2d0e119a1c8f4a511c69224a9d5bca44c186981e2aef1344a4fbec08a0c",
+    "md5": "db4083905a11e0095fb5df5c33f5a495",
+    "size": 146773,
+    "version": "2026.12.08.18"
   }
 }
