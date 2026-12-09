@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.08.18",
+  "version": "2026.12.09.2",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -5816,6 +5816,608 @@
       },
       "module": "Ikanbot",
       "_from": "sub-1fda6fe3b5",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "pian-dan",
+      "name": "片单 精选",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://frodo.douban.com",
+        "https://flixpatrol.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:pian-dan",
+      "pool": [
+        "https://frodo.douban.com",
+        "https://flixpatrol.com"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://frodo.douban.com/"
+      },
+      "module": "PianDan",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "local",
+      "name": "文件 浏览",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://x.imgs.ovh"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:local",
+      "pool": [
+        "https://x.imgs.ovh"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://x.imgs.ovh/"
+      },
+      "module": "Local",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "alllive",
+      "name": "星河 共影",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://127.0.0.1:5266"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:alllive",
+      "pool": [
+        "http://127.0.0.1:5266"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://127.0.0.1:5266/"
+      },
+      "module": "ALLLive",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "hon-hon",
+      "name": "红红 短剧",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://honhon.wya6.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:hon-hon",
+      "pool": [
+        "https://honhon.wya6.com"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://honhon.wya6.com/"
+      },
+      "module": "HonHon",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "fish-cloud",
+      "name": "木偶 4K",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://woog.nxog.eu.org",
+        "https://ogkk.nxog.eu.org",
+        "https://woog.430520.xyz"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:fish-cloud",
+      "pool": [
+        "https://woog.nxog.eu.org",
+        "https://ogkk.nxog.eu.org",
+        "https://woog.430520.xyz"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://woog.nxog.eu.org/"
+      },
+      "module": "FishCloud",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "kan-ju",
+      "name": "流映 4K",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://kanju.ai"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:kan-ju",
+      "pool": [
+        "https://kanju.ai"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://kanju.ai/"
+      },
+      "module": "KanJu",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "pan-web-share123",
+      "name": "123 4K",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://123panfx.com",
+        "https://pan1.me"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:pan-web-share123",
+      "pool": [
+        "https://123panfx.com",
+        "https://pan1.me"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://123panfx.com/"
+      },
+      "module": "PanWebShare123",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "pan-web-share-guang-ya",
+      "name": "光鸭 4K",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.guangya.net"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:pan-web-share-guang-ya",
+      "pool": [
+        "https://www.guangya.net"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.guangya.net/"
+      },
+      "module": "PanWebShareGuangYa",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "wo-niu",
+      "name": "蜗牛 4K",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://wn4k.com/"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:wo-niu",
+      "pool": [
+        "https://wn4k.com"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://wn4k.com/"
+      },
+      "module": "WoNiu",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "gying",
+      "name": "观影 4K",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.教父.com",
+        "https://www.星际穿越.com",
+        "https://www.楚门的世界.com",
+        "https://www.泰坦尼克号.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:gying",
+      "pool": [
+        "https://www.教父.com"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.教父.com/"
+      },
+      "module": "Gying",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "wen-cai",
+      "name": "文才 影视",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.tjrongze.com,https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.jiabaide.cn"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:wen-cai",
+      "pool": [
+        "https://www.tjrongze.com,https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.jiabaide.cn"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.tjrongze.com,https:/"
+      },
+      "module": "WenCai",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "xb6v",
+      "name": "6V 磁力",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://www.xb6v.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:xb6v",
+      "pool": [
+        "http://www.xb6v.com"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://www.xb6v.com/"
+      },
+      "module": "Xb6v",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "jso",
+      "name": "珈珈 搜索",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://j-so.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:jso",
+      "pool": [
+        "https://j-so.com"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://j-so.com/"
+      },
+      "module": "JSo",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "tiu6",
+      "name": "Tiu6 搜索",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://www.tiu6.cn"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:tiu6",
+      "pool": [
+        "https://www.tiu6.cn"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://www.tiu6.cn/"
+      },
+      "module": "Tiu6",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "kanqiu",
+      "name": "看球 体育",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "http://www.88kanqiu.one",
+        "https://pic.imgdb.cn"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:kanqiu",
+      "pool": [
+        "http://www.88kanqiu.one",
+        "https://pic.imgdb.cn"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "http://www.88kanqiu.one/"
+      },
+      "module": "Kanqiu",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "ting-book",
+      "name": "六月 有声",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://app.365ting.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:ting-book",
+      "pool": [
+        "https://app.365ting.com"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://app.365ting.com/"
+      },
+      "module": "TingBook",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "ting-book-jin-xia",
+      "name": "堇夏 有声",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://m.ting15.com"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:ting-book-jin-xia",
+      "pool": [
+        "https://m.ting15.com"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://m.ting15.com/"
+      },
+      "module": "TingBookJinXia",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "fish-drive",
+      "name": "摸鱼 媒体库",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://tc-new.z.wiki/autoupload/iYHTWVx6T8RrCmqdGD6MOdiO_OyvX7mIgxFBfDMDErs/20260715/bf45/fishdrive.json"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:fish-drive",
+      "pool": [
+        "https://tc-new.z.wiki/autoupload/iYHTWVx6T8RrCmqdGD6MOdiO_OyvX7mIgxFBfDMDErs/20260715/bf45/fishdrive.json"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://tc-new.z.wiki/"
+      },
+      "module": "FishDrive",
+      "_from": "sub-b55d0228fa",
+      "coverHint": {
+        "portrait": "site",
+        "landscape": "crop",
+        "hd": false
+      }
+    },
+    {
+      "key": "wallpaper",
+      "name": "摸鱼 壁纸库",
+      "group": "other",
+      "requiredPans": [],
+      "hosts": [
+        "https://uapis.cn"
+      ],
+      "dialect": "ported",
+      "routes": {},
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
+      "enabled": true,
+      "note": "由诊断结果直接建档（patches.json）",
+      "poolKey": "site:wallpaper",
+      "pool": [
+        "https://uapis.cn"
+      ],
+      "panPassthrough": true,
+      "irisMeta": {
+        "picReferer": "https://uapis.cn/"
+      },
+      "module": "Wallpaper",
+      "_from": "sub-b55d0228fa",
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",

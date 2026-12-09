@@ -1,5 +1,5 @@
 {
- "at": "2026-12-08T16:32:06.880Z",
+ "at": "2026-12-09T00:57:06.268Z",
  "pools": {
   "duoduo": {
    "key": "duoduo",
@@ -1618,6 +1618,220 @@
    ],
    "sites": [
     "ikanbot"
+   ]
+  },
+  "site:pian-dan": {
+   "key": "site:pian-dan",
+   "source": "site",
+   "module": "PianDan",
+   "hosts": [
+    "https://frodo.douban.com",
+    "https://flixpatrol.com"
+   ],
+   "sites": [
+    "pian-dan"
+   ]
+  },
+  "site:local": {
+   "key": "site:local",
+   "source": "site",
+   "module": "Local",
+   "hosts": [
+    "https://x.imgs.ovh"
+   ],
+   "sites": [
+    "local"
+   ]
+  },
+  "site:alllive": {
+   "key": "site:alllive",
+   "source": "site",
+   "module": "ALLLive",
+   "hosts": [
+    "http://127.0.0.1:5266"
+   ],
+   "sites": [
+    "alllive"
+   ]
+  },
+  "site:hon-hon": {
+   "key": "site:hon-hon",
+   "source": "site",
+   "module": "HonHon",
+   "hosts": [
+    "https://honhon.wya6.com"
+   ],
+   "sites": [
+    "hon-hon"
+   ]
+  },
+  "site:fish-cloud": {
+   "key": "site:fish-cloud",
+   "source": "site",
+   "module": "FishCloud",
+   "hosts": [
+    "https://woog.nxog.eu.org",
+    "https://ogkk.nxog.eu.org",
+    "https://woog.430520.xyz"
+   ],
+   "sites": [
+    "fish-cloud"
+   ]
+  },
+  "site:kan-ju": {
+   "key": "site:kan-ju",
+   "source": "site",
+   "module": "KanJu",
+   "hosts": [
+    "https://kanju.ai"
+   ],
+   "sites": [
+    "kan-ju"
+   ]
+  },
+  "site:pan-web-share123": {
+   "key": "site:pan-web-share123",
+   "source": "site",
+   "module": "PanWebShare123",
+   "hosts": [
+    "https://123panfx.com",
+    "https://pan1.me"
+   ],
+   "sites": [
+    "pan-web-share123"
+   ]
+  },
+  "site:pan-web-share-guang-ya": {
+   "key": "site:pan-web-share-guang-ya",
+   "source": "site",
+   "module": "PanWebShareGuangYa",
+   "hosts": [
+    "https://www.guangya.net"
+   ],
+   "sites": [
+    "pan-web-share-guang-ya"
+   ]
+  },
+  "site:wo-niu": {
+   "key": "site:wo-niu",
+   "source": "site",
+   "module": "WoNiu",
+   "hosts": [
+    "https://wn4k.com"
+   ],
+   "sites": [
+    "wo-niu"
+   ]
+  },
+  "site:gying": {
+   "key": "site:gying",
+   "source": "site",
+   "module": "Gying",
+   "hosts": [
+    "https://www.教父.com"
+   ],
+   "sites": [
+    "gying"
+   ]
+  },
+  "site:wen-cai": {
+   "key": "site:wen-cai",
+   "source": "site",
+   "module": "WenCai",
+   "hosts": [
+    "https://www.tjrongze.com,https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.jiabaide.cn"
+   ],
+   "sites": [
+    "wen-cai"
+   ]
+  },
+  "site:xb6v": {
+   "key": "site:xb6v",
+   "source": "site",
+   "module": "Xb6v",
+   "hosts": [
+    "http://www.xb6v.com"
+   ],
+   "sites": [
+    "xb6v"
+   ]
+  },
+  "site:jso": {
+   "key": "site:jso",
+   "source": "site",
+   "module": "JSo",
+   "hosts": [
+    "https://j-so.com"
+   ],
+   "sites": [
+    "jso"
+   ]
+  },
+  "site:tiu6": {
+   "key": "site:tiu6",
+   "source": "site",
+   "module": "Tiu6",
+   "hosts": [
+    "https://www.tiu6.cn"
+   ],
+   "sites": [
+    "tiu6"
+   ]
+  },
+  "site:kanqiu": {
+   "key": "site:kanqiu",
+   "source": "site",
+   "module": "Kanqiu",
+   "hosts": [
+    "http://www.88kanqiu.one",
+    "https://pic.imgdb.cn"
+   ],
+   "sites": [
+    "kanqiu"
+   ]
+  },
+  "site:ting-book": {
+   "key": "site:ting-book",
+   "source": "site",
+   "module": "TingBook",
+   "hosts": [
+    "https://app.365ting.com"
+   ],
+   "sites": [
+    "ting-book"
+   ]
+  },
+  "site:ting-book-jin-xia": {
+   "key": "site:ting-book-jin-xia",
+   "source": "site",
+   "module": "TingBookJinXia",
+   "hosts": [
+    "https://m.ting15.com"
+   ],
+   "sites": [
+    "ting-book-jin-xia"
+   ]
+  },
+  "site:fish-drive": {
+   "key": "site:fish-drive",
+   "source": "site",
+   "module": "FishDrive",
+   "hosts": [
+    "https://tc-new.z.wiki/autoupload/iYHTWVx6T8RrCmqdGD6MOdiO_OyvX7mIgxFBfDMDErs/20260715/bf45/fishdrive.json"
+   ],
+   "sites": [
+    "fish-drive"
+   ]
+  },
+  "site:wallpaper": {
+   "key": "site:wallpaper",
+   "source": "site",
+   "module": "Wallpaper",
+   "hosts": [
+    "https://uapis.cn"
+   ],
+   "sites": [
+    "wallpaper"
    ]
   }
  }
