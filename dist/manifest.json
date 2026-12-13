@@ -4,13 +4,13 @@
   "version": "2026.12.13",
   "requires": [],
   "hostApiVersion": 2,
-  "publishedAt": "2026-12-13T23:16:46Z",
+  "publishedAt": "2026-12-13T23:29:38Z",
   "releaseNotes": "sites=181 enabled=181",
   "bundle": {
     "url": "./2026.12.13/bundle.js",
-    "sha256": "ef741ce086208fc06519709103af385cedb58bb71c5143535f0d34a181caa2c6",
-    "md5": "3d6a35cbd11ab57c2b46f37229533adf",
-    "size": 2556583
+    "sha256": "b8e8b15095e1f547e2f7a5d10dd21daffa9d48d0b7e1d16f7bc6ccd562cf2437",
+    "md5": "e50ef9e5554c6373b8172cb86e9a7d8e",
+    "size": 2556640
   },
   "sitesConfig": {
     "url": "./2026.12.13/sites.json",
