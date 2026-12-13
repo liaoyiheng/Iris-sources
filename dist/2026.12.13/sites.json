@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.09.3",
+  "version": "2026.12.13.4",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -14,8 +14,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -60,6 +60,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -76,7 +84,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewGuanYing.java",
@@ -121,6 +129,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -133,8 +149,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -174,6 +190,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -188,7 +212,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewHuaJuan.java",
@@ -229,6 +253,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -242,7 +274,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewJuTou.java",
@@ -282,6 +314,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -294,8 +334,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewKuaiYing.java",
@@ -335,6 +375,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -348,7 +396,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewLaBi.java",
@@ -383,6 +431,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -398,7 +454,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewLibvio.java",
@@ -440,6 +496,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -454,9 +518,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "直译自 guard1/AiNewMuOu.java：只覆写 mo25e()=muou / mo26g()=http://123.666291.xyz/ / mo30n()，其余全部继承 AiMacPanSite",
       "poolKey": "muou",
@@ -497,6 +561,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -558,6 +630,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -571,7 +651,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewWoNiu4K.java",
@@ -606,6 +686,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -620,7 +708,7 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
+      "searchable": true,
       "quickSearch": true,
       "filterable": false,
       "enabled": true,
@@ -664,6 +752,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -677,7 +773,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewYiDong4K.java",
@@ -712,6 +808,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -725,7 +829,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiNewZhiNan4K.java",
@@ -760,6 +864,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -773,7 +885,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiQwMkv.java",
@@ -808,6 +920,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -821,7 +941,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AnimeAiGongHeGuo.java",
@@ -855,6 +975,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -868,7 +996,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AnimeAiMoDu.java",
@@ -902,6 +1030,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -915,7 +1051,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
@@ -949,6 +1085,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -962,7 +1106,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
@@ -996,6 +1140,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1009,7 +1161,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
@@ -1043,6 +1195,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1056,7 +1216,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
@@ -1090,6 +1250,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1103,7 +1271,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
@@ -1137,6 +1305,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1150,7 +1326,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
@@ -1184,6 +1360,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1197,7 +1381,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/Bili.java",
@@ -1231,6 +1415,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1244,7 +1436,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/BiliYs.java",
@@ -1278,6 +1470,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1291,7 +1491,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/BookAiYueTing.java",
@@ -1325,6 +1525,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1338,7 +1546,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/BookAi23TingShu.java",
@@ -1372,6 +1580,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1385,7 +1601,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/LiveAiBiLi.java",
@@ -1419,6 +1635,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1432,7 +1656,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/LiveAiDouYu.java",
@@ -1466,6 +1690,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1479,7 +1711,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/LiveAiHuYa.java",
@@ -1513,6 +1745,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1526,7 +1766,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiIKtv.java",
@@ -1560,6 +1800,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1572,8 +1820,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiKuWo.java",
@@ -1607,6 +1855,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1620,7 +1876,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiKuWoa.java",
@@ -1654,6 +1910,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1667,7 +1931,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiLiYuan.java",
@@ -1701,6 +1965,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1714,7 +1986,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiLunHui.java",
@@ -1748,6 +2020,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1761,7 +2041,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiQingTing.java",
@@ -1795,6 +2075,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1808,7 +2096,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAiTangDou.java",
@@ -1842,6 +2130,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1854,8 +2150,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/MusicAi163.java：只覆写 mo447c/mo448d/mo449e/mo450g/mo451h/mo452i/mo453k，其余全部继承 MusicAiHtmlBase",
@@ -1889,6 +2185,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1902,7 +2206,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiBoBo.java",
@@ -1937,6 +2241,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1950,7 +2262,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiDuBoKu.java",
@@ -1985,6 +2297,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -1998,7 +2318,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiGuLu.java",
@@ -2033,6 +2353,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2050,7 +2378,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiGuaZi.java",
@@ -2089,6 +2417,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2102,7 +2438,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiHanXiaoQuan.java",
@@ -2137,6 +2473,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2150,7 +2494,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiIkanBot.java",
@@ -2185,6 +2529,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2233,6 +2585,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2253,7 +2613,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiJuXiaFan.java",
@@ -2295,6 +2655,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2308,7 +2676,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiJuZhi.java",
@@ -2343,6 +2711,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2356,7 +2732,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiPingGuo.java",
@@ -2391,6 +2767,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2404,7 +2788,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiReBo.java",
@@ -2439,6 +2823,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2452,7 +2844,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiWenCai.java",
@@ -2487,6 +2879,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2500,7 +2900,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiYiYs.java",
@@ -2535,6 +2935,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2548,7 +2956,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAiYueYue.java",
@@ -2583,6 +2991,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2596,7 +3012,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
@@ -2631,6 +3047,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2644,7 +3068,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
@@ -2679,6 +3103,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2692,7 +3124,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
@@ -2727,6 +3159,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2740,7 +3180,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
@@ -2775,6 +3215,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2788,7 +3236,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
@@ -2823,6 +3271,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2836,7 +3292,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexAppV7.java",
@@ -2871,6 +3327,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2884,7 +3348,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/WexFengYe4K.java",
@@ -2919,6 +3383,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2932,7 +3404,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/AiPan1Me.java",
@@ -2967,6 +3439,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -2979,8 +3459,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SoAiAiPanSo.java",
@@ -3014,6 +3494,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3026,8 +3514,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/com/github/catvod/spider/SoAiHaiYin.java（父类 Push，_bases/Push.ts）",
@@ -3061,6 +3549,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3073,8 +3569,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SoAiPanSoo.java",
@@ -3108,6 +3604,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3121,7 +3625,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SoAiQuanPan.java",
@@ -3155,6 +3659,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3168,7 +3680,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/SoKaKa.java",
@@ -3202,6 +3714,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3215,7 +3735,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/DuanJuAiHaoKan.java",
@@ -3249,6 +3769,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3262,7 +3790,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/DuanJuAiQiMiao.java",
@@ -3296,6 +3824,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3309,7 +3845,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/DuanJuAiWeiGuan.java",
@@ -3343,6 +3879,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3356,7 +3900,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/DuanJuAiXingYa.java",
@@ -3390,6 +3934,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3403,7 +3955,7 @@
       "dialect": "ported",
       "routes": {},
       "searchable": true,
-      "quickSearch": false,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/ManJuAiHeMa.java",
@@ -3437,6 +3989,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3449,8 +4009,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "直译自 guard1/com/github/catvod/spider/ManJuAiXiFan.java；所有上游请求地址由签名服务 /sign/v1/xifan/<action> 下发（父类 m411f），hosts 只能填 Java 里唯一的域名原文 —— XiFan.java:294 的播放 Referer https://tube.e.kuaishou.com/",
@@ -3484,6 +4044,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": false
       }
     },
     {
@@ -3531,6 +4099,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3578,6 +4154,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3625,6 +4209,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3672,6 +4264,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3719,6 +4319,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3766,6 +4374,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3779,9 +4395,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:douban",
@@ -3799,6 +4415,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -3813,7 +4437,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:config",
@@ -3830,6 +4454,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": false,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -3842,8 +4474,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -3861,6 +4493,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3874,9 +4514,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:ygp",
@@ -3894,6 +4534,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -3907,8 +4555,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -3927,6 +4575,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -3941,9 +4597,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:gulu",
@@ -3962,6 +4618,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -3974,8 +4638,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -3993,6 +4657,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -4005,8 +4677,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -4024,6 +4696,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -4038,8 +4718,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -4059,6 +4739,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -4071,9 +4759,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "wogg",
@@ -4094,6 +4782,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4106,9 +4802,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pan-web-share",
@@ -4125,6 +4821,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4137,9 +4841,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pan-web-share-hj",
@@ -4156,6 +4860,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4169,9 +4881,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:ban-yun-dao",
@@ -4189,6 +4901,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4201,9 +4921,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:ai-pan",
@@ -4220,6 +4940,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4232,9 +4960,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:yidong4-k",
@@ -4251,6 +4979,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4263,8 +4999,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -4282,6 +5018,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -4294,9 +5038,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:kkpan",
@@ -4313,6 +5057,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4327,9 +5079,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:short-qimao",
@@ -4348,6 +5100,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4360,8 +5120,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -4379,6 +5139,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -4392,9 +5160,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:short-xingya",
@@ -4412,6 +5180,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4424,9 +5200,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:kan-ju-ai",
@@ -4443,6 +5219,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4455,8 +5239,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -4474,6 +5258,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -4487,9 +5279,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:duboku",
@@ -4507,6 +5299,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4520,9 +5320,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:gz360",
@@ -4540,6 +5340,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4552,9 +5360,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:sao-huo",
@@ -4571,6 +5379,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4584,9 +5400,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:web1905",
@@ -4604,6 +5420,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4617,9 +5441,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:anime-tsukimi",
@@ -4637,6 +5461,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4650,8 +5482,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -4670,6 +5502,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -4683,9 +5523,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:anime-giri",
@@ -4703,6 +5543,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4715,9 +5563,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:anime-huazi",
@@ -4734,6 +5582,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4746,9 +5602,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:anime-ghg",
@@ -4765,6 +5621,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4778,9 +5642,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:new6v",
@@ -4798,6 +5662,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4810,9 +5682,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:meiju-mi",
@@ -4829,6 +5701,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4841,9 +5721,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:xunlei8",
@@ -4860,6 +5740,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4872,8 +5760,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -4891,6 +5779,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -4905,7 +5801,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pan-ali",
@@ -4922,6 +5818,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -4953,6 +5857,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": false
       }
     },
     {
@@ -4968,7 +5880,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pan-uc",
@@ -4986,6 +5898,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5001,7 +5921,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pan-baidu",
@@ -5019,6 +5939,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5034,7 +5962,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pan-xunlei",
@@ -5052,6 +5980,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5083,6 +6019,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": false
       }
     },
     {
@@ -5098,7 +6042,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pan-tianyi",
@@ -5116,6 +6060,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5132,7 +6084,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pan123",
@@ -5151,6 +6103,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5163,9 +6123,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:mi-pan",
@@ -5182,6 +6142,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": true
       }
     },
     {
@@ -5194,8 +6162,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -5213,6 +6181,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -5225,8 +6201,8 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -5244,6 +6220,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": false,
+        "category": false
       }
     },
     {
@@ -5259,7 +6243,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:sports88",
@@ -5277,6 +6261,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5291,7 +6283,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:sports-feiqiu",
@@ -5308,6 +6300,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5322,7 +6322,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:sports-guazi",
@@ -5339,6 +6339,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5353,7 +6361,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:sports-kafei",
@@ -5370,6 +6378,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5401,6 +6417,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": false
       }
     },
     {
@@ -5413,9 +6437,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:djuu",
@@ -5432,6 +6456,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5446,9 +6478,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:qingting-fm",
@@ -5467,6 +6499,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5480,9 +6520,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:ting-tingyou",
@@ -5500,6 +6540,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5512,9 +6560,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:ting-jinxia",
@@ -5531,6 +6579,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5543,9 +6599,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:ting-bokan",
@@ -5562,6 +6618,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5575,9 +6639,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:app-ly",
@@ -5595,6 +6659,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5609,9 +6681,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:tong-qu",
@@ -5630,6 +6702,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5643,9 +6723,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:tu-xiao-bei",
@@ -5663,6 +6743,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5675,9 +6763,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:bei-le-hu",
@@ -5694,6 +6782,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5706,9 +6802,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:first-aid",
@@ -5725,6 +6821,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5739,7 +6843,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:yst",
@@ -5756,6 +6860,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5768,9 +6880,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:dong-pian",
@@ -5787,6 +6899,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5800,9 +6920,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:ikanbot",
@@ -5820,6 +6940,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5839,9 +6967,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pian-dan",
@@ -5859,6 +6987,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": false,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5874,7 +7010,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:local",
@@ -5891,6 +7027,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5903,9 +7047,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:alllive",
@@ -5922,6 +7066,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5938,9 +7090,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:hon-hon",
@@ -5957,6 +7109,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -5978,9 +7138,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:fish-cloud",
@@ -5999,6 +7159,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6010,8 +7178,8 @@
       "ext": "AbUqYzi9KxmcqEBrph2PStNUDPxq/XlzxDHJ/Ho29gXr8NgMOEJGFKBsrdYb5xNb+w+Xaj3203DI9YWo5wBv6zGULMNZneW1yESyfC1/S1BM",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -6024,6 +7192,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": false
       }
     },
     {
@@ -6035,8 +7211,8 @@
       "ext": "AfLGR2SW/7tjQA3K8Qgg5u7AG1NNWsCVAVxfMv/V44kP5aqzon5weT9IvX2w2KtBeMpAxc+Y0yRLN0eXf6oiuLw=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -6049,6 +7225,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": false
       }
     },
     {
@@ -6060,9 +7244,9 @@
       "ext": "AWevGJ+A/nEjquOh7v58lbo8oaOgHdJkEu7/lzGApb2ngqWSO16XNPqrmqkozIxiLHvjDaaxs61fWZUIYBZBGgQ=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:xie-hui",
@@ -6074,6 +7258,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6085,8 +7277,8 @@
       "ext": "Ab723PUSGcnjpXT6567J5El7ZP+7lqBKJnQzkeqdAaVU29VedG35Y36vvAZWXOyL7tUL38RB0IWmvwZj4wWtuwyEOmAg2Nbpi1z46QBiBTmY",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -6099,6 +7291,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": false
       }
     },
     {
@@ -6110,9 +7310,9 @@
       "ext": "AbjGNiFc0jaPCvOXj2edU7/DIRsvVxb1/2tyMFgaoT8L4eZNchAll5NXn7xBXvEwQvvJ55Odg+IugUeNvfYtPT0=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:fa-dai",
@@ -6124,6 +7324,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6135,9 +7343,9 @@
       "ext": "AVVlrRajtr+i42Q1MBwsMRSoNuckBLnPEocZVkZik+88465w0JZsKWJodTFxYL+RSsAVU8X8lJ4M8E2Xfw0GLYA=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:huang-you",
@@ -6149,6 +7357,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6160,9 +7376,9 @@
       "ext": "AVjYSEtEaHF+eS3NOrCubcE3f755psW6EFCg2THWgHt0uWkH1CXlE/UJ2zqohcEULrn/AlZOVuzN4V4Wt0EY3bY=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:sui-yuan",
@@ -6174,6 +7390,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6185,9 +7409,9 @@
       "ext": "AUVdS2Q3l8yS7JhOkMXYE1ntTJ/61k8MzQmaQMqSZBbUKDBy/udxVLxvXhNDvifvbkVTEawL3m2p9hhwbTibxnA=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:tang-ping",
@@ -6199,6 +7423,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6210,9 +7442,9 @@
       "ext": "AVlJ4J+D/3DMzdKAQnig/9ckDSQU7H+PyPyOE/q+m7eGkaZ9YjDkVXgq17TjYCHuvJa0UinsvgwPiAVd51fKuA0=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:lai-chuang",
@@ -6224,6 +7456,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6235,9 +7475,9 @@
       "ext": "ASH3HkV5cxNhNR9+uQe0sWYxUWHzEywHT3rcYOx+wsK4Jx+sBd0qMO9kFic1Rc1osAMsAsTlMgabd1Ky2kmzQ/Y=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:ban-deng",
@@ -6249,6 +7489,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6260,9 +7508,9 @@
       "ext": "ARRavWPOi7W2Usqhe54R+NW2sQ6CCBOYajU9bIz/WVyF75mrlP6UsAbts+o//eKOpDWbngYFUGIJGTa56hr3Hk0=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:deng-feng",
@@ -6274,6 +7522,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6290,9 +7546,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:kan-ju",
@@ -6309,6 +7565,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6320,9 +7584,9 @@
       "ext": "AYVQFckfgSMV740pmmoXzEeC6ljk5SNI/vhWnsIgCUWttSOCyil7DK8MLbeYpwWSgUvM0jcGIDuwi43iiO0FSFX1ofrxXH3IU944OtJbNlpMo9hvLoJTJ2RQVjWu3HU58w==",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:niu-lai",
@@ -6334,6 +7598,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6345,9 +7617,9 @@
       "ext": "AfEuiKVYhFJoZfX14qKZ6B/GuVuuG1J+2u0TrTgQMlT+T6fw+zkIdP0NTr6BT3Oa5aQs8EIbxPwjpG7UH/U75WM=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:fish-hxq",
@@ -6359,6 +7631,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6375,9 +7655,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:kan360",
@@ -6389,6 +7669,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6400,9 +7688,9 @@
       "ext": "AYdXH70UMM8plqsXPmZuN9zEJQV/2vpn2nM5OAeVwvV966SO86n0qc/65IvyNOY7I8FscuN2i4tnXSoa2eVVhCbvIzsK+OAWQcMwpKHy1zZg",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:app-un",
@@ -6414,6 +7702,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6434,9 +7730,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pan-web-share123",
@@ -6454,6 +7750,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6472,9 +7776,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:pan-web-share-guang-ya",
@@ -6491,6 +7795,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6506,9 +7818,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:wo-niu",
@@ -6525,6 +7837,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6553,9 +7873,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:gying",
@@ -6572,6 +7892,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6585,9 +7913,9 @@
       "ext": "https://www.tjrongze.com,https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.jiabaide.cn",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:wen-cai",
@@ -6604,6 +7932,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6615,8 +7951,8 @@
       "ext": "AYr9F7AdUNpxxaMgCJt9gAPT8QvrTqyZsZ/xpbyT3J0nHUzUdZ2B+yBSi22lsd4bvtxMgZD1L6+vSvAGsQknqmmjJrYKpVx/HEqmS1KsH554",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
+      "searchable": true,
+      "quickSearch": true,
       "filterable": false,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
@@ -6629,6 +7965,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": false
       }
     },
     {
@@ -6640,9 +7984,9 @@
       "ext": "AfCX4sFyDgfHnSLJWpjt1MhGM5IXEedNZfnttre6SML2iKsHtTs9bImgNSCyhOVdiFfFQEtkTtLKBE1jHKB54K5If+HC5ogqbIKmQp/pC3aY",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:da-dun",
@@ -6654,6 +7998,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6665,9 +8017,9 @@
       "ext": "Add8krwC68v61DP+FKD6Jfku9NAYotb5APLK7YesWQ1matF4zi2Prh/3AY6D3ZeBGuxJg4SEuXY9n/vMa+B4fC0=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:xing-hui",
@@ -6679,6 +8031,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6690,9 +8050,9 @@
       "ext": "AfcrWiL6kOmzXnbqzxhVVO34r1aA/e0g4grwfsFA8V5EPAVy9WtRO4yVFf3aC5LmzKENIEFO9aA2BMklc+wOUy4=",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:fan-shu",
@@ -6704,6 +8064,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6716,9 +8084,9 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:xb6v",
@@ -6735,6 +8103,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6752,9 +8128,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:jso",
@@ -6771,6 +8147,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6788,9 +8172,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:tiu6",
@@ -6807,6 +8191,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6826,9 +8218,9 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:music24bit",
@@ -6840,6 +8232,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6856,7 +8256,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:kanqiu",
@@ -6874,6 +8274,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6887,9 +8295,9 @@
       "ext": "https://app.365ting.com",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:ting-book",
@@ -6906,6 +8314,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6919,9 +8335,9 @@
       "ext": "https://m.ting15.com",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:ting-book-jin-xia",
@@ -6938,6 +8354,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6970,7 +8394,7 @@
       "routes": {},
       "searchable": false,
       "quickSearch": false,
-      "filterable": false,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:market",
@@ -6982,6 +8406,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": false,
+        "detail": true,
+        "play": false,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -6995,9 +8427,9 @@
       "ext": "https://tc-new.z.wiki/autoupload/iYHTWVx6T8RrCmqdGD6MOdiO_OyvX7mIgxFBfDMDErs/20260715/bf45/fishdrive.json",
       "dialect": "ported",
       "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
+      "searchable": true,
+      "quickSearch": true,
+      "filterable": true,
       "enabled": true,
       "note": "由诊断结果直接建档（patches.json）",
       "poolKey": "site:fish-drive",
@@ -7014,6 +8446,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": true,
+        "search": true,
+        "detail": true,
+        "play": true,
+        "home": true,
+        "category": true
       }
     },
     {
@@ -7045,6 +8485,14 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "capabilities": {
+        "prepare": false,
+        "search": false,
+        "detail": false,
+        "play": true,
+        "home": false,
+        "category": false
       }
     }
   ]
