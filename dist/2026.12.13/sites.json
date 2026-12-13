@@ -1,13 +1,23 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.13.4",
+  "version": "2026.12.13.7",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
       "key": "ai-new-duo-duo",
       "name": "多多 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://tv.yydsys.cc",
         "https://tv.214521.xyz"
@@ -67,14 +77,36 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-guan-ying",
       "name": "观影 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://www.xn--wcv59z.com",
         "https://www.xn--vcsx1ip8b8w4i.com",
@@ -136,14 +168,36 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-hu-ban",
       "name": "虎斑 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "http://103.40.14.172:16968"
       ],
@@ -197,14 +251,35 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-hua-juan",
       "name": "花卷 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://www.hjzhencai.top",
         "https://www.huanjuanwp.shop"
@@ -260,14 +335,33 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-ju-tou",
       "name": "剧透 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://1.star2.cn"
       ],
@@ -321,14 +415,35 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-kuai-ying",
       "name": "快影 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "http://38.76.197.172:12521"
       ],
@@ -382,14 +497,37 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-la-bi",
       "name": "蜡笔 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://www.mmpanpan.site"
       ],
@@ -438,14 +576,31 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-libvio",
       "name": "立播 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "p123",
+        "uc"
+      ],
       "hosts": [
         "https://www.libvio.pw",
         "https://www.libvio.io",
@@ -503,14 +658,31 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "p123",
+          "uc"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-mu-ou",
       "name": "木偶 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "http://333.333291.xyz",
         "https://666.666291.xyz",
@@ -568,7 +740,20 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
+        "category": true,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
@@ -644,7 +829,11 @@
       "key": "ai-new-wo-niu4k",
       "name": "蜗牛 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "p123",
+        "uc"
+      ],
       "hosts": [
         "https://wn4k.com"
       ],
@@ -693,14 +882,30 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "p123",
+          "uc"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-wogg",
       "name": "玩偶 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc"
+      ],
       "hosts": [
         "https://www.wogg.net",
         "https://www.wogg.live",
@@ -759,14 +964,28 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-yi-dong4k",
       "name": "逸动 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "p139"
+      ],
       "hosts": [
         "https://vidsite.cloudseekr.com"
       ],
@@ -815,14 +1034,23 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "p139"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-new-zhi-nan4k",
       "name": "原盘 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "p123",
+        "quark"
+      ],
       "hosts": [
         "https://4kzn.cc"
       ],
@@ -871,14 +1099,30 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "p123",
+          "quark"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "ai-qw-mkv",
       "name": "七味 4K",
       "group": "4k-pan",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc"
+      ],
       "hosts": [
         "https://www.qwmkv.com"
       ],
@@ -927,7 +1171,19 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
@@ -3397,7 +3653,10 @@
       "key": "ai-pan1me",
       "name": "盘迷 4K",
       "group": "pansearch",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "p123"
+      ],
       "hosts": [
         "https://123panfx.com"
       ],
@@ -3446,14 +3705,27 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
+        "category": false,
+        "pans": [
+          "aliyun",
+          "p123"
+        ],
+        "needsCred": true,
+        "needsProxy": true
       }
     },
     {
       "key": "so-ai-ai-pan-so",
       "name": "爱盘 综合",
       "group": "pansearch",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://aipanso.com"
       ],
@@ -3501,14 +3773,35 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
-      }
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "so-ai-hai-yin",
       "name": "盘搜 综合",
       "group": "pansearch",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://tcg0925.cn:8086"
       ],
@@ -3556,14 +3849,34 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
-      }
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "so-ai-pan-soo",
       "name": "九七 综合",
       "group": "pansearch",
-      "requiredPans": [],
+      "requiredPans": [
+        "baidu",
+        "p123",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://pansoo.cn"
       ],
@@ -3611,14 +3924,34 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
-      }
+        "category": false,
+        "pans": [
+          "baidu",
+          "p123",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "so-ai-quan-pan-guard",
       "name": "全盘 综合",
       "group": "pansearch",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://quanpan.xyz"
       ],
@@ -3666,14 +3999,35 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
-      }
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "so-ka-ka",
       "name": "卡卡 综合",
       "group": "pansearch",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "p123",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://zreso.cn"
       ],
@@ -3721,8 +4075,19 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
-      }
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "p123",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "duan-ju-ai-hao-kan",
@@ -4003,7 +4368,17 @@
       "key": "man-ju-ai-xi-fan",
       "name": "漫短 小喜",
       "group": "short",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://tube.e.kuaishou.com"
       ],
@@ -4051,8 +4426,22 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": false
-      }
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "sport-ai-fei-qiu",
@@ -4828,14 +5217,26 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "pan-web-share-hj",
       "name": "花卷 4K",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://www.douban.com"
       ],
@@ -4867,14 +5268,32 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "ban-yun-dao",
       "name": "搬运 4K",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "baidu",
+        "p123",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://so.movedaos.com",
         "https://pan.movedaos.com"
@@ -4908,14 +5327,26 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "baidu",
+          "p123",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "ai-pan",
       "name": "爱盼 4K",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "p123"
+      ],
       "hosts": [
         "https://www.aipan.me"
       ],
@@ -4947,14 +5378,30 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "p123"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "yidong4-k",
       "name": "移动 4K",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://vidsite.cloudseekr.com"
       ],
@@ -4986,8 +5433,22 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "shuang-xing",
@@ -5025,14 +5486,28 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
-      }
+        "category": false,
+        "pans": [],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "kkpan",
       "name": "卡卡 4K",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://www.kkpans.com"
       ],
@@ -5064,8 +5539,22 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "short-qimao",
@@ -5793,7 +6282,9 @@
       "key": "pan-ali",
       "name": "阿里 云盘",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun"
+      ],
       "hosts": [
         "https://images.cnblogs.com"
       ],
@@ -5825,14 +6316,25 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "pan-quark",
       "name": "夸克 网盘",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "p123",
+        "quark",
+        "uc"
+      ],
       "hosts": [
         "https://images.cnblogs.com"
       ],
@@ -5864,14 +6366,27 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": false
-      }
+        "category": false,
+        "pans": [
+          "aliyun",
+          "p123",
+          "quark",
+          "uc"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "pan-uc",
       "name": "UC 网盘",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "p123",
+        "uc"
+      ],
       "hosts": [
         "https://images.cnblogs.com",
         "https://image.uc.cn"
@@ -5905,14 +6420,27 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "p123",
+          "uc"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "pan-baidu",
       "name": "百度 网盘",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "p189",
+        "uc"
+      ],
       "hosts": [
         "https://images.cnblogs.com",
         "https://img1.baidu.com"
@@ -5946,14 +6474,28 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "p189",
+          "uc"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "pan-xunlei",
       "name": "迅雷 云盘",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "p123",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://api-pan.xunlei.com",
         "https://images.cnblogs.com"
@@ -5987,14 +6529,27 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "p123",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "pan-guangya",
       "name": "光鸭 云盘",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "guangya",
+        "p123",
+        "uc"
+      ],
       "hosts": [
         "https://images.cnblogs.com"
       ],
@@ -6026,14 +6581,26 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": false
-      }
+        "category": false,
+        "pans": [
+          "guangya",
+          "p123",
+          "uc"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "pan-tianyi",
       "name": "天翼 云盘",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "p123",
+        "p189"
+      ],
       "hosts": [
         "https://cloud.189.cn",
         "https://images.cnblogs.com"
@@ -6067,14 +6634,25 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "p123",
+          "p189"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "pan123",
       "name": "123 云盘",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "p123"
+      ],
       "hosts": [
         "https://www.123pan.cn",
         "https://yun.123pan.com",
@@ -6110,14 +6688,30 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "p123"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "mi-pan",
       "name": "觅盘 搜索",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://www.mipan.so"
       ],
@@ -6149,14 +6743,30 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "pan-sou",
       "name": "盘搜 搜索",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "p123"
+      ],
       "hosts": [
         "https://www.alipansou.com"
       ],
@@ -6188,14 +6798,26 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
-      }
+        "category": false,
+        "pans": [
+          "aliyun",
+          "p123"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "qu-pan-so",
       "name": "趣盘 搜索",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "quark",
+        "uc"
+      ],
       "hosts": [
         "https://b.funletu.com"
       ],
@@ -6227,8 +6849,17 @@
         "detail": true,
         "play": true,
         "home": false,
-        "category": false
-      }
+        "category": false,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "quark",
+          "uc"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "sports88",
@@ -7716,7 +8347,17 @@
       "key": "pan-web-share123",
       "name": "123 4K",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://123panfx.com",
         "https://pan1.me"
@@ -7757,14 +8398,32 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "pan-web-share-guang-ya",
       "name": "光鸭 4K",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "guangya",
+        "uc"
+      ],
       "hosts": [
         "https://www.guangya.net"
       ],
@@ -7802,8 +8461,16 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "guangya",
+          "uc"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "wo-niu",
@@ -8161,7 +8828,17 @@
       "key": "tiu6",
       "name": "Tiu6 搜索",
       "group": "other",
-      "requiredPans": [],
+      "requiredPans": [
+        "aliyun",
+        "baidu",
+        "guangya",
+        "p123",
+        "p139",
+        "p189",
+        "quark",
+        "uc",
+        "xunlei"
+      ],
       "hosts": [
         "https://www.tiu6.cn"
       ],
@@ -8198,8 +8875,22 @@
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
-      }
+        "category": true,
+        "pans": [
+          "aliyun",
+          "baidu",
+          "guangya",
+          "p123",
+          "p139",
+          "p189",
+          "quark",
+          "uc",
+          "xunlei"
+        ],
+        "needsCred": true,
+        "needsProxy": true
+      },
+      "needsCred": true
     },
     {
       "key": "music24bit",
