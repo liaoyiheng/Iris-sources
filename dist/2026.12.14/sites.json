@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.14.11",
+  "version": "2026.12.14.13",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -70,10 +70,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "relay": {
-        "url": "https://iris-relay.novelver.xyz/_relay",
-        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
         "prepare": false,
@@ -351,6 +347,10 @@
         ],
         "needsCred": true,
         "needsProxy": true
+      },
+      "relay": {
+        "url": "https://iris-relay.novelver.xyz/_relay",
+        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       }
     },
     {
@@ -737,10 +737,6 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
-      },
-      "relay": {
-        "url": "https://iris-relay.novelver.xyz/_relay",
-        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
         "prepare": false,
@@ -1306,6 +1302,10 @@
         "play": true,
         "home": false,
         "category": false
+      },
+      "relay": {
+        "url": "https://iris-relay.novelver.xyz/_relay",
+        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       }
     },
     {
@@ -4296,10 +4296,6 @@
         "landscape": "crop",
         "hd": false
       },
-      "relay": {
-        "url": "https://iris-relay.novelver.xyz/_relay",
-        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
-      },
       "capabilities": {
         "prepare": true,
         "search": true,
@@ -4960,6 +4956,10 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "relay": {
+        "url": "https://iris-relay.novelver.xyz/_relay",
+        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
         "prepare": true,
@@ -5720,6 +5720,10 @@
         "landscape": "crop",
         "hd": false
       },
+      "relay": {
+        "url": "https://iris-relay.novelver.xyz/_relay",
+        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+      },
       "capabilities": {
         "prepare": true,
         "search": true,
@@ -6109,6 +6113,10 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "relay": {
+        "url": "https://iris-relay.novelver.xyz/_relay",
+        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
         "prepare": true,
