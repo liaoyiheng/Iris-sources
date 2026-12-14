@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.13.7",
+  "version": "2026.12.14.10",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -1462,61 +1462,6 @@
       }
     },
     {
-      "key": "bili-4",
-      "name": "高中 课堂",
-      "group": "anime",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.bilibili.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/Bili.java",
-      "poolKey": "site:bili-4",
-      "pool": [
-        "https://api.bilibili.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.bilibili.com/"
-      },
-      "module": "Bili",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
       "key": "bilibili",
       "name": "哔哩 合集",
       "group": "anime",
@@ -1705,721 +1650,6 @@
         "picReferer": "https://api.bilibili.com/"
       },
       "module": "BiliYs",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "book-ai-yue-ting",
-      "name": "悦庭 听书",
-      "group": "book",
-      "requiredPans": [],
-      "hosts": [
-        "https://json.tingyou8.vip"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/BookAiYueTing.java",
-      "poolKey": "site:book-ai-yue-ting",
-      "pool": [
-        "https://json.tingyou8.vip"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://json.tingyou8.vip/"
-      },
-      "module": "BookAiYueTing",
-      "_liveness": {
-        "ok": false,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "broken status=404"
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "book-ai23ting-shu",
-      "name": "爱上 听书",
-      "group": "book",
-      "requiredPans": [],
-      "hosts": [
-        "http://www.23ts.net"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/BookAi23TingShu.java",
-      "poolKey": "site:book-ai23ting-shu",
-      "pool": [
-        "http://www.23ts.net"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://www.23ts.net/"
-      },
-      "module": "BookAi23TingShu",
-      "_liveness": {
-        "ok": false,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "dead status=0"
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "live-ai-bi-li",
-      "name": "哔哩 直播",
-      "group": "live",
-      "requiredPans": [],
-      "hosts": [
-        "https://live.bilibili.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/LiveAiBiLi.java",
-      "poolKey": "site:live-ai-bi-li",
-      "pool": [
-        "https://live.bilibili.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://live.bilibili.com/"
-      },
-      "module": "LiveAiBiLi",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "live-ai-dou-yu",
-      "name": "斗鱼 直播",
-      "group": "live",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.douyu.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/LiveAiDouYu.java",
-      "poolKey": "site:live-ai-dou-yu",
-      "pool": [
-        "https://www.douyu.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.douyu.com/"
-      },
-      "module": "LiveAiDouYu",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "live-ai-hu-ya",
-      "name": "虎牙 直播",
-      "group": "live",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.huya.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/LiveAiHuYa.java",
-      "poolKey": "site:live-ai-hu-ya",
-      "pool": [
-        "https://www.huya.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.huya.com/"
-      },
-      "module": "LiveAiHuYa",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "music-ai-iktv",
-      "name": "KTV 音乐",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "http://103.36.222.35:9595"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiIKtv.java",
-      "poolKey": "site:music-ai-iktv",
-      "pool": [
-        "http://103.36.222.35:9595"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://103.36.222.35:9595/"
-      },
-      "module": "MusicAiIKtv",
-      "_liveness": {
-        "ok": false,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "blocked status=403"
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "music-ai-ku-wo",
-      "name": "酷听 音乐",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.45hk.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiKuWo.java",
-      "poolKey": "site:music-ai-ku-wo",
-      "pool": [
-        "https://www.45hk.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.45hk.com/"
-      },
-      "module": "MusicAiKuWo",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "music-ai-ku-woa",
-      "name": "小酷 音乐",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.kuwo.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiKuWoa.java",
-      "poolKey": "site:music-ai-ku-woa",
-      "pool": [
-        "https://www.kuwo.cn"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.kuwo.cn/"
-      },
-      "module": "MusicAiKuWoa",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "music-ai-li-yuan",
-      "name": "戏曲 秒播",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "http://103.36.222.35:9595"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiLiYuan.java",
-      "poolKey": "site:music-ai-li-yuan",
-      "pool": [
-        "http://103.36.222.35:9595"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://103.36.222.35:9595/"
-      },
-      "module": "MusicAiLiYuan",
-      "_liveness": {
-        "ok": false,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "blocked status=403"
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "music-ai-lun-hui",
-      "name": "轮回 舞曲",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.dj92.cc"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiLunHui.java",
-      "poolKey": "site:music-ai-lun-hui",
-      "pool": [
-        "https://www.dj92.cc"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.dj92.cc/"
-      },
-      "module": "MusicAiLunHui",
-      "_liveness": {
-        "ok": false,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "broken status=504"
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "music-ai-qing-ting",
-      "name": "蜻蜓 电台",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.qtfm.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiQingTing.java",
-      "poolKey": "site:music-ai-qing-ting",
-      "pool": [
-        "https://www.qtfm.cn"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.qtfm.cn/"
-      },
-      "module": "MusicAiQingTing",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "music-ai-tang-dou",
-      "name": "跳舞 教学",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "http://103.36.222.35:9595"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAiTangDou.java",
-      "poolKey": "site:music-ai-tang-dou",
-      "pool": [
-        "http://103.36.222.35:9595"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://103.36.222.35:9595/"
-      },
-      "module": "MusicAiTangDou",
-      "_liveness": {
-        "ok": false,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "blocked status=403"
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "_probe": {
-        "stage": "error:Cannot read properties of undefined (rea",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "music-ai163",
-      "name": "易听 音乐",
-      "group": "music",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.4c44.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/MusicAi163.java：只覆写 mo447c/mo448d/mo449e/mo450g/mo451h/mo452i/mo453k，其余全部继承 MusicAiHtmlBase",
-      "poolKey": "site:music-ai163",
-      "pool": [
-        "https://www.4c44.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.4c44.com/"
-      },
-      "module": "MusicAi163",
       "_liveness": {
         "ok": true,
         "at": "2026-12-08T00:39:54.926Z",
@@ -4444,336 +3674,6 @@
       "needsCred": true
     },
     {
-      "key": "sport-ai-fei-qiu",
-      "name": "飞球 体育",
-      "group": "sport",
-      "requiredPans": [],
-      "hosts": [
-        "http://api.j9y5m8k8w7q9h8a.xyz"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SportAiFeiQiu.java",
-      "poolKey": "site:sport-ai-fei-qiu",
-      "pool": [
-        "http://api.j9y5m8k8w7q9h8a.xyz"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://api.j9y5m8k8w7q9h8a.xyz/"
-      },
-      "module": "SportAiFeiQiu",
-      "_liveness": {
-        "ok": false,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "broken status=404"
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "_probe": {
-        "stage": "error:ported 模块缺失: sport-ai-fei-qiu",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "sport-ai-gua-zi",
-      "name": "瓜子 体育",
-      "group": "sport",
-      "requiredPans": [],
-      "hosts": [
-        "https://api.46d5umpk.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SportAiGuaZi.java",
-      "poolKey": "site:sport-ai-gua-zi",
-      "pool": [
-        "https://api.46d5umpk.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://api.46d5umpk.com/"
-      },
-      "module": "SportAiGuaZi",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:ported 模块缺失: sport-ai-gua-zi",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "sport-ai-ka-fei",
-      "name": "咖啡 体育",
-      "group": "sport",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.kafeizhibo.cc"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SportAiKaFei.java",
-      "poolKey": "site:sport-ai-ka-fei",
-      "pool": [
-        "https://www.kafeizhibo.cc"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.kafeizhibo.cc/"
-      },
-      "module": "SportAiKaFei",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:ported 模块缺失: sport-ai-ka-fei",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "sport-ai-kan-qiu-tong",
-      "name": "球通 体育",
-      "group": "sport",
-      "requiredPans": [],
-      "hosts": [
-        "https://aapi20.xbncs.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SportAiKanQiuTong.java",
-      "poolKey": "site:sport-ai-kan-qiu-tong",
-      "pool": [
-        "https://aapi20.xbncs.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://aapi20.xbncs.com/"
-      },
-      "module": "SportAiKanQiuTong",
-      "_liveness": {
-        "ok": false,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "broken status=404"
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "_probe": {
-        "stage": "error:ported 模块缺失: sport-ai-kan-qiu-tong",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "sport-ai-kanqiu",
-      "name": "八八 体育",
-      "group": "sport",
-      "requiredPans": [],
-      "hosts": [
-        "http://www.88kanqiu.us"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SportAiKanqiu.java",
-      "poolKey": "site:sport-ai-kanqiu",
-      "pool": [
-        "http://www.88kanqiu.us"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://www.88kanqiu.us/"
-      },
-      "module": "SportAiKanqiu",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:ported 模块缺失: sport-ai-kanqiu",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
-      "key": "sport-ai-wwe",
-      "name": "WWE 体育",
-      "group": "sport",
-      "requiredPans": [],
-      "hosts": [
-        "https://mp.weixin.qq.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "直译自 guard1/SportAiWwe.java",
-      "poolKey": "site:sport-ai-wwe",
-      "pool": [
-        "https://mp.weixin.qq.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://mp.weixin.qq.com/"
-      },
-      "module": "SportAiWwe",
-      "_liveness": {
-        "ok": true,
-        "at": "2026-12-08T00:39:54.926Z",
-        "source": "fast",
-        "why": "alive status=200"
-      },
-      "_probe": {
-        "stage": "error:ported 模块缺失: sport-ai-wwe",
-        "search": 0,
-        "episodes": 0,
-        "kws": [
-          "1",
-          "爱",
-          "我"
-        ]
-      },
-      "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
-      }
-    },
-    {
       "key": "douban",
       "name": "豆瓣 首页",
       "group": "other",
@@ -4784,11 +3684,11 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
       "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
+      "note": "search() 为空实现/伪回显，searchable 置 false",
       "poolKey": "site:douban",
       "pool": [
         "https://servicewechat.com",
@@ -4800,6 +3700,10 @@
       },
       "module": "Douban",
       "_from": "sub-1fda6fe3b5",
+      "capsPatch": {
+        "search": false,
+        "category": false
+      },
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -4807,11 +3711,11 @@
       },
       "capabilities": {
         "prepare": false,
-        "search": true,
+        "search": false,
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
+        "category": false
       }
     },
     {
@@ -4863,11 +3767,11 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": true,
-      "quickSearch": true,
+      "searchable": false,
+      "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
+      "note": "search() 为空实现/伪回显，searchable 置 false",
       "poolKey": "site:local-file",
       "pool": [
         "https://cc-im-kefu-cos.7moor-fs2.com"
@@ -4878,6 +3782,10 @@
       },
       "module": "LocalFile",
       "_from": "sub-1fda6fe3b5",
+      "capsPatch": {
+        "search": false,
+        "category": false
+      },
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -4885,7 +3793,7 @@
       },
       "capabilities": {
         "prepare": true,
-        "search": true,
+        "search": false,
         "detail": true,
         "play": true,
         "home": false,
@@ -5066,11 +3974,11 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": true,
-      "quickSearch": true,
+      "searchable": false,
+      "quickSearch": false,
       "filterable": false,
       "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
+      "note": "search() 为空实现/伪回显，searchable 置 false",
       "poolKey": "site:acfun",
       "pool": [
         "https://www.acfun.cn"
@@ -5081,6 +3989,10 @@
       },
       "module": "ACFun",
       "_from": "sub-1fda6fe3b5",
+      "capsPatch": {
+        "search": false,
+        "category": false
+      },
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -5088,7 +4000,7 @@
       },
       "capabilities": {
         "prepare": true,
-        "search": true,
+        "search": false,
         "detail": true,
         "play": true,
         "home": false,
@@ -5141,7 +4053,7 @@
     {
       "key": "wogg",
       "name": "玩偶 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
         "https://tvfan.xxooo.cf"
@@ -5184,7 +4096,7 @@
     {
       "key": "pan-web-share",
       "name": "快映 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
         "https://www.douban.com"
@@ -5227,7 +4139,7 @@
     {
       "key": "pan-web-share-hj",
       "name": "花卷 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [
         "aliyun",
         "baidu",
@@ -5286,7 +4198,7 @@
     {
       "key": "ban-yun-dao",
       "name": "搬运 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [
         "baidu",
         "p123",
@@ -5343,7 +4255,7 @@
     {
       "key": "ai-pan",
       "name": "爱盼 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [
         "p123"
       ],
@@ -5390,7 +4302,7 @@
     {
       "key": "yidong4-k",
       "name": "移动 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [
         "aliyun",
         "baidu",
@@ -5453,7 +4365,7 @@
     {
       "key": "shuang-xing",
       "name": "双星 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
         "https://1.star2.cn"
@@ -5496,7 +4408,7 @@
     {
       "key": "kkpan",
       "name": "卡卡 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [
         "aliyun",
         "baidu",
@@ -5559,7 +4471,7 @@
     {
       "key": "short-qimao",
       "name": "七猫 短剧",
-      "group": "other",
+      "group": "short",
       "requiredPans": [],
       "hosts": [
         "https://api-store.qmplaylet.com",
@@ -5602,7 +4514,7 @@
     {
       "key": "short-haokan",
       "name": "好看 短剧",
-      "group": "other",
+      "group": "short",
       "requiredPans": [],
       "hosts": [
         "https://sv.baidu.com"
@@ -5641,7 +4553,7 @@
     {
       "key": "short-xingya",
       "name": "星芽 短剧",
-      "group": "other",
+      "group": "short",
       "requiredPans": [],
       "hosts": [
         "https://u.shytkjgs.com",
@@ -5922,7 +4834,7 @@
     {
       "key": "anime-tsukimi",
       "name": "赏月 动漫",
-      "group": "other",
+      "group": "anime",
       "requiredPans": [],
       "hosts": [
         "https://tsukimi.cc",
@@ -5963,7 +4875,7 @@
     {
       "key": "anime-bashi",
       "name": "巴士 动漫",
-      "group": "other",
+      "group": "anime",
       "requiredPans": [],
       "hosts": [
         "https://dmbus.cc",
@@ -6004,7 +4916,7 @@
     {
       "key": "anime-giri",
       "name": "吉里 动漫",
-      "group": "other",
+      "group": "anime",
       "requiredPans": [],
       "hosts": [
         "https://girigirilove.com",
@@ -6045,7 +4957,7 @@
     {
       "key": "anime-huazi",
       "name": "花子 动漫",
-      "group": "other",
+      "group": "anime",
       "requiredPans": [],
       "hosts": [
         "https://www.huazidm.com"
@@ -6084,7 +4996,7 @@
     {
       "key": "anime-ghg",
       "name": "漫国 动漫",
-      "group": "other",
+      "group": "anime",
       "requiredPans": [],
       "hosts": [
         "https://bkbfdm.cenmo.fun"
@@ -6701,7 +5613,7 @@
     {
       "key": "mi-pan",
       "name": "觅盘 搜索",
-      "group": "other",
+      "group": "pansearch",
       "requiredPans": [
         "aliyun",
         "baidu",
@@ -6762,7 +5674,7 @@
     {
       "key": "pan-sou",
       "name": "盘搜 搜索",
-      "group": "other",
+      "group": "pansearch",
       "requiredPans": [
         "aliyun",
         "p123"
@@ -6811,7 +5723,7 @@
     {
       "key": "qu-pan-so",
       "name": "趣盘 搜索",
-      "group": "other",
+      "group": "pansearch",
       "requiredPans": [
         "aliyun",
         "baidu",
@@ -6862,404 +5774,6 @@
       "needsCred": true
     },
     {
-      "key": "sports88",
-      "name": "88 看球",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "http://www.88kanqiu.la",
-        "https://pic.imgdb.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:sports88",
-      "pool": [
-        "http://www.88kanqiu.la",
-        "https://pic.imgdb.cn"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://www.88kanqiu.la/"
-      },
-      "module": "Sports88",
-      "_from": "sub-1fda6fe3b5",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "sports-feiqiu",
-      "name": "飞球 体育",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://pullcfg.butueaa.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:sports-feiqiu",
-      "pool": [
-        "https://pullcfg.butueaa.cn"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://pullcfg.butueaa.cn/"
-      },
-      "module": "SportsFeiqiu",
-      "_from": "sub-1fda6fe3b5",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "sports-guazi",
-      "name": "瓜子 体育",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "http://WJiZxLXA2.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:sports-guazi",
-      "pool": [
-        "http://WJiZxLXA2.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://WJiZxLXA2.com/"
-      },
-      "module": "SportsGuazi",
-      "_from": "sub-1fda6fe3b5",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "sports-kafei",
-      "name": "咖啡 体育",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://kafeizhibo.cc"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:sports-kafei",
-      "pool": [
-        "https://kafeizhibo.cc"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://kafeizhibo.cc/"
-      },
-      "module": "SportsKafei",
-      "_from": "sub-1fda6fe3b5",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "sport-qiutong",
-      "name": "球通 体育",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://aapi20.xbncs.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:sport-qiutong",
-      "pool": [
-        "https://aapi20.xbncs.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://aapi20.xbncs.com/"
-      },
-      "module": "SportQiutong",
-      "_from": "sub-1fda6fe3b5",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": false
-      }
-    },
-    {
-      "key": "djuu",
-      "name": "呦呦 DJ",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://m.djuu.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:djuu",
-      "pool": [
-        "https://m.djuu.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://m.djuu.com/"
-      },
-      "module": "Djuu",
-      "_from": "sub-1fda6fe3b5",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "qingting-fm",
-      "name": "蜻蜓 FM",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.qtfm.cn",
-        "https://webbff.qtfm.cn",
-        "https://lhttp-hw.qtfm.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:qingting-fm",
-      "pool": [
-        "https://www.qtfm.cn",
-        "https://webbff.qtfm.cn",
-        "https://lhttp-hw.qtfm.cn"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.qtfm.cn/"
-      },
-      "module": "QingtingFM",
-      "_from": "sub-1fda6fe3b5",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": false,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "ting-tingyou",
-      "name": "听友 听书",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://www.tingyou.fm",
-        "https://api-preview.toulaopao.cc"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:ting-tingyou",
-      "pool": [
-        "https://www.tingyou.fm",
-        "https://api-preview.toulaopao.cc"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://www.tingyou.fm/"
-      },
-      "module": "TingTingyou",
-      "_from": "sub-1fda6fe3b5",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "ting-jinxia",
-      "name": "堇夏 听书",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://m.ting15.com"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:ting-jinxia",
-      "pool": [
-        "https://m.ting15.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://m.ting15.com/"
-      },
-      "module": "TingJinxia",
-      "_from": "sub-1fda6fe3b5",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "ting-bokan",
-      "name": "博看 听书",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://es.bookan.com.cn"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:ting-bokan",
-      "pool": [
-        "https://es.bookan.com.cn"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://es.bookan.com.cn/"
-      },
-      "module": "TingBokan",
-      "_from": "sub-1fda6fe3b5",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
       "key": "app-ly",
       "name": "戏曲 多多",
       "group": "other",
@@ -7270,11 +5784,11 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
       "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
+      "note": "search() 为空实现/伪回显，searchable 置 false",
       "poolKey": "site:app-ly",
       "pool": [
         "https://fly.daoran.tv",
@@ -7286,6 +5800,10 @@
       },
       "module": "AppLY",
       "_from": "sub-1fda6fe3b5",
+      "capsPatch": {
+        "search": false,
+        "category": false
+      },
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -7293,11 +5811,11 @@
       },
       "capabilities": {
         "prepare": true,
-        "search": true,
+        "search": false,
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
+        "category": false
       }
     },
     {
@@ -7394,11 +5912,11 @@
       ],
       "dialect": "ported",
       "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
       "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
+      "note": "search() 为空实现/伪回显，searchable 置 false",
       "poolKey": "site:bei-le-hu",
       "pool": [
         "https://vd.ubestkid.com"
@@ -7409,6 +5927,10 @@
       },
       "module": "BeiLeHu",
       "_from": "sub-1fda6fe3b5",
+      "capsPatch": {
+        "search": false,
+        "category": false
+      },
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -7416,11 +5938,11 @@
       },
       "capabilities": {
         "prepare": true,
-        "search": true,
+        "search": false,
         "detail": true,
         "play": true,
         "home": true,
-        "category": true
+        "category": false
       }
     },
     {
@@ -7598,11 +6120,11 @@
       },
       "dialect": "ported",
       "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
+      "searchable": false,
+      "quickSearch": false,
+      "filterable": false,
       "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
+      "note": "search() 为空实现/伪回显，searchable 置 false",
       "poolKey": "site:pian-dan",
       "pool": [
         "https://frodo.douban.com",
@@ -7614,6 +6136,10 @@
       },
       "module": "PianDan",
       "_from": "sub-b55d0228fa",
+      "capsPatch": {
+        "search": false,
+        "category": false
+      },
       "coverHint": {
         "portrait": "site",
         "landscape": "crop",
@@ -7621,11 +6147,11 @@
       },
       "capabilities": {
         "prepare": true,
-        "search": true,
+        "search": false,
         "detail": true,
         "play": false,
         "home": true,
-        "category": true
+        "category": false
       }
     },
     {
@@ -7669,48 +6195,9 @@
       }
     },
     {
-      "key": "alllive",
-      "name": "星河 共影",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "http://127.0.0.1:5266"
-      ],
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:alllive",
-      "pool": [
-        "http://127.0.0.1:5266"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://127.0.0.1:5266/"
-      },
-      "module": "ALLLive",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
       "key": "hon-hon",
       "name": "红红 短剧",
-      "group": "other",
+      "group": "short",
       "requiredPans": [],
       "hosts": [
         "https://honhon.wya6.com"
@@ -7753,7 +6240,7 @@
     {
       "key": "fish-cloud",
       "name": "木偶 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
         "https://woog.nxog.eu.org",
@@ -7801,372 +6288,9 @@
       }
     },
     {
-      "key": "app88",
-      "name": "摆烂 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AbUqYzi9KxmcqEBrph2PStNUDPxq/XlzxDHJ/Ho29gXr8NgMOEJGFKBsrdYb5xNb+w+Xaj3203DI9YWo5wBv6zGULMNZneW1yESyfC1/S1BM",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:app88",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "App88",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": false
-      }
-    },
-    {
-      "key": "kai-fan",
-      "name": "开饭 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AfLGR2SW/7tjQA3K8Qgg5u7AG1NNWsCVAVxfMv/V44kP5aqzon5weT9IvX2w2KtBeMpAxc+Y0yRLN0eXf6oiuLw=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:kai-fan",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "KaiFan",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": false
-      }
-    },
-    {
-      "key": "xie-hui",
-      "name": "歇会 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AWevGJ+A/nEjquOh7v58lbo8oaOgHdJkEu7/lzGApb2ngqWSO16XNPqrmqkozIxiLHvjDaaxs61fWZUIYBZBGgQ=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:xie-hui",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "XieHui",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "shang-tou",
-      "name": "上头 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "Ab723PUSGcnjpXT6567J5El7ZP+7lqBKJnQzkeqdAaVU29VedG35Y36vvAZWXOyL7tUL38RB0IWmvwZj4wWtuwyEOmAg2Nbpi1z46QBiBTmY",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:shang-tou",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "ShangTou",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": false
-      }
-    },
-    {
-      "key": "fa-dai",
-      "name": "发呆 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AbjGNiFc0jaPCvOXj2edU7/DIRsvVxb1/2tyMFgaoT8L4eZNchAll5NXn7xBXvEwQvvJ55Odg+IugUeNvfYtPT0=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:fa-dai",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "FaDai",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "huang-you",
-      "name": "晃悠 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AVVlrRajtr+i42Q1MBwsMRSoNuckBLnPEocZVkZik+88465w0JZsKWJodTFxYL+RSsAVU8X8lJ4M8E2Xfw0GLYA=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:huang-you",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "HuangYou",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "sui-yuan",
-      "name": "随缘 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AVjYSEtEaHF+eS3NOrCubcE3f755psW6EFCg2THWgHt0uWkH1CXlE/UJ2zqohcEULrn/AlZOVuzN4V4Wt0EY3bY=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:sui-yuan",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "SuiYuan",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "tang-ping",
-      "name": "躺平 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AUVdS2Q3l8yS7JhOkMXYE1ntTJ/61k8MzQmaQMqSZBbUKDBy/udxVLxvXhNDvifvbkVTEawL3m2p9hhwbTibxnA=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:tang-ping",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "TangPing",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "lai-chuang",
-      "name": "赖床 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AVlJ4J+D/3DMzdKAQnig/9ckDSQU7H+PyPyOE/q+m7eGkaZ9YjDkVXgq17TjYCHuvJa0UinsvgwPiAVd51fKuA0=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:lai-chuang",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "LaiChuang",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "ban-deng",
-      "name": "板凳 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "ASH3HkV5cxNhNR9+uQe0sWYxUWHzEywHT3rcYOx+wsK4Jx+sBd0qMO9kFic1Rc1osAMsAsTlMgabd1Ky2kmzQ/Y=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:ban-deng",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "BanDeng",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "deng-feng",
-      "name": "等风 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "ARRavWPOi7W2Usqhe54R+NW2sQ6CCBOYajU9bIz/WVyF75mrlP6UsAbts+o//eKOpDWbngYFUGIJGTa56hr3Hk0=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:deng-feng",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "DengFeng",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
       "key": "kan-ju",
       "name": "流映 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
         "https://kanju.ai"
@@ -8191,72 +6315,6 @@
         "picReferer": "https://kanju.ai/"
       },
       "module": "KanJu",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "niu-lai",
-      "name": "拼图 4K",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AYVQFckfgSMV740pmmoXzEeC6ljk5SNI/vhWnsIgCUWttSOCyil7DK8MLbeYpwWSgUvM0jcGIDuwi43iiO0FSFX1ofrxXH3IU944OtJbNlpMo9hvLoJTJ2RQVjWu3HU58w==",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:niu-lai",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "NiuLai",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "fish-hxq",
-      "name": "韩圈 影视",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AfEuiKVYhFJoZfX14qKZ6B/GuVuuG1J+2u0TrTgQMlT+T6fw+zkIdP0NTr6BT3Oa5aQs8EIbxPwjpG7UH/U75WM=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:fish-hxq",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "FishHxq",
       "_from": "sub-b55d0228fa",
       "coverHint": {
         "portrait": "site",
@@ -8311,42 +6369,9 @@
       }
     },
     {
-      "key": "app-un",
-      "name": "兰芷 APP",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AYdXH70UMM8plqsXPmZuN9zEJQV/2vpn2nM5OAeVwvV966SO86n0qc/65IvyNOY7I8FscuN2i4tnXSoa2eVVhCbvIzsK+OAWQcMwpKHy1zZg",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:app-un",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "AppUn",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
       "key": "pan-web-share123",
       "name": "123 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [
         "aliyun",
         "baidu",
@@ -8418,7 +6443,7 @@
     {
       "key": "pan-web-share-guang-ya",
       "name": "光鸭 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [
         "aliyun",
         "guangya",
@@ -8475,7 +6500,7 @@
     {
       "key": "wo-niu",
       "name": "蜗牛 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
         "https://wn4k.com/"
@@ -8517,13 +6542,15 @@
     {
       "key": "gying",
       "name": "观影 4K",
-      "group": "other",
+      "group": "4k-pan",
       "requiredPans": [],
       "hosts": [
-        "https://www.教父.com",
-        "https://www.星际穿越.com",
-        "https://www.楚门的世界.com",
-        "https://www.泰坦尼克号.com"
+        "https://www.xn--rhqp87dfoiv9a830g.com",
+        "https://www.xn--74qy8dk4drvg29x.com",
+        "https://www.xn--wcv59z.com",
+        "https://www.xn--vcsx1ip8b8w4i.com",
+        "https://www.xn--74qz10cqsltibh40akss.com",
+        "https://www.hgeme.com"
       ],
       "ext": {
         "cookie": "",
@@ -8544,14 +6571,19 @@
       "quickSearch": true,
       "filterable": true,
       "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
+      "note": "hosts 改为 config_site/guanying 域名池（原值为电影名脏数据）",
       "poolKey": "site:gying",
       "pool": [
-        "https://www.教父.com"
+        "https://www.xn--rhqp87dfoiv9a830g.com",
+        "https://www.xn--74qy8dk4drvg29x.com",
+        "https://www.xn--wcv59z.com",
+        "https://www.xn--vcsx1ip8b8w4i.com",
+        "https://www.xn--74qz10cqsltibh40akss.com",
+        "https://www.hgeme.com"
       ],
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://www.教父.com/"
+        "picReferer": "https://www.xn--rhqp87dfoiv9a830g.com/"
       },
       "module": "Gying",
       "_from": "sub-b55d0228fa",
@@ -8575,7 +6607,12 @@
       "group": "other",
       "requiredPans": [],
       "hosts": [
-        "https://www.tjrongze.com,https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.jiabaide.cn"
+        "https://www.tjrongze.com",
+        "https://y2s52n7.com",
+        "https://m.hkybqufgh.com",
+        "https://m.sizhengxt.com",
+        "https://m.9zhoukj.com",
+        "https://m.jiabaide.cn"
       ],
       "ext": "https://www.tjrongze.com,https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.jiabaide.cn",
       "dialect": "ported",
@@ -8584,148 +6621,21 @@
       "quickSearch": true,
       "filterable": true,
       "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
+      "note": "hosts 由逗号串拆成数组",
       "poolKey": "site:wen-cai",
       "pool": [
-        "https://www.tjrongze.com,https://y2s52n7.com,https://m.hkybqufgh.com,https://m.sizhengxt.com,https://m.9zhoukj.com,https://m.jiabaide.cn"
+        "https://www.tjrongze.com",
+        "https://y2s52n7.com",
+        "https://m.hkybqufgh.com",
+        "https://m.sizhengxt.com",
+        "https://m.9zhoukj.com",
+        "https://m.jiabaide.cn"
       ],
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://www.tjrongze.com,https:/"
+        "picReferer": "https://www.tjrongze.com/"
       },
       "module": "WenCai",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "app-ghg",
-      "name": "纸鸢 动漫",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AYr9F7AdUNpxxaMgCJt9gAPT8QvrTqyZsZ/xpbyT3J0nHUzUdZ2B+yBSi22lsd4bvtxMgZD1L6+vSvAGsQknqmmjJrYKpVx/HEqmS1KsH554",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": false,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:app-ghg",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "AppGhg",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": false
-      }
-    },
-    {
-      "key": "da-dun",
-      "name": "打盹 动漫",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AfCX4sFyDgfHnSLJWpjt1MhGM5IXEedNZfnttre6SML2iKsHtTs9bImgNSCyhOVdiFfFQEtkTtLKBE1jHKB54K5If+HC5ogqbIKmQp/pC3aY",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:da-dun",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "DaDun",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "xing-hui",
-      "name": "星绘 动漫",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "Add8krwC68v61DP+FKD6Jfku9NAYotb5APLK7YesWQ1matF4zi2Prh/3AY6D3ZeBGuxJg4SEuXY9n/vMa+B4fC0=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:xing-hui",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "XingHui",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "fan-shu",
-      "name": "番薯 动漫",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": "AfcrWiL6kOmzXnbqzxhVVO34r1aA/e0g4grwfsFA8V5EPAVy9WtRO4yVFf3aC5LmzKENIEFO9aA2BMklc+wOUy4=",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:fan-shu",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "FanShu",
       "_from": "sub-b55d0228fa",
       "coverHint": {
         "portrait": "site",
@@ -8783,7 +6693,7 @@
     {
       "key": "jso",
       "name": "珈珈 搜索",
-      "group": "other",
+      "group": "pansearch",
       "requiredPans": [],
       "hosts": [
         "https://j-so.com"
@@ -8827,7 +6737,7 @@
     {
       "key": "tiu6",
       "name": "Tiu6 搜索",
-      "group": "other",
+      "group": "pansearch",
       "requiredPans": [
         "aliyun",
         "baidu",
@@ -8891,169 +6801,6 @@
         "needsProxy": true
       },
       "needsCred": true
-    },
-    {
-      "key": "music24bit",
-      "name": "无损 音乐",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [],
-      "ext": {
-        "categories": [
-          "周杰伦",
-          "林俊杰",
-          "陈奕迅",
-          "邓紫棋",
-          "薛之谦"
-        ]
-      },
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:music24bit",
-      "pool": [],
-      "panPassthrough": true,
-      "module": "Music24bit",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "kanqiu",
-      "name": "看球 体育",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "http://www.88kanqiu.one",
-        "https://pic.imgdb.cn"
-      ],
-      "ext": "http://www.88kanqiu.one",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": false,
-      "quickSearch": false,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:kanqiu",
-      "pool": [
-        "http://www.88kanqiu.one",
-        "https://pic.imgdb.cn"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "http://www.88kanqiu.one/"
-      },
-      "module": "Kanqiu",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": false,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "ting-book",
-      "name": "六月 有声",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://app.365ting.com"
-      ],
-      "ext": "https://app.365ting.com",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:ting-book",
-      "pool": [
-        "https://app.365ting.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://app.365ting.com/"
-      },
-      "module": "TingBook",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
-    },
-    {
-      "key": "ting-book-jin-xia",
-      "name": "堇夏 有声",
-      "group": "other",
-      "requiredPans": [],
-      "hosts": [
-        "https://m.ting15.com"
-      ],
-      "ext": "https://m.ting15.com",
-      "dialect": "ported",
-      "routes": {},
-      "searchable": true,
-      "quickSearch": true,
-      "filterable": true,
-      "enabled": true,
-      "note": "由诊断结果直接建档（patches.json）",
-      "poolKey": "site:ting-book-jin-xia",
-      "pool": [
-        "https://m.ting15.com"
-      ],
-      "panPassthrough": true,
-      "irisMeta": {
-        "picReferer": "https://m.ting15.com/"
-      },
-      "module": "TingBookJinXia",
-      "_from": "sub-b55d0228fa",
-      "coverHint": {
-        "portrait": "site",
-        "landscape": "crop",
-        "hd": false
-      },
-      "capabilities": {
-        "prepare": true,
-        "search": true,
-        "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
-      }
     },
     {
       "key": "market",

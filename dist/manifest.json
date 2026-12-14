@@ -4,25 +4,25 @@
   "version": "2026.12.14",
   "requires": [],
   "hostApiVersion": 2,
-  "publishedAt": "2026-12-14T00:01:06Z",
-  "releaseNotes": "sites=181 enabled=181",
+  "publishedAt": "2026-12-14T14:01:29Z",
+  "releaseNotes": "sites=128 enabled=128",
   "bundle": {
     "url": "./2026.12.14/bundle.js",
-    "sha256": "87e4e72599bd24c443ef79d7f9e12d0238491f1e07ef1768aa6151d787f84049",
-    "md5": "6e87ec52f09baec2acd198dcd43716a7",
-    "size": 2556709
+    "sha256": "03a7a76161d4d025e1f9e8fb48f2390f9f4ebba1146bb25bfe00129e441eb2d7",
+    "md5": "98e6d7a2033f9e428577da2d647b2f00",
+    "size": 2556750
   },
   "sitesConfig": {
     "url": "./2026.12.14/sites.json",
-    "sha256": "95fc7f046e0a822ba35b9391567c89ac6d0b1b58f71fbf782b70347b0d4e0a52",
-    "md5": "492da8c927c60997ab0ceff057c72a70",
-    "size": 223474,
-    "version": "2026.12.13.7"
+    "sha256": "17261868806c63f86405eaf26bce3209afaaf53139cdf6e5e46182e1690608ce",
+    "md5": "ee2292c2f0f1a1807a0b18ca4703fadf",
+    "size": 166990,
+    "version": "2026.12.14.10"
   },
   "pools": {
     "url": "./2026.12.14/pools.json",
-    "sha256": "af99425109f600703affe061f0974df9b94d05ce1a1a1b1b7e157b1094f08450",
-    "md5": "5233755cce2642624701037de52927ad",
-    "size": 33200
+    "sha256": "1710bc8282a51f2416839a4a1da8b3108989c40dc9a437ae3a34a4ba0f4200f0",
+    "md5": "6f23850d82b06c41b33e5755d8851234",
+    "size": 33445
   }
 }
