@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.14.10",
+  "version": "2026.12.14.11",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -70,6 +70,10 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "relay": {
+        "url": "https://iris-relay.novelver.xyz/_relay",
+        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
         "prepare": false,
@@ -734,6 +738,10 @@
         "landscape": "crop",
         "hd": false
       },
+      "relay": {
+        "url": "https://iris-relay.novelver.xyz/_relay",
+        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+      },
       "capabilities": {
         "prepare": false,
         "search": true,
@@ -815,6 +823,10 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "relay": {
+        "url": "https://iris-relay.novelver.xyz/_relay",
+        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
         "prepare": false,
@@ -4283,6 +4295,10 @@
         "portrait": "site",
         "landscape": "crop",
         "hd": false
+      },
+      "relay": {
+        "url": "https://iris-relay.novelver.xyz/_relay",
+        "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
         "prepare": true,
