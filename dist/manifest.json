@@ -1,28 +1,28 @@
 {
   "packId": "irisoptic-sources-official",
   "name": "Irisoptic Official Sources",
-  "version": "2026.12.14",
+  "version": "2026.12.15",
   "requires": [],
   "hostApiVersion": 2,
-  "publishedAt": "2026-12-14T15:46:24Z",
+  "publishedAt": "2026-12-15T00:56:16Z",
   "releaseNotes": "sites=128 enabled=128",
   "bundle": {
-    "url": "./2026.12.14/bundle.js",
+    "url": "./2026.12.15/bundle.js",
     "sha256": "03a7a76161d4d025e1f9e8fb48f2390f9f4ebba1146bb25bfe00129e441eb2d7",
     "md5": "98e6d7a2033f9e428577da2d647b2f00",
     "size": 2556750
   },
   "sitesConfig": {
-    "url": "./2026.12.14/sites.json",
-    "sha256": "e782b64178204c27f1f7a9389c9a9755ac9aab16e219aa69d4fe1d63da92ff82",
-    "md5": "431028644e4ed08dba8b0db1f713bce3",
-    "size": 167800,
-    "version": "2026.12.14.13"
+    "url": "./2026.12.15/sites.json",
+    "sha256": "27278589ea1c5db7eebea1bce03b2ca2f1f22a44ee1d8d92600ea9b10c0b33ca",
+    "md5": "212b58ad7428f095373bde1a03af251d",
+    "size": 151691,
+    "version": "2026.12.15.1"
   },
   "pools": {
-    "url": "./2026.12.14/pools.json",
-    "sha256": "1710bc8282a51f2416839a4a1da8b3108989c40dc9a437ae3a34a4ba0f4200f0",
-    "md5": "6f23850d82b06c41b33e5755d8851234",
+    "url": "./2026.12.15/pools.json",
+    "sha256": "68620fed9f6fe4e598b2078919cccf827b9014884907654160adf4d930b79cfe",
+    "md5": "ba7a400a15fe74739f39f8068d766a9a",
     "size": 33445
   }
 }

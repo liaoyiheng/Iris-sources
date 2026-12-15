@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.14.13",
+  "version": "2026.12.15.1",
   "tempDirDefault": "/IrisopticTemp",
   "sites": [
     {
@@ -19,6 +19,7 @@
         "xunlei"
       ],
       "hosts": [
+        "https://tv.yydsys.top",
         "https://tv.yydsys.cc",
         "https://tv.214521.xyz"
       ],
@@ -37,7 +38,7 @@
       ],
       "panPassthrough": true,
       "irisMeta": {
-        "picReferer": "https://tv.yydsys.cc/"
+        "picReferer": "https://tv.yydsys.top/"
       },
       "module": "AiNewDuoDuo",
       "limits": {
@@ -62,7 +63,7 @@
       "_pool": {
         "key": "duoduo",
         "checked": 3,
-        "alive": 2
+        "alive": 3
       },
       "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
       "needsCred": true,
@@ -72,26 +73,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-guan-ying",
@@ -163,25 +149,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-hu-ban",
@@ -246,26 +218,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-hua-juan",
@@ -330,24 +287,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
+      "needsProxy": true,
       "relay": {
         "url": "https://iris-relay.novelver.xyz/_relay",
         "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
@@ -414,24 +358,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-kuai-ying",
@@ -496,26 +427,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-la-bi",
@@ -575,26 +491,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-libvio",
@@ -657,20 +558,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "p123",
-          "uc"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-mu-ou",
@@ -739,26 +631,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-pian-ku",
@@ -768,7 +645,8 @@
       "hosts": [
         "https://4k.pianku.online",
         "https://4k01.pianku.online",
-        "https://4k02.pianku.online"
+        "https://4k02.pianku.online",
+        "https://4k03.pianku.online"
       ],
       "dialect": "ported",
       "routes": {},
@@ -811,7 +689,7 @@
       "_pool": {
         "key": "panku",
         "checked": 4,
-        "alive": 3
+        "alive": 4
       },
       "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
       "needsCred": true,
@@ -825,12 +703,9 @@
         "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -885,20 +760,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "p123",
-          "uc"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-wogg",
@@ -917,6 +783,7 @@
       "hosts": [
         "https://www.wogg.net",
         "https://www.wogg.live",
+        "https://woggpan.888484.xyz",
         "https://woggpan.333232.xyz"
       ],
       "dialect": "ported",
@@ -957,7 +824,7 @@
       "_pool": {
         "key": "wogg",
         "checked": 4,
-        "alive": 3
+        "alive": 4
       },
       "_note": "g1 验收：翻译一致性为准，缺凭证不算失败",
       "needsCred": true,
@@ -967,25 +834,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-yi-dong4k",
@@ -1037,18 +890,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "p139"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-new-zhi-nan4k",
@@ -1102,20 +948,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "p123",
-          "quark"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "ai-qw-mkv",
@@ -1174,25 +1011,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "anime-ai-gong-he-guo",
@@ -1241,12 +1064,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1296,12 +1116,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       },
       "relay": {
         "url": "https://iris-relay.novelver.xyz/_relay",
@@ -1355,12 +1172,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1410,12 +1224,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1465,12 +1276,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1520,12 +1328,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1575,12 +1380,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1630,12 +1432,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1685,12 +1484,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1741,12 +1537,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1797,12 +1590,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1853,12 +1643,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1917,12 +1704,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -1973,12 +1757,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2029,12 +1810,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2085,12 +1863,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2155,12 +1930,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2211,12 +1983,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2267,12 +2036,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2323,12 +2089,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2379,12 +2142,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2435,12 +2195,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2491,12 +2248,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2547,12 +2301,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2603,12 +2354,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2659,12 +2407,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2715,12 +2460,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2771,12 +2513,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2827,12 +2566,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2883,12 +2619,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -2942,19 +2675,11 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "p123"
-        ],
-        "needsCred": true,
-        "needsProxy": true
-      }
+        "play": true
+      },
+      "needsProxy": true
     },
     {
       "key": "so-ai-ai-pan-so",
@@ -3010,24 +2735,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "so-ai-hai-yin",
@@ -3086,27 +2799,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "so-ai-pan-soo",
@@ -3161,23 +2859,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "baidu",
-          "p123",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "so-ai-quan-pan-guard",
@@ -3236,27 +2923,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "so-ka-ka",
@@ -3312,24 +2984,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "p123",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "duan-ju-ai-hao-kan",
@@ -3378,12 +3038,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -3433,12 +3090,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -3488,12 +3142,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -3543,12 +3194,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -3598,12 +3246,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -3663,27 +3308,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "douban",
@@ -3722,12 +3352,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": false
+        "play": true
       }
     },
     {
@@ -3761,12 +3388,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": false,
-        "home": true,
-        "category": true
+        "play": false
       }
     },
     {
@@ -3804,12 +3428,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -3845,12 +3466,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -3886,12 +3504,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -3929,12 +3544,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -3968,12 +3580,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -4011,12 +3620,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -4054,12 +3660,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -4097,12 +3700,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -4136,17 +3736,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "pan-web-share-hj",
@@ -4187,25 +3782,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "ban-yun-dao",
@@ -4246,23 +3828,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "baidu",
-          "p123",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "ai-pan",
@@ -4297,19 +3868,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "p123"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "yidong4-k",
@@ -4352,27 +3916,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "shuang-xing",
@@ -4405,17 +3954,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "kkpan",
@@ -4458,27 +4002,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "short-qimao",
@@ -4515,12 +4044,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -4554,12 +4080,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -4595,12 +4118,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -4634,12 +4154,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -4673,12 +4190,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -4714,12 +4228,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -4755,12 +4266,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -4794,12 +4302,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -4835,12 +4340,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -4876,12 +4378,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -4917,12 +4416,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -4962,12 +4458,9 @@
         "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -5001,12 +4494,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -5040,12 +4530,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -5081,12 +4568,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -5120,12 +4604,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -5159,12 +4640,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -5198,12 +4676,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     },
     {
@@ -5239,19 +4714,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "pan-quark",
@@ -5289,22 +4757,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "p123",
-          "quark",
-          "uc"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "pan-uc",
@@ -5343,21 +4801,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "p123",
-          "uc"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "pan-baidu",
@@ -5397,22 +4846,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "p189",
-          "uc"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "pan-xunlei",
@@ -5452,22 +4891,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "p123",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "pan-guangya",
@@ -5504,21 +4933,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": false,
-        "pans": [
-          "guangya",
-          "p123",
-          "uc"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "pan-tianyi",
@@ -5557,21 +4977,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "p123",
-          "p189"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "pan123",
@@ -5611,20 +5022,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "p123"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "mi-pan",
@@ -5666,26 +5069,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "pan-sou",
@@ -5725,20 +5114,12 @@
         "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "p123"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "qu-pan-so",
@@ -5776,22 +5157,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": false,
-        "category": false,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "quark",
-          "uc"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "app-ly",
@@ -5830,12 +5201,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": false
+        "play": true
       }
     },
     {
@@ -5873,12 +5241,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -5914,12 +5279,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -5957,12 +5319,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": false
+        "play": true
       }
     },
     {
@@ -5996,12 +5355,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6035,12 +5391,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6074,12 +5427,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6119,12 +5469,9 @@
         "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6170,12 +5517,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": false,
-        "home": true,
-        "category": false
+        "play": false
       }
     },
     {
@@ -6210,12 +5554,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": false,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6253,12 +5594,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6303,12 +5641,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6346,12 +5681,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6384,12 +5716,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6442,27 +5771,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "pan-web-share-guang-ya",
@@ -6505,21 +5819,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "guangya",
-          "uc"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "wo-niu",
@@ -6555,12 +5860,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6617,12 +5919,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6667,12 +5966,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6706,12 +6002,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6750,12 +6043,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6804,27 +6094,12 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true,
-        "pans": [
-          "aliyun",
-          "baidu",
-          "guangya",
-          "p123",
-          "p139",
-          "p189",
-          "quark",
-          "uc",
-          "xunlei"
-        ],
-        "needsCred": true,
-        "needsProxy": true
+        "play": true
       },
-      "needsCred": true
+      "needsCred": true,
+      "needsProxy": true
     },
     {
       "key": "market",
@@ -6870,12 +6145,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": false,
         "detail": true,
-        "play": false,
-        "home": true,
-        "category": true
+        "play": false
       }
     },
     {
@@ -6910,12 +6182,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": true,
         "search": true,
         "detail": true,
-        "play": true,
-        "home": true,
-        "category": true
+        "play": true
       }
     },
     {
@@ -6949,12 +6218,9 @@
         "hd": false
       },
       "capabilities": {
-        "prepare": false,
         "search": false,
         "detail": false,
-        "play": true,
-        "home": false,
-        "category": false
+        "play": true
       }
     }
   ]
