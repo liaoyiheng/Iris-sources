@@ -1,0 +1,445 @@
+{
+ "schemaVersion": 1,
+ "version": "2026.12.15.3.1",
+ "tempDirDefault": "/IrisopticTemp",
+ "sites": [
+  {
+   "key": "wogg",
+   "tier": 1,
+   "name": "💓‍玩偶┃4K💓‍",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "wogg",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://www.wogg.net",
+    "https://www.wogg.live",
+    "https://woggpan.888484.xyz",
+    "https://woggpan.333232.xyz"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "huajuan",
+   "tier": 1,
+   "name": "💓花卷┃4K💓‍",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "huajuan",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://www.hjzhencai.top",
+    "https://www.huanjuanwp.shop"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "muou",
+   "tier": 1,
+   "name": "💓木偶┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "muou",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "http://333.333291.xyz",
+    "https://666.666291.xyz",
+    "https://www.muoua.top"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "guanying",
+   "tier": 1,
+   "name": "💓‍观影┃4K💓‍",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "guanying",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://www.xn--rhqp87dfoiv9a830g.com",
+    "https://www.xn--74qy8dk4drvg29x.com",
+    "https://www.xn--wcv59z.com",
+    "https://www.xn--vcsx1ip8b8w4i.com",
+    "https://www.xn--74qz10cqsltibh40akss.com",
+    "https://www.hgeme.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "duoduo",
+   "tier": 1,
+   "name": "💓多多┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "duoduo",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://tv.yydsys.top",
+    "https://tv.yydsys.cc",
+    "https://tv.214521.xyz"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "huban",
+   "tier": 1,
+   "name": "💓虎斑┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "huban",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "http://103.40.14.172:16968"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "leijing",
+   "tier": 1,
+   "name": "leijing",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "leijing",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://leijing1.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "123pan",
+   "tier": 1,
+   "name": "123pan",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "123pan",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://123panfx.com",
+    "https://pan1.me"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "shayang",
+   "tier": 1,
+   "name": "shayang",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "shayang",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "http://xsayang.fun:12512"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "jutou",
+   "tier": 1,
+   "name": "💓剧透┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "jutou",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://1.star2.cn"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "qiwei",
+   "tier": 1,
+   "name": "七味 4K",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "qiwei",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://www.qwmp4.com",
+    "https://www.qwmkv.com",
+    "https://www.qwfilm.com",
+    "https://www.qwfun.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "libvio",
+   "tier": 1,
+   "name": "💓立播┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "libvio",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://www.libvio.pw",
+    "https://www.libvio.io",
+    "https://libviobd.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "panku",
+   "tier": 1,
+   "name": "💓盘库┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "panku",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://4k.pianku.online",
+    "https://4k01.pianku.online",
+    "https://4k02.pianku.online",
+    "https://4k03.pianku.online"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "kuaiying",
+   "tier": 1,
+   "name": "💓快影┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "kuaiying",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "http://38.76.197.172:12521"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "labi",
+   "tier": 1,
+   "name": "💓蜡笔┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "labi",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://www.mmpanpan.site"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "shandian",
+   "tier": 1,
+   "name": "shandian",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "shandian",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "http://shandian.blog"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  }
+ ]
+}
