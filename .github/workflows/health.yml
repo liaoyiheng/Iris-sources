@@ -1,0 +1,57 @@
+name: daily-health-refresh
+
+# 每天北京时间 03:30（= UTC 19:30 前一天）探活并更新发布包
+on:
+  schedule:
+    - cron: "30 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-health-refresh
+  cancel-in-progress: false
+
+jobs:
+  health:
+    # VPS 自建 self-hosted runner（与 iris-relay / ddddocr OCR 同机；标签 iris-vps）
+    runs-on: [self-hosted, iris-vps]
+    timeout-minutes: 150
+    steps:
+      - name: Checkout published tree
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Show runtime
+        run: |
+          node -v
+          git log --oneline -1
+
+      - name: Probe all sites (health.json + filter sites.json to ok only)
+
+        run: |
+          node dist/tools/health-probe.mjs --dist dist --apply --concurrency 6
+
+      - name: Commit & push dist updates
+        run: |
+          git config user.name "Irisoptic Bot"
+          git config user.email "bot@irisoptic.local"
+          git add -A dist
+          if git diff --cached --quiet; then
+            echo "no changes to publish"
+            exit 0
+          fi
+          VERSION=$(node -e "const v=require('./dist/version.json'); console.log(v.version+' sites='+v.sitesVersion+' ok='+(v.health&&v.health.ok)+'/'+(v.health&&v.health.total))")
+          git commit -m "health: $VERSION [skip ci]"
+          git push origin HEAD:main
+
+      - name: Upload health report (artifact, 14 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: health-${{ github.run_id }}
+          path: dist/health.json
+          retention-days: 14
+          if-no-files-found: ignore
