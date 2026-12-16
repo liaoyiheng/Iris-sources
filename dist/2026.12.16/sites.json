@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "version": "2026.12.16.2.1",
+ "version": "2026.12.16.1",
  "tempDirDefault": "/IrisopticTemp",
  "sites": [
   {
@@ -46,7 +46,8 @@
    "group": "4k-pan",
    "hosts": [
     "https://www.hjzhencai.top",
-    "https://www.huanjuanwp.shop"
+    "https://www.huanjuanwp.shop",
+    "https://www.guangyashe.top"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -74,7 +75,8 @@
    "hosts": [
     "http://333.333291.xyz",
     "https://666.666291.xyz",
-    "https://www.muoua.top"
+    "https://www.muoua.top",
+    "http://123.666291.xyz"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -105,7 +107,8 @@
     "https://www.xn--wcv59z.com",
     "https://www.xn--vcsx1ip8b8w4i.com",
     "https://www.xn--74qz10cqsltibh40akss.com",
-    "https://www.hgeme.com"
+    "https://www.hgeme.com",
+    "https://www.xn--10vr61a3xc5x3b.com"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -133,7 +136,8 @@
    "hosts": [
     "https://tv.yydsys.top",
     "https://tv.yydsys.cc",
-    "https://tv.214521.xyz"
+    "https://tv.214521.xyz",
+    "https://pan.yydsys.de"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -293,8 +297,18 @@
     "https://www.qwmp4.com",
     "https://www.qwmkv.com",
     "https://www.qwfilm.com",
-    "https://www.qwfun.com"
+    "https://www.qwfun.com",
+    "https://www.qmp4.com",
+    "https://www.gmp4.com",
+    "https://www.75avi.com",
+    "https://www.75mkv.com",
+    "https://www.75film.com",
+    "https://www.75dyw.com"
    ],
+   "ocrRelay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -321,7 +335,10 @@
    "hosts": [
     "https://www.libvio.pw",
     "https://www.libvio.io",
-    "https://libviobd.com"
+    "https://libviobd.com",
+    "https://libvio.host",
+    "https://www.libvio.to",
+    "https://www.libviohd.com"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -350,7 +367,10 @@
     "https://4k.pianku.online",
     "https://4k01.pianku.online",
     "https://4k02.pianku.online",
-    "https://4k03.pianku.online"
+    "https://4k03.pianku.online",
+    "https://nullbr111.pianku.online",
+    "https://nullbr222.pianku.online",
+    "https://nullbr333.pianku.online"
    ],
    "limits": {
     "timeoutMs": 15000,
