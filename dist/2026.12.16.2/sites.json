@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "version": "2026.12.16.1",
+ "version": "2026.12.16.2.1",
  "tempDirDefault": "/IrisopticTemp",
  "sites": [
   {
@@ -624,6 +624,66 @@
    }
   },
   {
+   "key": "czzymovie",
+   "tier": 2,
+   "name": "厂长资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "czzymovie",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.czzymovie.com"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "auete-video",
+   "tier": 2,
+   "name": "Auete影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "auete-video",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.aeete.com"
+   ],
+   "ocrRelay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
    "key": "netflixgc",
    "tier": 2,
    "name": "奈飞工厂",
@@ -742,6 +802,36 @@
    "hosts": [
     "https://www1.aikanbot.com"
    ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "guangsu-yingshi",
+   "tier": 2,
+   "name": "光速影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "guangsu-yingshi",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.yingshiso.link"
+   ],
+   "ocrRelay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1066,6 +1156,32 @@
    }
   },
   {
+   "key": "skr-skr1-cc-9",
+   "tier": 2,
+   "name": "樱之空",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "skr-skr1-cc-9",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://skr.skr1.cc:666"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
    "key": "tv-lxyy-club-36",
    "tier": 2,
    "name": "洛雪TV",
@@ -1184,6 +1300,36 @@
    "hosts": [
     "https://www.juchangtv.cc"
    ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "yxxq25-cc-74",
+   "tier": 2,
+   "name": "映像星球",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "yxxq25-cc-74",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.yxxq25.cc"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,

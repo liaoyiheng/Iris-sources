@@ -1,5 +1,5 @@
 {
- "at": "2026-12-15T20:39:14.151Z",
+ "at": "2026-12-16T00:04:36.610Z",
  "pools": {
   "wogg": {
    "key": "wogg",
@@ -276,6 +276,28 @@
     "ai-movie"
    ]
   },
+  "czzymovie": {
+   "key": "czzymovie",
+   "source": "remote:config_site",
+   "module": "czzymovie",
+   "hosts": [
+    "https://www.czzymovie.com"
+   ],
+   "sites": [
+    "czzymovie"
+   ]
+  },
+  "auete-video": {
+   "key": "auete-video",
+   "source": "remote:config_site",
+   "module": "auete-video",
+   "hosts": [
+    "https://www.aeete.com"
+   ],
+   "sites": [
+    "auete-video"
+   ]
+  },
   "netflixgc": {
    "key": "netflixgc",
    "source": "remote:config_site",
@@ -329,6 +351,17 @@
    ],
    "sites": [
     "aikanbot"
+   ]
+  },
+  "guangsu-yingshi": {
+   "key": "guangsu-yingshi",
+   "source": "remote:config_site",
+   "module": "guangsu-yingshi",
+   "hosts": [
+    "https://www.yingshiso.link"
+   ],
+   "sites": [
+    "guangsu-yingshi"
    ]
   },
   "4kvm-cc-18": {
@@ -463,6 +496,17 @@
     "zip0"
    ]
   },
+  "skr-skr1-cc-9": {
+   "key": "skr-skr1-cc-9",
+   "source": "remote:config_site",
+   "module": "skr-skr1-cc-9",
+   "hosts": [
+    "https://skr.skr1.cc:666"
+   ],
+   "sites": [
+    "skr-skr1-cc-9"
+   ]
+  },
   "tv-lxyy-club-36": {
    "key": "tv-lxyy-club-36",
    "source": "remote:config_site",
@@ -516,6 +560,17 @@
    ],
    "sites": [
     "juchangtv-cc-76"
+   ]
+  },
+  "yxxq25-cc-74": {
+   "key": "yxxq25-cc-74",
+   "source": "remote:config_site",
+   "module": "yxxq25-cc-74",
+   "hosts": [
+    "https://www.yxxq25.cc"
+   ],
+   "sites": [
+    "yxxq25-cc-74"
    ]
   },
   "gy4k": {

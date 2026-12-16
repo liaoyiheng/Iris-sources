@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
   "packId": "irisoptic-sources-official",
-  "version": "2026.12.16",
-  "sitesVersion": "2026.12.16.1",
-  "publishedAt": "2026-12-15T20:39:14.151Z",
-  "releaseNotes": "sites=161 enabled=161 tiers={\"1\":16,\"2\":29,\"3\":102,\"4\":14}",
+  "version": "2026.12.16.2",
+  "sitesVersion": "2026.12.16.2.1",
+  "publishedAt": "2026-12-16T00:04:36.610Z",
+  "releaseNotes": "sites=166 enabled=166 tiers={\"1\":16,\"2\":34,\"3\":102,\"4\":14}",
   "files": [
     {
-      "name": "2026.12.16/bundle.js",
-      "size": 486046,
-      "md5": "140f30e9ecf355c4ca87c0c5f55144dd",
-      "sha256": "2ae43c454a74ec1407c88b03fa8a3660b7c682c8c01a21f3e51b69f9f8efeab0"
+      "name": "2026.12.16.2/bundle.js",
+      "size": 527235,
+      "md5": "dad81cb090ad33eee7aeb741d570a750",
+      "sha256": "15196a6a25079db54ef7a9ce8e835c7fcf6ae4e2f9e7ca9638eb00ea17b32a59"
     },
     {
-      "name": "2026.12.16/sites.json",
-      "size": 79651,
-      "md5": "c7eb2bb63fccec37e7c452d8849f7829",
-      "sha256": "7895fbdc6b111d3beb718c74a3d36b88ed3d47a325b99fb4564673c812995795"
+      "name": "2026.12.16.2/sites.json",
+      "size": 82530,
+      "md5": "b9e1d62d608b3b66ece7309c680ec30f",
+      "sha256": "e10556c7afd7b518387de00a208afd963e25ecddbd13fe104d288b4686e0ac63"
     },
     {
-      "name": "2026.12.16/pools.json",
-      "size": 36632,
-      "md5": "e1cd5daa8240c7efe888ef2d8dec2db3",
-      "sha256": "af19d396e616e6bbc32cdf4732140699d06ecea2dbefb7378ae9c7ba285dea63"
+      "name": "2026.12.16.2/pools.json",
+      "size": 37648,
+      "md5": "50204c8f6a2a99fc73d3e46cdb5e709d",
+      "sha256": "cc3928503ce8718597db446c22b8a27602a14f61ef64594e5ea804133b921a2b"
     },
     {
       "name": "manifest.json",
-      "size": 979,
-      "md5": "e099e2ccb8baba60c3eecf18edea7afd",
-      "sha256": "a6f52127a65c6128f4f66b3be013b0baedfb17cad84892ba9e5b13cfbc6c8d6a"
+      "size": 989,
+      "md5": "bc2dcd48029d1e8e2e04dc5eccc0b15c",
+      "sha256": "e4f789ea8bbdf1db60f1a7435a753b696562eded41b1cecdb24a2a28bb472e27"
     }
   ],
-  "bundleMd5": "140f30e9ecf355c4ca87c0c5f55144dd",
-  "sitesMd5": "c7eb2bb63fccec37e7c452d8849f7829",
+  "bundleMd5": "dad81cb090ad33eee7aeb741d570a750",
+  "sitesMd5": "b9e1d62d608b3b66ece7309c680ec30f",
   "health": null
 }
