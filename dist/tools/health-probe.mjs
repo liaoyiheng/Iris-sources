@@ -17960,6 +17960,60 @@ function escapeRe2(s) {
 function maskNonContent(html) {
   return String(html ?? "").replace(/<!--[\s\S]*?-->/g, (m) => " ".repeat(m.length)).replace(/<script\b[\s\S]*?<\/script>/gi, (m) => " ".repeat(m.length)).replace(/<style\b[\s\S]*?<\/style>/gi, (m) => " ".repeat(m.length));
 }
+var LAZY_COVER_ATTRS = [
+  "data-original",
+  "data-src",
+  "data-lazy-src",
+  "data-lazy",
+  "data-echo",
+  "data-bg",
+  "data-bg-src",
+  "data-background",
+  "data-background-image",
+  "data-lazy-bg",
+  "data-poster",
+  "data-cover",
+  "data-thumb",
+  "data-image"
+];
+function isPlaceholderCover(raw) {
+  const u = raw.trim();
+  if (!u || /^(?:data|javascript|about):/i.test(u)) return true;
+  return /\/(?:loading|load|placeholder|blank|spacer|pixel)(?:[-_.][^/?#]*)?\.(?:gif|png|jpe?g|svg|webp)(?:[?#]|$)/i.test(u);
+}
+function lazyCoverFromAnchor(attrs) {
+  for (const name of LAZY_COVER_ATTRS) {
+    const v = attrValue2(attrs, name);
+    if (v && !isPlaceholderCover(v) && /^(?:https?:)?\/\/|^\//i.test(v)) return v;
+  }
+  const style = attrValue2(attrs, "style");
+  const m = /background(?:-image)?\s*:[^;]*url\(\s*["']?([^"')]+)["']?\s*\)/i.exec(style);
+  const fromStyle = decodeEntities4(m?.[1] ?? "").trim();
+  if (fromStyle && !isPlaceholderCover(fromStyle) && /^(?:https?:)?\/\/|^\//i.test(fromStyle)) return fromStyle;
+  return "";
+}
+function fillCoversFromLazyAnchors(html, pageUrl, items2, linkRe) {
+  const missing = new Set(
+    items2.filter((it) => !it.vod_pic || isPlaceholderCover(it.vod_pic)).map((it) => it.vod_id)
+  );
+  if (missing.size === 0) return items2;
+  const covers = /* @__PURE__ */ new Map();
+  for (const m of maskNonContent(html).matchAll(/<a\b([^>]*)>/gi)) {
+    const attrs = m[1] ?? "";
+    const href = attrValue2(attrs, "href");
+    if (!href) continue;
+    linkRe.lastIndex = 0;
+    const id = linkRe.exec(href)?.[1] ?? "";
+    if (!id || !missing.has(id) || covers.has(id)) continue;
+    const raw = lazyCoverFromAnchor(attrs);
+    if (raw) covers.set(id, absUrl3(pageUrl, raw));
+  }
+  if (covers.size === 0) return items2;
+  return items2.map((it) => {
+    const pic = covers.get(it.vod_id);
+    return pic ? { ...it, vod_pic: pic } : it;
+  });
+}
 function cleanLineName(raw) {
   return stripTags(raw).replace(/\[object Object\]/gi, " ").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
 }
@@ -18324,6 +18378,7 @@ function createMacCmsHtmlSite(cfg2) {
           linkRe.lastIndex = 0;
           return linkRe.exec(href)?.[1] ?? null;
         });
+        htmlItems = fillCoversFromLazyAnchors(scanHtml, res.finalUrl, htmlItems, linkRe);
       }
       pageCount = detectPageCount(res.html, pageNo);
     }
@@ -19657,6 +19712,28 @@ var lxyyModule = {
         ...area ? { vod_area: area } : {}
       });
     }
+    const needPic = list.filter((it) => !it.vod_pic && String(it.vod_id || "").includes(":"));
+    if (needPic.length > 0) {
+      const queue = [...needPic];
+      const fillOne = async () => {
+        for (let job = queue.shift(); job; job = queue.shift()) {
+          const rawId2 = String(job.vod_id || "");
+          const sep = rawId2.indexOf(":");
+          const src = rawId2.slice(0, sep);
+          const vid = rawId2.slice(sep + 1);
+          const dr = await tryFetchText(searchCtx, `/api/proxy.php?action=detail&source=${encodeURIComponent(src)}&id=${encodeURIComponent(vid)}`, {
+            accept: "application/json, text/plain, */*",
+            referer: `${origin}/`,
+            timeoutMs: 8e3
+          });
+          const dj = dr ? parseJson9(dr.html) : null;
+          const dd = asRecord(Array.isArray(dj?.details) ? dj.details[0] : null);
+          const pic = text(dd?.pic);
+          if (pic && !job.vod_pic) job.vod_pic = absUrl3(dr?.finalUrl || origin, pic);
+        }
+      };
+      await Promise.all(Array.from({ length: 8 }, () => fillOne()));
+    }
     return { page: pageNo, pagecount: 1, list };
   },
   async detail(ctx, id) {
@@ -20842,6 +20919,68 @@ function originCtx(ctx) {
 function unescapeJs2(s) {
   return s.replace(/\\u([0-9a-fA-F]{4})/g, (_m, h) => String.fromCharCode(Number.parseInt(h, 16))).replace(/\\n/g, " ").replace(/\\"/g, '"').replace(/\\\\/g, "\\");
 }
+var POSTER_CONCURRENCY = 4;
+var POSTER_CACHE_TTL_MS = 30 * 60 * 1e3;
+var POSTER_CACHE_MAX = 500;
+var posterCache = /* @__PURE__ */ new Map();
+function isDefaultPoster(raw) {
+  const u = raw.trim();
+  if (!u || /^(?:data|blob):/i.test(u)) return true;
+  return /(?:^|\/)og\.png(?:[?#]|$)/i.test(u);
+}
+function watchPosterFromHtml(html, pageUrl) {
+  const og = metaContent3(html, "og:image");
+  if (og && !isDefaultPoster(og)) return absUrl3(pageUrl, og);
+  const m = /\bposter\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(html);
+  if (m?.[1]) {
+    const raw = unescapeJs2(m[1]).replace(/\\\//g, "/").trim();
+    if (raw && !isDefaultPoster(raw) && /^(?:https?:\/\/|\/\/|\/)/i.test(raw)) return absUrl3(pageUrl, raw);
+  }
+  return "";
+}
+function posterCacheKey(ctx, rawUrl) {
+  const path3 = rawUrl.replace(/^https?:\/\/[^/]+/i, "").replace(/#.*$/, "");
+  const normalized = path3.replace(/([?&])episode=[^&]*/i, "$1").replace(/[?&]+$/, "").replace(/\?&/, "?");
+  return `${originOf3(base(ctx))}|${normalized}`;
+}
+async function fillMissingPosters(ctx, entries) {
+  const now = Date.now();
+  const pending = /* @__PURE__ */ new Map();
+  for (let i = 0; i < entries.length; i += 1) {
+    const entry = entries[i];
+    if (entry.item.vod_pic) continue;
+    const key = posterCacheKey(ctx, entry.watchUrl);
+    const hit = posterCache.get(key);
+    if (hit && now - hit.at < POSTER_CACHE_TTL_MS) {
+      entry.item.vod_pic = hit.pic;
+      continue;
+    }
+    if (hit) posterCache.delete(key);
+    const idxs = pending.get(key);
+    if (idxs) idxs.push(i);
+    else pending.set(key, [i]);
+  }
+  if (pending.size === 0) return;
+  const tasks = [...pending.entries()];
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < tasks.length) {
+      const [key, idxs] = tasks[cursor++];
+      const source = entries[idxs[0]];
+      let pic = "";
+      const res = await tryFetchText(ctx, source.watchUrl, { referer: originOf3(base(ctx)) + "/" });
+      if (res) pic = watchPosterFromHtml(res.html, res.finalUrl || absUrl3(base(ctx), source.watchUrl));
+      if (!pic) continue;
+      posterCache.set(key, { pic, at: Date.now() });
+      if (posterCache.size > POSTER_CACHE_MAX) {
+        const oldest = posterCache.keys().next().value;
+        if (oldest !== void 0) posterCache.delete(oldest);
+      }
+      for (const i of idxs) entries[i].item.vod_pic = pic;
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(POSTER_CONCURRENCY, tasks.length) }, () => worker()));
+}
 function parseEpisodes2(html) {
   const start = html.indexOf("episodes:");
   if (start < 0) return [];
@@ -20873,7 +21012,7 @@ var zip0Module = {
     if (!j || j.success === false || !rows) {
       return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "ZIP0 搜索失败" };
     }
-    const list = [];
+    const entries = [];
     for (const raw of rows) {
       const r = asRecord(raw);
       if (!r) continue;
@@ -20884,13 +21023,18 @@ var zip0Module = {
       const line = sourceLine(watchSource(rawUrl));
       const remarks = [line, text(r.remarks)].filter(Boolean).join(" · ");
       const year = text(r.year);
-      list.push({
+      const item = {
         vod_id: id,
         vod_name: title,
         ...remarks ? { vod_remarks: remarks } : {},
         ...year && year !== "未知" ? { vod_year: year } : {}
-      });
+      };
+      const apiPic = text(r.poster ?? r.pic ?? r.cover ?? r.image);
+      if (apiPic) item.vod_pic = absUrl3(base(useCtx) + "/", apiPic);
+      entries.push({ item, watchUrl: rawUrl });
     }
+    await fillMissingPosters(useCtx, entries);
+    const list = entries.map((entry) => entry.item);
     const pag = asRecord(j.pagination);
     const pagecount = Math.max(1, Number(pag?.pages ?? 1) || 1);
     return { page: pageNo, pagecount, list };

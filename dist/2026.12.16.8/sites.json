@@ -1,0 +1,4138 @@
+{
+ "schemaVersion": 1,
+ "version": "2026.12.16.8.1",
+ "tempDirDefault": "/IrisopticTemp",
+ "sites": [
+  {
+   "key": "huajuan",
+   "tier": 1,
+   "name": "💓花卷┃4K💓‍",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "huajuan",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://www.hjzhencai.top",
+    "https://www.huanjuanwp.shop",
+    "https://www.guangyashe.top"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:04.536Z",
+    "okAt": "2026-12-16T03:06:04.536Z",
+    "stage": "detail",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 4,
+    "play": "skip(tier1)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "muou",
+   "tier": 1,
+   "name": "💓木偶┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "muou",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "http://333.333291.xyz",
+    "https://666.666291.xyz",
+    "https://www.muoua.top",
+    "http://123.666291.xyz"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:04.549Z",
+    "okAt": "2026-12-16T03:06:04.549Z",
+    "stage": "detail",
+    "keyword": "庆余年",
+    "search": 4,
+    "lines": 4,
+    "play": "skip(tier1)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "guanying",
+   "tier": 1,
+   "name": "💓‍观影┃4K💓‍",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "guanying",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://www.xn--rhqp87dfoiv9a830g.com",
+    "https://www.xn--74qy8dk4drvg29x.com",
+    "https://www.xn--wcv59z.com",
+    "https://www.xn--vcsx1ip8b8w4i.com",
+    "https://www.xn--74qz10cqsltibh40akss.com",
+    "https://www.hgeme.com",
+    "https://www.xn--10vr61a3xc5x3b.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:04.555Z",
+    "okAt": "2026-12-16T03:06:04.555Z",
+    "stage": "detail",
+    "keyword": "庆余年",
+    "search": 25,
+    "lines": 13,
+    "play": "skip(tier1)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "duoduo",
+   "tier": 1,
+   "name": "💓多多┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "duoduo",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://tv.yydsys.top",
+    "https://tv.yydsys.cc",
+    "https://tv.214521.xyz",
+    "https://pan.yydsys.de"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:04.559Z",
+    "okAt": "2026-12-16T03:06:04.559Z",
+    "stage": "detail",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 1,
+    "play": "skip(tier1)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "huban",
+   "tier": 1,
+   "name": "💓虎斑┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "huban",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "http://103.40.14.172:16968"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:04.566Z",
+    "okAt": "2026-12-16T03:06:04.566Z",
+    "stage": "detail",
+    "keyword": "庆余年",
+    "search": 10,
+    "lines": 1,
+    "play": "skip(tier1)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "jutou",
+   "tier": 1,
+   "name": "💓剧透┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "jutou",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://1.star2.cn"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:09.392Z",
+    "okAt": "2026-12-16T03:06:09.392Z",
+    "stage": "detail",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 4,
+    "play": "skip(tier1)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "qiwei",
+   "tier": 1,
+   "name": "七味 4K",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "qiwei",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://www.qwmp4.com",
+    "https://www.qwmkv.com",
+    "https://www.qwfilm.com",
+    "https://www.qwfun.com",
+    "https://www.qmp4.com",
+    "https://www.gmp4.com",
+    "https://www.75avi.com",
+    "https://www.75mkv.com",
+    "https://www.75film.com",
+    "https://www.75dyw.com"
+   ],
+   "ocrRelay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:09.499Z",
+    "okAt": "2026-12-16T03:06:09.499Z",
+    "stage": "detail",
+    "keyword": "庆余年",
+    "search": 9,
+    "lines": 5,
+    "play": "skip(tier1)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "libvio",
+   "tier": 1,
+   "name": "💓立播┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "libvio",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://www.libvio.pw",
+    "https://www.libvio.io",
+    "https://libviobd.com",
+    "https://libvio.host",
+    "https://www.libvio.to",
+    "https://www.libviohd.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:11.387Z",
+    "okAt": "2026-12-16T03:06:11.387Z",
+    "stage": "detail",
+    "keyword": "爱",
+    "search": 18,
+    "lines": 1,
+    "play": "skip(tier1)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "panku",
+   "tier": 1,
+   "name": "💓盘库┃4K💓",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "panku",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "4k-pan",
+   "hosts": [
+    "https://4k.pianku.online",
+    "https://4k01.pianku.online",
+    "https://4k02.pianku.online",
+    "https://4k03.pianku.online",
+    "https://nullbr111.pianku.online",
+    "https://nullbr222.pianku.online",
+    "https://nullbr333.pianku.online"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:14.951Z",
+    "okAt": "2026-12-16T03:06:14.951Z",
+    "stage": "detail",
+    "keyword": "庆余年",
+    "search": 6,
+    "lines": 15,
+    "play": "skip(tier1)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "duoduo-yingshi",
+   "tier": 2,
+   "name": "多多影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "duoduo-yingshi",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://dduotv01.top"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:20.975Z",
+    "okAt": "2026-12-16T03:06:20.975Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 15,
+    "lines": 6,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "haopianwang",
+   "tier": 2,
+   "name": "好片严选",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "haopianwang",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://haopianwang.com"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:21.519Z",
+    "okAt": "2026-12-16T03:06:21.519Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 9,
+    "lines": 1,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "kankanya",
+   "tier": 2,
+   "name": "看看鸭",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "kankanya",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.kankanya.me"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:24.299Z",
+    "okAt": "2026-12-16T03:06:24.299Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 8,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "sotvla",
+   "tier": 2,
+   "name": "搜TV啦",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "sotvla",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.sotvla.cc"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:25.482Z",
+    "okAt": "2026-12-16T03:06:25.482Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 16,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "ddmf",
+   "tier": 2,
+   "name": "蛋蛋魔法",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "ddmf",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://ddmf.net"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:26.352Z",
+    "okAt": "2026-12-16T03:06:26.352Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 12,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "appmovie",
+   "tier": 2,
+   "name": "APP影院",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "appmovie",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.appmovie.art"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:27.203Z",
+    "okAt": "2026-12-16T03:06:27.203Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 6,
+    "lines": 3,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "ai-movie",
+   "tier": 2,
+   "name": "爱电影",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "ai-movie",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://kuhh4jo.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:27.835Z",
+    "okAt": "2026-12-16T03:06:27.835Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 4,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "czzymovie",
+   "tier": 2,
+   "name": "厂长资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "czzymovie",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.czzymovie.com"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:30.084Z",
+    "okAt": "2026-12-16T03:06:30.084Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 4,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "auete-video",
+   "tier": 2,
+   "name": "Auete影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "auete-video",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.aeete.com"
+   ],
+   "ocrRelay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:31.408Z",
+    "okAt": "2026-12-16T03:06:31.408Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 3,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "netflixgc",
+   "tier": 2,
+   "name": "奈飞工厂",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "netflixgc",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.netflixgc.com"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:31.419Z",
+    "okAt": "2026-12-16T03:06:31.419Z",
+    "stage": "play",
+    "keyword": "三体",
+    "search": 3,
+    "lines": 6,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "nfyingshi",
+   "tier": 2,
+   "name": "奈菲影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "nfyingshi",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.nfyingshi.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:32.710Z",
+    "okAt": "2026-12-16T03:06:32.710Z",
+    "stage": "play",
+    "keyword": "三体",
+    "search": 1,
+    "lines": 1,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "ppnix",
+   "tier": 2,
+   "name": "PPnix",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "ppnix",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.ppnix.com/cn"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:36.067Z",
+    "okAt": "2026-12-16T03:06:36.067Z",
+    "stage": "play",
+    "keyword": "流浪地球",
+    "search": 24,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "dbku",
+   "tier": 2,
+   "name": "独播库",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "dbku",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.dbku.tv"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:38.047Z",
+    "okAt": "2026-12-16T03:06:38.047Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "yingmao-cangku",
+   "tier": 2,
+   "name": "影猫仓库",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "yingmao-cangku",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.ymck.pro"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T04:27:57.543Z",
+    "okAt": "2026-12-16T04:27:57.543Z",
+    "stage": "detail",
+    "keyword": "流浪地球",
+    "search": 2,
+    "lines": 1,
+    "play": "skip(pan-detail)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "guangsu-yingshi",
+   "tier": 2,
+   "name": "光速影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "guangsu-yingshi",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.yingshiso.link"
+   ],
+   "ocrRelay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:39.072Z",
+    "okAt": "2026-12-16T03:06:39.072Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 14,
+    "lines": 4,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "fdzys",
+   "tier": 2,
+   "name": "饭搭子影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "fdzys",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://fdzys.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:41.682Z",
+    "okAt": "2026-12-16T03:06:41.682Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "sa-video",
+   "tier": 2,
+   "name": "SA视频",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "sa-video",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.lsjys11.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:43.074Z",
+    "okAt": "2026-12-16T03:06:43.074Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 5,
+    "lines": 3,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "zndy",
+   "tier": 2,
+   "name": "宅男影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "zndy",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://zndy.top"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:43.993Z",
+    "okAt": "2026-12-16T03:06:43.993Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 4,
+    "lines": 1,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "yingshidaquan",
+   "tier": 2,
+   "name": "影视大全",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "yingshidaquan",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://yingshidaquan.top"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:47.132Z",
+    "okAt": "2026-12-16T03:06:47.132Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 25,
+    "lines": 8,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "juzong",
+   "tier": 2,
+   "name": "剧踪影院",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "juzong",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.juzong01.me"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:49.186Z",
+    "okAt": "2026-12-16T03:06:49.186Z",
+    "stage": "play",
+    "keyword": "流浪地球",
+    "search": 23,
+    "lines": 3,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "jianyunys",
+   "tier": 2,
+   "name": "简云影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "jianyunys",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://jianyunys.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:49.376Z",
+    "okAt": "2026-12-16T03:06:49.376Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 5,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "pianku",
+   "tier": 2,
+   "name": "片库",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "pianku",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://4k01.pianku.online"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:49.382Z",
+    "okAt": "2026-12-16T03:06:49.382Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 6,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "66-dapianwang",
+   "tier": 2,
+   "name": "66 大片网",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "66-dapianwang",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.77dpw.vip"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:51.050Z",
+    "okAt": "2026-12-16T03:06:51.050Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 10,
+    "lines": 1,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "didahd",
+   "tier": 2,
+   "name": "嘀嗒影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "didahd",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.didahd.xyz"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:53.485Z",
+    "okAt": "2026-12-16T03:06:53.485Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 12,
+    "lines": 7,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "dhvideo",
+   "tier": 2,
+   "name": "豆花电影网",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "dhvideo",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://dhvideo.cc"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:54.351Z",
+    "okAt": "2026-12-16T03:06:54.351Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 24,
+    "lines": 12,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "zip0",
+   "tier": 2,
+   "name": "ZIP0",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "zip0",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://zip0.com"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:54.631Z",
+    "okAt": "2026-12-16T03:06:54.631Z",
+    "stage": "play",
+    "keyword": "流浪地球",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "aipan-me-25",
+   "tier": 2,
+   "name": "爱盼",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "aipan-me-25",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.aipan.me"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T04:27:57.584Z",
+    "okAt": "2026-12-16T04:27:57.584Z",
+    "stage": "detail",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 3,
+    "play": "skip(pan-detail)",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "skr-skr1-cc-9",
+   "tier": 2,
+   "name": "樱之空",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "skr-skr1-cc-9",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://skr.skr1.cc:666"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:55.894Z",
+    "okAt": "2026-12-16T03:06:55.894Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 14,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "tv-lxyy-club-36",
+   "tier": 2,
+   "name": "洛雪TV",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "tv-lxyy-club-36",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://tv.lxyy.club"
+   ],
+   "searchRelay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:57.334Z",
+    "okAt": "2026-12-16T03:06:57.334Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 38,
+    "lines": 1,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "kanmovie-com-34",
+   "tier": 2,
+   "name": "西瓜影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "kanmovie-com-34",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.kanmovie.com"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:06:58.427Z",
+    "okAt": "2026-12-16T03:06:58.427Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 7,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "101movies-pages-dev-62",
+   "tier": 2,
+   "name": "101Movies",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "101movies-pages-dev-62",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://101movies.pages.dev"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:00.061Z",
+    "okAt": "2026-12-16T03:07:00.061Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 1,
+    "lines": 13,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "juchangtv-cc-76",
+   "tier": 2,
+   "name": "剧场tv",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "juchangtv-cc-76",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.juchangtv.cc"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:00.904Z",
+    "okAt": "2026-12-16T03:07:00.904Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 21,
+    "lines": 7,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "yxxq25-cc-74",
+   "tier": 2,
+   "name": "映像星球",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "yxxq25-cc-74",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.yxxq25.cc"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:02.058Z",
+    "okAt": "2026-12-16T03:07:02.058Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 11,
+    "lines": 7,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "gy4k",
+   "tier": 4,
+   "name": "4k观影",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "gy4k",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://gy4k.top"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:02.246Z",
+    "okAt": "2026-12-16T03:07:02.246Z",
+    "stage": "play",
+    "keyword": "流浪地球",
+    "search": 3,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "juhebd",
+   "tier": 4,
+   "name": "BD影视聚合",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "juhebd",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://www.juhebd.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:03.625Z",
+    "okAt": "2026-12-16T03:07:03.625Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 24,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "ainunu",
+   "tier": 4,
+   "name": "爱努努",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "ainunu",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://video.ainunu.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:03.954Z",
+    "okAt": "2026-12-16T03:07:03.954Z",
+    "stage": "play",
+    "keyword": "流浪地球",
+    "search": 3,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "meijufen",
+   "tier": 4,
+   "name": "美剧粉",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "meijufen",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://www.mjf2020.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:07.445Z",
+    "okAt": "2026-12-16T03:07:07.445Z",
+    "stage": "play",
+    "keyword": "三体",
+    "search": 1,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cilixiong",
+   "tier": 4,
+   "name": "磁力熊",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cilixiong",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://www.cilixiong.org"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:07.724Z",
+    "okAt": "2026-12-16T03:07:07.724Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 1,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "bt-yingshi",
+   "tier": 4,
+   "name": "BT影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "bt-yingshi",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://www.btbtla.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:09.278Z",
+    "okAt": "2026-12-16T03:07:09.278Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "4k-yuanpan",
+   "tier": 4,
+   "name": "POMO",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "4k-yuanpan",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://pomo.mom"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:09.404Z",
+    "okAt": "2026-12-16T03:07:09.404Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "dianyinggang",
+   "tier": 4,
+   "name": "电影港网",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "dianyinggang",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://www.dyg22.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:10.261Z",
+    "okAt": "2026-12-16T03:07:10.261Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 27,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "btshijiewang",
+   "tier": 4,
+   "name": "BT世界网",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "btshijiewang",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://www.btsj6.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:10.315Z",
+    "okAt": "2026-12-16T03:07:10.315Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "gaoqing-mp4",
+   "tier": 4,
+   "name": "高清MP4",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "gaoqing-mp4",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://www.mp4ba.vip"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:10.874Z",
+    "okAt": "2026-12-16T03:07:10.874Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 1,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "gaoqingzu",
+   "tier": 4,
+   "name": "高清族",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "gaoqingzu",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://hdzu.org"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:12.172Z",
+    "okAt": "2026-12-16T03:07:12.172Z",
+    "stage": "play",
+    "keyword": "流浪地球",
+    "search": 2,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-fhapi9-com",
+   "tier": 3,
+   "name": "🔞番号资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "http://fhapi9.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:15.147Z",
+    "okAt": "2026-12-16T03:07:15.147Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-155api-com",
+   "tier": 3,
+   "name": "🔞155-资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://155api.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:15.238Z",
+    "okAt": "2026-12-16T03:07:15.238Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 16,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-360zy-com",
+   "tier": 3,
+   "name": "🎬360资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://360zy.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:16.052Z",
+    "okAt": "2026-12-16T03:07:16.052Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-360zyzz-com",
+   "tier": 3,
+   "name": "🎬360 资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://360zyzz.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:16.923Z",
+    "okAt": "2026-12-16T03:07:16.923Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-api-apibdzy-com",
+   "tier": 3,
+   "name": "🎬百度云zy",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://api.apibdzy.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:21.486Z",
+    "okAt": "2026-12-16T03:07:21.486Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-api-ddapi-cc",
+   "tier": 3,
+   "name": "🔞滴滴资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://api.ddapi.cc/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:22.045Z",
+    "okAt": "2026-12-16T03:07:22.045Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 1,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-api-douapi-cc",
+   "tier": 3,
+   "name": "🔞豆豆资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://api.douapi.cc/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:23.917Z",
+    "okAt": "2026-12-16T03:07:23.917Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 1,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-api-ffzyapi-com",
+   "tier": 3,
+   "name": "🎬非凡资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://api.ffzyapi.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:24.138Z",
+    "okAt": "2026-12-16T03:07:24.138Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-api-guangsuapi-com",
+   "tier": 3,
+   "name": "🎬光速资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://api.guangsuapi.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:25.161Z",
+    "okAt": "2026-12-16T03:07:25.161Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-api-souavzy-vip",
+   "tier": 3,
+   "name": "🔞souav资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://api.souavzy.vip/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:27.529Z",
+    "okAt": "2026-12-16T03:07:27.529Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-api-ukuapi88-com",
+   "tier": 3,
+   "name": "🎬U酷影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://api.ukuapi88.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:29.917Z",
+    "okAt": "2026-12-16T03:07:29.917Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-api-wujinapi-com",
+   "tier": 3,
+   "name": "🎬无尽影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://api.wujinapi.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:37.215Z",
+    "okAt": "2026-12-16T03:07:37.215Z",
+    "stage": "play",
+    "keyword": "三体",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-api-xiaojizy-live",
+   "tier": 3,
+   "name": "🔞小鸡资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://api.xiaojizy.live/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:46.565Z",
+    "okAt": "2026-12-16T03:07:46.565Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-api-zuidapi-com",
+   "tier": 3,
+   "name": "🎬最大资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://api.zuidapi.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:49.970Z",
+    "okAt": "2026-12-16T03:07:49.970Z",
+    "stage": "play",
+    "keyword": "三体",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-apidanaizi-com",
+   "tier": 3,
+   "name": "🔞-大奶子-",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://apidanaizi.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:52.538Z",
+    "okAt": "2026-12-16T03:07:52.538Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 1,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-apilj-com",
+   "tier": 3,
+   "name": "🔞辣椒资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://apilj.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:07:57.061Z",
+    "okAt": "2026-12-16T03:07:57.061Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-apilsbzy1-com",
+   "tier": 3,
+   "name": "🔞-老色逼-",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://apilsbzy1.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:08:01.149Z",
+    "okAt": "2026-12-16T03:08:01.149Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 5,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-apiyutu-com",
+   "tier": 3,
+   "name": "🔞玉兔资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://apiyutu.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:08:04.825Z",
+    "okAt": "2026-12-16T03:08:04.825Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 5,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-beiyong-slapibf-com",
+   "tier": 3,
+   "name": "🔞森林资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://beiyong.slapibf.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:08:06.688Z",
+    "okAt": "2026-12-16T03:08:06.688Z",
+    "stage": "play",
+    "keyword": "流浪地球",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-caiji-moduapi-cc",
+   "tier": 3,
+   "name": "🎬魔都动漫",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://caiji.moduapi.cc/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:08:25.767Z",
+    "okAt": "2026-12-16T03:08:25.767Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-cdn-dzzyapi-com",
+   "tier": 3,
+   "name": "🎬大众资源采集接口",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://cdn.dzzyapi.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:08:33.097Z",
+    "okAt": "2026-12-16T03:08:33.097Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 5,
+    "lines": 2,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-ckzy-me",
+   "tier": 3,
+   "name": "🔞 CK-资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://ckzy.me/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:06.975Z",
+    "okAt": "2026-12-16T03:09:06.975Z",
+    "stage": "play",
+    "keyword": "爱",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-dadiapi-com",
+   "tier": 3,
+   "name": "🔞大地资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://dadiapi.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:11.201Z",
+    "okAt": "2026-12-16T03:09:11.201Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-dadiapi-com-2",
+   "tier": 3,
+   "name": "🔞大地资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://dadiapi.com/feifei"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:21.465Z",
+    "okAt": "2026-12-16T03:09:21.465Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-hhzyapi-com",
+   "tier": 3,
+   "name": "🎬豪华资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://hhzyapi.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:27.825Z",
+    "okAt": "2026-12-16T03:09:27.825Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-hhzyapi-com-2",
+   "tier": 3,
+   "name": "🔞豪华资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:30.028Z",
+    "okAt": "2026-12-16T03:09:30.028Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-hsckzy-xyz",
+   "tier": 3,
+   "name": "🔞黄色仓库",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://hsckzy.xyz/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:31.388Z",
+    "okAt": "2026-12-16T03:09:31.388Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 1,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-hsckzy888-com",
+   "tier": 3,
+   "name": "🎬黄色资源啊啊",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://hsckzy888.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:32.049Z",
+    "okAt": "2026-12-16T03:09:32.049Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 1,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-jinyingzy-com",
+   "tier": 3,
+   "name": "🎬金鹰点播",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://jinyingzy.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:37.868Z",
+    "okAt": "2026-12-16T03:09:37.868Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-jkunzyapi-com",
+   "tier": 3,
+   "name": "🔞jkun资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://jkunzyapi.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:39.275Z",
+    "okAt": "2026-12-16T03:09:39.275Z",
+    "stage": "play",
+    "keyword": "爱",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-jyzyapi-com",
+   "tier": 3,
+   "name": "🎬金鹰资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://jyzyapi.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:40.837Z",
+    "okAt": "2026-12-16T03:09:40.837Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-jyzyapi-com-2",
+   "tier": 3,
+   "name": "🎬金鹰资源采集网",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://jyzyapi.com/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:42.537Z",
+    "okAt": "2026-12-16T03:09:42.537Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-jyzyapi-com-3",
+   "tier": 3,
+   "name": "🔞金鹰资源3",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:44.248Z",
+    "okAt": "2026-12-16T03:09:44.248Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-jyzyapi-com-4",
+   "tier": 3,
+   "name": "🎬金鹰点播",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:46.378Z",
+    "okAt": "2026-12-16T03:09:46.378Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 1,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-lovedan-net",
+   "tier": 3,
+   "name": "🎬艾旦影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://lovedan.net/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:09:48.196Z",
+    "okAt": "2026-12-16T03:09:48.196Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 12,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-pz-v88-qzz-io",
+   "tier": 3,
+   "name": "🎬百度云zy",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:10:02.749Z",
+    "okAt": "2026-12-16T03:10:02.749Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-pz-v88-qzz-io-2",
+   "tier": 3,
+   "name": "🎬艾旦影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://pz.v88.qzz.io/?url=https://lovedan.net/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:10:07.502Z",
+    "okAt": "2026-12-16T03:10:07.502Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 12,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-slapibf-com",
+   "tier": 3,
+   "name": "🔞森林资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://slapibf.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:10:27.656Z",
+    "okAt": "2026-12-16T03:10:27.656Z",
+    "stage": "play",
+    "keyword": "流浪地球",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-subocj-com",
+   "tier": 3,
+   "name": "🎬速播资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://subocj.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:10:33.721Z",
+    "okAt": "2026-12-16T03:10:33.721Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-thzy1-me",
+   "tier": 3,
+   "name": "🔞桃花资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://thzy1.me/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:10:46.417Z",
+    "okAt": "2026-12-16T03:10:46.417Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 9,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-www-gdlsp-com",
+   "tier": 3,
+   "name": "🔞香奶儿资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://www.gdlsp.com/api/json.php"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:06.051Z",
+    "okAt": "2026-12-16T03:11:06.051Z",
+    "stage": "play",
+    "keyword": "爱",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-www-heiliaozyapi-com",
+   "tier": 3,
+   "name": "🔞黑料资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://www.heiliaozyapi.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:08.477Z",
+    "okAt": "2026-12-16T03:11:08.477Z",
+    "stage": "play",
+    "keyword": "爱",
+    "search": 50,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-www-hongniuzy2-com",
+   "tier": 3,
+   "name": "🎬红牛资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://www.hongniuzy2.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:09.629Z",
+    "okAt": "2026-12-16T03:11:09.629Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-www-huyaapi-com",
+   "tier": 3,
+   "name": "🎬虎牙资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://www.huyaapi.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:11.588Z",
+    "okAt": "2026-12-16T03:11:11.588Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-www-kxgav-com",
+   "tier": 3,
+   "name": "🔞白嫖资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://www.kxgav.com/api/json.php"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:12.590Z",
+    "okAt": "2026-12-16T03:11:12.590Z",
+    "stage": "play",
+    "keyword": "爱",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-www-mdzyapi-com",
+   "tier": 3,
+   "name": "🎬魔都资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://www.mdzyapi.com/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:13.834Z",
+    "okAt": "2026-12-16T03:11:13.834Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 3,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-www-msnii-com",
+   "tier": 3,
+   "name": "🔞-美少女-",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://www.msnii.com/api/json.php"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:14.112Z",
+    "okAt": "2026-12-16T03:11:14.112Z",
+    "stage": "play",
+    "keyword": "爱",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-www-pgxdy-com",
+   "tier": 3,
+   "name": "🔞-黄AVZY",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://www.pgxdy.com/api/json.php"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:15.691Z",
+    "okAt": "2026-12-16T03:11:15.691Z",
+    "stage": "play",
+    "keyword": "爱",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-www-xrbsp-com",
+   "tier": 3,
+   "name": "🔞淫水机资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://www.xrbsp.com/api/json.php"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:16.325Z",
+    "okAt": "2026-12-16T03:11:16.325Z",
+    "stage": "play",
+    "keyword": "爱",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-xingba222-com",
+   "tier": 3,
+   "name": "🔞杏吧资源",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://xingba222.com/api.php/provide/vod"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:21.800Z",
+    "okAt": "2026-12-16T03:11:21.800Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-yhzy-cc",
+   "tier": 3,
+   "name": "🎬🔅樱花资源ᴴ",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://yhzy.cc/api.php/provide/vod"
+   ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:23.596Z",
+    "okAt": "2026-12-16T03:11:23.596Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "cms-yonghu-ffzyapi8-com",
+   "tier": 3,
+   "name": "🎬无广1线 (非凡)",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "cms-maccms",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "cms",
+   "hosts": [
+    "https://yonghu.ffzyapi8.com/api.php/provide/vod/from/ffm3u8/at/json"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-16T03:11:24.007Z",
+    "okAt": "2026-12-16T03:11:24.007Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 8,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
+   }
+  }
+ ]
+}
