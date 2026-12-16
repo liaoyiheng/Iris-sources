@@ -45,7 +45,17 @@ jobs:
           fi
           VERSION=$(node -e "const v=require('./dist/version.json'); console.log(v.version+' sites='+v.sitesVersion+' ok='+(v.health&&v.health.ok)+'/'+(v.health&&v.health.total))")
           git commit -m "health: $VERSION [skip ci]"
-          git push origin HEAD:main
+          # VPS 到 github.com 偶发 SSL EOF/断连：重试 push，避免探活成功但结果没推上去
+          ok=0
+          for i in 1 2 3 4 5; do
+            if git push origin HEAD:main; then ok=1; break; fi
+            echo "git push attempt $i failed; retry in $((i*8))s"
+            sleep $((i*8))
+          done
+          if [ "$ok" != "1" ]; then
+            echo "git push failed after 5 attempts"
+            exit 1
+          fi
 
       - name: Upload health report (artifact, 14 days)
         if: always()
