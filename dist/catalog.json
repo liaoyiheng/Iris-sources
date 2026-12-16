@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "version": "2026.12.16.3",
- "generatedAt": "2026-12-16T06:03:44.365Z",
+ "version": "2026.12.16.4",
+ "generatedAt": "2026-12-16T08:52:11.385Z",
  "sites": [
   {
    "key": "wogg",
@@ -1188,7 +1188,7 @@
    "requiredPans": [],
    "group": "online",
    "hosts": [
-    "https://zip0.com/?r=KBDIG8"
+    "https://zip0.com"
    ],
    "limits": {
     "timeoutMs": 15000,

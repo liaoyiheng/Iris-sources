@@ -1,55 +1,36 @@
 {
   "packId": "irisoptic-sources-official",
   "name": "Irisoptic Official Sources",
-  "version": "2026.12.16.3",
+  "version": "2026.12.16.4",
   "requires": [],
   "hostApiVersion": 2,
   "contractVersion": 2,
   "playMode": "pack",
-  "publishedAt": "2026-12-16T06:03:44.365Z",
-  "releaseNotes": "sites=98 enabled=98 tiers={\"1\":9,\"2\":33,\"3\":45,\"4\":11}",
+  "publishedAt": "2026-12-16T08:52:11.385Z",
+  "releaseNotes": "sites=105 enabled=105 tiers={\"1\":9,\"2\":33,\"3\":52,\"4\":11}",
   "health": {
-    "generatedAt": "2026-12-16T06:17:28.976Z",
+    "generatedAt": "2026-12-16T04:29:24.182Z",
     "total": 118,
-    "ok": 98,
-    "down": 20,
-    "byTier": {
-      "1": {
-        "ok": 9,
-        "total": 16
-      },
-      "2": {
-        "ok": 33,
-        "total": 36
-      },
-      "3": {
-        "ok": 45,
-        "total": 52
-      },
-      "4": {
-        "ok": 11,
-        "total": 14
-      }
-    }
+    "ok": 105,
+    "down": 13
   },
   "bundle": {
-    "url": "./2026.12.16.3/bundle.js",
-    "sha256": "6d61ec0453fa8bd68419c49d8e3e9fcacc081af3d272aedee8ad785a918ae0a2",
-    "md5": "bb35a123139033df38b426fce9d19b8b",
-    "size": 618770
+    "url": "./2026.12.16.4/bundle.js",
+    "sha256": "f292ca3e80243e877efe0c8c647bab74a5ce4d5f92157601066cdb835c4debc3",
+    "md5": "08d22b603568dc4974ccd3c1c59c4eea",
+    "size": 654710
   },
   "sitesConfig": {
-    "url": "./2026.12.16.3/sites.json",
-    "sha256": "552e63a969ce03660670ebee9e99a2c15964fce29335aef44f1e43b4d9417962",
-    "md5": "0111d66300994db71125643648d67de5",
-    "size": 74536,
-    "version": "2026.12.16.3.2"
+    "url": "./2026.12.16.4/sites.json",
+    "sha256": "d59dc0808d48444610895f6a23f742466c18a6262140f8fd1db045aa804db661",
+    "md5": "86105dad0af49fc8c262c2f7c99ca0eb",
+    "size": 79689,
+    "version": "2026.12.16.4.1"
   },
   "pools": {
-    "url": "./2026.12.16.3/pools.json",
-    "sha256": "871426c3a59e494d4f72b30bd50bfbc52382a59f52808e4e5a134cd4b020f170",
-    "md5": "ecca225bbdb0742a97d25dac46d2997d",
-    "size": 25441
-  },
-  "updatedAt": "2026-12-16T06:17:28.976Z"
+    "url": "./2026.12.16.4/pools.json",
+    "sha256": "729f8bd54383c909e5495985436bb3c2ca7b0f5a2af869827147d45fc130402d",
+    "md5": "28b15e524e1f91783d11bcc96bec2369",
+    "size": 25431
+  }
 }
