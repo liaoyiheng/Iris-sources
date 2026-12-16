@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "packId": "irisoptic-sources-official",
   "version": "2026.12.16.5",
-  "sitesVersion": "2026.12.16.5.1",
+  "sitesVersion": "2026.12.16.5.2",
   "publishedAt": "2026-12-16T04:59:46.606Z",
-  "releaseNotes": "sites=105 enabled=105 tiers={\"1\":9,\"2\":33,\"3\":52,\"4\":11}",
+  "releaseNotes": "sites=100 enabled=100 tiers={\"1\":9,\"2\":33,\"3\":47,\"4\":11}",
   "files": [
     {
       "name": "2026.12.16.5/bundle.js",
@@ -14,9 +14,9 @@
     },
     {
       "name": "2026.12.16.5/sites.json",
-      "size": 79699,
-      "md5": "43238b2c23a0340c67e25e612225929a",
-      "sha256": "0ba872311dbe2313da280a7de60b8a13ccd229d00e4c48d4f4598eb07352fa93"
+      "size": 76027,
+      "md5": "70d2520da462758f5ebaec4bcf474564",
+      "sha256": "76861a6812d44674fc5d561ab07dffaff0808aeea19e973073ba8ae6497409b9"
     },
     {
       "name": "2026.12.16.5/pools.json",
@@ -26,24 +26,43 @@
     },
     {
       "name": "manifest.json",
-      "size": 1101,
-      "md5": "c069550fc01a02b184b21e33418424ab",
-      "sha256": "f39ca072783d74f0c264b19e4993628720a275ba5ce2dcb3a9229fd120d98fe2"
+      "size": 1405,
+      "md5": "192ad79144b9990bc36fbf9fcb450529",
+      "sha256": "c95781b0e88ebe7a8c2ac14435a41eae0eae527f4828228e0c1527b57e676eaa"
     },
     {
       "name": "health.json",
-      "size": 57933,
-      "md5": "18ff4fb266d42873b40046ec0cfe9e97",
-      "sha256": "4e1b7acdd5159d79e3354fe0da847a0bd875dcd4c4ad93d4572d1592351ca1cb"
+      "size": 58098,
+      "md5": "9a2fbbb02acf0af3f24978ad0b8ec558",
+      "sha256": "3eceefe6ceb939987142718bb221f08985ca9874fb25c4711af7272f06a34c6d"
     }
   ],
   "bundleMd5": "d12d64a38e7fb140d6f4074c55da1773",
-  "sitesMd5": "43238b2c23a0340c67e25e612225929a",
-  "healthMd5": "18ff4fb266d42873b40046ec0cfe9e97",
+  "sitesMd5": "70d2520da462758f5ebaec4bcf474564",
+  "healthMd5": "9a2fbbb02acf0af3f24978ad0b8ec558",
   "health": {
-    "generatedAt": "2026-12-16T04:29:24.182Z",
+    "generatedAt": "2026-12-16T05:09:08.568Z",
     "total": 118,
-    "ok": 105,
-    "down": 13
-  }
+    "ok": 100,
+    "down": 18,
+    "byTier": {
+      "1": {
+        "ok": 9,
+        "total": 16
+      },
+      "2": {
+        "ok": 33,
+        "total": 36
+      },
+      "3": {
+        "ok": 47,
+        "total": 52
+      },
+      "4": {
+        "ok": 11,
+        "total": 14
+      }
+    }
+  },
+  "updatedAt": "2026-12-16T05:09:08.568Z"
 }
