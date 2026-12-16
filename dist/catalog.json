@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "version": "2026.12.16.2",
- "generatedAt": "2026-12-16T03:55:49.636Z",
+ "version": "2026.12.16.5",
+ "generatedAt": "2026-12-16T04:59:46.606Z",
  "sites": [
   {
    "key": "wogg",
@@ -808,6 +808,32 @@
    }
   },
   {
+   "key": "yingmao-cangku",
+   "tier": 2,
+   "name": "影猫仓库",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "yingmao-cangku",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.ymck.pro"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
    "key": "aikanbot",
    "tier": 2,
    "name": "爱看机器人",
@@ -1163,6 +1189,32 @@
    "group": "online",
    "hosts": [
     "https://zip0.com/?r=KBDIG8"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "aipan-me-25",
+   "tier": 2,
+   "name": "爱盼",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "aipan-me-25",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.aipan.me"
    ],
    "limits": {
     "timeoutMs": 15000,

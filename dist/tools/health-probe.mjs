@@ -406,8 +406,8 @@ function messageOf(e) {
     return "unknown error";
   }
 }
-function siteUnavailable(detail21) {
-  return new PanError("SITE_UNAVAILABLE", detail21 || PAN_MSG["SITE_UNAVAILABLE"]);
+function siteUnavailable(detail23) {
+  return new PanError("SITE_UNAVAILABLE", detail23 || PAN_MSG["SITE_UNAVAILABLE"]);
 }
 var PanError, PAN_MSG;
 var init_errors = __esm({
@@ -1199,13 +1199,13 @@ init_hosts();
 
 // src/engine/sites/_bases/pan/contract.ts
 var PanError2 = class _PanError extends Error {
-  constructor(code, provider, stage, message, detail21 = "") {
+  constructor(code, provider, stage, message, detail23 = "") {
     super(_PanError.resolveMessage(code, message));
     this.name = "PanError";
     this.code = code === 0 ? 1 : code;
     this.provider = provider ?? "";
     this.stage = stage;
-    this.detail = detail21 ?? "";
+    this.detail = detail23 ?? "";
   }
   static resolveMessage(code, message) {
     if (message && message.length > 0) return message;
@@ -1266,8 +1266,8 @@ function resolveFailed(result) {
   }
   return true;
 }
-function panError(code, provider, stage, message, detail21 = "") {
-  return new PanError2(code, provider, stage, message, detail21);
+function panError(code, provider, stage, message, detail23 = "") {
+  return new PanError2(code, provider, stage, message, detail23);
 }
 
 // src/engine/sites/_bases/pan/hub.ts
@@ -2272,8 +2272,8 @@ var AbstractC0638d = class {
     return "div101." + deviceId + b64encodeText(digest);
   }
   /** m2043g L119 —— 迅雷错误 */
-  static m2043g(code, stage, message, detail21 = "") {
-    return panError(code, "thunder", stage, message, detail21);
+  static m2043g(code, stage, message, detail23 = "") {
+    return panError(code, "thunder", stage, message, detail23);
   }
   /** m2044h L124 —— 从错误体里取文案 */
   static m2044h(cfgNode) {
@@ -3128,10 +3128,10 @@ function isMediaEntry(entry) {
 function isSubtitleEntry(entry) {
   return hasSuffix(entry.fileName, SUBTITLE_SUFFIXES);
 }
-function hasNextPage(detail21, list, page) {
+function hasNextPage(detail23, list, page) {
   if (list.length < LIST_PAGE_SIZE) return false;
-  const rawTotal = detail21["total"];
-  const total = rawTotal === void 0 || rawTotal === null ? -1 : jint2(detail21, "total", -1);
+  const rawTotal = detail23["total"];
+  const total = rawTotal === void 0 || rawTotal === null ? -1 : jint2(detail23, "total", -1);
   return total <= 0 || page * LIST_PAGE_SIZE < total;
 }
 function decodePlayPayload(text2) {
@@ -3302,12 +3302,12 @@ function createQuarkDriver(getCookie) {
     visited.add(pdirFid);
     let firstFid = "";
     for (let page = 1; page <= MAX_PAGES; page += 1) {
-      const detail21 = await fetchShareDetail(page, pwdId, stoken, pdirFid);
+      const detail23 = await fetchShareDetail(page, pwdId, stoken, pdirFid);
       if (depth === 0 && page === 1) {
-        const share2 = jobj2(detail21, "share");
+        const share2 = jobj2(detail23, "share");
         firstFid = share2 === null ? "" : jstr2(share2, "first_fid", "");
       }
-      const list = jarr2(detail21, "list");
+      const list = jarr2(detail23, "list");
       if (list === null || list.length === 0) break;
       for (let i = 0; i < list.length; i += 1) {
         const item = at2(list, i);
@@ -3320,7 +3320,7 @@ function createQuarkDriver(getCookie) {
           files.push(entry);
         }
       }
-      if (!hasNextPage(detail21, list, page)) break;
+      if (!hasNextPage(detail23, list, page)) break;
     }
     if (files.length > 0 || depth >= MAX_DEPTH) return files;
     if (dirs.length === 0 && depth === 0 && firstFid.length > 0 && firstFid !== "0") {
@@ -3914,26 +3914,26 @@ async function ucFetch(url, options, stage) {
     throw panError(15, PROVIDER, stage, "UC接口请求失败：" + messageOf3(error));
   }
 }
-function mapApiError(obj, stage, detail21) {
+function mapApiError(obj, stage, detail23) {
   const code = numberOf(obj.code) ?? numberOf(obj.status) ?? 0;
   const message = textOf(obj.message) || textOf(obj.msg);
   const lower = message.toLowerCase();
   if (/提取码|passcode/i.test(message)) {
-    return panError(4, PROVIDER, stage, "UC分享链接需要提取码", detail21);
+    return panError(4, PROVIDER, stage, "UC分享链接需要提取码", detail23);
   }
   if (message.includes("空间") || message.includes("容量") || lower.includes("quota")) {
-    return panError(7, PROVIDER, stage, "UC网盘空间不足，请清理空间后重试", detail21);
+    return panError(7, PROVIDER, stage, "UC网盘空间不足，请清理空间后重试", detail23);
   }
   if (message.includes("分享") && /失效|不存在|取消|过期/.test(message)) {
-    return panError(3, PROVIDER, stage, "UC分享链接失效或已取消", detail21);
+    return panError(3, PROVIDER, stage, "UC分享链接失效或已取消", detail23);
   }
   if (code === 401 || code === 403 || lower.includes("cookie") || message.includes("登录") || message.includes("失效")) {
-    return panError(6, PROVIDER, stage, "UC Cookie 已失效，请重新登录", detail21);
+    return panError(6, PROVIDER, stage, "UC Cookie 已失效，请重新登录", detail23);
   }
   if (message.length > 0) {
-    return panError(15, PROVIDER, stage, "UC接口异常：" + message, detail21);
+    return panError(15, PROVIDER, stage, "UC接口异常：" + message, detail23);
   }
-  return panError(15, PROVIDER, stage, "UC接口返回异常", detail21);
+  return panError(15, PROVIDER, stage, "UC接口返回异常", detail23);
 }
 function apiObject(res, stage, shareStage) {
   if (res.status === 0) {
@@ -4338,8 +4338,8 @@ async function registerStream(url, headers) {
 function isDeletedFileError(error) {
   if (error === null || error === void 0) return false;
   const message = error instanceof Error ? error.message : String(error);
-  const detail21 = error.detail ?? "";
-  return /file not found|文件已删除|已经删除|not exist/i.test(message + " " + detail21);
+  const detail23 = error.detail ?? "";
+  return /file not found|文件已删除|已经删除|not exist/i.test(message + " " + detail23);
 }
 async function resolveUnlimited(payload, cookie) {
   if (cookie.length === 0) {
@@ -4566,12 +4566,12 @@ function createUcDriver(getCookie) {
         resolved = await selectSavedStream(sources, mode);
       }
       const name = (payload.fileName.length > 0 ? payload.fileName : token.d ?? "").toLowerCase();
-      const play21 = {
+      const play23 = {
         url: resolved.url,
         type: name.includes(".iso") ? "video/x-iso" : "",
         headers: { ...resolved.headers }
       };
-      return play21;
+      return play23;
     },
     credential() {
       return null;
@@ -4909,8 +4909,8 @@ function errnoOf(json) {
   return jint3(json, "errno", jint3(json, "error_code", 0));
 }
 function apiError(stage, body) {
-  const detail21 = snippet2(body);
-  return panError(15, PROVIDER2, stage, "百度接口返回异常：" + detail21, detail21);
+  const detail23 = snippet2(body);
+  return panError(15, PROVIDER2, stage, "百度接口返回异常：" + detail23, detail23);
 }
 function classifyShareError(json, body, stage) {
   const errno = errnoOf(json);
@@ -6873,13 +6873,13 @@ function withSession(headers, session) {
     Authorization: session.authorization
   };
 }
-function pan139Error(code, stage, message, detail21 = "") {
+function pan139Error(code, stage, message, detail23 = "") {
   return panError(
     code,
     PROVIDER4,
     stage,
     message,
-    detail21.length > 300 ? detail21.slice(0, 300) : detail21
+    detail23.length > 300 ? detail23.slice(0, 300) : detail23
   );
 }
 function ensureBusinessOk(code, stage, json) {
@@ -7823,11 +7823,11 @@ function createThunderDriver(getCreds) {
       const json = parseJson7(res.body);
       if (res.status < 200 || res.status >= 300 || json === null || json["error"] !== void 0) {
         staleAuth = true;
-        let detail21;
-        if (json !== null) detail21 = apiErrorMessage(json);
-        else if (res.status === 0) detail21 = res.errorType ?? "network";
-        else detail21 = "HTTP " + res.status;
-        throw panError(6, PROVIDER5, "auth", "迅雷登录已失效，请重新进行短信登录", detail21);
+        let detail23;
+        if (json !== null) detail23 = apiErrorMessage(json);
+        else if (res.status === 0) detail23 = res.errorType ?? "network";
+        else detail23 = "HTTP " + res.status;
+        throw panError(6, PROVIDER5, "auth", "迅雷登录已失效，请重新进行短信登录", detail23);
       }
       const accessToken = jstr6(json, "access_token");
       if (accessToken.length === 0) {
@@ -8319,7 +8319,7 @@ function createThunderDriver(getCreds) {
         throw panError(11, PROVIDER5, "playUrl", "迅雷原画地址为空", "");
       }
       rememberPlayUrl(cacheKey, playUrl);
-      const play21 = await wrapStream(playUrl, payload.fileName);
+      const play23 = await wrapStream(playUrl, payload.fileName);
       if (latest.length > 0) {
         try {
           await deleteTempFile2(latest, action);
@@ -8327,7 +8327,7 @@ function createThunderDriver(getCreds) {
         } catch {
         }
       }
-      return play21;
+      return play23;
     } catch (err) {
       const authFailure = err instanceof PanError2 && (err.code === 5 || err.code === 6);
       if (!authFailure) markCooldown(cacheKey);
@@ -9264,8 +9264,8 @@ function objField(o, key) {
   const v = o[key];
   return isObject(v) ? v : null;
 }
-function gyError(code, stage, message, detail21 = "") {
-  return panError(code, PROVIDER7, stage, message, detail21);
+function gyError(code, stage, message, detail23 = "") {
+  return panError(code, PROVIDER7, stage, message, detail23);
 }
 function gyErrorFromBody(stage, text2) {
   if (isEmpty9(text2)) return gyError(15, stage, "光鸭接口返回为空", text2);
@@ -10383,7 +10383,7 @@ function createPanCmsSite(cfg2) {
     if (m?.[1]) return m[1];
     return raw.replace(/\D/g, "");
   }
-  async function search21(ctx, wd, pg) {
+  async function search23(ctx, wd, pg) {
     const pageNo = Math.max(1, Number(pg) || 1);
     if (cfg2.useSuggest !== false) {
       const sep = suggestPath.includes("?") ? "&" : "?";
@@ -10420,7 +10420,7 @@ function createPanCmsSite(cfg2) {
     }
     return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "站点没有可用域名" };
   }
-  async function detail21(ctx, id) {
+  async function detail23(ctx, id) {
     const raw = String(id ?? "").trim();
     if (!raw) return { list: [] };
     if (panOfUrl(raw)) {
@@ -10454,7 +10454,7 @@ function createPanCmsSite(cfg2) {
       return { list: [], ...panAuthMessage(e instanceof Error && e.message ? e.message : "网盘解析失败") };
     }
   }
-  async function play21(ctx, tok, _flag) {
+  async function play23(ctx, tok, _flag) {
     setActiveCreds(ctx.creds);
     const t = parseToken(String(tok ?? ""));
     if (!t) return { parse: 0, url: "", message: "播放参数无效" };
@@ -10476,7 +10476,7 @@ function createPanCmsSite(cfg2) {
       };
     }
   }
-  return { search: search21, detail: detail21, play: play21 };
+  return { search: search23, detail: detail23, play: play23 };
 }
 
 // src/engine/sites/pan4k/panku.ts
@@ -10784,8 +10784,8 @@ async function requestSite(ctx, base2, session, pathOrUrl, options = {}) {
 }
 function responseFailure(label, res) {
   const type = res.errorType ? " type=" + res.errorType : "";
-  const detail21 = res.errorMessage ? " " + res.errorMessage : "";
-  return label + "失败（status=" + String(res.status) + type + detail21 + "）";
+  const detail23 = res.errorMessage ? " " + res.errorMessage : "";
+  return label + "失败（status=" + String(res.status) + type + detail23 + "）";
 }
 function isSuccessStatus(status) {
   return status >= 200 && status < 300;
@@ -17738,7 +17738,7 @@ function createMacCmsHtmlSite(cfg2) {
   const detailPath = cfg2.detailPath;
   const playPath = cfg2.playPath;
   const suggestTpl = cfg2.suggestPath ?? "/index.php/ajax/suggest?mid=1&wd={kw}&limit=10";
-  async function search21(ctx, wd, pg) {
+  async function search23(ctx, wd, pg) {
     const kw = String(wd ?? "").trim();
     const pageNo = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
     if (!kw) return { page: 1, pagecount: 1, list: [] };
@@ -17761,7 +17761,7 @@ function createMacCmsHtmlSite(cfg2) {
     });
     return { page: pageNo, pagecount: detectPageCount(res.html, pageNo), list };
   }
-  async function detail21(ctx, id) {
+  async function detail23(ctx, id) {
     const rawId2 = String(id ?? "").trim();
     if (!rawId2) return { list: [] };
     const path3 = detailPath.replace("{id}", encodeURIComponent(rawId2));
@@ -17769,7 +17769,7 @@ function createMacCmsHtmlSite(cfg2) {
     if (!res) return { list: [] };
     return { list: [buildDetail2(res.html, cfg2, rawId2, res.finalUrl)] };
   }
-  async function play21(ctx, tok, _flag) {
+  async function play23(ctx, tok, _flag) {
     const raw = String(tok ?? "").trim();
     if (!raw) return errorPlay("缺少播放令牌");
     if (/^https?:\/\//i.test(raw)) return resultForUrl(raw, raw, originOf3(raw) + "/");
@@ -17789,11 +17789,11 @@ function createMacCmsHtmlSite(cfg2) {
     }
     return { parse: 1, url: res.finalUrl || pageUrl, header: { Referer: originOf3(res.finalUrl || pageUrl) + "/" } };
   }
-  return { search: search21, detail: detail21, play: play21 };
+  return { search: search23, detail: detail23, play: play23 };
 }
 
 // src/engine/sites/online/ddmf.ts
-function mapItem(v, pageUrl, detail21 = false) {
+function mapItem(v, pageUrl, detail23 = false) {
   const id = text(v.vod_id ?? v.id);
   const name = text(v.vod_name ?? v.name);
   if (!id || !name) return null;
@@ -17805,7 +17805,7 @@ function mapItem(v, pageUrl, detail21 = false) {
     ...pic ? { vod_pic: absUrl3(pageUrl, pic) } : {},
     ...remarks ? { vod_remarks: remarks } : {}
   };
-  if (!detail21) return base2;
+  if (!detail23) return base2;
   return {
     ...base2,
     ...v.vod_year ? { vod_year: text(v.vod_year) } : {},
@@ -18481,6 +18481,8 @@ var lxyyModule = {
         ...area ? { vod_area: area } : {}
       });
     }
+    const rank = (it) => String(it.vod_id).split(":")[0] === "qilin" ? 1 : 0;
+    list.sort((a, b) => rank(a) - rank(b));
     return { page: pageNo, pagecount: 1, list };
   },
   async detail(ctx, id) {
@@ -18501,6 +18503,7 @@ var lxyyModule = {
     const d = asRecord(details[0]);
     if (!j || !d) return { list: [] };
     const playerApi = text(d.player_api);
+    const srcName = text(d.source_name) || text(d.source) || source || "洛雪TV";
     const epsRaw = Array.isArray(d.episodes) ? d.episodes : [];
     const from = [];
     const groups = [];
@@ -18515,14 +18518,16 @@ var lxyyModule = {
         if (!ep) continue;
         const url = text(ep.url);
         if (!/^https?:\/\//i.test(url)) continue;
+        if (/^https?:\/\/(?:[a-z0-9-]+\.)*(?:qq\.com|iqiyi\.com|youku\.com|mgtv\.com|bilibili\.com|sohu\.com)/i.test(url)) continue;
         const epName = text(ep.name) || `第${eps.length + 1}集`;
         eps.push(`${epName}$${makeToken2({ u: url, ...playerApi ? { a: playerApi } : {} })}`);
       }
       if (eps.length === 0) return;
-      let lineName = text(g.group) || text(d.source_name) || `线路${gi + 1}`;
+      const groupName = text(g.group) || `线路${gi + 1}`;
+      let lineName = srcName && srcName !== groupName ? `${srcName}·${groupName}` : groupName;
       if (usedNames.has(lineName)) lineName = `${lineName}·${gi + 1}`;
       usedNames.add(lineName);
-      from.push(lineName.slice(0, 40));
+      from.push(lineName.slice(0, 60));
       groups.push(eps.join("#"));
     });
     if (groups.length === 0) return { list: [] };
@@ -21778,6 +21783,386 @@ var skrModule = {
   }
 };
 
+// src/engine/sites/online/aipan.ts
+init_fetch();
+
+// src/engine/sites/online/panShare.ts
+function parsePanToken(tok) {
+  try {
+    const raw = JSON.parse(b64decode(String(tok ?? "").trim()));
+    if (!raw || typeof raw !== "object") return null;
+    return {
+      a: String(raw.a ?? ""),
+      b: String(raw.b ?? ""),
+      c: String(raw.c ?? ""),
+      d: String(raw.d ?? "")
+    };
+  } catch {
+    return null;
+  }
+}
+function panAuthMessage5(msg) {
+  if (/未配置|Cookie|凭证|登录|授权/i.test(msg)) return { error_code: "PAN_AUTH_REQUIRED", message: msg };
+  return { message: msg };
+}
+async function expandShareToVod(vod, links, ctx) {
+  const unique = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of links) {
+    const link = String(raw ?? "").trim();
+    if (!link || seen.has(link)) continue;
+    seen.add(link);
+    unique.push(link);
+  }
+  if (unique.length === 0) return { list: [vod], message: "详情页未找到网盘分享链接" };
+  setActiveCreds(ctx.creds);
+  try {
+    const hub = getPanHub();
+    const r = await hub.resolveShareToVod(vod, unique);
+    if (r.ok) return { list: [vod] };
+    return { list: [], ...panAuthMessage5(r.message || "网盘解析失败") };
+  } catch (e) {
+    return { list: [], ...panAuthMessage5(e instanceof Error && e.message ? e.message : "网盘解析失败") };
+  }
+}
+async function playPanToken(ctx, tok, _flag) {
+  setActiveCreds(ctx.creds);
+  const t = parsePanToken(String(tok ?? ""));
+  if (!t) return { parse: 0, url: "", message: "播放参数无效" };
+  try {
+    const hub = getPanHub();
+    const r = await hub.resolvePlay(t);
+    if (!r.url) return { parse: 0, url: "", message: "播放失败" };
+    const out = { parse: 0, url: r.url };
+    if (r.headers && Object.keys(r.headers).length > 0) out.header = r.headers;
+    if (r.type) out.format = r.type;
+    return out;
+  } catch (e) {
+    return {
+      kind: "error",
+      parse: 0,
+      url: "",
+      error_code: "SITE_UNAVAILABLE",
+      message: e instanceof Error && e.message ? e.message : "播放失败"
+    };
+  }
+}
+
+// src/engine/sites/online/aipan.ts
+var FALLBACK_HOSTS3 = ["https://www.aipan.me", "https://aipan.win"];
+function candidateOrigins2(ctx) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of [...ctx.site.hosts ?? [], ...FALLBACK_HOSTS3]) {
+    const origin = String(raw ?? "").trim().replace(/\/+$/, "");
+    if (!origin || seen.has(origin)) continue;
+    seen.add(origin);
+    out.push(origin);
+  }
+  return out;
+}
+async function fetchFromOrigin(ctx, origin, path3, opt, timeoutMs) {
+  try {
+    const page = await fetchPage({ ...ctx.site, hosts: [origin] }, path3, {}, {
+      maxHosts: 1,
+      timeoutMs,
+      perHostMs: timeoutMs,
+      charset: "utf-8",
+      cancelToken: ctx.cancelToken,
+      headers: {
+        "User-Agent": UA4,
+        "Accept-Language": "zh-CN,zh;q=0.9",
+        Accept: opt.accept,
+        Referer: opt.referer(origin)
+      }
+    });
+    if (page.html && page.html.trim()) return { text: page.html, origin };
+  } catch {
+  }
+  return null;
+}
+async function fetchAipan(ctx, path3, opt) {
+  const origins = candidateOrigins2(ctx);
+  if (origins.length === 0) return null;
+  const timeoutMs = Math.max(ctx.site.limits?.timeoutMs ?? 12e3, 1e4);
+  const firstTwo = origins.slice(0, 2);
+  const winner = await new Promise((resolve) => {
+    let pending = firstTwo.length;
+    let settled = false;
+    for (const origin of firstTwo) {
+      fetchFromOrigin(ctx, origin, path3, opt, timeoutMs).then((r) => {
+        if (settled) return;
+        if (r) {
+          settled = true;
+          resolve(r);
+        } else if (--pending === 0) {
+          settled = true;
+          resolve(null);
+        }
+      }).catch(() => {
+        if (settled) return;
+        if (--pending === 0) {
+          settled = true;
+          resolve(null);
+        }
+      });
+    }
+  });
+  if (winner) return winner;
+  for (const origin of origins.slice(2)) {
+    const r = await fetchFromOrigin(ctx, origin, path3, opt, timeoutMs);
+    if (r) return r;
+  }
+  return null;
+}
+function parseAipanSearchPayload(text2) {
+  let data;
+  try {
+    data = JSON.parse(String(text2 ?? "").trim());
+  } catch {
+    return null;
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) return null;
+  const rec = data;
+  if (!Array.isArray(rec.movies)) return null;
+  const page = Number(rec.page) > 0 ? Math.floor(Number(rec.page)) : 1;
+  const pageSize = Number(rec.pageSize) > 0 ? Math.floor(Number(rec.pageSize)) : 30;
+  const totalNum = Number(rec.total);
+  const total = Number.isFinite(totalNum) ? totalNum : rec.movies.length;
+  const list = [];
+  for (const raw of rec.movies) {
+    if (!raw || typeof raw !== "object") continue;
+    const m = raw;
+    const id = String(m.id ?? "").trim();
+    if (!id) continue;
+    const title = String(m.title ?? "").trim();
+    const cover = String(m.cover ?? "").trim();
+    const year = m.year === void 0 || m.year === null ? "" : String(m.year).trim();
+    const rate = String(m.rate ?? "").trim();
+    const badges = Array.isArray(m.badges) ? m.badges : [];
+    const badgeLabels = [];
+    for (const b of badges) {
+      if (!b || typeof b !== "object") continue;
+      const label = String(b.label ?? "").trim();
+      if (label && !badgeLabels.includes(label)) badgeLabels.push(label);
+    }
+    const remarksParts = [];
+    if (year) remarksParts.push(year);
+    if (badgeLabels.length > 0) remarksParts.push(badgeLabels[0]);
+    else if (rate) remarksParts.push(rate);
+    list.push({
+      vod_id: id,
+      vod_name: title,
+      ...cover ? { vod_pic: cover } : {},
+      ...remarksParts.length > 0 ? { vod_remarks: remarksParts.join(" · ") } : {}
+    });
+  }
+  return { list, page, pageSize, total };
+}
+function extractAipanShareLinks(html) {
+  const source = String(html ?? "");
+  const found = [];
+  const pushIfPan = (raw) => {
+    const value2 = decodeEntities4(String(raw ?? "")).trim();
+    if (!value2) return;
+    if (panOfUrl(value2)) found.push(value2);
+  };
+  for (const m of source.matchAll(/<a\b[^>]*>/gi)) {
+    const tag = m[0] ?? "";
+    const hm = /\bhref\s*=\s*(["\'])([\s\S]*?)\1/i.exec(tag);
+    if (hm?.[2]) pushIfPan(hm[2]);
+  }
+  for (const m of source.matchAll(/\bdata-(?:clipboard-text|url|href|copy)\s*=\s*(["\'])([\s\S]*?)\1/gi)) {
+    if (m[2]) pushIfPan(m[2]);
+  }
+  return extractShareLinks(found.join("\n"));
+}
+async function search21(ctx, wd, pg) {
+  const pageNo = Math.max(1, Math.floor(Number(pg) || 1));
+  const q = String(wd ?? "").trim();
+  if (!q) return { page: pageNo, pagecount: pageNo, list: [] };
+  const path3 = `/api/movies/search?q=${encodeURIComponent(q)}&page=${pageNo}&pageSize=30`;
+  const hit = await fetchAipan(ctx, path3, {
+    accept: "application/json, text/plain, */*",
+    referer: (origin) => `${origin}/search?q=${encodeURIComponent(q)}`
+  });
+  if (!hit) {
+    return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "爱盼搜索接口不可用" };
+  }
+  const parsed = parseAipanSearchPayload(hit.text);
+  if (!parsed) {
+    return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "爱盼搜索响应不是有效 JSON" };
+  }
+  const page = parsed.page || pageNo;
+  const pagecount = parsed.total > 0 ? Math.max(1, Math.ceil(parsed.total / parsed.pageSize)) : page;
+  return { page, pagecount: Math.max(pagecount, page), list: parsed.list };
+}
+async function detail21(ctx, id) {
+  const raw = String(id ?? "").trim();
+  if (!raw) return { list: [] };
+  if (panOfUrl(raw)) {
+    const name = /\/s\/([A-Za-z0-9_-]+)/.exec(raw)?.[1] ?? raw;
+    const vod2 = { vod_id: raw, vod_name: name, vod_play_from: "", vod_play_url: "" };
+    return expandShareToVod(vod2, extractShareLinks(raw), ctx);
+  }
+  const idm = /^(\d+)/.exec(raw) ?? /\/(\d+)(?:[/?#]|$)/.exec(raw);
+  const movieId = idm?.[1] ?? "";
+  if (!movieId) return { list: [], message: "影片 id 无效" };
+  const hit = await fetchAipan(ctx, `/movie/${movieId}`, {
+    accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    referer: (origin) => `${origin}/`
+  });
+  if (!hit) {
+    return { list: [], error_code: "SITE_UNAVAILABLE", message: "爱盼详情页不可用" };
+  }
+  const html = hit.text;
+  const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? "";
+  let title = stripTags(h1);
+  if (!title) {
+    title = stripTags(metaContent3(html, "og:title")).replace(/[（(]\d{4}[）)][\s\S]*$/, "").trim();
+  }
+  const poster = metaContent3(html, "og:image");
+  const description = metaContent3(html, "description");
+  const titleTag = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "";
+  const year = /[（(](\d{4})[）)]/.exec(stripTags(titleTag))?.[1] ?? "";
+  const vod = {
+    vod_id: movieId,
+    vod_name: title || `爱盼影片 ${movieId}`,
+    ...poster ? { vod_pic: poster } : {},
+    ...year ? { vod_year: year } : {},
+    ...description ? { vod_content: description } : {},
+    vod_play_from: "",
+    vod_play_url: ""
+  };
+  const links = extractAipanShareLinks(html);
+  if (links.length === 0) return { list: [vod], message: "详情页未找到网盘分享链接" };
+  return expandShareToVod(vod, links, ctx);
+}
+async function play21(ctx, tok, flag) {
+  return playPanToken(ctx, tok, flag);
+}
+var aipanModule = { search: search21, detail: detail21, play: play21 };
+
+// src/engine/sites/online/yingmao.ts
+var API_SIZE = 100;
+var LOCAL_PAGE_SIZE = 30;
+function decodeYmPayload(raw) {
+  const s = String(raw ?? "").replace(/^\uFEFF/, "").trim();
+  if (!s) return null;
+  try {
+    return JSON.parse(s);
+  } catch {
+  }
+  const compact = s.replace(/\s+/g, "");
+  let norm = compact.replace(/-/g, "+").replace(/_/g, "/");
+  norm += "=".repeat((4 - norm.length % 4) % 4);
+  try {
+    return JSON.parse(b64decode(norm));
+  } catch {
+    return null;
+  }
+}
+function collectYmItems(payload) {
+  const out = [];
+  const visit = (v) => {
+    if (Array.isArray(v)) {
+      for (const x of v) visit(x);
+      return;
+    }
+    if (!v || typeof v !== "object") return;
+    const r = v;
+    if (typeof r.url === "string" && typeof r.text === "string") {
+      out.push({
+        website: typeof r.website === "string" ? r.website.trim() : "",
+        icon: typeof r.icon === "string" ? r.icon.trim() : "",
+        text: r.text.trim(),
+        url: r.url.trim(),
+        tags: Array.isArray(r.tags) ? r.tags.map((x) => String(x ?? "").trim()).filter(Boolean) : []
+      });
+      return;
+    }
+    for (const k of Object.keys(r)) visit(r[k]);
+  };
+  visit(payload);
+  return out;
+}
+function ymPanEntries(payload) {
+  const out = [];
+  for (const item of collectYmItems(payload)) {
+    if (!item.url) continue;
+    const link = extractShareLinks(item.url)[0] ?? "";
+    if (!link) continue;
+    out.push({ item, link });
+  }
+  return out;
+}
+async function fetchYm(ctx, q) {
+  const path3 = `/API/v3.php?q=${encodeURIComponent(q)}&size=${API_SIZE}`;
+  const timeoutMs = Math.max(ctx.site.limits?.timeoutMs ?? 12e3, 15e3);
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const r = await tryFetchText(ctx, path3, {
+      referer: `${base(ctx)}/`,
+      accept: "application/json, text/plain, */*",
+      timeoutMs
+    });
+    if (!r || !r.html.trim()) continue;
+    const payload = decodeYmPayload(r.html);
+    if (payload !== null) return payload;
+  }
+  return null;
+}
+async function search22(ctx, wd, pg) {
+  const pageNo = Math.max(1, Math.floor(Number(pg) || 1));
+  const q = String(wd ?? "").trim();
+  if (!q) return { page: pageNo, pagecount: pageNo, list: [] };
+  const payload = await fetchYm(ctx, q);
+  if (payload === null) {
+    return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "影猫仓库搜索接口不可用" };
+  }
+  const entries = ymPanEntries(payload);
+  const pagecount = Math.max(1, Math.ceil(entries.length / LOCAL_PAGE_SIZE));
+  const start = (pageNo - 1) * LOCAL_PAGE_SIZE;
+  const list = entries.slice(start, start + LOCAL_PAGE_SIZE).map(({ item, link }) => ({
+    vod_id: makeToken2({ u: link, t: item.text, w: item.website }),
+    vod_name: item.text || "影猫仓库",
+    ...item.website ? { vod_remarks: item.website } : {}
+  }));
+  return { page: pageNo, pagecount, list };
+}
+function readYmDetail(raw) {
+  const s = String(raw ?? "").trim();
+  if (!s) return null;
+  const tok = readToken(s);
+  if (tok && typeof tok.u === "string") {
+    return {
+      links: extractShareLinks(tok.u),
+      title: typeof tok.t === "string" ? tok.t.trim() : "",
+      website: typeof tok.w === "string" ? tok.w.trim() : ""
+    };
+  }
+  const links = extractShareLinks(s);
+  if (links.length > 0) return { links, title: "", website: "" };
+  return null;
+}
+async function detail22(ctx, id) {
+  const raw = String(id ?? "").trim();
+  const parsed = readYmDetail(raw);
+  if (!parsed || parsed.links.length === 0) {
+    return { list: [], message: "影片条目未携带可用的网盘分享链接" };
+  }
+  const vod = {
+    vod_id: raw,
+    vod_name: parsed.title || parsed.website || "影猫仓库",
+    vod_play_from: "",
+    vod_play_url: ""
+  };
+  return expandShareToVod(vod, parsed.links, ctx);
+}
+async function play22(ctx, tok, flag) {
+  return playPanToken(ctx, tok, flag);
+}
+var yingmaoModule = { search: search22, detail: detail22, play: play22 };
+
 // src/engine/sites/online/index.ts
 var onlineSites = {
   "66-dapianwang": createMacCmsHtmlSite({
@@ -21876,7 +22261,10 @@ var onlineSites = {
   // B 类：relay v2 过防护
   czzymovie: czzymovieModule,
   "yxxq25-cc-74": yxxqModule,
-  "skr-skr1-cc-9": skrModule
+  "skr-skr1-cc-9": skrModule,
+  // 网盘聚合站（search → detail 抽分享链接 → pan hub 展开 → play 走 hub）
+  "aipan-me-25": aipanModule,
+  "yingmao-cangku": yingmaoModule
 };
 
 // src/engine/sites/index.ts
@@ -22089,6 +22477,7 @@ var KEYWORDS = {
 };
 var SITE_TIMEOUT_MS = { 1: 22e4, 2: 1e5, 3: 12e4, 4: 9e4 };
 var TIER1_MAX_RESULTS = 4;
+var PAN_AGGREGATOR_KEYS = /* @__PURE__ */ new Set(["aipan-me-25", "yingmao-cangku"]);
 function makeCtx(site) {
   return {
     site: {
@@ -22153,6 +22542,7 @@ async function probeOne(site) {
   }
   const ctx = makeCtx(site);
   const kws = KEYWORDS[tier] ?? KEYWORDS[2];
+  const panStyle = tier === 1 || PAN_AGGREGATOR_KEYS.has(site.key);
   let best = { search: 0, lines: 0, play: null, stage: "search", reason: "no result", keyword: "" };
   let ok = null;
   try {
@@ -22173,7 +22563,7 @@ async function probeOne(site) {
           }
           best.search = Math.max(best.search, list.length);
           best.keyword = kw;
-          const items2 = tier === 1 ? list.slice(0, TIER1_MAX_RESULTS) : list.slice(0, 1);
+          const items2 = panStyle ? list.slice(0, TIER1_MAX_RESULTS) : list.slice(0, 1);
           for (const item of items2) {
             let d;
             try {
@@ -22193,8 +22583,8 @@ async function probeOne(site) {
               else if (best.lines === 0) best.reason = "detail no lines";
               continue;
             }
-            if (tier === 1) {
-              ok = { ...base2, state: "ok", stage: "detail", keyword: kw, search: list.length, lines, play: "skip(tier1)", item: String(item.vod_id ?? ""), elapsedMs: Date.now() - started };
+            if (panStyle) {
+              ok = { ...base2, state: "ok", stage: "detail", keyword: kw, search: list.length, lines, play: tier === 1 ? "skip(tier1)" : "skip(pan-detail)", item: String(item.vod_id ?? ""), elapsedMs: Date.now() - started };
               break;
             }
             const { tok, flag } = firstEpisode(v);
