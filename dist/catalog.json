@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "version": "2026.12.16.4",
- "generatedAt": "2026-12-16T08:52:11.385Z",
+ "version": "2026.12.16.7",
+ "generatedAt": "2026-12-16T11:51:10.754Z",
  "sites": [
   {
    "key": "wogg",
@@ -502,6 +502,10 @@
    "hosts": [
     "https://haopianwang.com"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -554,6 +558,10 @@
    "hosts": [
     "https://www.sotvla.cc"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -580,6 +588,10 @@
    "hosts": [
     "https://ddmf.net"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -606,6 +618,10 @@
    "hosts": [
     "https://www.appmovie.art"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -718,6 +734,10 @@
    "hosts": [
     "https://www.netflixgc.com"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -770,6 +790,10 @@
    "hosts": [
     "https://www.ppnix.com/cn"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -796,6 +820,10 @@
    "hosts": [
     "https://www.dbku.tv"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -822,6 +850,10 @@
    "hosts": [
     "https://www.ymck.pro"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1086,6 +1118,10 @@
    "hosts": [
     "https://4k01.pianku.online"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1112,6 +1148,10 @@
    "hosts": [
     "https://www.77dpw.vip"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1138,6 +1178,10 @@
    "hosts": [
     "https://www.didahd.xyz"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1190,6 +1234,10 @@
    "hosts": [
     "https://zip0.com"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1216,6 +1264,10 @@
    "hosts": [
     "https://www.aipan.me"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1268,6 +1320,10 @@
    "hosts": [
     "https://tv.lxyy.club"
    ],
+   "searchRelay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1294,6 +1350,10 @@
    "hosts": [
     "https://www.kanmovie.com"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1346,6 +1406,10 @@
    "hosts": [
     "https://101movies.pages.dev"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1818,6 +1882,10 @@
    "hosts": [
     "https://155api.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1844,6 +1912,10 @@
    "hosts": [
     "https://360zy.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1896,6 +1968,10 @@
    "hosts": [
     "https://api.apibdzy.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1922,6 +1998,10 @@
    "hosts": [
     "https://api.ddapi.cc/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2026,6 +2106,10 @@
    "hosts": [
     "https://api.souavzy.vip/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2052,6 +2136,10 @@
    "hosts": [
     "https://api.ukuapi88.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2130,6 +2218,10 @@
    "hosts": [
     "https://api.zuidapi.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2156,6 +2248,10 @@
    "hosts": [
     "https://apidanaizi.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2208,6 +2304,10 @@
    "hosts": [
     "https://apilsbzy1.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2260,6 +2360,10 @@
    "hosts": [
     "https://beiyong.slapibf.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2286,6 +2390,10 @@
    "hosts": [
     "https://caiji.moduapi.cc/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2338,6 +2446,10 @@
    "hosts": [
     "https://ckzy.me/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2416,6 +2528,10 @@
    "hosts": [
     "https://hhzyapi.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2442,6 +2558,10 @@
    "hosts": [
     "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2494,6 +2614,10 @@
    "hosts": [
     "https://hsckzy888.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2520,6 +2644,10 @@
    "hosts": [
     "https://jinyingzy.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2546,6 +2674,10 @@
    "hosts": [
     "https://jkunzyapi.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2572,6 +2704,10 @@
    "hosts": [
     "https://jyzyapi.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2624,6 +2760,10 @@
    "hosts": [
     "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2650,6 +2790,10 @@
    "hosts": [
     "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2676,6 +2820,10 @@
    "hosts": [
     "https://lovedan.net/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2702,6 +2850,10 @@
    "hosts": [
     "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2728,6 +2880,10 @@
    "hosts": [
     "https://pz.v88.qzz.io/?url=https://lovedan.net/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2754,6 +2910,10 @@
    "hosts": [
     "https://slapibf.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2780,6 +2940,10 @@
    "hosts": [
     "https://subocj.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2884,6 +3048,10 @@
    "hosts": [
     "https://www.hongniuzy2.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2910,6 +3078,10 @@
    "hosts": [
     "https://www.huyaapi.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2936,6 +3108,10 @@
    "hosts": [
     "https://www.kxgav.com/api/json.php"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2962,6 +3138,10 @@
    "hosts": [
     "https://www.mdzyapi.com/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -2988,6 +3168,10 @@
    "hosts": [
     "https://www.msnii.com/api/json.php"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -3014,6 +3198,10 @@
    "hosts": [
     "https://www.pgxdy.com/api/json.php"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -3092,6 +3280,10 @@
    "hosts": [
     "https://yhzy.cc/api.php/provide/vod"
    ],
+   "relay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "ab09d154ec60d63dceadd2d7e3d46e1a"
+   },
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,

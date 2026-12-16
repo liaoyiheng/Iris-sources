@@ -19625,7 +19625,9 @@ var lxyyModule = {
     const pageNo = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
     if (!kw) return { page: 1, pagecount: 1, list: [] };
     const origin = originOf3(base(ctx));
-    const res = await tryFetchText(ctx, `/api/proxy.php?action=search&wd=${encodeURIComponent(kw)}&page=${pageNo}`, {
+    const searchRelay = ctx.site.searchRelay;
+    const searchCtx = searchRelay ? { ...ctx, site: { ...ctx.site, relay: searchRelay } } : ctx;
+    const res = await tryFetchText(searchCtx, `/api/proxy.php?action=search&wd=${encodeURIComponent(kw)}&page=${pageNo}`, {
       accept: "application/json, text/plain, */*",
       referer: `${origin}/`
     });
