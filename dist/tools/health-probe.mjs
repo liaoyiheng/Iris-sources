@@ -18447,6 +18447,82 @@ var kanmovieModule = {
 };
 
 // src/engine/sites/online/lxyy.ts
+var officialCfgCache = null;
+async function loadOfficialCfg(ctx, origin) {
+  const now = Date.now();
+  if (officialCfgCache && officialCfgCache.at >= now - 10 * 60 * 1e3) return officialCfgCache;
+  const r = await tryFetchText(ctx, "/api/proxy.php?action=config", { accept: "application/json, text/plain, */*", referer: `${origin}/` });
+  const j = r ? parseJson9(r.html) : null;
+  if (!j) return officialCfgCache;
+  const routesRaw = Array.isArray(j.official_routes) ? j.official_routes : [];
+  const pp = asRecord(j.official_platform_parsers) ?? {};
+  const platformParsers = {};
+  for (const [k, v] of Object.entries(pp)) platformParsers[k] = text(v);
+  officialCfgCache = {
+    at: now,
+    routes: routesRaw.map((x) => {
+      const rr = asRecord(x) ?? {};
+      return {
+        id: text(rr.id),
+        api: text(rr.api),
+        name: text(rr.name),
+        player_codes: Array.isArray(rr.player_codes) ? rr.player_codes.map((c) => text(c)) : [],
+        official_only: rr.official_only === true,
+        enabled: rr.enabled !== false
+      };
+    }),
+    platformParsers
+  };
+  return officialCfgCache;
+}
+function pickOfficialRoute(cfg2, platform) {
+  const code = platform.toLowerCase();
+  const mapped = (cfg2.platformParsers[code] || "").trim();
+  if (mapped && mapped !== "true") return mapped;
+  const byCodes = cfg2.routes.find((r) => r.enabled !== false && r.id && (r.player_codes || []).map((c) => c.toLowerCase()).includes(code));
+  return byCodes?.id || "";
+}
+function decodeAttr2(v) {
+  return v.replace(/&#34;/g, '"').replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&#38;/g, "&");
+}
+async function resolveOfficialPlay(ctx, origin, platform, srcId, url, grant) {
+  const cfg2 = await loadOfficialCfg(ctx, origin);
+  if (!cfg2) return null;
+  const jsonRoutes = cfg2.routes.filter((r) => r.enabled !== false && r.id && String(r.api || "").startsWith("/json-player.php"));
+  if (jsonRoutes.length === 0) return null;
+  const preferred2 = [];
+  const mapped = pickOfficialRoute(cfg2, platform);
+  if (mapped) preferred2.push(mapped);
+  for (const want of ["official_muh2g0rz", "official_mwieue15", "official_mxlngch0", "official_musbpyqz", "official_mxc8lzvc"]) if (!preferred2.includes(want)) preferred2.push(want);
+  const ordered = [...jsonRoutes].sort((a, b) => {
+    const ia = preferred2.indexOf(a.id || "");
+    const ib = preferred2.indexOf(b.id || "");
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  for (const r of ordered.slice(0, 5)) {
+    const rid = r.id || "";
+    const pageUrl = `${origin}/json-player.php?route=${encodeURIComponent(rid)}&url=${encodeURIComponent(url)}&source=${encodeURIComponent(srcId)}&grant=${encodeURIComponent(grant)}`;
+    const page = await tryFetchText(ctx, pageUrl, { accept: "text/html,application/xhtml+xml,*/*;q=0.8", referer: `${origin}/`, timeoutMs: 1e4 });
+    const auth = page ? /data-authorization="([^"]*)"/.exec(page.html)?.[1] || "" : "";
+    if (!auth) continue;
+    const body = JSON.stringify({ route: rid, url, source: srcId, authorization: decodeAttr2(auth) });
+    const pr = await tryFetchText(ctx, "/api/json-parse.php", {
+      method: "POST",
+      accept: "application/json, text/plain, */*",
+      referer: `${origin}/`,
+      headers: { Origin: origin, "Content-Type": "application/json" },
+      body,
+      timeoutMs: 3e4
+    });
+    const j = pr ? parseJson9(pr.html) : null;
+    const playUrl = text(j?.url);
+    if (j?.success === true && /^https?:\/\//i.test(playUrl) && !playUrl.includes("/api/json-manifest.php")) {
+      const fmt = text(j?.format).toLowerCase() === "hls" ? "m3u8" : text(j?.format);
+      return { url: playUrl, format: fmt };
+    }
+  }
+  return null;
+}
 var lxyyModule = {
   async search(ctx, wd, pg) {
     const kw = String(wd ?? "").trim();
@@ -18470,19 +18546,19 @@ var lxyyModule = {
       const source = text(r.source);
       const pic = text(r.pic);
       const remarks = text(r.remarks);
+      const sourceLabel = text(r.source_name) || source;
       const year = text(r.year);
       const area = text(r.area);
       list.push({
         vod_id: source ? `${source}:${id}` : id,
         vod_name: name,
         ...pic ? { vod_pic: absUrl3(res?.finalUrl || origin, pic) } : {},
-        ...remarks ? { vod_remarks: remarks } : {},
+        // 客户端搜索结果只有 vod_name / vod_remarks 两个展示位：把采集站名放在备注角标（如「4k60帧🔥 · 已完结」），同名结果才分得清是哪个站
+        ...sourceLabel || remarks ? { vod_remarks: [sourceLabel, remarks].filter(Boolean).join(" · ") } : {},
         ...year ? { vod_year: year } : {},
         ...area ? { vod_area: area } : {}
       });
     }
-    const rank = (it) => String(it.vod_id).split(":")[0] === "qilin" ? 1 : 0;
-    list.sort((a, b) => rank(a) - rank(b));
     return { page: pageNo, pagecount: 1, list };
   },
   async detail(ctx, id) {
@@ -18493,6 +18569,12 @@ var lxyyModule = {
     const vid = sep > 0 ? rawId2.slice(sep + 1) : rawId2;
     if (!source || !vid) return { list: [] };
     const origin = originOf3(base(ctx));
+    await tryFetchText(ctx, "/api/playback-session.php", {
+      method: "POST",
+      accept: "application/json, text/plain, */*",
+      referer: `${origin}/`,
+      headers: { Origin: origin }
+    });
     const res = await tryFetchText(
       ctx,
       `/api/proxy.php?action=detail&source=${encodeURIComponent(source)}&id=${encodeURIComponent(vid)}`,
@@ -18511,6 +18593,7 @@ var lxyyModule = {
     epsRaw.forEach((rawGroup, gi) => {
       const g = asRecord(rawGroup);
       if (!g) return;
+      const groupCode = text(g.group).trim();
       const epsRaw2 = Array.isArray(g.episodes) ? g.episodes : [];
       const eps = [];
       for (const rawEp of epsRaw2) {
@@ -18518,12 +18601,20 @@ var lxyyModule = {
         if (!ep) continue;
         const url = text(ep.url);
         if (!/^https?:\/\//i.test(url)) continue;
-        if (/^https?:\/\/(?:[a-z0-9-]+\.)*(?:qq\.com|iqiyi\.com|youku\.com|mgtv\.com|bilibili\.com|sohu\.com)/i.test(url)) continue;
         const epName = text(ep.name) || `第${eps.length + 1}集`;
-        eps.push(`${epName}$${makeToken2({ u: url, ...playerApi ? { a: playerApi } : {} })}`);
+        const grant = text(ep.playback_grant);
+        eps.push(`${epName}$${makeToken2({
+          u: url,
+          ...playerApi ? { a: playerApi } : {},
+          ...grant ? { g: grant } : {},
+          ...groupCode ? { p: groupCode } : {},
+          ...source ? { s: source } : {}
+        })}`);
       }
       if (eps.length === 0) return;
-      const groupName = text(g.group) || `线路${gi + 1}`;
+      const rawGroupName = groupCode || `线路${gi + 1}`;
+      const platformLabel = { qq: "腾讯视频", qiyi: "爱奇艺", youku: "优酷", mgtv: "芒果TV", bilibili: "哔哩哔哩" };
+      const groupName = platformLabel[rawGroupName.toLowerCase()] || rawGroupName;
       let lineName = srcName && srcName !== groupName ? `${srcName}·${groupName}` : groupName;
       if (usedNames.has(lineName)) lineName = `${lineName}·${gi + 1}`;
       usedNames.add(lineName);
@@ -18562,14 +18653,34 @@ var lxyyModule = {
     if (!raw) return errorPlay("洛雪TV 播放令牌为空");
     let url = /^https?:\/\//i.test(raw) ? raw : "";
     let api = "";
+    let grant = "";
+    let platform = "";
+    let srcId = "";
     if (!url) {
       const t = readToken(raw);
       url = text(t?.u);
       api = text(t?.a);
+      grant = text(t?.g);
+      platform = text(t?.p);
+      srcId = text(t?.s);
     }
     if (!/^https?:\/\//i.test(url)) return errorPlay("洛雪TV 播放地址无效");
-    const referer = `${originOf3(base(ctx))}/`;
+    const origin = originOf3(base(ctx));
+    const referer = `${origin}/`;
     if (mediaFormat(url)) return resultForUrl(url, url, referer);
+    if (grant && platform && origin) {
+      const hit = await resolveOfficialPlay(ctx, origin, platform, srcId || "qilin", url, grant);
+      if (hit && /^https?:\/\//i.test(hit.url)) {
+        const fmt = hit.format === "m3u8" || /\.m3u8(\?|$)/i.test(hit.url) ? "m3u8" : hit.format || void 0;
+        return { parse: 0, url: hit.url, ...fmt ? { format: fmt } : {}, header: { Referer: referer } };
+      }
+      const cfg2 = await loadOfficialCfg(ctx, origin);
+      const routeId = cfg2 ? pickOfficialRoute(cfg2, platform) : "";
+      if (routeId) {
+        const qs = `route=${encodeURIComponent(routeId)}&url=${encodeURIComponent(url)}&source=${encodeURIComponent(srcId || "qilin")}&grant=${encodeURIComponent(grant)}`;
+        return { parse: 1, url: `${origin}/json-player.php?${qs}`, header: { Referer: referer } };
+      }
+    }
     if (api) {
       const sep = api.endsWith("=") || api.endsWith("/") || api.endsWith("?") ? "" : api.includes("?") ? "&url=" : "?url=";
       const pageUrl = `${api}${sep}${encodeURIComponent(url)}`;
