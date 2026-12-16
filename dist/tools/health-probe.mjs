@@ -24224,7 +24224,7 @@ var KEYWORDS = {
   3: ["庆余年", "流浪地球", "三体", "爱", "1"],
   4: ["庆余年", "流浪地球", "三体"]
 };
-var SITE_TIMEOUT_MS = { 1: 22e4, 2: 1e5, 3: 12e4, 4: 9e4 };
+var SITE_TIMEOUT_MS = { 1: 22e4, 2: 16e4, 3: 12e4, 4: 9e4 };
 var TIER1_MAX_RESULTS = 4;
 var PAN_AGGREGATOR_KEYS = /* @__PURE__ */ new Set(["aipan-me-25", "yingmao-cangku"]);
 function makeCtx(site) {
@@ -24373,7 +24373,7 @@ async function probeOne(site) {
               continue;
             }
             let pOk = playOk(p);
-            if (pOk && p?.parse !== 1 && typeof p?.url === "string") {
+            if (pOk && tier === 2 && p?.parse !== 1 && typeof p?.url === "string") {
               const reachable = await mediaReachable(p.url, p.header);
               if (!reachable) {
                 pOk = false;
