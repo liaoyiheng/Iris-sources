@@ -32,9 +32,9 @@
   }
  },
  "summary": {
-  "total": 166,
+  "total": 116,
   "ok": 103,
-  "down": 63,
+  "down": 13,
   "byTier": {
    "1": {
     "ok": 9,
@@ -46,14 +46,13 @@
    },
    "3": {
     "ok": 52,
-    "total": 102
+    "total": 52
    },
    "4": {
     "ok": 11,
     "total": 14
    }
-  },
-  "elapsedMs": 397417
+  }
  },
  "items": [
   {
@@ -1529,29 +1528,6 @@
    "elapsedMs": 1063
   },
   {
-   "key": "cms-caiji-dyttzyapi-com",
-   "tier": 3,
-   "name": "🎬电影天堂",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:14.262Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-caiji-dyttzyapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 3174
-  },
-  {
    "key": "cms-fhapi9-com",
    "tier": 3,
    "name": "🔞番号资源",
@@ -1642,121 +1618,6 @@
     "lines": 1,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-91md-me",
-   "tier": 3,
-   "name": "🔞麻豆视频",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:17.436Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-91md-me 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 4050
-  },
-  {
-   "key": "cms-naixxzy-com",
-   "tier": 3,
-   "name": "🔞奶香资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:18.001Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-naixxzy-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 2418
-  },
-  {
-   "key": "cms-aosikazy-com",
-   "tier": 3,
-   "name": "🔞-奥斯卡-",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:18.130Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-aosikazy-com 搜索失败：cms-aosikazy-com 返回非 JSON（err not serarch）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 10027
-  },
-  {
-   "key": "cms-api-1080zyku-com",
-   "tier": 3,
-   "name": "🎬1080资源库",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:18.696Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-1080zyku-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 3349
-  },
-  {
-   "key": "cms-api-1080zyku-com-2",
-   "tier": 3,
-   "name": "🎬神马云",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:20.419Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-1080zyku-com-2 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 3498
   },
   {
    "key": "cms-api-apibdzy-com",
@@ -1874,75 +1735,6 @@
    }
   },
   {
-   "key": "cms-api-maoyanapi-top",
-   "tier": 3,
-   "name": "🎬猫眼资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:25.449Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-maoyanapi-top 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78656
-  },
-  {
-   "key": "cms-api-niuniuzy-me",
-   "tier": 3,
-   "name": "🎬牛牛点播",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:25.827Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-niuniuzy-me 搜索失败：cms-api-niuniuzy-me 返回非 JSON（暂不支持搜索）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 15903
-  },
-  {
-   "key": "cms-api-okzyw-net",
-   "tier": 3,
-   "name": "🎬OK资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:25.848Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-okzyw-net 搜索失败：cms-api-okzyw-net 返回非 JSON（暂不支持搜索）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 16442
-  },
-  {
    "key": "cms-api-souavzy-vip",
    "tier": 3,
    "name": "🔞souav资源",
@@ -1964,29 +1756,6 @@
     "lines": 1,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-api-souavzyw-net",
-   "tier": 3,
-   "name": "🔞souavZY",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:28.158Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-souavzyw-net 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 1759
   },
   {
    "key": "cms-api-ukuapi88-com",
@@ -2012,52 +1781,6 @@
    }
   },
   {
-   "key": "cms-api-wsyzy-net",
-   "tier": 3,
-   "name": "🎬无水印资源网采集接口",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:30.303Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-wsyzy-net 搜索失败：cms-api-wsyzy-net 返回非 JSON（暂不支持搜索）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 15990
-  },
-  {
-   "key": "cms-api-wujinapi-cc",
-   "tier": 3,
-   "name": "🎬wujinapi无尽",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:32.419Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-wujinapi-cc 全部域名失败：status=403",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 4795
-  },
-  {
    "key": "cms-api-wujinapi-com",
    "tier": 3,
    "name": "🎬无尽影视",
@@ -2081,75 +1804,6 @@
    }
   },
   {
-   "key": "cms-api-wujinapi-me",
-   "tier": 3,
-   "name": "🎬无尽资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:41.730Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-wujinapi-me 全部域名失败：status=403",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 4832
-  },
-  {
-   "key": "cms-api-wujinapi-net",
-   "tier": 3,
-   "name": "🎬无尽资源3",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:42.290Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-wujinapi-net 全部域名失败：status=403",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 7680
-  },
-  {
-   "key": "cms-api-wwzy-tv",
-   "tier": 3,
-   "name": "🎬旺旺资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:46.293Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-wwzy-tv 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 1996
-  },
-  {
    "key": "cms-api-xiaojizy-live",
    "tier": 3,
    "name": "🔞小鸡资源",
@@ -2171,75 +1825,6 @@
     "lines": 1,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-api-xinlangapi-com",
-   "tier": 3,
-   "name": "🎬新浪资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:46.813Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-xinlangapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78661
-  },
-  {
-   "key": "cms-api-yparse-com",
-   "tier": 3,
-   "name": "TV-步步高资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:48.105Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-yparse-com 全部域名失败：status=403",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 4433
-  },
-  {
-   "key": "cms-api-yzzy-api-com",
-   "tier": 3,
-   "name": "🎬优质资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:07:48.289Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-api-yzzy-api-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78686
   },
   {
    "key": "cms-api-zuidapi-com",
@@ -2380,98 +1965,6 @@
    }
   },
   {
-   "key": "cms-bfzyapi-com",
-   "tier": 3,
-   "name": "🎬暴风资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:08:12.699Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-bfzyapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78689
-  },
-  {
-   "key": "cms-caiji-dbzy5-com",
-   "tier": 3,
-   "name": "🎬豆瓣资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:08:16.902Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-caiji-dbzy5-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 1651
-  },
-  {
-   "key": "cms-caiji-kuaichezy-org",
-   "tier": 3,
-   "name": "🎬快车资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:08:18.554Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-caiji-kuaichezy-org 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78668
-  },
-  {
-   "key": "cms-caiji-maotaizy-cc",
-   "tier": 3,
-   "name": "🎬茅台资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:08:22.661Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-caiji-maotaizy-cc 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 3105
-  },
-  {
    "key": "cms-caiji-moduapi-cc",
    "tier": 3,
    "name": "🎬魔都动漫",
@@ -2495,29 +1988,6 @@
    }
   },
   {
-   "key": "cms-caiji-semaozy-net",
-   "tier": 3,
-   "name": "🔞色猫资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:08:27.946Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "search empty",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 5151
-  },
-  {
    "key": "cms-cdn-dzzyapi-com",
    "tier": 3,
    "name": "🎬大众资源采集接口",
@@ -2539,121 +2009,6 @@
     "lines": 2,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-cj-ffzyapi-com",
-   "tier": 3,
-   "name": "🎬非凡资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:08:34.890Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-cj-ffzyapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 3598
-  },
-  {
-   "key": "cms-cj-lzcaiji-com",
-   "tier": 3,
-   "name": "🎬量子资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:08:38.488Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-cj-lzcaiji-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 2290
-  },
-  {
-   "key": "cms-cj-lziapi-com",
-   "tier": 3,
-   "name": "🎬量子影视",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:08:40.778Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-cj-lziapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78654
-  },
-  {
-   "key": "cms-cj-rycjapi-com",
-   "tier": 3,
-   "name": "🎬如意资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:08:44.105Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-cj-rycjapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78644
-  },
-  {
-   "key": "cms-cj-yayazy-net",
-   "tier": 3,
-   "name": "🎬鸭鸭资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:09:05.474Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-cj-yayazy-net 搜索失败：cms-cj-yayazy-net 返回非 JSON（暂不支持搜索）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 15991
   },
   {
    "key": "cms-ckzy-me",
@@ -2723,29 +2078,6 @@
     "lines": 1,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-ffzy5-tv",
-   "tier": 3,
-   "name": "🎬非凡资源站",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:09:27.756Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-ffzy5-tv 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78661
   },
   {
    "key": "cms-hhzyapi-com",
@@ -2840,75 +2172,6 @@
    }
   },
   {
-   "key": "cms-ikunzyapi-com",
-   "tier": 3,
-   "name": "🎬iKun资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:09:34.081Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-ikunzyapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 3787
-  },
-  {
-   "key": "cms-ikunzyapi-com-2",
-   "tier": 3,
-   "name": "🎬IK",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:09:34.335Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-ikunzyapi-com-2 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 4940
-  },
-  {
-   "key": "cms-iqiyizyapi-com",
-   "tier": 3,
-   "name": "🎬-爱奇艺-",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:09:37.222Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-iqiyizyapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 2455
-  },
-  {
    "key": "cms-jinyingzy-com",
    "tier": 3,
    "name": "🎬金鹰点播",
@@ -2953,29 +2216,6 @@
     "lines": 1,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-jszyapi-com",
-   "tier": 3,
-   "name": "🎬极速资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:09:39.677Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-jszyapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78658
   },
   {
    "key": "cms-jyzyapi-com",
@@ -3070,29 +2310,6 @@
    }
   },
   {
-   "key": "cms-lbapi9-com",
-   "tier": 3,
-   "name": "🔞乐播资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:09:46.554Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-lbapi9-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78671
-  },
-  {
    "key": "cms-lovedan-net",
    "tier": 3,
    "name": "🎬艾旦影视",
@@ -3114,52 +2331,6 @@
     "lines": 1,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-m3u8-apiyhzy-com",
-   "tier": 3,
-   "name": "🎬樱花资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:09:53.934Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-m3u8-apiyhzy-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78656
-  },
-  {
-   "key": "cms-p2100-net",
-   "tier": 3,
-   "name": "🎬飘零资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:09:59.432Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-p2100-net 搜索失败：cms-p2100-net 返回非 JSON（closed）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 12633
   },
   {
    "key": "cms-pz-v88-qzz-io",
@@ -3208,52 +2379,6 @@
    }
   },
   {
-   "key": "cms-sdzyapi-com",
-   "tier": 3,
-   "name": "🎬闪电资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:10:12.065Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-sdzyapi-com 搜索失败：cms-sdzyapi-com 返回非 JSON（暂不支持搜索）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 15591
-  },
-  {
-   "key": "cms-shayuapi-com",
-   "tier": 3,
-   "name": "🔞鲨鱼资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:10:17.587Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-shayuapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 15504
-  },
-  {
    "key": "cms-slapibf-com",
    "tier": 3,
    "name": "🔞森林资源",
@@ -3275,29 +2400,6 @@
     "lines": 1,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-subocaiji-com",
-   "tier": 3,
-   "name": "🎬速播资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:10:33.092Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-subocaiji-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78665
   },
   {
    "key": "cms-subocj-com",
@@ -3323,29 +2425,6 @@
    }
   },
   {
-   "key": "cms-suoniapi-com",
-   "tier": 3,
-   "name": "🎬索尼资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:10:36.997Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "三体",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "timeout(cms-suoniapi-com 120s)",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "三体",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 120009
-  },
-  {
    "key": "cms-thzy1-me",
    "tier": 3,
    "name": "🔞桃花资源",
@@ -3367,75 +2446,6 @@
     "lines": 1,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-tyyszy-com",
-   "tier": 3,
-   "name": "🎬天涯资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:10:49.363Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-tyyszy-com 搜索失败：cms-tyyszy-com 返回非 JSON（暂不支持搜索）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 16688
-  },
-  {
-   "key": "cms-tyyszyapi-com",
-   "tier": 3,
-   "name": "🎬天涯影视",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:10:58.335Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-tyyszyapi-com 搜索失败：cms-tyyszyapi-com 返回非 JSON（暂不支持搜索）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 14006
-  },
-  {
-   "key": "cms-wolongzyw-com",
-   "tier": 3,
-   "name": "🎬卧龙资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:11:05.225Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-wolongzyw-com 返回非 JSON（<!-- 870859728655 --> <!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 3252
   },
   {
    "key": "cms-www-gdlsp-com",
@@ -3530,29 +2540,6 @@
    }
   },
   {
-   "key": "cms-www-jingpinx-com",
-   "tier": 3,
-   "name": "🔞精品资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:11:12.341Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-www-jingpinx-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 3350
-  },
-  {
    "key": "cms-www-kxgav-com",
    "tier": 3,
    "name": "🔞白嫖资源",
@@ -3645,29 +2632,6 @@
    }
   },
   {
-   "key": "cms-www-xiangjiaozyw-com",
-   "tier": 3,
-   "name": "🔞香蕉资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:11:15.834Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-www-xiangjiaozyw-com 返回非 JSON（<!-- 434777498345 --> <!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 3997
-  },
-  {
    "key": "cms-www-xrbsp-com",
    "tier": 3,
    "name": "🔞淫水机资源",
@@ -3691,75 +2655,6 @@
    }
   },
   {
-   "key": "cms-www-xxibaozyw-com",
-   "tier": 3,
-   "name": "🔞细胞资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:11:18.914Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-www-xxibaozyw-com 返回非 JSON（<!-- 615691446276 --> <!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <meta）",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 4682
-  },
-  {
-   "key": "cms-wwzy-tv",
-   "tier": 3,
-   "name": "🎬旺旺短剧",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:11:19.482Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-wwzy-tv 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78651
-  },
-  {
-   "key": "cms-xingba111-com",
-   "tier": 3,
-   "name": "🔞杏吧资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:11:19.830Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-xingba111-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 1970
-  },
-  {
    "key": "cms-xingba222-com",
    "tier": 3,
    "name": "🔞杏吧资源",
@@ -3781,29 +2676,6 @@
     "lines": 1,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-xsd-sdzyapi-com",
-   "tier": 3,
-   "name": "🎬闪电资源",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:11:23.256Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-xsd-sdzyapi-com 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 78660
   },
   {
    "key": "cms-yhzy-cc",
@@ -3850,29 +2722,6 @@
     "lines": 1,
     "play": "parse0"
    }
-  },
-  {
-   "key": "cms-zuidazy-me",
-   "tier": 3,
-   "name": "🎬最大点播",
-   "module": "cms-maccms",
-   "checkedAt": "2026-12-16T03:11:25.236Z",
-   "state": "down",
-   "stage": "search",
-   "keyword": "1",
-   "search": 0,
-   "lines": 0,
-   "play": null,
-   "reason": "cms-zuidazy-me 全部域名失败：status=0",
-   "lastOkAt": null,
-   "consecutiveFails": 2,
-   "probe": {
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "play": "fail"
-   },
-   "elapsedMs": 4596
   }
  ]
 }
