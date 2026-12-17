@@ -6994,7 +6994,319 @@ function createPan123Driver(getCookie) {
 
 // src/engine/sites/_bases/pan/drivers/pan115.ts
 init_net();
+
+// src/engine/sites/_bases/pan/drivers/crypto115.ts
+var G_KTS = new Uint8Array([
+  240,
+  229,
+  105,
+  174,
+  191,
+  220,
+  191,
+  138,
+  26,
+  69,
+  232,
+  190,
+  125,
+  166,
+  115,
+  184,
+  222,
+  143,
+  231,
+  196,
+  69,
+  218,
+  134,
+  196,
+  155,
+  100,
+  139,
+  20,
+  106,
+  180,
+  241,
+  170,
+  56,
+  1,
+  53,
+  158,
+  38,
+  105,
+  44,
+  134,
+  0,
+  107,
+  79,
+  165,
+  54,
+  52,
+  98,
+  166,
+  42,
+  150,
+  104,
+  24,
+  242,
+  74,
+  253,
+  189,
+  107,
+  151,
+  143,
+  77,
+  143,
+  137,
+  19,
+  183,
+  108,
+  142,
+  147,
+  237,
+  14,
+  13,
+  72,
+  62,
+  215,
+  47,
+  136,
+  216,
+  254,
+  254,
+  126,
+  134,
+  80,
+  149,
+  79,
+  209,
+  235,
+  131,
+  38,
+  52,
+  219,
+  102,
+  123,
+  156,
+  126,
+  157,
+  122,
+  129,
+  50,
+  234,
+  182,
+  51,
+  222,
+  58,
+  169,
+  89,
+  52,
+  102,
+  59,
+  170,
+  186,
+  129,
+  96,
+  72,
+  185,
+  213,
+  129,
+  156,
+  248,
+  108,
+  132,
+  119,
+  255,
+  84,
+  120,
+  38,
+  95,
+  190,
+  232,
+  30,
+  54,
+  159,
+  52,
+  128,
+  92,
+  69,
+  44,
+  155,
+  118,
+  213,
+  27,
+  143,
+  204,
+  195,
+  184,
+  245
+]);
+var RSA_MOD = BigInt(`0x8686980c0f5a24c4b9d43020cd2c22703ff3f450756529058b1cf88f09b8602136477198a6e2683149659bd122c33592fdb5ad47944ad1ea4d36c6b172aad6338c3bb6ac6227502d010993ac967d1aef00f0c8e038de2e4d3bc2ec368af2e9f10a6f1eda4f7262f136420c07c331b871bf139f74f3010e3c4fe57df3afb71683`);
+var RSA_EXP = 0x10001n;
+var B642 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+var XOR4 = new Uint8Array([141, 165, 165, 141]);
+var XOR12 = new Uint8Array([120, 6, 173, 76, 51, 134, 93, 24, 76, 1, 63, 70]);
+function utf8Encode(input) {
+  const out = [];
+  for (let i = 0; i < input.length; i++) {
+    let c = input.charCodeAt(i);
+    if (c < 128) out.push(c);
+    else if (c < 2048) out.push(192 | c >> 6, 128 | c & 63);
+    else if (c >= 55296 && c <= 56319 && i + 1 < input.length) {
+      const c2 = input.charCodeAt(++i);
+      const cp = 65536 + (c - 55296 << 10) + (c2 - 56320);
+      out.push(240 | cp >> 18, 128 | cp >> 12 & 63, 128 | cp >> 6 & 63, 128 | cp & 63);
+    } else out.push(224 | c >> 12, 128 | c >> 6 & 63, 128 | c & 63);
+  }
+  return new Uint8Array(out);
+}
+function utf8Decode(input) {
+  let out = "";
+  let i = 0;
+  while (i < input.length) {
+    const c = input[i++];
+    if (c < 128) out += String.fromCharCode(c);
+    else if ((c & 224) === 192) out += String.fromCharCode((c & 31) << 6 | input[i++] & 63);
+    else if ((c & 240) === 224) {
+      out += String.fromCharCode((c & 15) << 12 | (input[i++] & 63) << 6 | input[i++] & 63);
+    } else {
+      const cp = (c & 7) << 18 | (input[i++] & 63) << 12 | (input[i++] & 63) << 6 | input[i++] & 63;
+      const v = cp - 65536;
+      out += String.fromCharCode(55296 + (v >> 10), 56320 + (v & 1023));
+    }
+  }
+  return out;
+}
+function bytesToB64(bytes) {
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 3) {
+    const a = bytes[i];
+    const b = bytes[i + 1];
+    const c = bytes[i + 2];
+    out += B642[a >> 2] + B642[(a & 3) << 4 | (b ?? 0) >> 4];
+    if (b === void 0) {
+      out += "==";
+      break;
+    }
+    out += B642[(b & 15) << 2 | (c ?? 0) >> 6];
+    if (c === void 0) {
+      out += "=";
+      break;
+    }
+    out += B642[c & 63];
+  }
+  return out;
+}
+function b64ToBytes(str) {
+  const s = str.replace(/\s+/g, "");
+  const out = [];
+  for (let i = 0; i < s.length; i += 4) {
+    const n = [
+      B642.indexOf(s[i]),
+      B642.indexOf(s[i + 1] ?? ""),
+      s[i + 2] && s[i + 2] !== "=" ? B642.indexOf(s[i + 2]) : -1,
+      s[i + 3] && s[i + 3] !== "=" ? B642.indexOf(s[i + 3]) : -1
+    ];
+    out.push(n[0] << 2 | n[1] >> 4);
+    if (n[2] >= 0) out.push((n[1] & 15) << 4 | n[2] >> 2);
+    if (n[3] >= 0) out.push((n[2] & 3) << 6 | n[3]);
+  }
+  return new Uint8Array(out);
+}
+function bytesToBigInt(bytes) {
+  let value2 = 0n;
+  for (let i = 0; i < bytes.length; i++) value2 = value2 << 8n | BigInt(bytes[i]);
+  return value2;
+}
+function bigIntToBytes(value2, length) {
+  let hex = value2.toString(16);
+  if (hex.length % 2) hex = "0" + hex;
+  const raw = new Uint8Array(hex.length / 2);
+  for (let i = 0; i < raw.length; i++) raw[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  if (!length) return raw;
+  if (raw.length >= length) return raw.slice(raw.length - length);
+  const buf = new Uint8Array(length);
+  buf.set(raw, length - raw.length);
+  return buf;
+}
+function modPow(base2, exp, mod) {
+  let result = 1n;
+  let b = base2 % mod;
+  let e = exp;
+  while (e > 0n) {
+    if (e & 1n) result = result * b % mod;
+    e >>= 1n;
+    b = b * b % mod;
+  }
+  return result;
+}
+function reverseBytes(bytes) {
+  return Uint8Array.from(Array.from(bytes).reverse());
+}
+function xorRepeat(src, key) {
+  const buf = new Uint8Array(src.length);
+  const offset = src.length & 3;
+  if (offset) for (let i = 0; i < offset; i++) buf[i] = src[i] ^ key[i % key.length];
+  let start = offset;
+  while (start < src.length) {
+    const end = Math.min(start + key.length, src.length);
+    for (let i = start; i < end; i++) buf[i] = src[i] ^ key[(i - start) % key.length];
+    start = end;
+  }
+  return buf;
+}
+function genKey(randKey, skLen) {
+  const out = new Uint8Array(skLen);
+  let length = skLen * (skLen - 1);
+  let index = 0;
+  for (let i = 0; i < skLen; i++) {
+    const x = (randKey[i] ?? 0) + G_KTS[index] & 255;
+    out[i] = G_KTS[length] ^ x;
+    length -= skLen;
+    index += skLen;
+  }
+  return out;
+}
+function padPkcs1(message) {
+  const buf = new Uint8Array(128);
+  buf.fill(2, 1, 127 - message.length);
+  buf.set(message, 128 - message.length);
+  return bytesToBigInt(buf);
+}
+function encrypt115(input) {
+  const data = utf8Encode(input);
+  const xorText = new Uint8Array(16 + data.length);
+  xorText.set(xorRepeat(reverseBytes(xorRepeat(data, XOR4)), XOR12), 16);
+  const chunks = Math.ceil(xorText.length / 117);
+  const cipher = new Uint8Array(chunks * 128);
+  let start = 0;
+  for (let l = 0; l < xorText.length; l += 117) {
+    const r = Math.min(l + 117, xorText.length);
+    const block = padPkcs1(xorText.subarray(l, r));
+    cipher.set(bigIntToBytes(modPow(block, RSA_EXP, RSA_MOD), 128), start);
+    start += 128;
+  }
+  return bytesToB64(cipher);
+}
+function decrypt115(cipherText) {
+  const cipher = b64ToBytes(cipherText);
+  const out = [];
+  for (let l = 0; l < cipher.length; l += 128) {
+    const r = Math.min(l + 128, cipher.length);
+    const b = bigIntToBytes(modPow(bytesToBigInt(cipher.subarray(l, r)), RSA_EXP, RSA_MOD));
+    const idx = b.indexOf(0);
+    out.push(...Array.from(b.subarray(idx >= 0 ? idx + 1 : 0)));
+  }
+  const data = new Uint8Array(out);
+  const keyL = genKey(data.subarray(0, 16), 12);
+  const tmp = reverseBytes(xorRepeat(data.subarray(16), keyL));
+  return utf8Decode(xorRepeat(tmp, XOR4));
+}
+
+// src/engine/sites/_bases/pan/drivers/pan115.ts
 var LIST_API = "https://115cdn.com/webapi/share/snap";
+var DOWNURL_API = "https://proapi.115.com/app/share/downurl";
 var TRUSTED_115_HOSTS = ["115.com", "115cdn.com", "115vod.com", "anxia.com"];
 var UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36  115Browser/26.0.7.2";
 var LINK_RE = /https?:\/\/(?:[^/]+\.)?(?:115\.com|115cdn\.com|115vod\.com|anxia\.com)(?:\/|$)/i;
@@ -7077,6 +7389,44 @@ function formatSize2(size) {
 function displayName(size, name) {
   const s = formatSize2(size);
   return s ? `[${s}]${name}` : name;
+}
+function extractPlayUrl(value2) {
+  if (typeof value2 === "string") {
+    const text2 = value2.trim();
+    if (/^https?:\/\//i.test(text2)) return text2;
+    if (text2.startsWith("{") || text2.startsWith("[")) {
+      try {
+        return extractPlayUrl(JSON.parse(text2));
+      } catch {
+        return "";
+      }
+    }
+    return "";
+  }
+  if (!value2 || typeof value2 !== "object") return "";
+  if (Array.isArray(value2)) {
+    for (const item of value2) {
+      const u = extractPlayUrl(item);
+      if (u) return u;
+    }
+    return "";
+  }
+  const obj = value2;
+  for (const key of ["url", "file_url", "download_url", "source_url", "src"]) {
+    const v = obj[key];
+    if (typeof v === "string" && /^https?:\/\//i.test(v.trim())) return v.trim();
+  }
+  for (const v of Object.values(obj)) {
+    const u = extractPlayUrl(v);
+    if (u) return u;
+  }
+  return "";
+}
+function playMime(fileName) {
+  const n = fileName.toLowerCase();
+  if (n.endsWith(".iso")) return "video/x-iso";
+  if (n.endsWith(".ts") || n.endsWith(".m2ts")) return "video/mp2t";
+  return "";
 }
 function getHeaders(cookie) {
   return {
@@ -7192,6 +7542,7 @@ function createPan115Driver(getCookie) {
     const shareCode = jstr4(payload, "shareCode");
     const receiveCode = jstr4(payload, "receiveCode");
     const fileId = jstr4(payload, "fileId");
+    const fileName = jstr4(payload, "fileName") || token.d || "";
     if (isEmpty4(shareCode) || isEmpty4(fileId)) {
       throw panError(11, "pan115", "resolvePlay", "115播放参数无效");
     }
@@ -7199,12 +7550,60 @@ function createPan115Driver(getCookie) {
     if (isEmpty4(cookie)) {
       throw panError(6, "pan115", "resolvePlay", "115 Cookie 未配置或已失效");
     }
-    throw panError(
-      11,
-      "pan115",
-      "resolvePlay",
-      "115 播放中转分支已停用，请更新驱动后再试；登录凭据未发送到第三方"
-    );
+    let reqData = "";
+    try {
+      reqData = encrypt115(JSON.stringify({ share_code: shareCode, receive_code: receiveCode, file_id: fileId }));
+    } catch {
+      throw panError(11, "pan115", "downurl", "115 播放参数加密失败");
+    }
+    const downRes = await request115(DOWNURL_API + "?t=" + String(Math.floor(Date.now() / 1e3)), {
+      method: "POST",
+      headers: { ...getHeaders(cookie), "Content-Type": "application/x-www-form-urlencoded" },
+      body: "data=" + encodeURIComponent(reqData)
+    });
+    const downJson = parseJson5(downRes.body);
+    if (downJson === null) {
+      throw panError(15, "pan115", "downurl", "115 下载信息解析失败", downRes.body);
+    }
+    if (downJson["state"] !== true) {
+      const msg = jstr4(downJson, "msg") || jstr4(downJson, "error") || "115 获取下载信息失败";
+      if (/存储额度|空间不足|容量不足|转存次数|本月.*额度|接收/.test(msg)) {
+        throw panError(7, "pan115", "downurl", msg);
+      }
+      if (/未登录|登录超时|登陆超时|重新登录|Cookie/i.test(msg)) {
+        throw panError(6, "pan115", "downurl", msg);
+      }
+      if (/提取码|访问码|receiv.*code/i.test(msg)) {
+        throw panError(4, "pan115", "downurl", msg);
+      }
+      if (/分享|链接/.test(msg) && /失效|过期|取消|删除|不存在|无效|封禁/.test(msg)) {
+        throw panError(3, "pan115", "downurl", msg);
+      }
+      throw panError(11, "pan115", "downurl", "115 获取下载信息失败: " + msg);
+    }
+    const encData = jstr4(downJson, "data");
+    if (isEmpty4(encData)) throw panError(11, "pan115", "downurl", "115 下载信息为空");
+    let decoded = "";
+    try {
+      decoded = decrypt115(encData);
+    } catch {
+      throw panError(11, "pan115", "downurl", "115 下载信息解密失败");
+    }
+    let parsed = null;
+    try {
+      parsed = JSON.parse(decoded);
+    } catch {
+      parsed = decoded;
+    }
+    const url = extractPlayUrl(parsed);
+    if (isEmpty4(url)) throw panError(11, "pan115", "downurl", "115 播放地址为空");
+    const headers = getHeaders(cookie);
+    const firstCookie = downRes.setCookies?.[0] ?? "";
+    if (firstCookie.length > 0) {
+      const extra = firstCookie.split(";")[0] ?? "";
+      if (!isEmpty4(extra)) headers["Cookie"] = cookie + ";" + extra;
+    }
+    return { url, type: playMime(fileName), headers };
   }
   function credential() {
     return null;
@@ -22855,7 +23254,7 @@ var zip0Module = {
 
 // src/engine/sites/online/sa-video.ts
 var SECRET = "x3t8rvtaescfe38s";
-function utf8Encode(input) {
+function utf8Encode2(input) {
   const out = [];
   for (let i = 0; i < input.length; i += 1) {
     let cp = input.charCodeAt(i);
@@ -22873,7 +23272,7 @@ function utf8Encode(input) {
   }
   return Uint8Array.from(out);
 }
-function utf8Decode(bytes) {
+function utf8Decode2(bytes) {
   let out = "";
   let i = 0;
   while (i < bytes.length) {
@@ -22887,16 +23286,16 @@ function utf8Decode(bytes) {
   }
   return out;
 }
-var B642 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+var B643 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 function b64Encode(bytes) {
   let out = "";
   for (let i = 0; i < bytes.length; i += 3) {
     const b0 = bytes[i];
     const b1 = i + 1 < bytes.length ? bytes[i + 1] : 0;
     const b2 = i + 2 < bytes.length ? bytes[i + 2] : 0;
-    out += B642[b0 >> 2] + B642[(b0 & 3) << 4 | b1 >> 4];
-    out += i + 1 < bytes.length ? B642[(b1 & 15) << 2 | b2 >> 6] : "=";
-    out += i + 2 < bytes.length ? B642[b2 & 63] : "=";
+    out += B643[b0 >> 2] + B643[(b0 & 3) << 4 | b1 >> 4];
+    out += i + 1 < bytes.length ? B643[(b1 & 15) << 2 | b2 >> 6] : "=";
+    out += i + 2 < bytes.length ? B643[b2 & 63] : "=";
   }
   return out;
 }
@@ -22904,10 +23303,10 @@ function b64Decode(input) {
   const clean = input.replace(/[^A-Za-z0-9+/]/g, "");
   const out = [];
   for (let i = 0; i < clean.length; i += 4) {
-    const n0 = B642.indexOf(clean[i]);
-    const n1 = i + 1 < clean.length ? B642.indexOf(clean[i + 1]) : 0;
-    const n2 = i + 2 < clean.length ? B642.indexOf(clean[i + 2]) : -1;
-    const n3 = i + 3 < clean.length ? B642.indexOf(clean[i + 3]) : -1;
+    const n0 = B643.indexOf(clean[i]);
+    const n1 = i + 1 < clean.length ? B643.indexOf(clean[i + 1]) : 0;
+    const n2 = i + 2 < clean.length ? B643.indexOf(clean[i + 2]) : -1;
+    const n3 = i + 3 < clean.length ? B643.indexOf(clean[i + 3]) : -1;
     out.push(n0 << 2 | n1 >> 4);
     if (n2 >= 0) out.push((n1 & 15) << 4 | n2 >> 2);
     if (n2 >= 0 && n3 >= 0) out.push((n2 & 3) << 6 | n3);
@@ -23052,7 +23451,7 @@ function hexToBytes(hex) {
   return out;
 }
 function sessionKey3(requestId) {
-  return hmacSha256(utf8Encode(SECRET), hexToBytes(requestId.replace(/-/g, "")));
+  return hmacSha256(utf8Encode2(SECRET), hexToBytes(requestId.replace(/-/g, "")));
 }
 var SBOX = hexToBytes(
   "637c777bf26b6fc53001672bfed7ab76ca82c97dfa5947f0add4a2af9ca472c0b7fd9326363ff7cc34a5e5f171d8311504c723c31896059a071280e2eb27b27509832c1a1b6e5aa0523bd6b329e32f8453d100ed20fcb15b6acbbe394a4c58cfd0efaafb434d338545f9027f503c9fa851a3408f929d38f5bcb6da2110fff3d2cd0c13ec5f974417c4a77e3d645d197360814fdc222a908846eeb814de5e0bdbe0323a0a4906245cc2d3ac629195e479e7c8376d8dd54ea96c56f4ea657aae08ba78252e1ca6b4c6e8dd741f4bbd8b8a703eb5664803f60e613557b986c11d9ee1f8981169d98e949b1e87e9ce5528df8ca1890dbfe6426841992d0fb054bb16"
@@ -23359,7 +23758,7 @@ function encryptEnvelope(payload, requestId) {
   const key = sessionKey3(requestId);
   const iv = new Uint8Array(16);
   for (let i = 0; i < 16; i += 1) iv[i] = Math.floor(Math.random() * 256);
-  const gz = gzipStore(utf8Encode(JSON.stringify(payload)));
+  const gz = gzipStore(utf8Encode2(JSON.stringify(payload)));
   const ct = aesCbcEncrypt(gz, key, iv);
   const all = new Uint8Array(16 + ct.length);
   all.set(iv);
@@ -23372,7 +23771,7 @@ function decryptEnvelope(b64, requestId) {
     if (raw.length < 32) return null;
     const key = sessionKey3(requestId);
     const plain = aesCbcDecrypt(raw.subarray(16), key, raw.subarray(0, 16));
-    const jsonText = utf8Decode(gunzip(plain));
+    const jsonText = utf8Decode2(gunzip(plain));
     return JSON.parse(jsonText);
   } catch {
     return null;
@@ -23730,7 +24129,7 @@ function hexToBytes2(hex) {
   for (let i = 0; i < out.length; i += 1) out[i] = Number.parseInt(hex.slice(i * 2, i * 2 + 2), 16);
   return out;
 }
-function utf8Encode2(input) {
+function utf8Encode3(input) {
   const out = [];
   for (let i = 0; i < input.length; i += 1) {
     let cp = input.charCodeAt(i);
@@ -23748,7 +24147,7 @@ function utf8Encode2(input) {
   }
   return Uint8Array.from(out);
 }
-function utf8Decode2(bytes) {
+function utf8Decode3(bytes) {
   let out = "";
   let i = 0;
   while (i < bytes.length) {
@@ -23765,15 +24164,15 @@ function utf8Decode2(bytes) {
   }
   return out;
 }
-var B643 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+var B644 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 function base64Decode(input) {
   const clean = input.replace(/[^A-Za-z0-9+/]/g, "");
   const out = [];
   for (let i = 0; i < clean.length; i += 4) {
-    const n0 = B643.indexOf(clean[i] ?? "");
-    const n1 = i + 1 < clean.length ? B643.indexOf(clean[i + 1] ?? "") : 0;
-    const n2 = i + 2 < clean.length ? B643.indexOf(clean[i + 2] ?? "") : -1;
-    const n3 = i + 3 < clean.length ? B643.indexOf(clean[i + 3] ?? "") : -1;
+    const n0 = B644.indexOf(clean[i] ?? "");
+    const n1 = i + 1 < clean.length ? B644.indexOf(clean[i + 1] ?? "") : 0;
+    const n2 = i + 2 < clean.length ? B644.indexOf(clean[i + 2] ?? "") : -1;
+    const n3 = i + 3 < clean.length ? B644.indexOf(clean[i + 3] ?? "") : -1;
     if (n0 < 0) continue;
     out.push(n0 << 2 | n1 >> 4);
     if (n2 >= 0) out.push((n1 & 15) << 4 | n2 >> 2);
@@ -23848,8 +24247,8 @@ function decryptBlock(block, w) {
 function aes128CbcDecryptBase64(b64, keyText, ivText) {
   try {
     const ct = base64Decode(b64);
-    const key = utf8Encode2(keyText);
-    const iv = utf8Encode2(ivText);
+    const key = utf8Encode3(keyText);
+    const iv = utf8Encode3(ivText);
     if (ct.length === 0 || ct.length % 16 !== 0 || key.length !== 16 || iv.length !== 16) return "";
     const w = expandKey128(key);
     const out = new Uint8Array(ct.length);
@@ -23863,7 +24262,7 @@ function aes128CbcDecryptBase64(b64, keyText, ivText) {
     const pad = out[out.length - 1] ?? 0;
     if (pad < 1 || pad > 16) return "";
     for (let i = out.length - pad; i < out.length; i += 1) if ((out[i] ?? 0) !== pad) return "";
-    return utf8Decode2(out.subarray(0, out.length - pad));
+    return utf8Decode3(out.subarray(0, out.length - pad));
   } catch {
     return "";
   }
