@@ -9,6 +9,11 @@ var __export = (target, all) => {
 };
 
 // src/core/log.ts
+function isSecretKey(raw) {
+  const key = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (!key) return false;
+  return SECRET_EXACT.has(key) || key.startsWith("cookie") || key.endsWith("token") || key.endsWith("secret") || key.endsWith("password") || key.endsWith("passwd") || key.endsWith("pwd") || key.endsWith("authorization");
+}
 function bindHost(h) {
   host = h;
 }
@@ -18,15 +23,73 @@ function getHost() {
   }
   return host;
 }
-function redact(text2) {
-  let out = text2;
-  for (const k of SECRET_KEYS) {
-    const re1 = new RegExp(String.raw`(${k}\s*[=:]\s*)([^&\s"',}]{2,})`, "gi");
-    out = out.replace(re1, (_m, pre) => `${pre}***`);
-    const re2 = new RegExp(String.raw`("${k}"\s*:\s*")([^"]{2,})(")`, "gi");
-    out = out.replace(re2, (_m, pre, _v, post) => `${pre}***${post}`);
+function decodePercentAscii(text2) {
+  return text2.replace(
+    /%([0-7][0-9a-f])/gi,
+    (_m, hex) => String.fromCharCode(Number.parseInt(hex, 16))
+  );
+}
+function redactPairs(text2, re, valueEnd) {
+  let out = "";
+  let copied = 0;
+  re.lastIndex = 0;
+  let m;
+  while ((m = re.exec(text2)) !== null) {
+    const prefix = m[1] ?? "";
+    const key = m[2] ?? "";
+    const sep = m[3] ?? "";
+    if (!isSecretKey(decodePercentAscii(key))) {
+      re.lastIndex = m.index + prefix.length + key.length;
+      continue;
+    }
+    const end = valueEnd(text2, re.lastIndex);
+    out += text2.slice(copied, m.index) + prefix + key + sep + "***";
+    copied = end;
+    re.lastIndex = end;
   }
+  return out + text2.slice(copied);
+}
+function redactPlain(text2) {
+  let out = text2;
+  out = out.replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+\/=-]+/gi, (_m, scheme) => `${scheme} ***`);
+  const escapedQuoted = /\\"([A-Za-z_][A-Za-z0-9_.-]*)\\"(\s*:\s*)\\"((?:[^"\\]|\\.)*)\\"/g;
+  out = out.replace(
+    escapedQuoted,
+    (whole, key, sep) => isSecretKey(key) ? `\\"${key}\\"${sep}\\"***\\"` : whole
+  );
+  const quoted = /(["'])([A-Za-z_][A-Za-z0-9_.-]*)\1(\s*:\s*)(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[^,}\]\r\n"']+)/g;
+  out = out.replace(
+    quoted,
+    (whole, q, key, sep) => isSecretKey(key) ? `${q}${key}${q}${sep}"***"` : whole
+  );
+  out = redactPairs(out, /(^|[^A-Za-z0-9_.-])([A-Za-z_][A-Za-z0-9_.-]*)(\s*=\s*)/g, (s, from) => {
+    let i = from;
+    while (i < s.length && !/[&#\r\n"'<>]/.test(s[i])) i += 1;
+    return i;
+  });
+  out = redactPairs(out, /(^|[^A-Za-z0-9_.%"'\\-])([A-Za-z_][A-Za-z0-9_.-]*)(\s*:\s*)/g, (s, from) => {
+    let i = from;
+    while (i < s.length && s[i] !== "\r" && s[i] !== "\n") i += 1;
+    return i;
+  });
   return out;
+}
+function redactEncodedPairs(text2) {
+  const re = /(^|%[0-7][0-9A-Fa-f]|[^A-Za-z0-9_.%-])((?:[A-Za-z_]|%[0-7][0-9A-Fa-f])(?:[A-Za-z0-9_.-]|%[0-7][0-9A-Fa-f])*)(\s*%3[dD]\s*)/g;
+  return redactPairs(text2, re, (s, from) => {
+    let i = from;
+    while (i < s.length && !/[&#\s"'<>]/.test(s[i])) i += 1;
+    return i;
+  });
+}
+function redact(text2) {
+  let out = redactEncodedPairs(redactPlain(String(text2 ?? "")));
+  for (let round = 0; round < 4; round += 1) {
+    const decoded = decodePercentAscii(out);
+    if (decoded === out) break;
+    out = redactEncodedPairs(redactPlain(decoded));
+  }
+  return redactPlain(out);
 }
 function safeLog(level, msg) {
   try {
@@ -34,24 +97,42 @@ function safeLog(level, msg) {
   } catch {
   }
 }
-var SECRET_KEYS, host, logger;
+var SECRET_EXACT, host, logger;
 var init_log = __esm({
   "src/core/log.ts"() {
     "use strict";
-    SECRET_KEYS = [
+    SECRET_EXACT = /* @__PURE__ */ new Set([
       "cookie",
-      "token",
+      "setcookie",
       "authorization",
-      "refresh_token",
-      "bduss",
-      "stoken",
-      "set-cookie",
-      "__puus",
-      "__pus",
+      "proxyauthorization",
+      "xapikey",
+      "apikey",
+      "key",
+      "secretkey",
+      "privatekey",
+      "accesskey",
+      "signkey",
+      "sessionkey",
+      "sharepwd",
+      "sign",
+      "signature",
       "password",
+      "passwd",
       "passcode",
-      "pwd"
-    ];
+      "pwd",
+      "bduss",
+      "puus",
+      "pus",
+      "session",
+      "sessionid",
+      "sessid",
+      "sid",
+      "ticket",
+      "credential",
+      "credentials",
+      "auth"
+    ]);
     host = null;
     logger = {
       debug(msg) {
@@ -346,6 +427,45 @@ var init_cache = __esm({
 });
 
 // src/engine/hosts.ts
+function planRateSlot(previousStartAt, now, maxQps) {
+  const qps = Number.isFinite(maxQps) && maxQps > 0 ? Math.min(maxQps, 1e3) : 2;
+  const intervalMs = Math.ceil(1e3 / qps);
+  const earliest = previousStartAt === void 0 ? now : Math.max(now, previousStartAt + intervalMs);
+  return { scheduledAt: earliest, waitMs: Math.max(0, Math.ceil(earliest - now)), intervalMs };
+}
+function sleep2(ms) {
+  return new Promise((resolve) => {
+    const g = globalThis;
+    if (typeof g.setTimeout === "function") g.setTimeout(resolve, ms);
+    else resolve();
+  });
+}
+async function acquireRateSlot(siteKey, host2, maxQps) {
+  const key = keyOf(siteKey, host2.toLowerCase());
+  let st = rateStates.get(key);
+  if (!st) {
+    if (rateStates.size >= 512) {
+      const oldest = rateStates.keys().next();
+      if (!oldest.done) rateStates.delete(oldest.value);
+    }
+    st = { tail: Promise.resolve(), lastStart: Number.NEGATIVE_INFINITY };
+    rateStates.set(key, st);
+  }
+  const previous = st.tail;
+  let release;
+  const current = new Promise((resolve) => {
+    release = resolve;
+  });
+  st.tail = previous.then(() => current);
+  await previous;
+  try {
+    const plan = planRateSlot(st.lastStart, Date.now(), maxQps);
+    if (plan.waitMs > 0) await sleep2(plan.waitMs);
+    st.lastStart = Math.max(Date.now(), plan.scheduledAt);
+  } finally {
+    release();
+  }
+}
 function keyOf(siteKey, host2) {
   return `${siteKey}|${host2}`;
 }
@@ -362,17 +482,27 @@ function candidateHosts(site) {
   }
   return [...alive, ...dead];
 }
-function markFail(siteKey, host2) {
+function markFail(siteKey, host2, info = {}) {
+  const now = Date.now();
   const st = state.get(keyOf(siteKey, host2)) ?? { fails: 0, deadUntil: 0 };
   st.fails += 1;
-  if (st.fails >= 2) st.deadUntil = Date.now() + 5 * 60 * 1e3;
+  if (info.status === 429) {
+    st.rateLimitHits = (st.rateLimitHits ?? 0) + 1;
+    if (st.rateLimitHits >= 2) {
+      const asked = typeof info.retryAfterMs === "number" && Number.isFinite(info.retryAfterMs) ? Math.max(0, info.retryAfterMs) : RATE_LIMIT_COOLDOWN_MS;
+      st.deadUntil = now + Math.min(MAX_RATE_LIMIT_COOLDOWN_MS, Math.max(1e3, asked));
+    }
+  } else {
+    st.rateLimitHits = 0;
+  }
   state.set(keyOf(siteKey, host2), st, 10 * 60 * 1e3, 32);
-  logger.debug(`host fail ${siteKey} ${host2} fails=${st.fails}`);
+  logger.debug(`host fail ${siteKey} ${host2} fails=${st.fails} status=${info.status ?? 0}`);
 }
 function markOk(siteKey, host2, finalUrl) {
   const st = state.get(keyOf(siteKey, host2)) ?? { fails: 0, deadUntil: 0 };
   st.fails = 0;
   st.deadUntil = 0;
+  st.rateLimitHits = 0;
   if (finalUrl) {
     const learned = originOf(finalUrl);
     if (learned && learned !== host2) {
@@ -386,13 +516,16 @@ function originOf(url) {
   const m = /^(https?:\/\/[^/]+)/i.exec(url);
   return m ? m[1] : null;
 }
-var state;
+var state, rateStates, RATE_LIMIT_COOLDOWN_MS, MAX_RATE_LIMIT_COOLDOWN_MS;
 var init_hosts = __esm({
   "src/engine/hosts.ts"() {
     "use strict";
     init_log();
     init_cache();
     state = new TtlCache(256, 64 * 1024);
+    rateStates = /* @__PURE__ */ new Map();
+    RATE_LIMIT_COOLDOWN_MS = 3e4;
+    MAX_RATE_LIMIT_COOLDOWN_MS = 5 * 60 * 1e3;
   }
 });
 
@@ -558,16 +691,16 @@ function normalizeSpec(spec) {
 }
 function runRange(seed, from, to, s, hashFn) {
   if (!Number.isFinite(from) || !Number.isFinite(to) || to <= from) return null;
-  const t02 = Date.now();
+  const t0 = Date.now();
   const hash = resolveHasher(hashFn);
   let iterations = 0;
   for (let nonce = from; nonce < to; nonce++) {
     const hex = hash(s.input(seed, nonce));
     iterations++;
     if (s.predicate(hex, nonce)) {
-      return { nonce, hash: hex, iterations, ms: Date.now() - t02 };
+      return { nonce, hash: hex, iterations, ms: Date.now() - t0 };
     }
-    if ((iterations & CLOCK_MASK) === 0 && s.budgetMs > 0 && Date.now() - t02 >= s.budgetMs) break;
+    if ((iterations & CLOCK_MASK) === 0 && s.budgetMs > 0 && Date.now() - t0 >= s.budgetMs) break;
   }
   return null;
 }
@@ -675,6 +808,7 @@ __export(fetch_exports, {
   nodeOne: () => nodeOne,
   nodes: () => nodes,
   planHttpBudget: () => planHttpBudget,
+  retryAfterMs: () => retryAfterMs,
   selectMany: () => selectMany,
   selectorList: () => selectorList,
   solveCaptcha: () => solveCaptcha,
@@ -774,14 +908,26 @@ async function ensurePrepare(site, opt, deadline) {
     const b = budgetLeft(deadline, 8e3);
     if (b < MIN_HTTP_TIMEOUT_MS) return {};
     const timeoutMs = Math.min(8e3, Math.floor(b));
+    const prepareUrl = joinUrl(base2, spec.url);
+    const headersFor2 = headersWithSiteCookie(
+      site,
+      withoutCookies(site.headers),
+      localCookieFor(site, "", [getHeaderCI(site.headers, "cookie") ?? ""])
+    );
     const page = await withinBudget(
-      request(joinUrl(base2, spec.url), {
-        headers: { ...site.headers },
-        charset: "auto",
-        timeoutMs,
-        retries: 0,
-        cancelToken: opt.cancelToken
-      }),
+      requestWithRedirectPolicy(
+        prepareUrl,
+        {
+          charset: "auto",
+          timeoutMs,
+          retries: 0,
+          cancelToken: opt.cancelToken
+        },
+        {
+          beforeRequest: (url) => throttleSiteUrl(site, url, opt),
+          headersFor: headersFor2
+        }
+      ),
       timeoutMs
     );
     const body = page.body ?? "";
@@ -810,9 +956,134 @@ function takeCaptchaPage() {
   cachedCaptchaPage = "";
   return h;
 }
-function mergeJar(host2, setCookies) {
+function cookieMapKey(siteKey, host2) {
+  return `${siteKey}|${host2.toLowerCase()}`;
+}
+function originKeyOf(url) {
+  const m = /^(https?):\/\/([^/?#]+)/i.exec(String(url ?? "").trim());
+  if (!m) return "";
+  const scheme = m[1].toLowerCase();
+  let authority = m[2].toLowerCase();
+  if (scheme === "http" && authority.endsWith(":80")) authority = authority.slice(0, -3);
+  else if (scheme === "https" && authority.endsWith(":443")) authority = authority.slice(0, -4);
+  return `${scheme}://${authority}`;
+}
+function hostOf(url) {
+  const origin = originKeyOf(url);
+  return origin ? origin.slice(origin.indexOf("://") + 3) : String(url ?? "").toLowerCase();
+}
+function isSiteOrigin(site, url) {
+  const target = originKeyOf(url);
+  if (!target) return false;
+  return (site.hosts ?? []).some((h) => originKeyOf(h) === target);
+}
+function sameOrigin(a, b) {
+  const oa = originKeyOf(a);
+  return oa !== "" && oa === originKeyOf(b);
+}
+function getHeaderCI(headers, name) {
+  if (!headers) return void 0;
+  const lower = name.toLowerCase();
+  for (const k of Object.keys(headers)) {
+    if (k.toLowerCase() === lower) return headers[k];
+  }
+  return void 0;
+}
+function withoutCookies(headers) {
+  const out = {};
+  if (!headers) return out;
+  for (const k of Object.keys(headers)) {
+    if (k.toLowerCase() !== "cookie" && headers[k] !== void 0) out[k] = headers[k];
+  }
+  return out;
+}
+function mergeHeadersCI(...sources) {
+  const out = {};
+  const names = /* @__PURE__ */ new Map();
+  for (const src of sources) {
+    if (!src) continue;
+    for (const k of Object.keys(src)) {
+      const v = src[k];
+      if (v === void 0) continue;
+      const lower = k.toLowerCase();
+      const prev = names.get(lower);
+      if (prev !== void 0 && prev !== k) delete out[prev];
+      out[k] = v;
+      names.set(lower, k);
+    }
+  }
+  return out;
+}
+function withCookie(headers, cookie) {
+  const out = withoutCookies(headers);
+  if (cookie) out.Cookie = cookie;
+  return out;
+}
+function parseCookieHeader(header) {
+  const pairs = [];
+  for (const part of String(header ?? "").split(";")) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const i = trimmed.indexOf("=");
+    if (i <= 0) continue;
+    pairs.push([trimmed.slice(0, i).trim(), trimmed.slice(i + 1).trim()]);
+  }
+  return pairs;
+}
+function mergeCookieValues(...headers) {
+  const pairs = /* @__PURE__ */ new Map();
+  for (const header of headers) {
+    for (const [k, v] of parseCookieHeader(header)) pairs.set(k, v);
+  }
+  return [...pairs.entries()].map(([k, v]) => `${k}=${v}`).join("; ");
+}
+function activeCookie(map, key, now) {
+  const hit = map.get(key);
+  if (!hit) return "";
+  if (hit.exp <= now) {
+    map.delete(key);
+    return "";
+  }
+  return hit.cookie;
+}
+function jarCookiesFor(site, url) {
+  const key = cookieMapKey(site.key, hostOf(url));
+  const now = Date.now();
+  return [
+    activeCookie(challengeCookies, key, now),
+    activeCookie(sessionCookies, key, now),
+    activeCookie(gateCookies, key, now)
+  ].filter(Boolean);
+}
+function siteCookieFor(site, explicit) {
+  const extra = explicit.filter(Boolean);
+  return (url) => {
+    if (!isSiteOrigin(site, url)) return "";
+    return mergeCookieValues(...jarCookiesFor(site, url), ...extra);
+  };
+}
+function localCookieFor(site, localJar, explicit) {
+  const extra = explicit.filter(Boolean);
+  return (url) => {
+    if (!isSiteOrigin(site, url)) return "";
+    return mergeCookieValues(localJar, ...extra);
+  };
+}
+function headersWithSiteCookie(site, baseWithoutCookie, cookieFor) {
+  return (url) => {
+    const headers = { ...baseWithoutCookie };
+    const cookie = isSiteOrigin(site, url) ? cookieFor(url) : "";
+    return cookie ? withCookie(headers, cookie) : withoutCookies(headers);
+  };
+}
+function absorbSiteCookies(site, url, setCookies) {
+  if (!setCookies?.length || !isSiteOrigin(site, url)) return;
+  mergeJar(site.key, hostOf(url), setCookies);
+}
+function mergeJar(siteKey, host2, setCookies) {
   if (!setCookies?.length) return;
-  const prev = sessionCookies.get(host2)?.cookie ?? "";
+  const key = cookieMapKey(siteKey, host2);
+  const prev = sessionCookies.get(key)?.cookie ?? "";
   const pairs = /* @__PURE__ */ new Map();
   for (const part of prev.split("; ").filter(Boolean)) {
     const i = part.indexOf("=");
@@ -826,31 +1097,99 @@ function mergeJar(host2, setCookies) {
     pairs.set(first.slice(0, i), first.slice(i + 1));
   }
   const cookie = [...pairs.entries()].map(([k, v]) => `${k}=${v}`).join("; ");
-  sessionCookies.set(host2, { cookie, exp: Date.now() + 30 * 60 * 1e3 });
+  sessionCookies.set(key, { cookie, exp: Date.now() + 30 * 60 * 1e3 });
 }
-function hostOf(url) {
-  const m = /^https?:\/\/([^/?#]+)/i.exec(url);
-  return m ? m[1].toLowerCase() : url;
+function resolveRedirectUrl(base2, location) {
+  const loc = String(location ?? "").trim();
+  if (/^https?:\/\//i.test(loc)) return loc;
+  const g = globalThis;
+  if (typeof g.URL === "function") {
+    try {
+      return new g.URL(loc, base2).toString();
+    } catch {
+    }
+  }
+  if (loc.startsWith("//")) return `${originKeyOf(base2).startsWith("https:") ? "https:" : "http:"}${loc}`;
+  const origin = originKeyOf(base2);
+  if (!origin) return loc;
+  if (loc.startsWith("/")) return `${origin}${loc}`;
+  return joinUrl(base2, loc);
+}
+async function requestWithRedirectPolicy(initialUrl, options, policy = {}) {
+  let currentUrl = initialUrl;
+  let method = options.method;
+  let body = options.body;
+  const maxRedirects = policy.maxRedirects ?? 5;
+  let res;
+  for (let hop = 0; hop <= maxRedirects; hop += 1) {
+    if (policy.beforeRequest) await policy.beforeRequest(currentUrl);
+    const headers = policy.headersFor ? policy.headersFor(currentUrl) : options.headers;
+    res = await request(currentUrl, {
+      ...options,
+      method,
+      body,
+      headers,
+      followRedirect: false
+    });
+    if (policy.onResponse) await policy.onResponse(currentUrl, res);
+    const loc = getHeaderCI(res.headers ?? {}, "location");
+    const redirect = res.status === 301 || res.status === 302 || res.status === 303 || res.status === 307 || res.status === 308;
+    if (!redirect || !loc || hop >= maxRedirects) break;
+    const nextUrl = resolveRedirectUrl(res.url || currentUrl, loc);
+    if (!/^https?:\/\//i.test(nextUrl)) break;
+    if (res.status === 303 || (res.status === 301 || res.status === 302) && String(method ?? "GET").toUpperCase() === "POST") {
+      method = "GET";
+      body = void 0;
+    }
+    currentUrl = nextUrl;
+  }
+  if (!res.url) res.url = currentUrl;
+  return res;
+}
+function parseRetryAfterMs(value2, now = Date.now()) {
+  const raw = String(value2 ?? "").trim();
+  if (!raw) return void 0;
+  if (/^\d+(?:\.\d+)?$/.test(raw)) {
+    const seconds = Number(raw);
+    return Number.isFinite(seconds) ? Math.max(0, Math.ceil(seconds * 1e3)) : void 0;
+  }
+  const at4 = Date.parse(raw);
+  if (!Number.isFinite(at4)) return void 0;
+  return Math.max(0, at4 - now);
+}
+function retryAfterMs(headers, now = Date.now()) {
+  return parseRetryAfterMs(getHeaderCI(headers, "retry-after"), now);
+}
+async function throttleSiteUrl(site, url, opt) {
+  if (opt.bypassRateLimit) return;
+  await acquireRateSlot(site.key, hostOf(url), site.limits?.maxQps ?? 2);
 }
 async function solveChallenge(site, url, opt, deadline) {
   const host2 = hostOf(url);
-  const cached2 = challengeCookies.get(host2);
-  const cookie0 = cached2 && cached2.exp > Date.now() ? cached2.cookie : "";
+  const jarKey = cookieMapKey(site.key, host2);
+  const cookie0 = activeCookie(challengeCookies, jarKey, Date.now());
+  const siteCookie = getHeaderCI(site.headers, "cookie") ?? "";
   const firstBudget = Math.min(8e3, Math.floor(budgetLeft(deadline, 8e3)));
   if (firstBudget < MIN_HTTP_TIMEOUT_MS) return null;
+  const firstBase = mergeHeadersCI(site.headers, {
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "zh-CN,zh;q=0.9"
+  });
+  const firstCookieFor = localCookieFor(site, cookie0, [siteCookie]);
   const page = await withinBudget(
-    request(url, {
-      headers: {
-        ...site.headers,
-        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "zh-CN,zh;q=0.9",
-        ...cookie0 ? { Cookie: cookie0 } : {}
+    requestWithRedirectPolicy(
+      url,
+      {
+        charset: "auto",
+        timeoutMs: firstBudget,
+        retries: 0,
+        cancelToken: opt.cancelToken
       },
-      charset: "auto",
-      timeoutMs: firstBudget,
-      retries: 0,
-      cancelToken: opt.cancelToken
-    }),
+      {
+        beforeRequest: (hopUrl) => throttleSiteUrl(site, hopUrl, opt),
+        headersFor: headersWithSiteCookie(site, withoutCookies(firstBase), firstCookieFor)
+      }
+    ),
     firstBudget
   );
   const body = page.body ?? "";
@@ -868,33 +1207,42 @@ async function solveChallenge(site, url, opt, deadline) {
   if (!solved) return null;
   const powCookie = `__cdn_pow=${ts}_${mode}_${solved.nonce}_${sig}`;
   let jar = powCookie;
-  let next = url;
-  for (let hop = 0; hop < 3; hop++) {
-    const hopBudget = Math.min(1e4, Math.floor(budgetLeft(deadline, 1e4)));
-    if (hopBudget < MIN_HTTP_TIMEOUT_MS) break;
-    const res = await withinBudget(
-      request(next, {
-        headers: { ...site.headers, Cookie: jar, Accept: "text/html,application/xhtml+xml,*/*;q=0.8" },
+  const hopBudget = Math.min(1e4, Math.floor(budgetLeft(deadline, 1e4)));
+  if (hopBudget < MIN_HTTP_TIMEOUT_MS) return null;
+  const hopBase = mergeHeadersCI(site.headers, {
+    Accept: "text/html,application/xhtml+xml,*/*;q=0.8"
+  });
+  const headersFor2 = headersWithSiteCookie(
+    site,
+    withoutCookies(hopBase),
+    (hopUrl) => localCookieFor(site, jar, [siteCookie])(hopUrl)
+  );
+  const res = await withinBudget(
+    requestWithRedirectPolicy(
+      url,
+      {
         charset: "auto",
         timeoutMs: hopBudget,
         retries: 0,
         cancelToken: opt.cancelToken
-      }),
-      hopBudget
-    );
-    const sc = (res.setCookies ?? []).map((c) => c.split(";")[0].trim()).filter(Boolean);
-    if (sc.length > 0) jar = [jar, ...sc].join("; ");
-    if (res.status >= 200 && res.status < 400) {
-      challengeCookies.set(host2, { cookie: jar, exp: Date.now() + 25 * 60 * 1e3 });
-      logger.info(`${site.key} 已通过 CDN PoW 挑战（nonce=${solved.nonce}，cookie 已缓存）`);
-      return res.body;
-    }
-    const loc = (res.headers ?? {})["location"];
-    if (res.status >= 300 && res.status < 400 && loc) {
-      next = /^https?:/i.test(loc) ? loc : joinUrl(url, loc);
-      continue;
-    }
-    break;
+      },
+      {
+        maxRedirects: 3,
+        beforeRequest: (hopUrl) => throttleSiteUrl(site, hopUrl, opt),
+        headersFor: headersFor2,
+        onResponse: (hopUrl, response) => {
+          if (!isSiteOrigin(site, hopUrl)) return;
+          const sc = (response.setCookies ?? []).map((c) => c.split(";")[0].trim()).filter(Boolean);
+          if (sc.length > 0) jar = mergeCookieValues(jar, ...sc);
+        }
+      }
+    ),
+    hopBudget
+  );
+  if (res.status >= 200 && res.status < 400) {
+    challengeCookies.set(jarKey, { cookie: jar, exp: Date.now() + 25 * 60 * 1e3 });
+    logger.info(`${site.key} 已通过 CDN PoW 挑战（nonce=${solved.nonce}，cookie 已缓存）`);
+    return res.body;
   }
   return null;
 }
@@ -902,20 +1250,37 @@ async function ensureGate(site, url, opt, deadline) {
   const g = site.gate;
   if (!g) return "";
   const host2 = hostOf(url);
-  const hit = gateCookies.get(host2);
-  if (hit && hit.exp > Date.now()) return hit.cookie;
-  const origin = originOf(url) ?? url.replace(/\/[^/]*$/, "");
+  const jarKey = cookieMapKey(site.key, host2);
+  const hit = activeCookie(gateCookies, jarKey, Date.now());
+  if (hit) return hit;
+  const origin = originKeyOf(url) || originOf(url) || url.replace(/\/[^/]*$/, "");
   const pageUrl = joinUrl(origin, g.url ?? "/");
+  const siteCookie = getHeaderCI(site.headers, "cookie") ?? "";
+  const optCookie = getHeaderCI(opt.headers, "cookie") ?? "";
   const getBudget = Math.min(8e3, Math.floor(budgetLeft(deadline, 8e3)));
   if (getBudget < MIN_HTTP_TIMEOUT_MS) return "";
+  const getBase = withoutCookies(mergeHeadersCI(site.headers, {
+    Accept: "text/html,application/xhtml+xml,*/*;q=0.8"
+  }));
+  const getHeaders2 = headersWithSiteCookie(
+    site,
+    getBase,
+    localCookieFor(site, "", [siteCookie, optCookie])
+  );
   const page = await withinBudget(
-    request(pageUrl, {
-      headers: { ...site.headers, Accept: "text/html,application/xhtml+xml,*/*;q=0.8" },
-      charset: "auto",
-      timeoutMs: getBudget,
-      retries: 0,
-      cancelToken: opt.cancelToken
-    }),
+    requestWithRedirectPolicy(
+      pageUrl,
+      {
+        charset: "auto",
+        timeoutMs: getBudget,
+        retries: 0,
+        cancelToken: opt.cancelToken
+      },
+      {
+        beforeRequest: (hopUrl) => throttleSiteUrl(site, hopUrl, opt),
+        headersFor: getHeaders2
+      }
+    ),
     getBudget
   );
   const body = page.body ?? "";
@@ -930,63 +1295,95 @@ async function ensureGate(site, url, opt, deadline) {
   const form = Object.entries({ [g.tokenField]: token, ...g.fields ?? { human_check: "1" } }).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`).join("&");
   const postBudget = Math.min(9e3, Math.floor(budgetLeft(deadline, 9e3)));
   if (postBudget < MIN_HTTP_TIMEOUT_MS) return "";
+  let postedJar = jar0;
+  const postBase = withoutCookies(mergeHeadersCI(site.headers, {
+    "Content-Type": "application/x-www-form-urlencoded",
+    Origin: origin,
+    Referer: joinUrl(origin, g.referer ?? "/"),
+    Accept: "text/html,application/xhtml+xml,*/*;q=0.8"
+  }));
   const posted = await withinBudget(
-    request(pageUrl, {
-      method: "POST",
-      body: form,
-      headers: {
-        ...site.headers,
-        "Content-Type": "application/x-www-form-urlencoded",
-        Origin: origin,
-        Referer: joinUrl(origin, g.referer ?? "/"),
-        Accept: "text/html,application/xhtml+xml,*/*;q=0.8",
-        ...jar0 ? { Cookie: jar0 } : {}
+    requestWithRedirectPolicy(
+      pageUrl,
+      {
+        method: "POST",
+        body: form,
+        charset: "auto",
+        timeoutMs: postBudget,
+        retries: 0,
+        cancelToken: opt.cancelToken
       },
-      charset: "auto",
-      timeoutMs: postBudget,
-      retries: 0,
-      cancelToken: opt.cancelToken
-    }),
+      {
+        beforeRequest: (hopUrl) => throttleSiteUrl(site, hopUrl, opt),
+        headersFor: headersWithSiteCookie(
+          site,
+          postBase,
+          (hopUrl) => localCookieFor(site, postedJar, [siteCookie, optCookie])(hopUrl)
+        ),
+        onResponse: (hopUrl, response) => {
+          if (!isSiteOrigin(site, hopUrl)) return;
+          const sc = (response.setCookies ?? []).map((c) => c.split(";")[0].trim()).filter(Boolean);
+          if (sc.length > 0) postedJar = mergeCookieValues(postedJar, ...sc);
+        }
+      }
+    ),
     postBudget
   );
-  const jar = [jar0, ...(posted.setCookies ?? []).map((c) => c.split(";")[0].trim()).filter(Boolean)].filter(Boolean).join("; ");
+  if (!isSiteOrigin(site, posted.url || pageUrl)) return "";
+  const jar = postedJar;
   if (!jar) return "";
-  gateCookies.set(host2, { cookie: jar, exp: Date.now() + (g.ttlSec ?? 3600) * 1e3 });
+  gateCookies.set(jarKey, { cookie: jar, exp: Date.now() + (g.ttlSec ?? 3600) * 1e3 });
   logger.info(`${site.key} 已通过人机验证门`);
   return jar;
 }
 async function fetchPageDirect(site, absoluteUrl3, opt = {}) {
-  const host2 = hostOf(absoluteUrl3);
-  const jar = [challengeCookies.get(host2)?.cookie, sessionCookies.get(host2)?.cookie].filter(Boolean).join("; ");
   const relay = site.relay;
   const url = relay ? `${relay.url}?u=${encodeURIComponent(absoluteUrl3)}` : absoluteUrl3;
   const budget = opt.timeoutMs ?? site.limits.timeoutMs;
   const plan = planHttpBudget(budget, opt.perHostMs ?? budget, opt.retries ?? 0);
   if (!plan) throw siteUnavailable(`${site.key} 定向抓取超时预算不足`);
+  const baseHeaders3 = withoutCookies(mergeHeadersCI(site.headers, opt.headers));
+  const cookieFor = siteCookieFor(site, [
+    getHeaderCI(site.headers, "cookie") ?? "",
+    getHeaderCI(opt.headers, "cookie") ?? ""
+  ]);
+  const headersFor2 = (hopUrl) => {
+    const headers = { ...baseHeaders3 };
+    if (relay?.token && sameOrigin(hopUrl, url)) headers["X-Relay-Token"] = relay.token;
+    const cookie = cookieFor(hopUrl);
+    return cookie ? withCookie(headers, cookie) : headers;
+  };
   let res;
   try {
     res = await withinBudget(
-      request(url, {
-        headers: {
-          ...site.headers,
-          ...jar ? { Cookie: jar } : {},
-          ...relay?.token ? { "X-Relay-Token": relay.token } : {}
+      requestWithRedirectPolicy(
+        url,
+        {
+          charset: opt.charset ?? "auto",
+          timeoutMs: plan.timeoutMs,
+          retries: plan.retries,
+          cancelToken: opt.cancelToken,
+          // POST 站点（App99/AppDrama/AppYsV2）必须把方法与 body 透传给宿主
+          ...opt.method ? { method: opt.method } : {},
+          ...opt.body !== void 0 ? { body: opt.body } : {},
+          ...opt.responseType ? { responseType: opt.responseType } : {}
         },
-        charset: opt.charset ?? "auto",
-        timeoutMs: plan.timeoutMs,
-        retries: plan.retries,
-        cancelToken: opt.cancelToken,
-        // POST 站点（App99/AppDrama/AppYsV2）必须把方法与 body 透传给宿主
-        ...opt.method ? { method: opt.method } : {},
-        ...opt.body !== void 0 ? { body: opt.body } : {},
-        ...opt.responseType ? { responseType: opt.responseType } : {}
-      }),
+        {
+          beforeRequest: async (hopUrl) => {
+            if (!relay) await throttleSiteUrl(site, hopUrl, opt);
+          },
+          headersFor: headersFor2,
+          onResponse: (hopUrl, response) => {
+            const storageUrl = relay && hopUrl === url ? absoluteUrl3 : hopUrl;
+            absorbSiteCookies(site, storageUrl, response.setCookies ?? []);
+          }
+        }
+      ),
       plan.totalMs
     );
   } catch (e) {
     throw siteUnavailable(`${site.key} 定向抓取失败：${e instanceof Error ? e.message : String(e)}`);
   }
-  mergeJar(host2, res.setCookies ?? []);
   if (!res.body) throw siteUnavailable(`${site.key} 定向抓取为空（${res.status}）`);
   const finalUrl = relay ? absoluteUrl3 : res.url || absoluteUrl3;
   return { html: res.body, base: originOf(finalUrl) ?? originOf(absoluteUrl3) ?? absoluteUrl3, finalUrl };
@@ -1000,45 +1397,59 @@ async function fetchPage(site, pathTemplate, vars = {}, opt = {}) {
   let lastErr = "";
   const relay = site.relay;
   const wrap = (u) => relay ? `${relay.url}?u=${encodeURIComponent(u)}` : u;
-  const relayHeaders = relay?.token ? { "X-Relay-Token": relay.token } : {};
+  const helperOpt = relay ? { ...opt, bypassRateLimit: true } : opt;
   const attempt = async (base2) => {
     const remain = deadline - Date.now();
     if (remain < MIN_HTTP_TIMEOUT_MS) throw new Error("请求超出预算");
     const targetUrl = joinUrl(base2, path3);
     const url = wrap(targetUrl);
-    const host0 = hostOf(targetUrl);
-    let jarCookie = [challengeCookies.get(host0)?.cookie, sessionCookies.get(host0)?.cookie].filter(Boolean).join("; ");
     if (site.gate) {
-      const gk = await ensureGate(site, relay ? targetUrl : url, opt, deadline).catch(() => "");
-      if (gk) jarCookie = [jarCookie, gk].filter(Boolean).join("; ");
+      await ensureGate(site, relay ? targetUrl : url, helperOpt, deadline).catch(() => "");
     }
-    const prepHeaders = site.prepare ? await ensurePrepare(site, opt, deadline).catch(() => ({})) : {};
+    const prepHeaders = site.prepare ? await ensurePrepare(site, helperOpt, deadline).catch(() => ({})) : {};
     const remainAfterPrep = deadline - Date.now();
     const plan = planHttpBudget(remainAfterPrep, opt.perHostMs ?? 6e3, opt.retries ?? 0);
     if (!plan) throw new Error("请求超出预算");
+    const baseHeaders3 = withoutCookies(mergeHeadersCI(site.headers, prepHeaders, opt.headers));
+    const cookieFor = siteCookieFor(site, [
+      getHeaderCI(site.headers, "cookie") ?? "",
+      getHeaderCI(prepHeaders, "cookie") ?? "",
+      getHeaderCI(opt.headers, "cookie") ?? ""
+    ]);
+    const headersFor2 = (hopUrl) => {
+      const headers = { ...baseHeaders3 };
+      if (relay?.token && sameOrigin(hopUrl, url)) headers["X-Relay-Token"] = relay.token;
+      const cookie = cookieFor(hopUrl);
+      return cookie ? withCookie(headers, cookie) : headers;
+    };
     const res = await withinBudget(
-      request(url, {
-        headers: {
-          ...site.headers,
-          ...prepHeaders,
-          ...opt.headers ?? {},
-          ...jarCookie ? { Cookie: jarCookie } : {},
-          ...relayHeaders
+      requestWithRedirectPolicy(
+        url,
+        {
+          ...opt.method ? { method: opt.method } : {},
+          ...opt.body !== void 0 ? { body: opt.body } : {},
+          charset: opt.charset ?? "auto",
+          timeoutMs: plan.timeoutMs,
+          retries: plan.retries,
+          cancelToken: opt.cancelToken
         },
-        ...opt.method ? { method: opt.method } : {},
-        ...opt.body !== void 0 ? { body: opt.body } : {},
-        charset: opt.charset ?? "auto",
-        timeoutMs: plan.timeoutMs,
-        retries: plan.retries,
-        cancelToken: opt.cancelToken
-      }),
+        {
+          beforeRequest: async (hopUrl) => {
+            if (!relay) await throttleSiteUrl(site, hopUrl, opt);
+          },
+          headersFor: headersFor2,
+          onResponse: (hopUrl, response) => {
+            const storageUrl = relay && hopUrl === url ? targetUrl : hopUrl;
+            absorbSiteCookies(site, storageUrl, response.setCookies ?? []);
+          }
+        }
+      ),
       plan.totalMs
     );
-    mergeJar(host0, res.setCookies ?? []);
     return { base: base2, res, targetUrl };
   };
   const ok = (r) => r.res.status >= 200 && r.res.status < 400 && !!r.res.body;
-  const done2 = (r) => {
+  const done = (r) => {
     const realUrl = relay ? r.targetUrl : r.res.url;
     markOk(site.key, r.base, realUrl);
     if (r.res.truncated) {
@@ -1074,7 +1485,7 @@ async function fetchPage(site, pathTemplate, vars = {}, opt = {}) {
         });
       }
     });
-    if (first) return done2(first);
+    if (first) return done(first);
   }
   for (const base2 of hosts) {
     const remain = deadline - Date.now();
@@ -1084,7 +1495,7 @@ async function fetchPage(site, pathTemplate, vars = {}, opt = {}) {
     }
     try {
       const r = await attempt(base2);
-      if (ok(r)) return done2(r);
+      if (ok(r)) return done(r);
       const challengeHeader = (r.res.headers ?? {})["x-cdn-challenge"] ?? "";
       const challengeBody = /browser verification required|正在验证您的浏览器|TS\s*=\s*"\d+/i.test((r.res.body ?? "").slice(0, 4e3));
       if (r.res.status === 403 && (challengeHeader !== "" || challengeBody)) {
@@ -1096,7 +1507,10 @@ async function fetchPage(site, pathTemplate, vars = {}, opt = {}) {
         }
       }
       lastErr = `status=${r.res.status}${r.res.errorType ? ` type=${r.res.errorType}` : ""}`;
-      markFail(site.key, base2);
+      markFail(site.key, base2, {
+        status: r.res.status,
+        ...r.res.status === 429 ? { retryAfterMs: retryAfterMs(r.res.headers) } : {}
+      });
     } catch (e) {
       lastErr = e instanceof Error ? e.message : String(e);
       markFail(site.key, base2);
@@ -1195,10 +1609,11 @@ async function ocrViaRelay(site, imageUrl, cookie, ranges, opt) {
 async function solveCaptcha(site, gate, opt = {}, pageUrl) {
   const base2 = candidateHosts(site)[0];
   if (!base2) return "";
-  const origin = originOf(base2) ?? base2;
+  const origin = originKeyOf(base2) || originOf(base2) || base2;
   const host2 = hostOf(origin);
+  const jarKey = cookieMapKey(site.key, host2);
   const rand = () => `${Math.floor(Math.random() * 9e5) + 1e5}`;
-  let jar = [challengeCookies.get(host2)?.cookie, sessionCookies.get(host2)?.cookie].filter(Boolean).join("; ");
+  let jar = mergeCookieValues(...jarCookiesFor(site, origin));
   const relayCfg = site.ocrRelay ?? site.relay;
   if (relayCfg?.url && pageUrl) {
     const capUrl = relayCfg.url.replace(/\/_relay\/?$/, "/_captcha");
@@ -1213,15 +1628,15 @@ async function solveCaptcha(site, gate, opt = {}, pageUrl) {
       });
       const j = JSON.parse(res.body);
       if (j.ok && j.html && j.html.length > 500) {
-        if (j.cookie) sessionCookies.set(host2, { cookie: j.cookie, exp: Date.now() + 30 * 60 * 1e3 });
-        challengeCookies.delete(host2);
+        if (j.cookie) sessionCookies.set(jarKey, { cookie: j.cookie, exp: Date.now() + 30 * 60 * 1e3 });
+        challengeCookies.delete(jarKey);
         cachedCaptchaPage = j.html;
         logger.info(`${site.key} 已通过图片验证码（中继页面 ${j.html.length}B，码 ${j.code ?? "-"}）`);
         return j.cookie || "__html__";
       }
       if (j.ok && j.cookie) {
-        sessionCookies.set(host2, { cookie: j.cookie, exp: Date.now() + 30 * 60 * 1e3 });
-        challengeCookies.delete(host2);
+        sessionCookies.set(jarKey, { cookie: j.cookie, exp: Date.now() + 30 * 60 * 1e3 });
+        challengeCookies.delete(jarKey);
         logger.info(`${site.key} 已通过图片验证码（中继，${j.code ?? "-"}）`);
         return j.cookie;
       }
@@ -1236,26 +1651,43 @@ async function solveCaptcha(site, gate, opt = {}, pageUrl) {
     for (const code of codes.slice(0, 4)) {
       const verifyUrl = joinUrl(origin, fillTemplate(gate.verifyPath, { code: encodeURIComponent(code) }));
       try {
-        const res = await request(verifyUrl, {
-          method: "POST",
-          body: "",
-          headers: {
-            ...site.headers,
-            "X-Requested-With": "XMLHttpRequest",
-            Referer: `${origin}/`,
-            ...jar ? { Cookie: jar } : {}
+        const siteCookie = getHeaderCI(site.headers, "cookie") ?? "";
+        const verifyBase = withoutCookies(mergeHeadersCI(site.headers, {
+          "X-Requested-With": "XMLHttpRequest",
+          Referer: `${origin}/`
+        }));
+        const res = await requestWithRedirectPolicy(
+          verifyUrl,
+          {
+            method: "POST",
+            body: "",
+            charset: "utf-8",
+            timeoutMs: 12e3,
+            cancelToken: opt.cancelToken
           },
-          charset: "utf-8",
-          timeoutMs: 12e3,
-          cancelToken: opt.cancelToken
-        });
+          {
+            beforeRequest: async (hopUrl) => {
+              if (!opt.bypassRateLimit) {
+                await acquireRateSlot(site.key, hostOf(hopUrl), site.limits?.maxQps ?? 2);
+              }
+            },
+            headersFor: headersWithSiteCookie(
+              site,
+              verifyBase,
+              (hopUrl) => localCookieFor(site, jar, [siteCookie])(hopUrl)
+            ),
+            onResponse: (hopUrl, response) => {
+              if (!isSiteOrigin(site, hopUrl)) return;
+              const setCookies = (response.setCookies ?? []).map((c) => c.split(";")[0].trim()).filter(Boolean);
+              if (setCookies.length) jar = mergeCookieValues(jar, ...setCookies);
+            }
+          }
+        );
         const okJson = /"code"\s*:\s*1/.test(res.body ?? "");
-        const setCookies = (res.setCookies ?? []).map((c) => c.split(";")[0].trim()).filter(Boolean);
-        if (setCookies.length) jar = [jar, ...setCookies].filter(Boolean).join("; ");
-        if (okJson) {
+        if (okJson && isSiteOrigin(site, res.url || verifyUrl)) {
           if (jar) {
-            sessionCookies.set(host2, { cookie: jar, exp: Date.now() + 30 * 60 * 1e3 });
-            challengeCookies.set(host2, { cookie: jar, exp: Date.now() + 30 * 60 * 1e3 });
+            sessionCookies.set(jarKey, { cookie: jar, exp: Date.now() + 30 * 60 * 1e3 });
+            challengeCookies.set(jarKey, { cookie: jar, exp: Date.now() + 30 * 60 * 1e3 });
           }
           logger.info(`${site.key} 已通过图片验证码（${code}）`);
           return jar;
@@ -1293,6 +1725,7 @@ var init_fetch = __esm({
 import fs2 from "node:fs";
 import path2 from "node:path";
 import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
 
 // src/engine/sites/_base.ts
 init_fetch();
@@ -2235,6 +2668,18 @@ function createPanHub(drivers, options = {}) {
   };
 }
 
+// src/engine/sites/_bases/pan/drivers/panSettings.ts
+var settingGetter = (_key, fallback) => fallback;
+var settingSetter = null;
+function bindPan369Settings(getter, setter) {
+  settingGetter = getter;
+  settingSetter = setter ?? null;
+}
+
+// src/engine/sites/_bases/pan/drivers/quark.ts
+init_net();
+init_util();
+
 // src/engine/sites/_bases/pan/creds.ts
 init_pow();
 
@@ -2375,1287 +2820,7 @@ function withSingleFlight(key, fn, identity) {
   return p;
 }
 
-// src/engine/sites/_bases/pan/drivers/pan369.ts
-init_net();
-init_log();
-function toPanResponse(res) {
-  return {
-    status: res.status,
-    body: res.body,
-    headers: res.headers,
-    setCookie: res.setCookies,
-    ok: res.ok,
-    finalUrl: res.url
-  };
-}
-async function httpGet(url, headers = {}) {
-  const res = await request(url, { method: "GET", headers, followRedirect: true });
-  return res.body;
-}
-async function httpPostJson(url, jsonBody, headers, timeoutMs) {
-  return toPanResponse(
-    await request(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json;charset=UTF-8", ...headers },
-      body: jsonBody,
-      followRedirect: true,
-      timeoutMs
-    })
-  );
-}
-var settingGetter = (_k, d) => d;
-var settingSetter = null;
-function cfg(key, fallback = "") {
-  try {
-    const v = settingGetter(key, fallback);
-    return v === null || v === void 0 ? fallback : String(v);
-  } catch {
-    return fallback;
-  }
-}
-function setCfg(value2, key) {
-  if (settingSetter === null) return;
-  try {
-    settingSetter(key, value2);
-  } catch {
-  }
-}
-function bindPan369Settings(getter, setter) {
-  settingGetter = getter;
-  settingSetter = setter ?? null;
-}
-var K_123_LOGIN = "Wex_123_Login";
-var K_139_DEVICE = "Wex_new139_device";
-var K_THUNDER_CFG = "thunderCfg";
-var K_BAIDU_UK = "Wexfnw_baiduuk";
-function isEmpty(s) {
-  return s === null || s === void 0 || s.length === 0;
-}
-function urlEncode2(s) {
-  return encodeURIComponent(s === null || s === void 0 ? "" : s);
-}
-function dropLast(s) {
-  return s.length <= 1 ? "" : s.slice(0, -1);
-}
-function hexDigest(algorithm, text2) {
-  const crypto2 = getHost().crypto;
-  return algorithm === "SHA-1" ? crypto2.sha1(text2) : crypto2.sha256(text2);
-}
-function uuidHex() {
-  let out = "";
-  for (let i = 0; i < 32; i++) out += Math.floor(Math.random() * 16).toString(16);
-  return out;
-}
-function b64decode2(text2) {
-  try {
-    return getHost().crypto.base64Decode(text2);
-  } catch {
-    return "";
-  }
-}
-function b64encodeText(text2) {
-  try {
-    return getHost().crypto.base64Encode(text2);
-  } catch {
-    return "";
-  }
-}
-function parseJson(text2) {
-  if (text2 === null || text2 === void 0 || text2.length === 0) return null;
-  try {
-    const value2 = JSON.parse(text2);
-    return value2 !== null && typeof value2 === "object" && !Array.isArray(value2) ? value2 : null;
-  } catch {
-    return null;
-  }
-}
-function jstr(o, key, def = "") {
-  if (o === null) return def;
-  const v = o[key];
-  if (v === void 0 || v === null) return def;
-  return typeof v === "string" ? v : String(v);
-}
-function jint(o, key, def = 0) {
-  if (o === null) return def;
-  const v = o[key];
-  if (v === void 0 || v === null) return def;
-  const n = typeof v === "number" ? v : parseInt(String(v), 10);
-  return Number.isFinite(n) ? n : def;
-}
-function jlong(o, key, def = 0) {
-  return jint(o, key, def);
-}
-function jobj(o, key) {
-  if (o === null) return null;
-  const v = o[key];
-  return v !== null && v !== void 0 && typeof v === "object" && !Array.isArray(v) ? v : null;
-}
-function jarr(o, key) {
-  if (o === null) return null;
-  const v = o[key];
-  return Array.isArray(v) ? v : null;
-}
-function at(arr, i) {
-  if (arr === null) return null;
-  const v = arr[i];
-  return v !== null && v !== void 0 && typeof v === "object" && !Array.isArray(v) ? v : null;
-}
-var C0370m = class {
-  static {
-    this.f1287a = /pan\.baidu\.com\/s\/([A-Za-z0-9_-]+)(?:\?pwd=([A-Za-z0-9_-]+))?/;
-  }
-};
-var C0499r = class {
-  static {
-    this.f1713a = /https?:\/\/(?:(?:yun\.|caiyun\.)?139\.com\/(?:shareweb\/#\/w\/i\/|w\/i\/|m\/i\?(?:linkID=)?|(?:w|p)\/i\/)([a-zA-Z0-9_-]+)|share-kd-njs\.yun\.139\.com\/[^\s<>'"\]\[()（）。，；、*]*?(?:linkID=|\/(?:w|p)\/i\/)([a-zA-Z0-9_-]+))/i;
-  }
-  static {
-    this.f1714b = /(?:提取码|访问码|密码|pwd|pass(?:code)?)\s*[:：=]?\s*([a-zA-Z0-9]{4})/i;
-  }
-  static {
-    this.f1715c = /ydyp_([a-f0-9]+)/i;
-  }
-};
-var C0516c = class {
-  static {
-    this.f1801a = /https?:\/\/(?:[^/]+\.)?(?:115\.com|115cdn\.com|115vod\.com|anxia\.com)(?:\/|$)/i;
-  }
-  static {
-    this.f1802b = /\/s\/([A-Za-z0-9_-]+)/i;
-  }
-  static {
-    this.f1803c = /[?&#](?:password|pwd|passcode|receive_code)=([A-Za-z0-9]+)/i;
-  }
-};
-var C0543f = class {
-  static {
-    this.f1932a = /https?:\/\/(?:www\.123(?:684|865|912|592|pan)\.(?:com|cn)|123(?:684|865|912|592|pan)\.(?:com|cn)|[A-Za-z0-9]+\.share\.[A-Za-z0-9.-]+)(?::\d+)?\/(?:s|123pan)\/([\w-]+)(?:\.html)?(?:[^\s]*)?/i;
-  }
-};
-var C0619g = class {
-  static {
-    this.f2108a = /pan\.quark\.cn\/s\/([a-zA-Z0-9]+)/;
-  }
-};
-var C0641g = class {
-  static {
-    this.f2145a = /(?:pan|www\.pan)\.xunlei\.com\/s\/([A-Za-z0-9_-]+)/i;
-  }
-  static {
-    this.f2146b = /(?:[?&#](?:pwd|password)=)([^&#\s]+)|(?:提取码|访问码|密码)[：:]?\s*([A-Za-z0-9]{4,8})/i;
-  }
-};
-var C0661k = class {
-  static {
-    this.f2203a = /drive\.uc\.cn\/s\/([A-Za-z0-9]+)/;
-  }
-};
-var AbstractC0372o = class {
-  static {
-    this.f1288a = { locked: false };
-  }
-  static {
-    this.f1289b = /* @__PURE__ */ new Map();
-  }
-  static {
-    this.f1291d = false;
-  }
-  static {
-    this.f1292e = false;
-  }
-  static {
-    this.f1293f = "";
-  }
-  /** m1436a L27 */
-  static m1436a() {
-    this.f1293f = "";
-    this.f1292e = false;
-  }
-  /** m1437b L35 */
-  static m1437b() {
-    if (!isEmpty(this.f1293f)) this.f1289b.delete(this.f1293f);
-    this.f1293f = "";
-    this.f1292e = false;
-  }
-  /** m1438c L50 */
-  static m1438c() {
-    this.f1291d = false;
-  }
-  /** m1439d L57 —— uk 是否在 item.txt 的 baiduuk 白名单里 */
-  static m1439d(uk) {
-    if (isEmpty(uk)) return false;
-    const list = cfg(K_BAIDU_UK, "");
-    if (isEmpty(list)) return false;
-    const target = uk.trim();
-    const parts = list.split(/[,，;；|\s]+/);
-    for (const part of parts) {
-      if (target === (part === null ? "" : part.trim())) return true;
-    }
-    return false;
-  }
-  /** m1440e L84 —— 30 分钟过期 + 上限 256 条 */
-  static m1440e() {
-    const limit = Date.now() - 18e5;
-    for (const [key, value2] of [...this.f1289b.entries()]) {
-      if (value2 === void 0 || value2 < limit) this.f1289b.delete(key);
-    }
-    while (this.f1289b.size >= 256) {
-      const first = this.f1289b.keys().next();
-      if (first.done === true) return;
-      this.f1289b.delete(first.value);
-    }
-  }
-  /** m1441f L105 —— 抢「唯一一个」每日转存名额 */
-  static m1441f(k) {
-    const key = isEmpty(k.f1280d) || isEmpty(k.f1277a) ? "" : k.f1280d.trim() + ":" + k.f1277a.trim();
-    if (isEmpty(key)) return false;
-    this.m1440e();
-    if (this.f1289b.has(key)) return false;
-    if (!this.f1292e && !this.f1291d) {
-      this.f1292e = true;
-      this.f1293f = key;
-      this.f1289b.set(key, Date.now());
-      return true;
-    }
-    return false;
-  }
-};
-var C0489h = class _C0489h {
-  constructor() {
-    this.f1671a = "";
-    // brand
-    this.f1672b = "";
-    // model
-    this.f1673c = "";
-    // os
-    this.f1674d = "";
-    // screen
-    this.f1675e = "";
-    // deviceId
-    this.f1676f = "";
-    // deviceInfo
-    this.f1677g = "";
-    // userAgent
-    this.f1678h = 0;
-  }
-  static {
-    // createdAt
-    /** L12 f1670j —— 16 组合法机型 */
-    this.f1670j = [
-      ["OPPO", "PMT110", "android 16", "1080X2252"],
-      ["OPPO", "PKH110", "android 15", "1240X2772"],
-      ["OPPO", "PHZ110", "android 14", "1080X2412"],
-      ["vivo", "V2303A", "android 15", "1260X2800"],
-      ["vivo", "V2324A", "android 14", "1260X2800"],
-      ["iQOO", "V2304A", "android 14", "1260X2800"],
-      ["Xiaomi", "2211133C", "android 14", "1220X2712"],
-      ["Xiaomi", "23116PN5BC", "android 15", "1440X3200"],
-      ["Redmi", "23078RKD5C", "android 14", "1220X2712"],
-      ["HONOR", "PGT-AN10", "android 14", "1312X2848"],
-      ["HONOR", "BVL-AN16", "android 15", "1280X2800"],
-      ["HUAWEI", "BRA-AL00", "android 12", "1260X2800"],
-      ["OnePlus", "PJD110", "android 15", "1240X2772"],
-      ["realme", "RMX3708", "android 14", "1240X2772"],
-      ["Meizu", "M2392", "android 14", "1080X2400"],
-      ["ZTE", "A2024P", "android 13", "1116X2480"]
-    ];
-  }
-  /** m1705b L39 —— 从 JSON 还原 */
-  static m1705b(text2) {
-    if (isEmpty(text2)) return null;
-    const o = parseJson(text2);
-    if (o === null) return null;
-    const d = new _C0489h();
-    d.f1671a = jstr(o, "brand");
-    d.f1672b = jstr(o, "model");
-    d.f1673c = jstr(o, "os");
-    d.f1674d = jstr(o, "screen");
-    d.f1675e = jstr(o, "deviceId");
-    d.f1676f = jstr(o, "deviceInfo");
-    d.f1677g = jstr(o, "userAgent");
-    d.f1678h = jlong(o, "createdAt");
-    return d;
-  }
-  /** m1706c L61 —— 有缓存就用缓存，否则现造一套 */
-  static m1706c() {
-    const cached2 = this.m1705b(cfg(K_139_DEVICE, ""));
-    if (cached2 !== null && !isEmpty(cached2.f1676f) && !isEmpty(cached2.f1677g)) return cached2;
-    return this.m1707e();
-  }
-  /** m1707e L72 —— 造一套并落盘 */
-  static m1707e() {
-    const row = this.f1670j[Math.floor(Math.random() * this.f1670j.length)];
-    const d = new _C0489h();
-    d.f1671a = row?.[0] ?? "OPPO";
-    d.f1672b = row?.[1] ?? "PMT110";
-    d.f1673c = row?.[2] ?? "android 16";
-    d.f1674d = row?.[3] ?? "1080X2252";
-    const bytes = new Uint8Array(16);
-    for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
-    d.f1675e = [...bytes].map((b) => b.toString(16).padStart(2, "0").toUpperCase()).join("");
-    d.f1676f = "1|127.0.0.1|1|13.1.0|" + d.f1671a + "|" + d.f1672b + "|" + d.f1675e + "|02-00-00-00-00-00|" + d.f1673c + "|" + d.f1674d + "|zh||||000|0|";
-    d.f1677g = "android|" + d.f1672b + "|" + d.f1673c + "|mCloud13.1.0-000";
-    d.f1678h = Date.now();
-    setCfg(JSON.stringify(d.m1710f()), K_139_DEVICE);
-    return d;
-  }
-  /** m1708a L111 —— 默认请求头 */
-  m1708a() {
-    return {
-      "x-NationCode": "+86",
-      "x-yun-net-type": "1",
-      "x-yun-user-agent": this.f1677g,
-      Connection: "keep-alive",
-      "x-NetType": "1",
-      "x-DeviceInfo": this.f1676f,
-      "x-yun-client-info": this.f1676f,
-      "x-yun-app-channel": "10000023",
-      "x-huawei-channelSrc": "10000023",
-      "Content-Type": "application/json; charset=utf-8",
-      "x-MM-Source": "000",
-      "Accept-Language": "zh-CN",
-      "x-SvcType": "1"
-    };
-  }
-  /** m1709d L128 —— 上传/播放用的那一套（换 032 通道） */
-  m1709d() {
-    const headers = this.m1708a();
-    const deviceInfo = this.f1676f.replace("|000|0|", "|032|0|");
-    const userAgent = this.f1677g.replace("-000", "-032");
-    headers["x-DeviceInfo"] = deviceInfo;
-    headers["x-yun-client-info"] = deviceInfo;
-    headers["x-yun-user-agent"] = userAgent;
-    headers["x-MM-Source"] = "032";
-    headers["hcy-cool-flag"] = "1";
-    headers["User-Agent"] = "okhttp/4.12.0";
-    headers["Content-Type"] = "application/json; charset=UTF-8";
-    return headers;
-  }
-  /** m1710f L143 —— 序列化（落盘用） */
-  m1710f() {
-    return {
-      brand: this.f1671a,
-      model: this.f1672b,
-      os: this.f1673c,
-      screen: this.f1674d,
-      deviceId: this.f1675e,
-      deviceInfo: this.f1676f,
-      userAgent: this.f1677g,
-      createdAt: this.f1678h
-    };
-  }
-};
-var AbstractC0540c = class {
-  static {
-    this.f1907a = "";
-  }
-  static {
-    // access token
-    this.f1908b = "";
-  }
-  static {
-    // os（Android_12…）
-    this.f1909c = "";
-  }
-  static {
-    // device model
-    this.f1910d = "";
-  }
-  // loginuuid
-  /** m1811A L42 —— token 过期就重新登录（账号密码在 Wex_123_Login） */
-  static async m1811A() {
-    if (!isEmpty(this.f1907a)) {
-      try {
-        const parts = this.f1907a.split(".");
-        if (parts.length >= 2) {
-          const payload = parseJson(b64decode2(parts[1] ?? ""));
-          if (jlong(payload, "exp") > Math.floor(Date.now() / 1e3) + 60) return this.f1907a;
-        }
-      } catch {
-      }
-    }
-    const login = this.m1825d();
-    if (isEmpty(login.f1905b) || isEmpty(login.f1906c)) {
-      throw panError(5, "pan123", "login", "123网盘账号密码未配置");
-    }
-    try {
-      const res = await httpPostJson(
-        "https://login.123pan.com/api/user/sign_in",
-        JSON.stringify({ passport: login.f1905b, password: login.f1906c, remember: true }),
-        this.m1845z()
-      );
-      if (isEmpty(res.body)) throw panError(6, "pan123", "login", "123登录响应为空");
-      const obj = parseJson(res.body);
-      const token = jstr(jobj(obj, "data"), "token");
-      if (isEmpty(token)) {
-        throw panError(
-          6,
-          "pan123",
-          "login",
-          "123登录失败: " + jstr(obj, "message", jstr(obj, "msg"))
-        );
-      }
-      this.f1907a = token;
-      this.m1841v();
-      return this.f1907a;
-    } catch (err) {
-      if (err instanceof PanError2) throw err;
-      throw panError(
-        6,
-        "pan123",
-        "login",
-        "123登录失败: " + (err instanceof Error ? err.message : String(err))
-      );
-    }
-  }
-  /** m1812B L82 —— 去尾 '/' */
-  static m1812B(text2) {
-    let out = text2 === null ? "" : text2.trim();
-    while (out.endsWith("/")) out = dropLast(out);
-    return out;
-  }
-  /** m1821K L368 —— 123 分享请求头 */
-  static async m1821K() {
-    return {
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
-      Authorization: "Bearer " + await this.m1811A()
-    };
-  }
-  /** m1825d L444 —— 账号密码 */
-  static m1825d() {
-    const text2 = cfg(K_123_LOGIN, "");
-    if (isEmpty(text2)) return { f1905b: "", f1906c: "" };
-    const obj = parseJson(text2);
-    if (obj === null) return { f1905b: "", f1906c: "" };
-    return { f1905b: jstr(obj, "account"), f1906c: jstr(obj, "password") };
-  }
-  /** m1827f L475 —— 123 下载请求头（客户端指纹） */
-  static m1827f() {
-    this.m1841v();
-    const userAgent = "123pan/2.5.3(" + this.f1908b + ";HUAWEI)";
-    return {
-      "User-Agent": userAgent,
-      Authorization: "Bearer " + this.f1907a,
-      "app-version": "76",
-      "x-channel": "1007",
-      "x-app-version": "2.5.3",
-      platform: "android",
-      devicetype: this.f1909c,
-      devicename: "HUAWEI",
-      devicemodel: this.f1909c,
-      osversion: this.f1908b,
-      loginuuid: this.f1910d
-    };
-  }
-  /** m1841v L699 —— 造/复用客户端指纹 */
-  static m1841v() {
-    if (!isEmpty(this.f1908b) && !isEmpty(this.f1909c) && !isEmpty(this.f1910d)) return;
-    const osList = ["Android_12", "Android_13", "Android_11", "Android_14", "Android_15", "Android_10"];
-    const modelList = [
-      "Mate-40",
-      "Mate-40-Pro",
-      "Mate-40-Pro+",
-      "Nova-7",
-      "Nova-8",
-      "Nova-9",
-      "Nova-10",
-      "Enjoy-20",
-      "Mate-50",
-      "P50",
-      "P60",
-      "Mate-X3"
-    ];
-    this.f1908b = osList[Math.floor(Math.random() * osList.length)] ?? "Android_12";
-    this.f1909c = modelList[Math.floor(Math.random() * modelList.length)] ?? "Mate-40";
-    this.f1910d = uuidHex();
-  }
-  /** m1845z L737 —— 登录头（Java 共 4 个，含 User-Agent，见 AbstractC0540c:737-742） */
-  static m1845z() {
-    return {
-      "App-Version": "43",
-      "Content-Type": "application/json",
-      Referer: "https://login.123pan.com/centerlogin?redirect_url=https%3A%2F%2Fwww.123684.com&source_page=website",
-      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36"
-    };
-  }
-};
-var AbstractC0638d = class {
-  static {
-    /** L9 f2135a —— 签名盐（10 段，逐段 sha1） */
-    this.f2135a = [
-      "XhvXbDCsIpHOv",
-      "+8",
-      "S7s6eqNZaaFAfmWw79yKhnctfmtMb3M875rUy4OT",
-      "7Hp2AiQpMHhGDO9v89zFCGmf7WMUC7yhZgqVfH6+t0X",
-      "zgPPNt1SkGhjYzjKTUsS5QI",
-      "b4dYDYcuIU3Q8ve",
-      "bA74zKOF",
-      "R9vJzmmY3L3CPNxHSErgWyRwQwIhkCi/CxaFmzPb2MPN9y0IrljJQB",
-      "k70w",
-      "OFurbEp2lN54uNXMUp1xj4DFTtqYNj0Fgnn5xT2ckco/eLvy"
-    ];
-  }
-  /** m2037a L12 —— 带 token 的请求头 */
-  static async m2037a(captcha) {
-    const headers = {
-      "content-type": "application/json",
-      "User-Agent": this.m2049m()
-    };
-    if (!await this.m2052p()) throw new Error("迅雷登录已失效，请重新进行短信登录");
-    const accessToken = this.m2061y(this.m2040d(), "accessToken");
-    if (isEmpty(accessToken)) throw new Error("迅雷登录已失效，请重新进行短信登录");
-    headers["authorization"] = "Bearer " + accessToken;
-    headers["x-client-id"] = "Xp6vsxz_7IYVw2BB";
-    headers["x-device-id"] = this.m2041e(this.m2040d());
-    if (!isEmpty(captcha)) headers["x-captcha-token"] = captcha;
-    return headers;
-  }
-  /** m2038b L32 —— captcha_sign（10 轮 Base64 折叠 + 前缀 "1."） */
-  static m2038b(deviceId, timestamp) {
-    let text2 = "Xp6vsxz_7IYVw2BB25.0.6.30com.xunlei.downloadprovider" + deviceId + timestamp;
-    for (let i = 0; i < 10; i++) text2 = b64encodeText(text2 + this.f2135a[i]);
-    return "1." + text2;
-  }
-  /** m2039c L41 —— 触发 shield/captcha/init 并返回 captcha_token */
-  static async m2039c(action) {
-    const cfgNode = this.m2040d();
-    const body = {
-      client_id: "Xp6vsxz_7IYVw2BB",
-      action,
-      device_id: this.m2041e(cfgNode),
-      captcha_token: this.m2061y(cfgNode, "captchaToken"),
-      meta: {},
-      redirect_uri: "xlaccsdk01://xunlei.com/callback?state=harbor"
-    };
-    const timestamp = String(Date.now());
-    body["meta"] = {
-      package_name: "com.xunlei.downloadprovider",
-      client_version: "25.0.6.30",
-      captcha_sign: this.m2038b(this.m2041e(cfgNode), timestamp),
-      timestamp,
-      user_id: this.m2061y(cfgNode, "userId")
-    };
-    const res = await this.m2053q(
-      "https://xluser-ssl.xunlei.com/v1/shield/captcha/init",
-      body,
-      await this.m2037a("")
-    );
-    const token = this.m2061y(res, "captcha_token");
-    if (!isEmpty(token)) {
-      this.m2050n(cfgNode, "captchaToken", token);
-      setCfg(JSON.stringify(cfgNode), K_THUNDER_CFG);
-    }
-    return token;
-  }
-  /** m2040d L66 —— 读配置（thunderCfg） */
-  static m2040d() {
-    const text2 = cfg(K_THUNDER_CFG, "");
-    if (!isEmpty(text2)) {
-      const obj = parseJson(text2);
-      if (obj !== null) return obj;
-    }
-    const fresh = {};
-    this.m2054r(fresh);
-    setCfg(JSON.stringify(fresh), K_THUNDER_CFG);
-    return fresh;
-  }
-  /** m2041e L83 —— deviceId */
-  static m2041e(cfgNode) {
-    const existing = this.m2061y(cfgNode, "deviceId");
-    if (!isEmpty(existing)) return existing;
-    const fresh = this.m2051o();
-    this.m2050n(cfgNode, "deviceId", fresh);
-    this.m2050n(cfgNode, "deviceSign", this.m2042f(fresh));
-    setCfg(JSON.stringify(cfgNode), K_THUNDER_CFG);
-    return fresh;
-  }
-  /** m2042f L96 —— deviceSign = "div101." + id + b64(sha1(id + 固定盐)) */
-  static m2042f(deviceId) {
-    const digest = hexDigest(
-      "SHA-1",
-      deviceId + "com.xunlei.downloadprovider4034a062aaa22f906fca4fefe9fb3a3021"
-    );
-    return "div101." + deviceId + b64encodeText(digest);
-  }
-  /** m2043g L119 —— 迅雷错误 */
-  static m2043g(code, stage, message, detail23 = "") {
-    return panError(code, "thunder", stage, message, detail23);
-  }
-  /** m2044h L124 —— 从错误体里取文案 */
-  static m2044h(cfgNode) {
-    const details = jarr(cfgNode, "error_details");
-    if (details !== null) {
-      for (const item of details) {
-        const message = this.m2061y(item ?? {}, "message");
-        if (!isEmpty(message)) return message;
-      }
-    }
-    let text2 = this.m2061y(cfgNode, "error_description");
-    if (isEmpty(text2)) text2 = this.m2061y(cfgNode, "errorDesc");
-    if (isEmpty(text2)) text2 = this.m2061y(cfgNode, "message");
-    if (isEmpty(text2)) text2 = this.m2061y(cfgNode, "error");
-    return isEmpty(text2) ? "未知错误" : text2;
-  }
-  /** m2045i L155 —— 配置是否属于本客户端 */
-  static m2045i(cfgNode) {
-    return this.m2061y(cfgNode, "authVersion") === "downloadprovider-25.0.6.30" && this.m2061y(cfgNode, "authPackage") === "com.xunlei.downloadprovider" && this.m2061y(cfgNode, "authClientId") === "Xp6vsxz_7IYVw2BB";
-  }
-  /** m2046j L160 —— 接口错误 → C0239c */
-  static m2046j(stage, body) {
-    if (isEmpty(body)) return this.m2043g(15, stage, "迅雷接口返回为空", body);
-    const obj = parseJson(body);
-    const code = jstr(obj, "error", jstr(obj, "code", ""));
-    const message = jstr(
-      obj,
-      "error_description",
-      jstr(obj, "message", jstr(obj, "errorDesc", ""))
-    );
-    const lower = (code + " " + message).toLowerCase();
-    if (lower.includes("space") || lower.includes("quota") || message.includes("空间") || message.includes("容量")) {
-      return this.m2043g(7, stage, "迅雷网盘空间不足，请清理空间后重试", body);
-    }
-    if (lower.includes("pass_code") || lower.includes("password") || message.includes("提取码")) {
-      return this.m2043g(4, stage, "迅雷分享提取码错误或缺失", body);
-    }
-    if (lower.includes("share") && (lower.includes("expired") || lower.includes("not_found") || lower.includes("deleted"))) {
-      return this.m2043g(3, stage, "迅雷分享链接失效或已取消", body);
-    }
-    if (!lower.includes("unauthorized") && !lower.includes("token") && !lower.includes("login") && !message.includes("登录")) {
-      if (!isEmpty(message)) return this.m2043g(15, stage, "迅雷接口异常：" + message, body);
-      return this.m2043g(15, stage, "迅雷接口返回异常", body);
-    }
-    return this.m2043g(6, stage, "迅雷登录已失效，请重新进行短信登录", body);
-  }
-  /** m2047k L192 —— 是否已登录 */
-  static m2047k() {
-    const cfgNode = this.m2040d();
-    return !(isEmpty(this.m2061y(cfgNode, "accessToken")) || isEmpty(this.m2061y(cfgNode, "refreshToken")));
-  }
-  /** m2048l L198 —— 登录公共字段 */
-  static m2048l(sequenceNo) {
-    const cfgNode = this.m2040d();
-    const out = {
-      protocolVersion: "301",
-      sequenceNo,
-      platformVersion: "10",
-      isCompressed: "0",
-      appid: "40",
-      clientVersion: "25.0.6.30"
-    };
-    let peerId = this.m2061y(cfgNode, "peerId");
-    if (isEmpty(peerId)) {
-      peerId = uuidHex();
-      this.m2050n(cfgNode, "peerId", peerId);
-      setCfg(JSON.stringify(cfgNode), K_THUNDER_CFG);
-    }
-    out["peerID"] = peerId;
-    out["appName"] = "ANDROID-com.xunlei.downloadprovider";
-    out["sdkVersion"] = "513006";
-    out["devicesign"] = this.m2061y(cfgNode, "deviceSign");
-    out["netWorkType"] = "WIFI";
-    out["providerName"] = "NONE";
-    out["deviceModel"] = "Android";
-    out["deviceName"] = "Android_Android";
-    out["OSVersion"] = "12";
-    out["hl"] = "zh-CN";
-    out["creditkey"] = "";
-    return out;
-  }
-  /** m2049m L234 —— 迅雷 UA */
-  static m2049m() {
-    return "ANDROID-com.xunlei.downloadprovider/25.0.6.30 netWorkType/WIFI appid/40 deviceName/Android_Android deviceModel/Android OSVersion/12 protocolVersion/301 platformVersion/10 sdkVersion/513006 Oauth2Client/0.9 (Linux 4_14_186-g844fd19c60e0) (JAVA 0)";
-  }
-  /** m2050n L239 —— 非 null 才写 */
-  static m2050n(cfgNode, key, value2) {
-    if (value2 !== null) cfgNode[key] = value2;
-  }
-  /** m2051o L246 —— 32 位随机 id */
-  static m2051o() {
-    let text2 = uuidHex();
-    while (text2.length < 32) text2 += uuidHex();
-    return text2.slice(0, 32).toLowerCase();
-  }
-  /** m2052p L264 —— token 是否可用（过期前 5 分钟刷新） */
-  static async m2052p() {
-    const cfgNode = this.m2040d();
-    if (!this.m2045i(cfgNode)) return false;
-    let expire = 0;
-    if (cfgNode["expireTime"] !== void 0) {
-      expire = jlong(cfgNode, "expireTime");
-      if (expire - 5 * 60 * 1e3 <= Date.now()) return true;
-      const refresh = this.m2061y(cfgNode, "refreshToken");
-      if (isEmpty(refresh)) return false;
-      await withSingleFlight("thunder:refresh", async () => {
-        const body = {
-          client_id: "Xp6vsxz_7IYVw2BB",
-          client_secret: "Xp6vsy4tN9toTVdMSpomVdXpRmES",
-          grant_type: "refresh_token",
-          refresh_token: refresh
-        };
-        const res = await this.m2053q("https://xluser-ssl.xunlei.com/v1/auth/token", body, this.m2062z());
-        this.m2056t(res);
-        persistPanCreds("thunder", {
-          accessToken: this.m2061y(res, "access_token"),
-          refreshToken: this.m2061y(res, "refresh_token"),
-          tokenType: this.m2061y(res, "token_type")
-        });
-      }, { refreshToken: refresh, userId: this.m2061y(cfgNode, "userId") });
-      return true;
-    }
-    return expire - 5 * 60 * 1e3 <= Date.now();
-  }
-  /** m2053q L295 —— POST JSON，2xx 才算成功 */
-  static async m2053q(url, body, headers) {
-    const res = await httpPostJson(url, JSON.stringify(body), headers);
-    if (isEmpty(res.body)) throw new Error("接口返回为空");
-    const obj = parseJson(res.body);
-    if (obj === null) throw new Error("接口返回为空");
-    if (res.status < 200 || res.status >= 300) throw new Error(this.m2044h(obj));
-    return obj;
-  }
-  /** m2054r L310 —— 重置登录态字段 */
-  static m2054r(cfgNode) {
-    for (const key of [
-      "accessToken",
-      "refreshToken",
-      "tokenType",
-      "userId",
-      "expireTime",
-      "captchaToken",
-      "smsCreditKey",
-      "smsToken",
-      "smsDeviceId",
-      "smsTime"
-    ]) {
-      delete cfgNode[key];
-    }
-    const deviceId = this.m2051o();
-    this.m2050n(cfgNode, "deviceId", deviceId);
-    this.m2050n(cfgNode, "deviceSign", this.m2042f(deviceId));
-    this.m2050n(cfgNode, "peerId", this.m2051o());
-    cfgNode["authVersion"] = "downloadprovider-25.0.6.30";
-    cfgNode["authPackage"] = "com.xunlei.downloadprovider";
-    cfgNode["authClientId"] = "Xp6vsxz_7IYVw2BB";
-  }
-  /** m2056t L340 —— 写回 token */
-  static m2056t(res) {
-    if (res["error"] !== void 0) throw new Error(this.m2044h(res));
-    const cfgNode = this.m2040d();
-    let refresh = this.m2061y(cfgNode, "refreshToken");
-    const fresh = this.m2061y(res, "refresh_token");
-    this.m2050n(cfgNode, "accessToken", this.m2061y(res, "access_token"));
-    if (!isEmpty(fresh)) refresh = fresh;
-    this.m2050n(cfgNode, "refreshToken", refresh);
-    this.m2050n(cfgNode, "tokenType", this.m2061y(res, "token_type"));
-    this.m2050n(cfgNode, "userId", this.m2061y(res, "user_id"));
-    let expire = 0;
-    if (res["expires_in"] !== void 0) {
-      expire = jlong(res, "expires_in");
-      if (expire <= 0) expire = 7200;
-    }
-    this.m2050n(cfgNode, "expireTime", String(expire * 1e3 + Date.now()));
-    setCfg(JSON.stringify(cfgNode), K_THUNDER_CFG);
-  }
-  /** m2058v L419 —— 分享详情用的 captcha token（user_id 为空） */
-  static async m2058v() {
-    const cfgNode = this.m2040d();
-    const timestamp = String(Date.now());
-    const body = {
-      client_id: "Xp6vsxz_7IYVw2BB",
-      action: "GET:/drive/v1/share",
-      device_id: this.m2041e(cfgNode),
-      captcha_token: this.m2061y(cfgNode, "captchaToken"),
-      meta: {
-        package_name: "com.xunlei.downloadprovider",
-        client_version: "25.0.6.30",
-        captcha_sign: this.m2038b(this.m2041e(cfgNode), timestamp),
-        timestamp,
-        user_id: ""
-      },
-      redirect_uri: "xlaccsdk01://xunlei.com/callback?state=harbor"
-    };
-    const res = await this.m2053q(
-      "https://xluser-ssl.xunlei.com/v1/shield/captcha/init",
-      body,
-      await this.m2059w("")
-    );
-    const token = this.m2061y(res, "captcha_token");
-    if (!isEmpty(token)) {
-      this.m2050n(cfgNode, "captchaToken", token);
-      setCfg(JSON.stringify(cfgNode), K_THUNDER_CFG);
-    }
-    return token;
-  }
-  /** m2059w L444 —— 无 token 头 */
-  static async m2059w(captcha) {
-    const headers = {
-      "content-type": "application/json",
-      "User-Agent": this.m2049m(),
-      "x-client-id": "Xp6vsxz_7IYVw2BB",
-      "x-device-id": this.m2041e(this.m2040d())
-    };
-    if (!isEmpty(captcha)) headers["x-captcha-token"] = captcha;
-    return headers;
-  }
-  /** m2061y L501 —— 取字符串字段 */
-  static m2061y(cfgNode, key) {
-    if (cfgNode === null || cfgNode[key] === void 0 || cfgNode[key] === null) return "";
-    const value2 = cfgNode[key];
-    return typeof value2 === "string" ? value2 : String(value2);
-  }
-  /** m2062z L515 */
-  static m2062z() {
-    return {
-      "Content-Type": "application/json;charset=utf-8",
-      "User-Agent": this.m2049m(),
-      "x-device-id": this.m2041e(this.m2040d()),
-      "x-client-id": "Xp6vsxz_7IYVw2BB"
-    };
-  }
-};
-var C0637c = class _C0637c {
-  static {
-    /** L9 f2132a —— 播放地址缓存（10 分钟） */
-    this.f2132a = /* @__PURE__ */ new Map();
-  }
-  static {
-    /** L12 f2133b —— 失败冷却（15 秒） */
-    this.f2133b = /* @__PURE__ */ new Map();
-  }
-  static {
-    /** L15 f2134c —— 转存结果 id 缓存 */
-    this.f2134c = /* @__PURE__ */ new Map();
-  }
-  /** m2007A L18 —— 缓存键 `shareId#fileId` */
-  static m2007A(shareId, fileId) {
-    return (shareId === null ? "" : shareId) + "_" + (fileId === null ? "" : fileId);
-  }
-  /** m2009C L58 —— 取 JSON 里的字符串字段 */
-  static m2009C(node, key) {
-    if (node === null) return "";
-    return AbstractC0638d.m2061y(node, key);
-  }
-  /**
-   * m2010D L75 —— 在 Wexfnw 里找刚转存的文件 id（15 次 × 300ms）。
-   * 形参对照 C0637c:75 `m2010D(c0640f, str, str2, str3)`：
-   *   saved = str（m2017g 的返回值，即 restore 出来的 id）、dir = str2（Wexfnw 目录 id）、action = str3。
-   */
-  static async m2010D(f, saved, dir, action) {
-    if (isEmpty(saved) || isEmpty(dir)) return "";
-    for (let attempt = 0; attempt < 15; attempt++) {
-      const files = [];
-      let pageToken = "";
-      for (let page = 0; page < 200; page++) {
-        const node = await this.m2021k(
-          "https://api-pan.xunlei.com/drive/v1/files?parent_id=" + this.m2016f(dir) + "&page_token=" + urlEncode2(pageToken) + "&limit=999&filters=%7B%22trashed%22:%7B%22eq%22:false%7D%7D&with=public_share_tag&with=task&with_audit=true&scene=NORMAL&order=NAME_ASC_V2&thumbnail_size=SIZE_MEDIUM",
-          "playFiles",
-          await AbstractC0638d.m2037a(action)
-        );
-        const list = this.m2011a(node, "files");
-        for (const item of list) files.push(item);
-        const next = this.m2025q(node);
-        if (isEmpty(next) || next === pageToken) break;
-        pageToken = next;
-      }
-      let first = "";
-      let byName = "";
-      let found = "";
-      for (const item of files) {
-        const id = this.m2009C(item, "id");
-        if (isEmpty(first)) first = id;
-        if (!dir.includes(id) || true) ;
-        if (id !== saved) {
-          const sourceFileId = this.m2020j(item, ["source_file_id", "source_id", "original_file_id", "file_id"]);
-          const sourceShareId = this.m2020j(item, ["source_share_id", "share_id"]);
-          const matched = !isEmpty(sourceShareId) && !isEmpty(sourceFileId) && f.f2140a === sourceShareId && f.f2141b === sourceFileId;
-          if (!isEmpty(id) && (sourceFileId === f.f2141b || matched)) found = id;
-          if (!isEmpty(id) && isEmpty(byName) && !isEmpty(f.f2143d) && f.f2143d === this.m2009C(item, "name")) {
-            byName = id;
-          }
-        }
-      }
-      if (!isEmpty(found)) return found;
-      if (!isEmpty(byName)) return byName;
-      if (files.length === 1 && !isEmpty(first)) return first;
-      if (attempt < 14) await sleep2(300);
-    }
-    return "";
-  }
-  /** m2011a L137 —— 取 JSON 数组 */
-  static m2011a(node, key) {
-    const arr = jarr(node, key);
-    const out = [];
-    if (arr === null) return out;
-    for (let i = 0; i < arr.length; i++) {
-      const item = at(arr, i);
-      if (item !== null) out.push(item);
-    }
-    return out;
-  }
-  /** m2012b L148 —— share_status 校验 */
-  static m2012b(node, stage) {
-    const status = this.m2009C(node, "share_status");
-    if (isEmpty(status) || status === "OK") return;
-    const text2 = this.m2009C(node, "share_status_text");
-    throw AbstractC0638d.m2043g(
-      3,
-      stage,
-      isEmpty(text2) ? "迅雷分享链接失效或已取消" : text2,
-      JSON.stringify(node ?? {})
-    );
-  }
-  /** m2013c L162 —— 递归展开（目录深度 < 4） */
-  static async m2013c(share, node, parentId, dirName, depth) {
-    const list = jarr(node, "files");
-    if (list === null) return;
-    for (let i = 0; i < list.length; i++) {
-      const file = at(list, i);
-      if (file === null) continue;
-      const name = this.m2009C(file, "name");
-      const id = this.m2009C(file, "id");
-      const kind = this.m2009C(file, "kind");
-      const mime = this.m2009C(file, "mime_type");
-      if (kind !== "drive#folder" && (!isEmpty(mime) || isEmpty(id))) {
-        if (!isEmpty(name) && /.*\.(mp4|mkv|avi|mov|wmv|flv|ts|m2ts|webm|mpg|mpeg|rmvb|iso)$/i.test(name.toLowerCase())) {
-          share.f1517d.push({
-            f2127a: id,
-            f2128b: name,
-            f2129c: dirName,
-            f2130d: parentId,
-            f2131e: file["size"] === void 0 ? 0 : jlong(file, "size")
-          });
-        }
-      } else if (depth < 4) {
-        const folderId = this.m2009C(file, "id");
-        const nextDir = isEmpty(dirName) ? name : dirName + "/" + name;
-        const token = await AbstractC0638d.m2058v();
-        let pageToken = "";
-        for (let page = 0; page < 200; page++) {
-          const sub = await this.m2021k(
-            "https://api-pan.xunlei.com/drive/v1/share/detail?share_id=" + this.m2016f(share.f1514a) + "&parent_id=" + this.m2016f(folderId) + "&pass_code_token=" + this.m2016f(share.f1516c) + "&page_token=" + urlEncode2(pageToken) + "&limit=30&scene=NORMAL&order=NAME_ASC_V2&thumbnail_size=SIZE_MEDIUM",
-            "shareFolder",
-            await AbstractC0638d.m2059w(token)
-          );
-          this.m2012b(sub, "shareFolder");
-          await this.m2013c(share, sub, this.m2027s(sub), nextDir, depth + 1);
-          const next = this.m2025q(sub);
-          if (!isEmpty(next) && next !== pageToken) {
-            pageToken = next;
-          } else {
-            break;
-          }
-        }
-      }
-    }
-  }
-  /** m2014d L214 —— batchDelete */
-  static async m2014d(ids, action, cacheKey) {
-    const token = isEmpty(action) ? await AbstractC0638d.m2039c("POST:/drive/v1/files:batchDelete") : action;
-    const body = { ids: [ids === null ? null : ids], space: "" };
-    if (!isEmpty(cacheKey)) this.f2134c.delete(cacheKey);
-    await this.m2028t(
-      "https://api-pan.xunlei.com/drive/v1/files:batchDelete",
-      body,
-      await AbstractC0638d.m2037a(token),
-      "delete"
-    );
-  }
-  /** m2015e L230 —— 下载器 UA */
-  static m2015e() {
-    return {
-      "User-Agent": "AndroidDownloadManager/12 (Linux; U; Android 12; Android Build/unknown)"
-    };
-  }
-  /** m2016f L249 */
-  static m2016f(text2) {
-    return urlEncode2(text2 === null ? "" : text2);
-  }
-  /** m2017g L257 —— 安全令牌（带缓存） */
-  static async m2017g(f, token, action) {
-    const key = this.m2007A(f.f2140a, f.f2141b);
-    const cached2 = this.f2134c.get(key);
-    if (!isEmpty(cached2)) return cached2;
-    const fresh = await this.m2030y(f, token, action);
-    if (!isEmpty(fresh)) this.f2134c.set(key, fresh);
-    return fresh;
-  }
-  /** m2018h L272 —— 从任意 JSON 里挖 file id */
-  static m2018h(value2) {
-    if (value2 === null || value2 === void 0) return "";
-    if (typeof value2 === "string") return value2;
-    if (Array.isArray(value2)) return value2.length > 0 ? this.m2018h(value2[0]) : "";
-    if (typeof value2 !== "object") return "";
-    const obj = value2;
-    const id = this.m2009C(obj, "id");
-    return isEmpty(id) ? this.m2009C(obj, "file_id") : id;
-  }
-  /** m2019i L302 —— /Wexfnw 目录 id（没有就建） */
-  static async m2019i() {
-    const action = await AbstractC0638d.m2039c("get:/drive/v1/files");
-    let pageToken = "";
-    for (let page = 0; page < 200; page++) {
-      const node = await this.m2021k(
-        "https://api-pan.xunlei.com/drive/v1/files?parent_id=&filters=%7B%22phase%22%3A%7B%22eq%22%3A%22PHASE_TYPE_COMPLETE%22%7D%2C%22trashed%22%3A%7B%22eq%22%3Afalse%7D%7D&with_audit=true&limit=999&page_token=" + urlEncode2(pageToken) + "&scene=NORMAL&order=NAME_ASC_V2&thumbnail_size=SIZE_MEDIUM",
-        "saveDir",
-        await AbstractC0638d.m2037a(action)
-      );
-      for (const item of this.m2011a(node, "files")) {
-        if (this.m2009C(item, "kind") === "drive#folder" && this.m2009C(item, "name") === "Wexfnw") {
-          return this.m2009C(item, "id");
-        }
-      }
-      const next = this.m2025q(node);
-      if (isEmpty(next) || next === pageToken) break;
-      pageToken = next;
-    }
-    const createAction = await AbstractC0638d.m2039c("get:/drive/v1/files");
-    const created = await this.m2028t(
-      "https://api-pan.xunlei.com/drive/v1/files",
-      { parent_id: "", name: "Wexfnw", kind: "drive#folder", space: "" },
-      await AbstractC0638d.m2037a(createAction),
-      "saveDir"
-    );
-    if (created["error"] !== void 0) throw AbstractC0638d.m2046j("saveDir", JSON.stringify(created));
-    const fileNode = jobj(created, "file");
-    if (fileNode !== null) {
-      const id = this.m2009C(fileNode, "id");
-      if (!isEmpty(id)) return id;
-      throw new Error("创建 Wexfnw 目录失败");
-    }
-    return "";
-  }
-  /** m2020j L353 —— 逐个 key 取第一个非空 */
-  static m2020j(node, keys) {
-    for (const key of keys) {
-      const value2 = this.m2009C(node, key);
-      if (!isEmpty(value2)) return value2;
-    }
-    return "";
-  }
-  /** m2021k L364 —— GET JSON（带错误判定） */
-  static async m2021k(url, stage, headers) {
-    try {
-      const body = await httpGet(url, headers);
-      const node = parseJson(body);
-      if (node === null) throw AbstractC0638d.m2046j(stage, body);
-      if (node["error"] !== void 0) throw AbstractC0638d.m2046j(stage, body);
-      return node;
-    } catch (err) {
-      if (err instanceof PanError2) throw err;
-      throw AbstractC0638d.m2043g(
-        15,
-        stage,
-        "迅雷请求失败：" + (err instanceof Error ? isEmpty(err.message) ? "未知错误" : err.message : String(err))
-      );
-    }
-  }
-  /** m2022m L380 —— 文件详情 → 播放直链 */
-  static async m2022m(fileId, action) {
-    const token = isEmpty(action) ? await AbstractC0638d.m2039c("get:/drive/v1/files") : action;
-    let node = await this.m2021k(
-      "https://api-pan.xunlei.com/drive/v1/files/" + this.m2016f(fileId) + "?space&usage=PLAY",
-      "fileDetail",
-      await AbstractC0638d.m2037a(token)
-    );
-    const file = jobj(node, "file");
-    if (file !== null) node = file;
-    const link = this.m2009C(node, "web_content_link");
-    if (!isEmpty(link)) return link;
-    const links = jobj(node, "links");
-    if (links === null) return "";
-    const octet = jobj(links, "application/octet-stream");
-    if (octet === null) return "";
-    return this.m2009C(octet, "url");
-  }
-  /** m2023n L418 —— 分享列表（迅雷） */
-  static async m2023n(shareId, passCode) {
-    try {
-      const token = await AbstractC0638d.m2058v();
-      const share = { f1514a: shareId, f1515b: "", f1516c: "", f1517d: [] };
-      let pageToken = "";
-      for (let page = 0; page < 200; page++) {
-        const node = await this.m2021k(
-          "https://api-pan.xunlei.com/drive/v1/share?share_id=" + this.m2016f(shareId) + "&pass_code=" + this.m2016f(passCode) + "&limit=999&page_token=" + urlEncode2(pageToken) + "&thumbnail_size=SIZE_SMALL",
-          "shareList",
-          await AbstractC0638d.m2059w(token)
-        );
-        this.m2012b(node, "shareList");
-        if (isEmpty(share.f1515b)) share.f1515b = this.m2009C(node, "title");
-        if (isEmpty(share.f1516c)) share.f1516c = this.m2009C(node, "pass_code_token");
-        if (isEmpty(share.f1516c)) throw new Error("迅雷分享令牌获取失败");
-        await this.m2013c(share, node, this.m2027s(node), "", 0);
-        const next = this.m2025q(node);
-        if (isEmpty(next) || next === pageToken) break;
-        pageToken = next;
-      }
-      return share;
-    } catch (err) {
-      if (err instanceof PanError2) throw err;
-      throw AbstractC0638d.m2043g(
-        15,
-        "shareList",
-        "迅雷分享列表读取失败：" + (err instanceof Error ? isEmpty(err.message) ? "未知错误" : err.message : String(err))
-      );
-    }
-  }
-  /** m2025q L461 —— next_page_token 回退 page_token */
-  static m2025q(node) {
-    const next = this.m2009C(node, "next_page_token");
-    return isEmpty(next) ? this.m2009C(node, "page_token") : next;
-  }
-  /** m2027s L479 —— 父目录 id */
-  static m2027s(node) {
-    const direct = this.m2009C(node, "parent_id");
-    if (!isEmpty(direct)) return direct;
-    const parent = jobj(node, "parent");
-    const nested = this.m2009C(parent, "parent_id");
-    return isEmpty(nested) ? this.m2009C(parent, "id") : nested;
-  }
-  /** m2028t L490 —— POST JSON（2xx 且无 error） */
-  static async m2028t(url, body, headers, stage) {
-    const res = await httpPostJson(url, JSON.stringify(body), headers);
-    if (res.status < 200 || res.status >= 300) throw AbstractC0638d.m2046j(stage, res.body);
-    const node = parseJson(res.body);
-    if (node === null) throw AbstractC0638d.m2046j(stage, res.body);
-    if (node["error"] !== void 0) throw AbstractC0638d.m2046j(stage, res.body);
-    return node;
-  }
-  /** m2029x L505 —— 登录校验 */
-  static m2029x() {
-    if (!AbstractC0638d.m2047k()) {
-      throw AbstractC0638d.m2043g(5, "auth", "还没有登录迅雷，请先去配置中心使用手机号验证码登录");
-    }
-    const cfgNode = AbstractC0638d.m2040d();
-    if (isEmpty(AbstractC0638d.m2061y(cfgNode, "refreshToken"))) {
-      throw AbstractC0638d.m2043g(6, "auth", "迅雷登录已失效，请重新进行短信登录");
-    }
-  }
-  /** m2030y L520 —— restore（404/not found 时去掉 ancestor_ids 重试） */
-  static async m2030y(f, token, action) {
-    try {
-      return await this.m2031z(f, token, action, f.f2144e);
-    } catch (err) {
-      if (!isEmpty(f.f2144e) && err instanceof PanError2) {
-        const lower = (err.message + " " + err.detail).toLowerCase();
-        if (lower.includes("404") || lower.includes("not") && lower.includes("found") || lower.includes("不可见")) {
-          return this.m2031z(f, token, action, "");
-        }
-      }
-      throw err;
-    }
-  }
-  /** m2031z L549 —— share/restore */
-  static async m2031z(f, token, action, ancestor) {
-    const body = {
-      parent_id: token,
-      share_id: f.f2140a,
-      pass_code_token: f.f2142c
-    };
-    body["ancestor_ids"] = isEmpty(ancestor) ? [] : [ancestor];
-    body["file_ids"] = [f.f2141b];
-    body["specify_parent_id"] = true;
-    let node = await this.m2028t(
-      "https://api-pan.xunlei.com/drive/v1/share/restore",
-      body,
-      await AbstractC0638d.m2037a(action),
-      "restore"
-    );
-    if (node["error"] !== void 0) throw AbstractC0638d.m2046j("restore", JSON.stringify(node));
-    const restoreStatus = this.m2009C(node, "restore_status");
-    const shareStatus = this.m2009C(node, "share_status");
-    if (!isEmpty(restoreStatus) && restoreStatus.toUpperCase() !== "RESTORE_COMPLETE") {
-      throw new Error("转存失败：" + restoreStatus);
-    }
-    if (!isEmpty(shareStatus) && shareStatus.toUpperCase() !== "OK") {
-      throw new Error("转存状态异常：" + shareStatus);
-    }
-    const trace = jobj(jobj(node, "params"), "trace_file_ids");
-    let result = "";
-    if (trace !== null) {
-      const text2 = this.m2018h(trace).trim();
-      if (!isEmpty(text2) && !text2.startsWith("{") && !text2.startsWith("[")) result = text2;
-      else if (!isEmpty(text2)) node = jobj(parseJson(text2), "") ?? node;
-    }
-    if (isEmpty(result)) {
-      const ids = this.m2011a(node, "file_ids");
-      result = ids.length > 0 ? this.m2018h(ids[0]) : "";
-    }
-    if (isEmpty(result)) {
-      for (let attempt = 0; attempt < 15; attempt++) {
-        const files = this.m2011a(
-          await this.m2021k(
-            "https://api-pan.xunlei.com/drive/v1/files?parent_id=" + this.m2016f(token) + "&filters=%7B%22phase%22:%7B%22eq%22:%22PHASE_TYPE_COMPLETE%22%7D%2C%22trashed%22:%7B%22eq%22:false%7D%7D&with_audit=true&limit=999&scene=NORMAL&order=NAME_ASC_V2&thumbnail_size=SIZE_MEDIUM",
-            "driveFiles",
-            // C0637c:606 —— 原版实参是 `isEmpty(str2) ? m2039c("get:/drive/v1/files") : str2`，
-            // 而 str2 是 m2031z(c0640f, str, str2, str3) 的第 3 参 = action（captcha token），
-            // 不是 str（父目录 id，即本函数的 token 形参）。
-            await AbstractC0638d.m2037a(
-              isEmpty(action) ? await AbstractC0638d.m2039c("get:/drive/v1/files") : action
-            )
-          ),
-          "files"
-        );
-        let first = "";
-        for (const item of files) {
-          const id = this.m2009C(item, "id");
-          if (isEmpty(first)) first = id;
-          const sourceFileId = this.m2020j(item, ["source_file_id", "source_id", "original_file_id", "file_id"]);
-          const sourceShareId = this.m2020j(item, ["source_share_id", "share_id"]);
-          if (f.f2141b === sourceFileId || !isEmpty(sourceShareId) && !isEmpty(sourceFileId) && f.f2140a === sourceShareId && f.f2141b === sourceFileId) {
-            return id;
-          }
-        }
-        if (files.length === 1 && !isEmpty(first)) return first;
-        await sleep2(300);
-      }
-    }
-    if (isEmpty(result)) throw new Error("转存完成但未返回文件ID");
-    return result;
-  }
-  /** m2032l L679 —— 播放缓存 */
-  m2032l(key) {
-    const hit = _C0637c.f2132a.get(key);
-    if (hit === void 0) return "";
-    if (hit.f2126b <= Date.now()) {
-      _C0637c.f2132a.delete(key);
-      return "";
-    }
-    return hit.f2125a;
-  }
-  /** m2033o L693 —— 失败冷却 15s */
-  m2033o(key) {
-    if (isEmpty(key)) return;
-    _C0637c.f2133b.set(key, Date.now() + 15e3);
-  }
-  /** m2034u L701 —— 播放缓存（10 分钟） */
-  m2034u(key, url) {
-    if (!isEmpty(key) && !isEmpty(url)) {
-      _C0637c.f2132a.set(key, { f2125a: url, f2126b: Date.now() + 6e5 });
-    }
-  }
-  /** m2035v L708 —— 冷却中 */
-  m2035v(key) {
-    if (isEmpty(key)) return false;
-    const until = _C0637c.f2133b.get(key);
-    if (until === void 0) return false;
-    if (until > Date.now()) return true;
-    _C0637c.f2133b.delete(key);
-    return false;
-  }
-  /** m2036w L725 —— 清缓存 */
-  m2036w(f) {
-    _C0637c.f2134c.delete(_C0637c.m2007A(f.f2140a, f.f2141b));
-  }
-};
-function sleep2(ms) {
-  return new Promise((resolve) => {
-    const timer = setTimeout(resolve, ms);
-  });
-}
-
 // src/engine/sites/_bases/pan/drivers/quark.ts
-init_net();
-init_util();
 var API = "https://drive-pc.quark.cn/1/clouddrive";
 var SHARE_API = "https://drive.quark.cn/1/clouddrive";
 var SOCIAL_API = "https://drive-social-api.quark.cn/1/clouddrive";
@@ -3675,10 +2840,10 @@ var PLAY_CACHE_LIMIT = 64;
 var VIDEO_SUFFIXES = [".mp4", ".mkv", ".mov", ".ts", ".m3u8", ".avi", ".flv", ".iso"];
 var SUBTITLE_SUFFIXES = [".srt", ".ass", ".ssa", ".vtt", ".sup", ".sub", ".idx"];
 var RESOLUTION_ORDER = ["4k", "2k", "super", "high", "normal", "low"];
-function isEmpty2(value2) {
+function isEmpty(value2) {
   return value2 === null || value2 === void 0 || value2.length === 0;
 }
-function parseJson2(text2) {
+function parseJson(text2) {
   if (text2 === null || text2 === void 0 || text2.length === 0) return null;
   try {
     const value2 = JSON.parse(text2);
@@ -3687,14 +2852,14 @@ function parseJson2(text2) {
     return null;
   }
 }
-function jstr2(o, key, fallback = "") {
+function jstr(o, key, fallback = "") {
   if (o === null) return fallback;
   const v = o[key];
   if (typeof v === "string") return v;
   if (typeof v === "number" || typeof v === "boolean") return String(v);
   return fallback;
 }
-function jint2(o, key, fallback = 0) {
+function jint(o, key, fallback = 0) {
   if (o === null) return fallback;
   const v = o[key];
   if (typeof v === "number" && Number.isFinite(v)) return Math.trunc(v);
@@ -3704,7 +2869,7 @@ function jint2(o, key, fallback = 0) {
   }
   return fallback;
 }
-function jlong2(o, key, fallback = 0) {
+function jlong(o, key, fallback = 0) {
   if (o === null) return fallback;
   const v = o[key];
   if (typeof v === "number" && Number.isFinite(v)) return v;
@@ -3725,18 +2890,18 @@ function jbool(o, key, fallback = false) {
   }
   return fallback;
 }
-function jobj2(o, key) {
+function jobj(o, key) {
   if (o === null) return null;
   const v = o[key];
   if (v !== null && typeof v === "object" && !Array.isArray(v)) return v;
   return null;
 }
-function jarr2(o, key) {
+function jarr(o, key) {
   if (o === null) return null;
   const v = o[key];
   return Array.isArray(v) ? v : null;
 }
-function at2(list, index) {
+function at(list, index) {
   if (list === null) return null;
   const v = list[index];
   if (v !== null && typeof v === "object" && !Array.isArray(v)) return v;
@@ -3744,8 +2909,8 @@ function at2(list, index) {
 }
 function apiMessage(o) {
   if (o === null) return "";
-  const message = jstr2(o, "message", "");
-  return message.length > 0 ? message : jstr2(o, "msg", "");
+  const message = jstr(o, "message", "");
+  return message.length > 0 ? message : jstr(o, "msg", "");
 }
 function safeDecode3(text2) {
   try {
@@ -3814,15 +2979,15 @@ function isShareStage(stage) {
   return SHARE_STAGES.some((name) => name === stage);
 }
 function toShareEntry(item, pdirFid) {
-  const name = jstr2(item, "file_name", "");
+  const name = jstr(item, "file_name", "");
   return {
-    fid: jstr2(item, "fid", ""),
-    shareToken: jstr2(item, "share_fid_token", ""),
+    fid: jstr(item, "fid", ""),
+    shareToken: jstr(item, "share_fid_token", ""),
     fileName: name,
     displayName: sanitizeDisplayName(name),
-    category: jstr2(item, "obj_category", ""),
-    formatType: jstr2(item, "format_type", ""),
-    size: jlong2(item, "size", 0),
+    category: jstr(item, "obj_category", ""),
+    formatType: jstr(item, "format_type", ""),
+    size: jlong(item, "size", 0),
     isFile: jbool(item, "file", true),
     pdirFid
   };
@@ -3837,20 +3002,20 @@ function isSubtitleEntry(entry) {
 function hasNextPage(detail23, list, page) {
   if (list.length < LIST_PAGE_SIZE) return false;
   const rawTotal = detail23["total"];
-  const total = rawTotal === void 0 || rawTotal === null ? -1 : jint2(detail23, "total", -1);
+  const total = rawTotal === void 0 || rawTotal === null ? -1 : jint(detail23, "total", -1);
   return total <= 0 || page * LIST_PAGE_SIZE < total;
 }
 function decodePlayPayload(text2) {
-  const o = parseJson2(text2);
+  const o = parseJson(text2);
   if (o === null) return null;
   return {
-    fid: jstr2(o, "fid", ""),
-    shareFidToken: jstr2(o, "shareFidToken", ""),
-    pwdId: jstr2(o, "pwdId", ""),
-    stoken: jstr2(o, "stoken", ""),
-    fileName: jstr2(o, "fileName", ""),
-    pdirFid: jstr2(o, "pdirFid", ""),
-    passcode: jstr2(o, "passcode", "")
+    fid: jstr(o, "fid", ""),
+    shareFidToken: jstr(o, "shareFidToken", ""),
+    pwdId: jstr(o, "pwdId", ""),
+    stoken: jstr(o, "stoken", ""),
+    fileName: jstr(o, "fileName", ""),
+    pdirFid: jstr(o, "pdirFid", ""),
+    passcode: jstr(o, "passcode", "")
   };
 }
 function createQuarkDriver(getCookie) {
@@ -3898,7 +3063,7 @@ function createQuarkDriver(getCookie) {
     };
   }
   function classifyApiError2(stage, json, raw) {
-    const code = jint2(json, "code", jint2(json, "status", 0));
+    const code = jint(json, "code", jint(json, "status", 0));
     const message = apiMessage(json);
     const lower = message.toLowerCase();
     if (isShareStage(stage)) {
@@ -3926,7 +3091,7 @@ function createQuarkDriver(getCookie) {
       return panError(3, "quark", stage, "夸克分享链接失效或已取消", body);
     }
     if (body.length > 0) {
-      const json = parseJson2(body);
+      const json = parseJson(body);
       if (json !== null) {
         const classified = classifyApiError2(stage, json, body);
         if (classified.code === 3 || classified.code === 4 || classified.code === 7) {
@@ -3941,14 +3106,14 @@ function createQuarkDriver(getCookie) {
     return panError(15, "quark", stage, "夸克接口异常：HTTP " + status + suffix, body);
   }
   function isQuotaResponse(json) {
-    const code = jint2(json, "code", 0);
-    const status = jint2(json, "status", 0);
+    const code = jint(json, "code", 0);
+    const status = jint(json, "status", 0);
     const message = apiMessage(json);
     return code === 32003 || status === 32003 || message.includes("空间") || message.includes("容量") || message.toLowerCase().includes("quota");
   }
   function isCookieExpiredResponse(json) {
-    const code = jint2(json, "code", 0);
-    const status = jint2(json, "status", 0);
+    const code = jint(json, "code", 0);
+    const status = jint(json, "status", 0);
     const message = apiMessage(json);
     if (code === 401 || code === 403 || status === 401 || status === 403) return true;
     return message.toLowerCase().includes("cookie") && message.includes("失效");
@@ -3959,7 +3124,7 @@ function createQuarkDriver(getCookie) {
       throw classifyHttpFailure(stage, res.status, body, res.errorType);
     }
     if (body.length === 0) throw panError(15, "quark", stage, "夸克接口返回为空");
-    const json = parseJson2(body);
+    const json = parseJson(body);
     if (json === null) throw panError(15, "quark", stage, "夸克接口返回不是 JSON", body);
     if (isQuotaResponse(json) || isCookieExpiredResponse(json)) {
       throw classifyApiError2(stage, json, body);
@@ -3984,8 +3149,8 @@ function createQuarkDriver(getCookie) {
     return checkResponse(res, stage);
   }
   function requireData(text2, stage) {
-    const json = parseJson2(text2);
-    const data = json === null ? null : jobj2(json, "data");
+    const json = parseJson(text2);
+    const data = json === null ? null : jobj(json, "data");
     if (data === null) throw panError(15, "quark", stage, "夸克接口返回异常", text2);
     return data;
   }
@@ -3995,9 +3160,9 @@ function createQuarkDriver(getCookie) {
       JSON.stringify({ pwd_id: pwdId, passcode }),
       "shareToken"
     );
-    const json = parseJson2(text2);
-    const data = json === null ? null : jobj2(json, "data");
-    const stoken = data === null ? "" : jstr2(data, "stoken", "");
+    const json = parseJson(text2);
+    const data = json === null ? null : jobj(json, "data");
+    const stoken = data === null ? "" : jstr(data, "stoken", "");
     if (stoken.length > 0) return stoken;
     const message = apiMessage(json);
     const lower = message.toLowerCase();
@@ -4015,9 +3180,9 @@ function createQuarkDriver(getCookie) {
   async function fetchShareDetail(page, pwdId, stoken, pdirFid) {
     const url = SHARE_API + "/share/sharepage/detail?" + PC_QUERY + "&pwd_id=" + encodeURIComponent(pwdId) + "&stoken=" + encodeURIComponent(stoken) + "&pdir_fid=" + encodeURIComponent(pdirFid) + "&force=0&_page=" + page + "&_size=" + LIST_PAGE_SIZE + "&_fetch_banner=1&_fetch_share=1&_fetch_total=1&_sort=file_type:asc,file_name:asc";
     const text2 = await getText(url, "shareDetail");
-    const json = parseJson2(text2);
+    const json = parseJson(text2);
     if (json === null) throw panError(15, "quark", "shareDetail", "夸克接口返回不是 JSON", text2);
-    const data = jobj2(json, "data");
+    const data = jobj(json, "data");
     if (data === null || data["list"] === void 0) {
       throw classifyApiError2("shareDetail", json, text2);
     }
@@ -4032,13 +3197,13 @@ function createQuarkDriver(getCookie) {
     for (let page = 1; page <= MAX_PAGES; page += 1) {
       const detail23 = await fetchShareDetail(page, pwdId, stoken, pdirFid);
       if (depth === 0 && page === 1) {
-        const share2 = jobj2(detail23, "share");
-        firstFid = share2 === null ? "" : jstr2(share2, "first_fid", "");
+        const share2 = jobj(detail23, "share");
+        firstFid = share2 === null ? "" : jstr(share2, "first_fid", "");
       }
-      const list = jarr2(detail23, "list");
+      const list = jarr(detail23, "list");
       if (list === null || list.length === 0) break;
       for (let i = 0; i < list.length; i += 1) {
-        const item = at2(list, i);
+        const item = at(list, i);
         if (item === null) continue;
         const entry = toShareEntry(item, pdirFid);
         if (isSubtitleEntry(entry)) continue;
@@ -4061,7 +3226,7 @@ function createQuarkDriver(getCookie) {
     return files;
   }
   async function requestShare(req) {
-    if (isEmpty2(req.c)) {
+    if (isEmpty(req.c)) {
       throw panError(2, "quark", "parse", "不是有效的夸克分享链接");
     }
     const stoken = await fetchShareToken(req.c, req.d);
@@ -4088,7 +3253,7 @@ function createQuarkDriver(getCookie) {
         d: JSON.stringify(payload)
       };
     });
-    return { provider: isEmpty2(req.a) ? "quark" : req.a, files };
+    return { provider: isEmpty(req.a) ? "quark" : req.a, files };
   }
   async function listOwnDir(dirFid, page) {
     const url = API + "/file/sort?" + PC_QUERY + "&uc_param_str=&pdir_fid=" + encodeURIComponent(dirFid) + "&_page=" + page + "&_size=" + LIST_PAGE_SIZE + "&_fetch_total=1&_fetch_sub_dirs=0&_sort=file_type:asc,updated_at:desc";
@@ -4098,12 +3263,12 @@ function createQuarkDriver(getCookie) {
   async function findTempDir() {
     for (let page = 1; page <= MAX_PAGES; page += 1) {
       const data = await listOwnDir("0", page);
-      const list = jarr2(data, "list");
+      const list = jarr(data, "list");
       if (list === null || list.length === 0) break;
       for (let i = 0; i < list.length; i += 1) {
-        const item = at2(list, i);
-        if (item !== null && jstr2(item, "file_name", "") === TEMP_DIR_NAME) {
-          return jstr2(item, "fid", "");
+        const item = at(list, i);
+        if (item !== null && jstr(item, "file_name", "") === TEMP_DIR_NAME) {
+          return jstr(item, "fid", "");
         }
       }
       if (!hasNextPage(data, list, page)) break;
@@ -4125,7 +3290,7 @@ function createQuarkDriver(getCookie) {
         }),
         "saveDir"
       );
-      fid = jstr2(requireData(text2, "api"), "fid", "");
+      fid = jstr(requireData(text2, "api"), "fid", "");
       if (fid.length === 0) {
         throw panError(8, "quark", "saveDir", "夸克临时目录创建失败", text2);
       }
@@ -4139,12 +3304,12 @@ function createQuarkDriver(getCookie) {
     try {
       for (let page = 1; page <= 5; page += 1) {
         const data = await listOwnDir(dirFid, page);
-        const list = jarr2(data, "list");
+        const list = jarr(data, "list");
         if (list === null || list.length === 0) return "";
         for (let i = 0; i < list.length; i += 1) {
-          const item = at2(list, i);
-          if (item !== null && jstr2(item, "file_name", "") === fileName) {
-            return jstr2(item, "fid", "");
+          const item = at(list, i);
+          if (item !== null && jstr(item, "file_name", "") === fileName) {
+            return jstr(item, "fid", "");
           }
         }
         if (!hasNextPage(data, list, page)) return "";
@@ -4172,11 +3337,11 @@ function createQuarkDriver(getCookie) {
     try {
       for (let round = 0; round < MAX_PAGES; round += 1) {
         const data = await listOwnDir(dirFid, 1);
-        const list = jarr2(data, "list");
+        const list = jarr(data, "list");
         if (list === null || list.length === 0) break;
         for (let i = 0; i < list.length; i += 1) {
-          const item = at2(list, i);
-          const fid = item === null ? "" : jstr2(item, "fid", "");
+          const item = at(list, i);
+          const fid = item === null ? "" : jstr(item, "fid", "");
           if (await deleteOwnFile(fid)) removed += 1;
         }
       }
@@ -4192,7 +3357,7 @@ function createQuarkDriver(getCookie) {
         API + "/member?" + PC_QUERY + "&sys=win32&fetch_subscribe=true&fetch_identity=true&_ch=home&ve=3.8.1",
         "member"
       );
-      const type = jstr2(requireData(text2, "api"), "member_type", "");
+      const type = jstr(requireData(text2, "api"), "member_type", "");
       if (type.length > 0 && accountFingerprint(cookie()) === owner) {
         memberType = type;
         memberTypeOwner = owner;
@@ -4213,7 +3378,7 @@ function createQuarkDriver(getCookie) {
         }),
         "socialDownload"
       );
-      const token = jstr2(requireData(text2, "api"), "token", "");
+      const token = jstr(requireData(text2, "api"), "token", "");
       if (token.length > 0) return token;
     } catch {
     }
@@ -4229,9 +3394,9 @@ function createQuarkDriver(getCookie) {
         }),
         "socialDownload"
       );
-      const conversations = jarr2(requireData(listText, "api"), "conversations");
-      const first = conversations === null ? null : at2(conversations, 0);
-      const conversationId = first === null ? "" : jstr2(first, "conversation_id", "");
+      const conversations = jarr(requireData(listText, "api"), "conversations");
+      const first = conversations === null ? null : at(conversations, 0);
+      const conversationId = first === null ? "" : jstr(first, "conversation_id", "");
       if (conversationId.length === 0) return "";
       await postJson4(
         SOCIAL_API + "/chat/conv/msg/batch_send?pr=ucpro&fr=pc&sys=win32&ve=3.19.0",
@@ -4263,8 +3428,8 @@ function createQuarkDriver(getCookie) {
         "socialDownload"
       );
       const info = requireData(infoText, "api");
-      const newMsg = jobj2(jobj2(info, "conversation"), "new_msg");
-      const storeMsgId = newMsg === null ? "" : jstr2(newMsg, "store_msg_id", "");
+      const newMsg = jobj(jobj(info, "conversation"), "new_msg");
+      const storeMsgId = newMsg === null ? "" : jstr(newMsg, "store_msg_id", "");
       if (storeMsgId.length === 0) return "";
       const tokenText = await postJson4(
         SOCIAL_API + "/chat/conv/file/acquire_dl_token?pr=ucpro&fr=pc&sys=win32&ve=3.19.0",
@@ -4275,7 +3440,7 @@ function createQuarkDriver(getCookie) {
         }),
         "socialDownload"
       );
-      return jstr2(requireData(tokenText, "api"), "token", "");
+      return jstr(requireData(tokenText, "api"), "token", "");
     } catch {
       return "";
     }
@@ -4295,9 +3460,9 @@ function createQuarkDriver(getCookie) {
           JSON.stringify({ fids: [fid], speedup_session: "", token }),
           "socialDownload"
         );
-        const json2 = parseJson2(text3);
-        const data2 = json2 === null ? null : jarr2(json2, "data");
-        const url2 = data2 === null ? "" : jstr2(at2(data2, 0), "download_url", "");
+        const json2 = parseJson(text3);
+        const data2 = json2 === null ? null : jarr(json2, "data");
+        const url2 = data2 === null ? "" : jstr(at(data2, 0), "download_url", "");
         if (url2.length > 0) return url2;
       } catch (err) {
         if (err instanceof PanError2 && (err.code === 5 || err.code === 6 || err.code === 7)) {
@@ -4310,11 +3475,11 @@ function createQuarkDriver(getCookie) {
       JSON.stringify({ fids: [fid] }),
       "download"
     );
-    const json = parseJson2(text2);
-    const data = json === null ? null : jarr2(json, "data");
+    const json = parseJson(text2);
+    const data = json === null ? null : jarr(json, "data");
     if (data === null) throw panError(15, "quark", "api", "夸克接口返回异常", text2);
     if (data.length === 0) throw panError(12, "quark", "download", "夸克下载地址为空", text2);
-    const url = jstr2(at2(data, 0), "download_url", "");
+    const url = jstr(at(data, 0), "download_url", "");
     if (url.length === 0) throw panError(12, "quark", "download", "夸克下载地址为空", text2);
     return url;
   }
@@ -4330,19 +3495,19 @@ function createQuarkDriver(getCookie) {
     );
     if (text2.includes("not video")) return "";
     const data = requireData(text2, "api");
-    const list = jarr2(data, "video_list");
+    const list = jarr(data, "video_list");
     if (list === null) return "";
     for (const want of RESOLUTION_ORDER) {
       for (let i = 0; i < list.length; i += 1) {
-        const item = at2(list, i);
+        const item = at(list, i);
         if (item === null) continue;
-        const resolution = jstr2(item, "resolution", "");
-        const url = jstr2(jobj2(item, "video_info"), "url", "");
+        const resolution = jstr(item, "resolution", "");
+        const url = jstr(jobj(item, "video_info"), "url", "");
         if (want === resolution.toLowerCase() && url.length > 0) return url;
       }
     }
     for (let i = 0; i < list.length; i += 1) {
-      const url = jstr2(jobj2(at2(list, i), "video_info"), "url", "");
+      const url = jstr(jobj(at(list, i), "video_info"), "url", "");
       if (url.length > 0) return url;
     }
     return "";
@@ -4388,8 +3553,8 @@ function createQuarkDriver(getCookie) {
         "task"
       );
       const data = requireData(text2, "api");
-      const saveAs = jobj2(data, "save_as");
-      const fids = saveAs === null ? null : jarr2(saveAs, "save_as_top_fids");
+      const saveAs = jobj(data, "save_as");
+      const fids = saveAs === null ? null : jarr(saveAs, "save_as_top_fids");
       if (fids !== null && fids.length > 0) {
         const first = fids[0];
         if (first !== null && first !== void 0 && String(first).length > 0) {
@@ -4441,7 +3606,7 @@ function createQuarkDriver(getCookie) {
       for (let attempt = 0; attempt < 2; attempt += 1) {
         try {
           const saved = await saveShareFile2(payload, saveDir);
-          const taskId = jstr2(requireData(saved, "api"), "task_id", "");
+          const taskId = jstr(requireData(saved, "api"), "task_id", "");
           if (taskId.length === 0) {
             throw panError(9, "quark", "save", "夸克转存失败：没有返回 task_id", saved);
           }
@@ -4533,7 +3698,7 @@ function createQuarkDriver(getCookie) {
         url = origin;
       }
     }
-    if (isEmpty2(url)) throw panError(11, "quark", "resolvePlay", "夸克播放地址为空", "");
+    if (isEmpty(url)) throw panError(11, "quark", "resolvePlay", "夸克播放地址为空", "");
     const type = payload.fileName.toLowerCase().endsWith(".iso") ? "video/x-iso" : "";
     return { url, type, headers: headers2 };
   }
@@ -4821,18 +3986,18 @@ async function fetchDetailPage(cookie, pwdId, stoken, pdirFid, page) {
   return data;
 }
 async function listFolder(cookie, pwdId, stoken, pdirFid) {
-  const items2 = [];
+  const items = [];
   for (let page = 1; page <= MAX_PAGES2; page += 1) {
     const data = await fetchDetailPage(cookie, pwdId, stoken, pdirFid, page);
     const list = Array.isArray(data.list) ? data.list : [];
     for (const raw of list) {
-      if (isRecord(raw)) items2.push(raw);
+      if (isRecord(raw)) items.push(raw);
     }
     if (list.length < PAGE_SIZE) break;
     const total = numberOf(data.total) ?? 0;
     if (total > 0 && page * PAGE_SIZE >= total) break;
   }
-  return items2;
+  return items;
 }
 function toEntry(raw, parentPath) {
   const name = textOf(raw.file_name).replace(/#/g, "-").replace(/\$/g, "-");
@@ -4862,8 +4027,8 @@ async function collectMedia(cookie, pwdId, stoken) {
     const key = dirFid.length > 0 ? dirFid : "0";
     if (visited.has(key)) return;
     visited.add(key);
-    const items2 = await listFolder(cookie, pwdId, stoken, key);
-    for (const raw of items2) {
+    const items = await listFolder(cookie, pwdId, stoken, key);
+    for (const raw of items) {
       const entry = toEntry(raw, parentPath);
       if (entry.fid.length === 0) continue;
       if (entry.isDir) {
@@ -5481,7 +4646,7 @@ var MEDIA_EXTS2 = [
 ];
 var SUBTITLE_EXTS = ["srt", "ass", "ssa", "vtt", "sup", "sub", "idx"];
 var ALNUM = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-function isEmpty3(value2) {
+function isEmpty2(value2) {
   return value2 === null || value2 === void 0 || value2.length === 0;
 }
 function errMsg(error) {
@@ -5491,7 +4656,7 @@ function snippet2(text2) {
   const flat = (text2 ?? "").replace(/\r?\n/g, " ");
   return flat.length > 300 ? flat.slice(0, 300) : flat;
 }
-function parseJson3(text2) {
+function parseJson2(text2) {
   if (text2 === null || text2 === void 0 || text2.length === 0) return null;
   try {
     const value2 = JSON.parse(text2);
@@ -5500,14 +4665,14 @@ function parseJson3(text2) {
     return null;
   }
 }
-function jstr3(o, key, fallback = "") {
+function jstr2(o, key, fallback = "") {
   if (o === null) return fallback;
   const v = o[key];
   if (typeof v === "string") return v;
   if (typeof v === "number" || typeof v === "boolean") return String(v);
   return fallback;
 }
-function jint3(o, key, fallback = 0) {
+function jint2(o, key, fallback = 0) {
   if (o === null) return fallback;
   const v = o[key];
   if (typeof v === "number" && Number.isFinite(v)) return Math.trunc(v);
@@ -5517,7 +4682,7 @@ function jint3(o, key, fallback = 0) {
   }
   return fallback;
 }
-function jlong3(o, key, fallback = 0) {
+function jlong2(o, key, fallback = 0) {
   if (o === null) return fallback;
   const v = o[key];
   if (typeof v === "number" && Number.isFinite(v)) return v;
@@ -5527,17 +4692,17 @@ function jlong3(o, key, fallback = 0) {
   }
   return fallback;
 }
-function jobj3(o, key) {
+function jobj2(o, key) {
   if (o === null) return null;
   const v = o[key];
   return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
 }
-function jarr3(o, key) {
+function jarr2(o, key) {
   if (o === null) return null;
   const v = o[key];
   return Array.isArray(v) ? v : null;
 }
-function at3(list, index) {
+function at2(list, index) {
   if (list === null) return null;
   const v = list[index];
   return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
@@ -5565,7 +4730,7 @@ function formBody(form) {
   return parts.join("&");
 }
 function queryParam(text2, key) {
-  if (isEmpty3(text2)) return "";
+  if (isEmpty2(text2)) return "";
   const m = new RegExp("[?&]" + key + `=([^&#\\s"'<>]+)`).exec(text2 ?? "");
   return m === null || m[1] === void 0 ? "" : safeDecode4(m[1]);
 }
@@ -5586,7 +4751,7 @@ function normalizeSurl(id) {
   return text2;
 }
 function cookieValueOf(cookie, key) {
-  if (isEmpty3(cookie) || isEmpty3(key)) return "";
+  if (isEmpty2(cookie) || isEmpty2(key)) return "";
   for (const part of cookie.replace(/; /g, ";").split(";")) {
     const idx = part.indexOf("=");
     if (idx > 0 && key === part.slice(0, idx)) return part.slice(idx + 1);
@@ -5594,15 +4759,15 @@ function cookieValueOf(cookie, key) {
   return "";
 }
 function withBdclnd(cookie, sekey) {
-  if (isEmpty3(sekey)) return cookie;
-  if (isEmpty3(cookie)) return "BDCLND=" + sekey;
+  if (isEmpty2(sekey)) return cookie;
+  if (isEmpty2(cookie)) return "BDCLND=" + sekey;
   const out = [];
   for (const part of cookie.replace(/; /g, ";").split(";")) {
     const idx = part.indexOf("=");
     if (idx > 0) {
       const name = part.slice(0, idx);
       const value2 = part.slice(idx + 1);
-      if (name !== "BDCLND" && !isEmpty3(value2)) out.push(part);
+      if (name !== "BDCLND" && !isEmpty2(value2)) out.push(part);
     }
   }
   out.push("BDCLND=" + sekey);
@@ -5676,7 +4841,7 @@ function findHttpUrl(value2, keyed) {
   if (Array.isArray(value2)) {
     for (const item of value2) {
       const found = findHttpUrl(item, keyed);
-      if (!isEmpty3(found)) return found;
+      if (!isEmpty2(found)) return found;
     }
     return "";
   }
@@ -5690,17 +4855,17 @@ function findHttpUrl(value2, keyed) {
     if (typeof item === "string") {
       const lower = key.toLowerCase();
       const preferred2 = lower === "dlink" || lower === "downloadurl" || lower === "download_url" || lower === "url";
-      if ((!keyed || preferred2) && !isEmpty3(item) && (item.startsWith("http://") || item.startsWith("https://"))) {
+      if ((!keyed || preferred2) && !isEmpty2(item) && (item.startsWith("http://") || item.startsWith("https://"))) {
         return item;
       }
     }
     const found = findHttpUrl(item, keyed);
-    if (!isEmpty3(found)) return found;
+    if (!isEmpty2(found)) return found;
   }
   return "";
 }
 function errnoOf(json) {
-  return jint3(json, "errno", jint3(json, "error_code", 0));
+  return jint2(json, "errno", jint2(json, "error_code", 0));
 }
 function apiError(stage, body) {
   const detail23 = snippet2(body);
@@ -5708,7 +4873,7 @@ function apiError(stage, body) {
 }
 function classifyShareError(json, body, stage) {
   const errno = errnoOf(json);
-  const message = jstr3(json, "show_msg", "") || jstr3(json, "err_msg", "") || jstr3(json, "errmsg", "");
+  const message = jstr2(json, "show_msg", "") || jstr2(json, "err_msg", "") || jstr2(json, "errmsg", "");
   if (errno === -9 || message.includes("提取码") || message.includes("验证码")) {
     return panError(4, PROVIDER2, stage, "百度分享需要提取码或提取码错误", snippet2(body));
   }
@@ -5719,36 +4884,36 @@ function classifyShareError(json, body, stage) {
 }
 function toEntry2(item) {
   return {
-    fsId: jstr3(item, "fs_id", ""),
-    name: jstr3(item, "server_filename", ""),
-    path: jstr3(item, "path", ""),
-    category: jstr3(item, "category", ""),
-    isDir: jstr3(item, "isdir", "0") === "1",
-    size: jlong3(item, "size", 0)
+    fsId: jstr2(item, "fs_id", ""),
+    name: jstr2(item, "server_filename", ""),
+    path: jstr2(item, "path", ""),
+    category: jstr2(item, "category", ""),
+    isDir: jstr2(item, "isdir", "0") === "1",
+    size: jlong2(item, "size", 0)
   };
 }
 function toDir(json) {
   const entries = [];
-  const list = jarr3(json, "list");
+  const list = jarr2(json, "list");
   if (list !== null) {
     for (let i = 0; i < list.length; i += 1) {
-      const item = at3(list, i);
+      const item = at2(list, i);
       if (item !== null) entries.push(toEntry2(item));
     }
   }
-  return { uk: jstr3(json, "uk", ""), shareId: jstr3(json, "share_id", ""), entries };
+  return { uk: jstr2(json, "uk", ""), shareId: jstr2(json, "share_id", ""), entries };
 }
 function decodePlayPayload2(text2) {
-  const o = parseJson3(text2);
+  const o = parseJson2(text2);
   if (o === null) return null;
   return {
-    fsId: jstr3(o, "fsId", ""),
-    fileName: jstr3(o, "fileName", ""),
-    uk: jstr3(o, "uk", ""),
-    shareId: jstr3(o, "shareId", ""),
-    surl: jstr3(o, "surl", ""),
-    pwd: jstr3(o, "pwd", ""),
-    sekey: jstr3(o, "sekey", "")
+    fsId: jstr2(o, "fsId", ""),
+    fileName: jstr2(o, "fileName", ""),
+    uk: jstr2(o, "uk", ""),
+    shareId: jstr2(o, "shareId", ""),
+    surl: jstr2(o, "surl", ""),
+    pwd: jstr2(o, "pwd", ""),
+    sekey: jstr2(o, "sekey", "")
   };
 }
 function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
@@ -5759,14 +4924,14 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
   let cleanOwner = "";
   const cleanRecent = /* @__PURE__ */ new Map();
   function whitelistedUk(uk) {
-    if (isEmpty3(uk)) return false;
+    if (isEmpty2(uk)) return false;
     let list = "";
     try {
       list = getUkWhitelist() ?? "";
     } catch {
       list = "";
     }
-    if (isEmpty3(list)) return false;
+    if (isEmpty2(list)) return false;
     const target = uk.trim();
     for (const part of list.split(/[,，;；|\s]+/)) {
       if (part.trim() === target) return true;
@@ -5774,7 +4939,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     return false;
   }
   function acquireCleanSlot(key) {
-    if (isEmpty3(key)) return false;
+    if (isEmpty2(key)) return false;
     const limit = Date.now() - CLEAN_RECENT_TTL_MS;
     for (const [k, v] of [...cleanRecent.entries()]) {
       if (v < limit) cleanRecent.delete(k);
@@ -5830,7 +4995,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     if (res.status < 200 || res.status >= 400) {
       throw panError(15, PROVIDER2, stage, "百度接口异常：HTTP " + res.status, snippet2(body));
     }
-    const json = parseJson3(body);
+    const json = parseJson2(body);
     if (json === null) {
       throw panError(15, PROVIDER2, stage, "百度接口返回不是 JSON", snippet2(body));
     }
@@ -5854,12 +5019,12 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     return parseJsonResponse(res, stage);
   }
   async function verifyShare(surl, pwd, cookieValue) {
-    if (isEmpty3(pwd)) return "";
+    if (isEmpty2(pwd)) return "";
     try {
       const url = ORIGIN + "/share/verify?t=" + String(Date.now() * 1e3) + "&surl=" + encodeValue(surl);
       const { json, body } = await postFormJson(url, cookieValue, { pwd }, "verify");
       if (errnoOf(json) !== 0) throw classifyShareError(json, body, "verify");
-      return jstr3(json, "randsk", "");
+      return jstr2(json, "randsk", "");
     } catch (err) {
       if (err instanceof PanError2) throw err;
       throw panError(15, PROVIDER2, "verify", "百度提取码校验失败：" + errMsg(err), "");
@@ -5868,8 +5033,8 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
   async function resolveShareContext(req, loginCookie) {
     const clean = stripBdclnd(loginCookie);
     let surl = normalizeSurl(req.c);
-    let pwd = isEmpty3(req.d) ? extractPwd(req.b) : req.d;
-    if (isEmpty3(surl)) {
+    let pwd = isEmpty2(req.d) ? extractPwd(req.b) : req.d;
+    if (isEmpty2(surl)) {
       try {
         const res = await request(req.b, {
           method: "GET",
@@ -5878,17 +5043,17 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         });
         const body = (res.body ?? "").replace(/&amp;/g, "&");
         surl = queryParam(res.url, "surl") || queryParam(body, "surl") || normalizeSurl(req.b);
-        if (isEmpty3(pwd)) {
+        if (isEmpty2(pwd)) {
           pwd = queryParam(res.url, "pwd") || queryParam(body, "pwd") || extractPwd(req.b);
         }
       } catch {
       }
     }
-    if (isEmpty3(surl)) throw panError(3, PROVIDER2, "parse", "百度分享 shorturl 解析失败");
+    if (isEmpty2(surl)) throw panError(3, PROVIDER2, "parse", "百度分享 shorturl 解析失败");
     let shareCookie = clean;
-    if (!isEmpty3(pwd)) {
+    if (!isEmpty2(pwd)) {
       const sekey = await verifyShare(surl, pwd, clean);
-      if (isEmpty3(sekey)) {
+      if (isEmpty2(sekey)) {
         throw panError(4, PROVIDER2, "verify", "百度分享提取码错误或已失效");
       }
       shareCookie = withBdclnd(clean, sekey);
@@ -5907,8 +5072,8 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         acc = dir;
       } else {
         acc.entries.push(...dir.entries);
-        if (!isEmpty3(dir.uk)) acc.uk = dir.uk;
-        if (!isEmpty3(dir.shareId)) acc.shareId = dir.shareId;
+        if (!isEmpty2(dir.uk)) acc.uk = dir.uk;
+        if (!isEmpty2(dir.shareId)) acc.shareId = dir.shareId;
       }
       if (dir.entries.length < PAGE_SIZE2) break;
     }
@@ -5951,7 +5116,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
           else acc.entries.push(...sub.entries);
           if (sub.entries.length < PAGE_SIZE2) break;
         }
-        const next = isEmpty3(entry.name) ? displayPath : isEmpty3(displayPath) ? entry.name : displayPath + "/" + entry.name;
+        const next = isEmpty2(entry.name) ? displayPath : isEmpty2(displayPath) ? entry.name : displayPath + "/" + entry.name;
         await collectMedia3(ctx, acc, next, out, depth + 1, seen);
       } else if (!isSubtitleName(entry.name) && (entry.category === "1" || isMediaName(entry.name))) {
         out.push({ entry, displayPath });
@@ -5980,12 +5145,12 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
       };
       return {
         a: entry.fsId,
-        b: sizePrefix2(entry.size) + entry.name + (isEmpty3(displayPath) ? "" : "【" + displayPath + "】"),
+        b: sizePrefix2(entry.size) + entry.name + (isEmpty2(displayPath) ? "" : "【" + displayPath + "】"),
         c: entry.size,
         d: JSON.stringify(payload)
       };
     });
-    return { provider: isEmpty3(req.a) ? PROVIDER2 : req.a, files };
+    return { provider: isEmpty2(req.a) ? PROVIDER2 : req.a, files };
   }
   async function fetchBdstoken(cookieValue) {
     try {
@@ -5993,8 +5158,8 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         ORIGIN + "/api/loginStatus?clienttype=1&web=1&channel=web&version=0",
         { method: "GET", headers: baseHeaders3(cookieValue), followRedirect: true }
       );
-      const info = jobj3(parseJson3(res.body), "login_info");
-      return info === null ? "" : jstr3(info, "bdstoken", "");
+      const info = jobj2(parseJson2(res.body), "login_info");
+      return info === null ? "" : jstr2(info, "bdstoken", "");
     } catch {
       return "";
     }
@@ -6006,13 +5171,13 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
           ORIGIN + "/api/list?clienttype=0&app_id=250528&web=1&order=time&desc=1&num=100&page=" + page,
           { method: "GET", headers: baseHeaders3(cookieValue), followRedirect: true }
         );
-        const list = jarr3(parseJson3(res.body), "list");
+        const list = jarr2(parseJson2(res.body), "list");
         if (list === null || list.length === 0) break;
         for (let i = 0; i < list.length; i += 1) {
-          const item = at3(list, i);
-          if (item === null || jstr3(item, "isdir") !== "1") continue;
-          const a = normalizePath(jstr3(item, "path", ""));
-          const b = normalizePath(jstr3(item, "server_filename", ""));
+          const item = at2(list, i);
+          if (item === null || jstr2(item, "isdir") !== "1") continue;
+          const a = normalizePath(jstr2(item, "path", ""));
+          const b = normalizePath(jstr2(item, "server_filename", ""));
           const want = normalizePath(SAVE_DIR);
           if (want === a || want === b) return true;
         }
@@ -6025,7 +5190,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
   async function ensureSaveDir2(cookieValue) {
     try {
       const bdstoken = await fetchBdstoken(cookieValue);
-      if (isEmpty3(bdstoken)) {
+      if (isEmpty2(bdstoken)) {
         throw panError(6, PROVIDER2, "saveDir", "百度 bdstoken 获取失败，请检查 Cookie");
       }
       if (await saveDirExists(cookieValue)) return;
@@ -6040,8 +5205,8 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
       if (res.status < 200 || res.status >= 400) {
         throw panError(15, PROVIDER2, "saveDir", "百度接口异常：HTTP " + res.status, snippet2(body));
       }
-      if (!isEmpty3(body)) {
-        const json = parseJson3(body);
+      if (!isEmpty2(body)) {
+        const json = parseJson2(body);
         if (json !== null && errnoOf(json) !== 0) throw apiError("saveDir", body);
       }
     } catch (err) {
@@ -6059,11 +5224,11 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         "save"
       );
       if (errnoOf(json) !== 0) throw apiError("save", body);
-      const extra = jobj3(json, "extra");
-      const list = extra === null ? null : jarr3(extra, "list");
-      const first = at3(list, 0);
-      const to = first === null ? "" : jstr3(first, "to", "");
-      if (isEmpty3(to)) {
+      const extra = jobj2(json, "extra");
+      const list = extra === null ? null : jarr2(extra, "list");
+      const first = at2(list, 0);
+      const to = first === null ? "" : jstr2(first, "to", "");
+      if (isEmpty2(to)) {
         throw panError(9, PROVIDER2, "save", "百度转存失败：没有返回文件路径", snippet2(body));
       }
       return to;
@@ -6075,7 +5240,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
   async function deleteTempFile2(savedPath, cookieValue) {
     try {
       const bdstoken = await fetchBdstoken(cookieValue);
-      if (isEmpty3(bdstoken)) return;
+      if (isEmpty2(bdstoken)) return;
       const url = ORIGIN + "/api/filemanager?async=2&onnest=fail&opera=delete&bdstoken=" + encodeValue(bdstoken) + "&newVerify=1&clienttype=0&web=1";
       await request(url, {
         method: "POST",
@@ -6091,12 +5256,12 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     for (let page = 1; page <= 20; page += 1) {
       const url = ORIGIN + "/api/list?clienttype=0&app_id=250528&web=1&order=time&desc=1&dir=" + encodeValue(SAVE_DIR) + "&num=100&page=" + String(page);
       const res = await request(url, { method: "GET", headers: baseHeaders3(cookieValue), followRedirect: true });
-      const json = parseJson3(res.body);
+      const json = parseJson2(res.body);
       if (json === null || errnoOf(json) !== 0) break;
-      const list = jarr3(json, "list");
+      const list = jarr2(json, "list");
       if (list === null || list.length === 0) break;
       for (let i = 0; i < list.length; i += 1) {
-        const path3 = jstr3(at3(list, i), "path", "");
+        const path3 = jstr2(at2(list, i), "path", "");
         if (path3.startsWith(SAVE_DIR + "/")) paths.add(path3);
       }
       if (list.length < 100) break;
@@ -6106,7 +5271,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
   async function deleteSavePaths(cookieValue, paths) {
     if (paths.length === 0) return;
     const bdstoken = await fetchBdstoken(cookieValue);
-    if (isEmpty3(bdstoken)) return;
+    if (isEmpty2(bdstoken)) return;
     const url = ORIGIN + "/api/filemanager?async=2&onnest=fail&opera=delete&bdstoken=" + encodeValue(bdstoken) + "&newVerify=1&clienttype=0&web=1";
     await request(url, {
       method: "POST",
@@ -6117,7 +5282,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
   }
   async function clearRecycleBin(cookieValue) {
     const bdstoken = await fetchBdstoken(cookieValue);
-    if (isEmpty3(bdstoken)) return;
+    if (isEmpty2(bdstoken)) return;
     const url = ORIGIN + "/api/recycle/clear?async=1&channel=chunlei&bdstoken=" + encodeValue(bdstoken) + "&clienttype=0&app_id=250528&web=1";
     await request(url, { method: "GET", headers: formHeaders(cookieValue), followRedirect: true });
   }
@@ -6134,9 +5299,9 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     try {
       const url = ORIGIN + "/api/mediainfo?type=M3U8_FLV_264_480&path=" + encodeValue(path3) + "&origin=dlna&check_blue=1&app_id=250528&devuid=" + (randomAlnum(32) + "|" + randomAlnum(9)) + "&clienttype=80&channel=android_12_V2238A_bd-netdisk_1024266g&network_type=wifi&version=12.11.9";
       const { json, body } = await getJson2(url, cookieValue, "download");
-      const info = jobj3(json, "info");
-      const dlink = info === null ? "" : jstr3(info, "dlink", "");
-      if (isEmpty3(dlink)) {
+      const info = jobj2(json, "info");
+      const dlink = info === null ? "" : jstr2(info, "dlink", "");
+      if (isEmpty2(dlink)) {
         throw panError(12, PROVIDER2, "download", "百度下载地址为空", snippet2(body));
       }
       return dlink;
@@ -6153,8 +5318,8 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         { target: '["' + path3 + '"]', dlink: "1" },
         "play"
       );
-      const info = at3(jarr3(json, "info"), 0);
-      const width = jint3(info, "width", 0);
+      const info = at2(jarr2(json, "info"), 0);
+      const width = jint2(info, "width", 0);
       const type = width <= 1500 || width >= 2e3 ? "M3U8_AUTO_4K" : "M3U8_AUTO_1080";
       return ORIGIN + "/api/streaming?type=" + type + "&path=" + encodeValue(path3) + "&origin=dlna&check_blue=1&app_id=250528&devuid=" + (randomAlnum(32) + "|" + randomAlnum(9)) + "&clienttype=1&channel=android_12_V2238A_bd-netdisk_1024266g&network_type=wifi";
     } catch {
@@ -6180,7 +5345,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
       const body = res.body ?? "";
       const found = /"uid"\s*:\s*"?([0-9]+)"?/.exec(body);
       const uid = found === null || found[1] === void 0 ? "" : found[1];
-      if (isEmpty3(uid)) {
+      if (isEmpty2(uid)) {
         userUidError = !body.includes("BDUSS失效") ? "请重新配置百度 Cookie" : "百度 Cookie 已失效，请重新配置百度 Cookie";
       }
       return uid;
@@ -6208,20 +5373,20 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     if (res.status < 200 || res.status >= 400) {
       throw panError(15, PROVIDER2, "directPlay", "百度接口异常：HTTP " + res.status, snippet2(body));
     }
-    const json = parseJson3(body);
+    const json = parseJson2(body);
     if (json === null) {
       throw panError(15, PROVIDER2, "directPlay", "百度接口返回不是 JSON", snippet2(body));
     }
     if (errnoOf(json) !== 0) throw apiError("directPlay", body);
     const keyed = findHttpUrl(json, true);
-    const link = isEmpty3(keyed) ? findHttpUrl(json, false) : keyed;
-    if (isEmpty3(link)) {
+    const link = isEmpty2(keyed) ? findHttpUrl(json, false) : keyed;
+    if (isEmpty2(link)) {
       throw panError(12, PROVIDER2, "directPlay", "百度原画(无限)返回地址为空", snippet2(body));
     }
     return link;
   }
   async function registerProxyStream2(upstream, streamHeaders) {
-    if (isEmpty3(upstream)) return null;
+    if (isEmpty2(upstream)) return null;
     const host2 = globalThis.irisHost;
     if (typeof host2?.registerProxyStream !== "function") return null;
     try {
@@ -6233,12 +5398,12 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
   }
   async function parseToken6(token) {
     const payload = decodePlayPayload2(token.b);
-    if (payload === null || isEmpty3(payload.fsId)) {
+    if (payload === null || isEmpty2(payload.fsId)) {
       throw panError(11, PROVIDER2, "resolvePlay", "百度播放参数无效");
     }
     const mode = token.c ?? "";
     const auth = cookie();
-    if (isEmpty3(auth)) {
+    if (isEmpty2(auth)) {
       throw panError(
         5,
         PROVIDER2,
@@ -6247,35 +5412,35 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
       );
     }
     let merged = auth;
-    if (!isEmpty3(payload.sekey)) {
+    if (!isEmpty2(payload.sekey)) {
       merged = withBdclnd(auth, payload.sekey);
-    } else if (!isEmpty3(payload.pwd) && !isEmpty3(payload.surl)) {
+    } else if (!isEmpty2(payload.pwd) && !isEmpty2(payload.surl)) {
       const sekey = await verifyShare(payload.surl, payload.pwd, auth);
-      if (!isEmpty3(sekey)) merged = withBdclnd(auth, sekey);
+      if (!isEmpty2(sekey)) merged = withBdclnd(auth, sekey);
     }
     let targetUrl = "";
     let downloadUrl = "";
     let proxyCookie = "";
     const nodeHeaders = {};
     if (mode === "unlimited") {
-      if (isEmpty3(payload.fsId) || isEmpty3(payload.shareId) || isEmpty3(payload.uk)) {
+      if (isEmpty2(payload.fsId) || isEmpty2(payload.shareId) || isEmpty2(payload.uk)) {
         throw panError(11, PROVIDER2, "directPlay", "百度直链播放参数无效");
       }
       const bduss = cookieValueOf(merged, "BDUSS");
       const sekeyValue = cookieValueOf(merged, "BDCLND");
-      if (isEmpty3(bduss)) {
+      if (isEmpty2(bduss)) {
         throw panError(6, PROVIDER2, "directPlay", "百度 Cookie 缺少 BDUSS");
       }
-      if (isEmpty3(sekeyValue)) {
+      if (isEmpty2(sekeyValue)) {
         throw panError(4, PROVIDER2, "directPlay", "百度分享 sekey 为空");
       }
       const uid = await fetchUserUid(merged);
-      if (isEmpty3(uid)) {
+      if (isEmpty2(uid)) {
         throw panError(
           6,
           PROVIDER2,
           "directPlay",
-          isEmpty3(userUidError) ? "请重新配置百度 Cookie" : userUidError
+          isEmpty2(userUidError) ? "请重新配置百度 Cookie" : userUidError
         );
       }
       targetUrl = await fetchUnlimitedLink(
@@ -6289,12 +5454,12 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
       downloadUrl = targetUrl;
       nodeHeaders["User-Agent"] = UA_P2SP;
     } else {
-      if (isEmpty3(payload.fsId)) {
+      if (isEmpty2(payload.fsId)) {
         throw panError(11, PROVIDER2, "playToken", "百度播放参数无效");
       }
       proxyCookie = merged;
       await ensureSaveDir2(merged);
-      const cleanKey = isEmpty3(payload.shareId) || isEmpty3(payload.fsId) ? "" : payload.shareId.trim() + ":" + payload.fsId.trim();
+      const cleanKey = isEmpty2(payload.shareId) || isEmpty2(payload.fsId) ? "" : payload.shareId.trim() + ":" + payload.fsId.trim();
       const takeSlot = whitelistedUk(payload.uk) && acquireCleanSlot(cleanKey);
       if (takeSlot) {
         try {
@@ -6308,15 +5473,15 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         saved = await transferShareFile(payload, merged);
         downloadUrl = await fetchMediaDlink(saved, merged);
         const streamUrl = await fetchStreamingUrl(saved, merged);
-        targetUrl = isEmpty3(streamUrl) ? downloadUrl : streamUrl;
+        targetUrl = isEmpty2(streamUrl) ? downloadUrl : streamUrl;
         nodeHeaders["User-Agent"] = UA_MEDIA3;
       } catch (err) {
         if (takeSlot) releaseCleanSlot(cleanKey);
-        if (!isEmpty3(saved)) void deleteTempFile2(saved, merged);
+        if (!isEmpty2(saved)) void deleteTempFile2(saved, merged);
         throw err;
       }
-      if (takeSlot && isEmpty3(saved)) releaseCleanSlot(cleanKey);
-      if (!isEmpty3(saved)) void deleteTempFile2(saved, merged);
+      if (takeSlot && isEmpty2(saved)) releaseCleanSlot(cleanKey);
+      if (!isEmpty2(saved)) void deleteTempFile2(saved, merged);
     }
     const needProxy = mode === "original" || mode === "unlimited";
     let finalUrl = "";
@@ -6326,7 +5491,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         ...nodeHeaders,
         Referer: ORIGIN + "/"
       };
-      if (!isEmpty3(proxyCookie)) streamHeaders.Cookie = proxyCookie;
+      if (!isEmpty2(proxyCookie)) streamHeaders.Cookie = proxyCookie;
       const local = await registerProxyStream2(targetUrl, streamHeaders);
       if (local !== null) {
         finalUrl = local;
@@ -6337,7 +5502,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     } else {
       finalUrl = downloadUrl;
     }
-    if (isEmpty3(finalUrl)) {
+    if (isEmpty2(finalUrl)) {
       throw panError(11, PROVIDER2, "resolvePlay", "百度播放地址为空");
     }
     const type = payload.fileName.toLowerCase().includes(".iso") ? "video/x-iso" : "";
@@ -6430,7 +5595,7 @@ var DEVICE_MODELS = [
 function isRecord2(value2) {
   return typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
 }
-function parseJson4(text2) {
+function parseJson3(text2) {
   if (text2 === null || text2 === void 0 || text2.length === 0) return null;
   try {
     const value2 = JSON.parse(text2);
@@ -6525,7 +5690,7 @@ function parseCredential(raw) {
   const trimmed = raw.trim();
   if (trimmed.length === 0) return { token: "", login: null };
   if (trimmed.startsWith("{")) {
-    const json = parseJson4(trimmed);
+    const json = parseJson3(trimmed);
     if (json !== null) {
       const data = isRecord2(json.data) ? json.data : null;
       const token = firstText(json, ["token", "access_token", "accessToken", "authorization"]) || (data === null ? "" : firstText(data, ["token", "access_token", "accessToken"]));
@@ -6554,7 +5719,7 @@ function tokenExpiry(token) {
   try {
     const base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
     const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
-    const json = parseJson4(base64UrlDecode(padded));
+    const json = parseJson3(base64UrlDecode(padded));
     if (json === null) return null;
     const exp = numberOf2(json.exp);
     return exp > 0 ? exp : null;
@@ -6588,7 +5753,7 @@ function encodePlayPayload(payload) {
 }
 function decodePlayPayload3(text2) {
   if (typeof text2 !== "string" || text2.length === 0) return null;
-  const json = parseJson4(text2);
+  const json = parseJson3(text2);
   if (json === null) return null;
   return {
     shareKey: textOf2(json.shareKey),
@@ -6641,7 +5806,7 @@ function classifyFailure(code, message, stage, kind, body) {
 }
 function parseApiResponse(res, stage, kind) {
   const body = typeof res.body === "string" ? res.body : "";
-  const json = parseJson4(body);
+  const json = parseJson3(body);
   const code = json === null ? 0 : numberOf2(json.code);
   const message = apiMessage2(json);
   if (res.status === 401 || res.status === 403 || code === 401 || code === 403) {
@@ -6681,13 +5846,13 @@ async function fetchSharePage(shareKey, sharePwd, parentId, offset, token, stage
     throw panError(15, PROVIDER3, stage, "123 分享接口返回异常", res.body);
   }
   const rawList = Array.isArray(data.InfoList) ? data.InfoList : [];
-  const items2 = [];
+  const items = [];
   for (const raw of rawList) {
     const entry = toShareEntry2(raw);
-    if (entry !== null) items2.push(entry);
+    if (entry !== null) items.push(entry);
   }
   return {
-    items: items2,
+    items,
     next: numberOf2(data.Next),
     info: isRecord2(data.Info) ? data.Info : null
   };
@@ -6850,7 +6015,7 @@ function createPan123Driver(getCookie) {
     if (res.status === 401 || res.status === 403) {
       throw panError(6, PROVIDER3, "login", "123 登录失败：账号或密码无效", "");
     }
-    const json = parseJson4(res.body);
+    const json = parseJson3(res.body);
     const data = json !== null && isRecord2(json.data) ? json.data : null;
     const token = data === null ? "" : normalizeToken(textOf2(data.token));
     if (token.length === 0) {
@@ -7331,10 +6496,10 @@ var VIDEO_SUFFIXES2 = [
   ".iso"
 ];
 var META = { key: "pan115", name: "115" };
-function isEmpty4(v) {
+function isEmpty3(v) {
   return v === null || v === void 0 || v.length === 0;
 }
-function parseJson5(text2) {
+function parseJson4(text2) {
   if (!text2) return null;
   try {
     const v = JSON.parse(text2);
@@ -7343,7 +6508,7 @@ function parseJson5(text2) {
     return null;
   }
 }
-function jstr4(o, key, fallback = "") {
+function jstr3(o, key, fallback = "") {
   if (!o) return fallback;
   const v = o[key];
   if (typeof v === "string") return v;
@@ -7360,13 +6525,13 @@ function jnum(o, key, fallback = 0) {
   }
   return fallback;
 }
-function jarr4(o, key) {
+function jarr3(o, key) {
   if (!o) return [];
   const v = o[key];
   if (!Array.isArray(v)) return [];
   return v.filter((x) => x !== null && typeof x === "object" && !Array.isArray(x));
 }
-function jobj4(o, key) {
+function jobj3(o, key) {
   if (!o) return null;
   const v = o[key];
   return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
@@ -7472,11 +6637,11 @@ function createPan115Driver(getCookie) {
   async function listShare(req) {
     const shareCode = req.c;
     const receiveCode = req.d;
-    if (isEmpty4(shareCode)) {
+    if (isEmpty3(shareCode)) {
       throw panError(2, "pan115", "resolveShare", "115 分享码为空");
     }
     const cookie = cookieText();
-    if (isEmpty4(cookie)) {
+    if (isEmpty3(cookie)) {
       throw panError(6, "pan115", "resolveShare", "115 Cookie 未配置或已失效");
     }
     const files = [];
@@ -7488,20 +6653,20 @@ function createPan115Driver(getCookie) {
       for (let page = 0; page < MAX_PAGES4; page++) {
         const url = LIST_API + "?share_code=" + encodeURIComponent(shareCode) + "&offset=" + String(page * PAGE_SIZE4) + "&limit=" + String(PAGE_SIZE4) + "&asc=1&o=file_name&receive_code=" + encodeURIComponent(receiveCode) + "&cid=" + encodeURIComponent(cid);
         const res = await request115(url, { headers: getHeaders(cookie) });
-        const json = parseJson5(res.body);
+        const json = parseJson4(res.body);
         if (json === null) {
           throw panError(15, "pan115", "list", "115 分享列表解析失败", res.body);
         }
         if (json["state"] !== true) {
-          const msg = jstr4(json, "error") || jstr4(json, "msg");
+          const msg = jstr3(json, "error") || jstr3(json, "msg");
           throw panError(3, "pan115", "list", "115 分享列表获取失败: " + msg);
         }
-        const list = jarr4(jobj4(json, "data"), "list");
+        const list = jarr3(jobj3(json, "data"), "list");
         for (const item of list) {
-          const name = jstr4(item, "n");
+          const name = jstr3(item, "n");
           if ("fid" in item) {
-            const fid = jstr4(item, "fid");
-            if (isEmpty4(fid) || isEmpty4(name) || !isVideoName(name)) continue;
+            const fid = jstr3(item, "fid");
+            if (isEmpty3(fid) || isEmpty3(name) || !isVideoName(name)) continue;
             const size = jnum(item, "s");
             files.push({
               a: fid,
@@ -7510,8 +6675,8 @@ function createPan115Driver(getCookie) {
               d: JSON.stringify({ shareCode, receiveCode, fileId: fid, fileName: name })
             });
           } else if ("cid" in item) {
-            const child = jstr4(item, "cid");
-            if (!isEmpty4(child)) await walk(child, depth + 1);
+            const child = jstr3(item, "cid");
+            if (!isEmpty3(child)) await walk(child, depth + 1);
           }
         }
         if (list.length < PAGE_SIZE4) break;
@@ -7538,16 +6703,16 @@ function createPan115Driver(getCookie) {
     }
   }
   async function parsePlay(token) {
-    const payload = parseJson5(token.b);
-    const shareCode = jstr4(payload, "shareCode");
-    const receiveCode = jstr4(payload, "receiveCode");
-    const fileId = jstr4(payload, "fileId");
-    const fileName = jstr4(payload, "fileName") || token.d || "";
-    if (isEmpty4(shareCode) || isEmpty4(fileId)) {
+    const payload = parseJson4(token.b);
+    const shareCode = jstr3(payload, "shareCode");
+    const receiveCode = jstr3(payload, "receiveCode");
+    const fileId = jstr3(payload, "fileId");
+    const fileName = jstr3(payload, "fileName") || token.d || "";
+    if (isEmpty3(shareCode) || isEmpty3(fileId)) {
       throw panError(11, "pan115", "resolvePlay", "115播放参数无效");
     }
     const cookie = cookieText();
-    if (isEmpty4(cookie)) {
+    if (isEmpty3(cookie)) {
       throw panError(6, "pan115", "resolvePlay", "115 Cookie 未配置或已失效");
     }
     let reqData = "";
@@ -7561,12 +6726,12 @@ function createPan115Driver(getCookie) {
       headers: { ...getHeaders(cookie), "Content-Type": "application/x-www-form-urlencoded" },
       body: "data=" + encodeURIComponent(reqData)
     });
-    const downJson = parseJson5(downRes.body);
+    const downJson = parseJson4(downRes.body);
     if (downJson === null) {
       throw panError(15, "pan115", "downurl", "115 下载信息解析失败", downRes.body);
     }
     if (downJson["state"] !== true) {
-      const msg = jstr4(downJson, "msg") || jstr4(downJson, "error") || "115 获取下载信息失败";
+      const msg = jstr3(downJson, "msg") || jstr3(downJson, "error") || "115 获取下载信息失败";
       if (/存储额度|空间不足|容量不足|转存次数|本月.*额度|接收/.test(msg)) {
         throw panError(7, "pan115", "downurl", msg);
       }
@@ -7581,8 +6746,8 @@ function createPan115Driver(getCookie) {
       }
       throw panError(11, "pan115", "downurl", "115 获取下载信息失败: " + msg);
     }
-    const encData = jstr4(downJson, "data");
-    if (isEmpty4(encData)) throw panError(11, "pan115", "downurl", "115 下载信息为空");
+    const encData = jstr3(downJson, "data");
+    if (isEmpty3(encData)) throw panError(11, "pan115", "downurl", "115 下载信息为空");
     let decoded = "";
     try {
       decoded = decrypt115(encData);
@@ -7596,12 +6761,12 @@ function createPan115Driver(getCookie) {
       parsed = decoded;
     }
     const url = extractPlayUrl(parsed);
-    if (isEmpty4(url)) throw panError(11, "pan115", "downurl", "115 播放地址为空");
+    if (isEmpty3(url)) throw panError(11, "pan115", "downurl", "115 播放地址为空");
     const headers = getHeaders(cookie);
     const firstCookie = downRes.setCookies?.[0] ?? "";
     if (firstCookie.length > 0) {
       const extra = firstCookie.split(";")[0] ?? "";
-      if (!isEmpty4(extra)) headers["Cookie"] = cookie + ";" + extra;
+      if (!isEmpty3(extra)) headers["Cookie"] = cookie + ";" + extra;
     }
     return { url, type: playMime(fileName), headers };
   }
@@ -7684,10 +6849,10 @@ var DEVICE_MODELS2 = [
   ["Meizu", "M2392", "android 14", "1080X2400"],
   ["ZTE", "A2024P", "android 13", "1116X2480"]
 ];
-function isEmpty5(value2) {
+function isEmpty4(value2) {
   return value2 === null || value2 === void 0 || value2.length === 0;
 }
-function parseJson6(text2) {
+function parseJson5(text2) {
   if (text2 === null || text2 === void 0 || text2.length === 0) return null;
   try {
     const value2 = JSON.parse(text2);
@@ -7696,13 +6861,13 @@ function parseJson6(text2) {
     return null;
   }
 }
-function jstr5(o, key, fallback = "") {
+function jstr4(o, key, fallback = "") {
   if (o === null) return fallback;
   const v = o[key];
   if (v === void 0 || v === null) return fallback;
   return typeof v === "string" ? v : String(v);
 }
-function jlong4(o, key, fallback = 0) {
+function jlong3(o, key, fallback = 0) {
   if (o === null) return fallback;
   const v = o[key];
   if (typeof v === "number" && Number.isFinite(v)) return Math.trunc(v);
@@ -7723,17 +6888,17 @@ function jbool2(o, key, fallback = false) {
   }
   return fallback;
 }
-function jobj5(o, key) {
+function jobj4(o, key) {
   if (o === null) return null;
   const v = o[key];
   return v !== null && v !== void 0 && typeof v === "object" && !Array.isArray(v) ? v : null;
 }
-function jarr5(o, key) {
+function jarr4(o, key) {
   if (o === null) return null;
   const v = o[key];
   return Array.isArray(v) ? v : null;
 }
-function at4(list, index) {
+function at3(list, index) {
   if (list === null) return null;
   const v = list[index];
   return v !== null && v !== void 0 && typeof v === "object" && !Array.isArray(v) ? v : null;
@@ -7747,12 +6912,12 @@ function cleanValue(o, key) {
 function firstNonEmpty(o, keys) {
   for (const key of keys) {
     const value2 = cleanValue(o, key);
-    if (!isEmpty5(value2)) return value2;
+    if (!isEmpty4(value2)) return value2;
   }
   return "";
 }
 function errorText(err) {
-  if (err instanceof Error) return isEmpty5(err.message) ? err.name : err.message;
+  if (err instanceof Error) return isEmpty4(err.message) ? err.name : err.message;
   return String(err);
 }
 function base64EncodeText(text2) {
@@ -7822,22 +6987,22 @@ function randomHex3(count, upper) {
   return out;
 }
 function parseDevice(text2) {
-  if (isEmpty5(text2)) return null;
-  const o = parseJson6(text2);
+  if (isEmpty4(text2)) return null;
+  const o = parseJson5(text2);
   if (o === null) return null;
   return {
-    brand: jstr5(o, "brand"),
-    model: jstr5(o, "model"),
-    os: jstr5(o, "os"),
-    screen: jstr5(o, "screen"),
-    deviceId: jstr5(o, "deviceId"),
-    deviceInfo: jstr5(o, "deviceInfo"),
-    userAgent: jstr5(o, "userAgent"),
-    createdAt: jlong4(o, "createdAt")
+    brand: jstr4(o, "brand"),
+    model: jstr4(o, "model"),
+    os: jstr4(o, "os"),
+    screen: jstr4(o, "screen"),
+    deviceId: jstr4(o, "deviceId"),
+    deviceInfo: jstr4(o, "deviceInfo"),
+    userAgent: jstr4(o, "userAgent"),
+    createdAt: jlong3(o, "createdAt")
   };
 }
 function isCompleteDevice(device) {
-  return device !== null && !isEmpty5(device.deviceInfo) && !isEmpty5(device.userAgent);
+  return device !== null && !isEmpty4(device.deviceInfo) && !isEmpty4(device.userAgent);
 }
 function generateDevice() {
   const row = DEVICE_MODELS2[Math.floor(Math.random() * DEVICE_MODELS2.length)];
@@ -7851,22 +7016,22 @@ function generateDevice() {
   return { brand, model, os: os2, screen, deviceId, deviceInfo, userAgent, createdAt: Date.now() };
 }
 function parseSession(text2) {
-  if (isEmpty5(text2)) return null;
-  const o = parseJson6(text2);
+  if (isEmpty4(text2)) return null;
+  const o = parseJson5(text2);
   if (o === null) return null;
   return {
-    account: jstr5(o, "account"),
-    phone: jstr5(o, "phone"),
-    userDomainId: jstr5(o, "userDomainId"),
-    token: jstr5(o, "token"),
-    authorization: jstr5(o, "authorization"),
-    savedAt: jlong4(o, "savedAt"),
-    refreshedAt: jlong4(o, "refreshedAt"),
-    tokenExpireTime: jlong4(o, "tokenExpireTime")
+    account: jstr4(o, "account"),
+    phone: jstr4(o, "phone"),
+    userDomainId: jstr4(o, "userDomainId"),
+    token: jstr4(o, "token"),
+    authorization: jstr4(o, "authorization"),
+    savedAt: jlong3(o, "savedAt"),
+    refreshedAt: jlong3(o, "refreshedAt"),
+    tokenExpireTime: jlong3(o, "tokenExpireTime")
   };
 }
 function isUsableSession(session) {
-  return session !== null && !isEmpty5(session.authorization) && !isEmpty5(session.userDomainId);
+  return session !== null && !isEmpty4(session.authorization) && !isEmpty4(session.userDomainId);
 }
 function serializeSession(session) {
   return JSON.stringify({
@@ -7881,8 +7046,8 @@ function serializeSession(session) {
   });
 }
 function buildSession(account, phone, token, userDomainId, serviceTicket) {
-  const resolvedAccount = isEmpty5(account) ? phone : account;
-  const ticket = isEmpty5(serviceTicket) ? resolvedAccount : serviceTicket;
+  const resolvedAccount = isEmpty4(account) ? phone : account;
+  const ticket = isEmpty4(serviceTicket) ? resolvedAccount : serviceTicket;
   return {
     account: resolvedAccount,
     phone,
@@ -7904,8 +7069,8 @@ function tokenExpiry2(token) {
   }
   const jwtParts = token.split(".");
   if (jwtParts.length >= 2) {
-    const payload = parseJson6(decodeBase64Url(jwtParts[1] ?? ""));
-    return jlong4(payload, "exp") * 1e3;
+    const payload = parseJson5(decodeBase64Url(jwtParts[1] ?? ""));
+    return jlong3(payload, "exp") * 1e3;
   }
   return 0;
 }
@@ -7977,13 +7142,13 @@ function ensureBusinessOk(code, stage, json) {
     key = "code";
     if (json[key] === void 0) key = "status";
   }
-  const status = jstr5(json, key);
+  const status = jstr4(json, key);
   if (status === "0" || status === "0000" || status === "200") return;
   const message = firstNonEmpty(json, ["desc", "message", "msg"]);
   throw pan139Error(
     code,
     stage,
-    stage + "失败：" + (isEmpty5(status) ? "未知" : status) + "，" + (isEmpty5(message) ? "未知错误" : message),
+    stage + "失败：" + (isEmpty4(status) ? "未知" : status) + "，" + (isEmpty4(message) ? "未知错误" : message),
     JSON.stringify(json)
   );
 }
@@ -8040,8 +7205,8 @@ function createPan139Driver(getCreds) {
       followRedirect: true
     });
     if (res.status >= 200 && res.status < 300) {
-      if (isEmpty5(res.body)) throw new Error(label + "返回为空");
-      const parsed = parseJson6(res.body);
+      if (isEmpty4(res.body)) throw new Error(label + "返回为空");
+      const parsed = parseJson5(res.body);
       if (parsed === null) throw new Error(label + "返回为空");
       return parsed;
     }
@@ -8055,11 +7220,11 @@ function createPan139Driver(getCreds) {
         refreshHeaders(device(), session),
         "移动云盘刷新登录"
       );
-      const data = jobj5(json, "data");
-      const token = data === null ? "" : jstr5(data, "token");
-      if (!jbool2(json, "success") || isEmpty5(token)) {
+      const data = jobj4(json, "data");
+      const token = data === null ? "" : jstr4(data, "token");
+      if (!jbool2(json, "success") || isEmpty4(token)) {
         throw new Error(
-          jstr5(json, "message", "移动云盘刷新登录失败：" + jstr5(json, "code", "未知错误"))
+          jstr4(json, "message", "移动云盘刷新登录失败：" + jstr4(json, "code", "未知错误"))
         );
       }
       const next = buildSession(
@@ -8070,7 +7235,7 @@ function createPan139Driver(getCreds) {
         session.account
       );
       next.refreshedAt = Date.now();
-      next.tokenExpireTime = data === null ? 0 : jlong4(data, "expireTime");
+      next.tokenExpireTime = data === null ? 0 : jlong3(data, "expireTime");
       saveSession(next);
       return next;
     }, {
@@ -8103,11 +7268,11 @@ function createPan139Driver(getCreds) {
           caSrt: offset,
           coSrt: offset,
           eNum: LIST_PAGE_SIZE2,
-          isPasswd: isEmpty5(passcode) ? 0 : 1,
+          isPasswd: isEmpty4(passcode) ? 0 : 1,
           linkCodeType: 0,
           passwd: passcode,
           linkID: linkId,
-          pCaID: isEmpty5(parentPath) ? "root" : parentPath,
+          pCaID: isEmpty4(parentPath) ? "root" : parentPath,
           srtDr: 1
         }
       });
@@ -8118,7 +7283,7 @@ function createPan139Driver(getCreds) {
         "移动分享列表"
       );
       ensureBusinessOk(3, "移动分享列表", json);
-      const data = jobj5(json, "data");
+      const data = jobj4(json, "data");
       if (data !== null) return data;
       throw pan139Error(15, "listShare", "移动分享目录数据为空", JSON.stringify(json));
     } catch (err) {
@@ -8134,16 +7299,16 @@ function createPan139Driver(getCreds) {
     for (let page = 0; page < MAX_PAGES5; page += 1) {
       const offset = page * LIST_PAGE_SIZE2;
       const data = await fetchSharePage2(shareCode, passCode, path3, offset);
-      const coList = jarr5(data, "coLst");
-      const caList = jarr5(data, "caLst");
+      const coList = jarr4(data, "coLst");
+      const caList = jarr4(data, "caLst");
       for (let i = 0; coList !== null && i < coList.length; i += 1) {
-        const item = at4(coList, i);
+        const item = at3(coList, i);
         if (item === null) continue;
-        const name = jstr5(item, "coName");
+        const name = jstr4(item, "coName");
         if (!VIDEO_NAME_RE.test(name.toLowerCase())) continue;
         const entry = {
-          contentId: jstr5(item, "coID"),
-          path: jstr5(item, "path"),
+          contentId: jstr4(item, "coID"),
+          path: jstr4(item, "path"),
           fileName: name,
           displayPath,
           fastUrl: firstNonEmpty(item, [
@@ -8152,17 +7317,17 @@ function createPan139Driver(getCreds) {
             "presentURL",
             "presentLURL"
           ]),
-          size: jlong4(item, "coSize")
+          size: jlong3(item, "coSize")
         };
-        const key = isEmpty5(entry.path) ? entry.contentId : entry.path;
-        if (!isEmpty5(key) && seenFiles.add(key)) out.push(entry);
+        const key = isEmpty4(entry.path) ? entry.contentId : entry.path;
+        if (!isEmpty4(key) && seenFiles.add(key)) out.push(entry);
       }
       for (let i = 0; caList !== null && i < caList.length; i += 1) {
-        const item = at4(caList, i);
+        const item = at3(caList, i);
         if (item === null) continue;
         const dirPath = firstNonEmpty(item, ["path", "caID"]);
-        const dirName = jstr5(item, "caName");
-        if (!isEmpty5(dirPath) && listedDirs.add(dirPath)) {
+        const dirName = jstr4(item, "caName");
+        if (!isEmpty4(dirPath) && listedDirs.add(dirPath)) {
           dirs.push({ path: dirPath, name: dirName });
         }
       }
@@ -8171,7 +7336,7 @@ function createPan139Driver(getCreds) {
     }
     if (depth >= MAX_DEPTH6) return;
     for (const dir of dirs) {
-      const nextDisplay = isEmpty5(displayPath) ? dir.name : displayPath + "/" + dir.name;
+      const nextDisplay = isEmpty4(displayPath) ? dir.name : displayPath + "/" + dir.name;
       await collectMedia3(
         shareCode,
         passCode,
@@ -8213,7 +7378,7 @@ function createPan139Driver(getCreds) {
         // 稳定令牌：fastUrl 是带时效的直链，不落 token；极速播放时现调 getContentInfoFromOutLink 换新
         fastUrl: ""
       };
-      const dirText = isEmpty5(entry.displayPath) ? "" : "【" + entry.displayPath + "】";
+      const dirText = isEmpty4(entry.displayPath) ? "" : "【" + entry.displayPath + "】";
       return {
         a: entry.contentId,
         b: sizePrefix3(entry.size) + entry.fileName + dirText,
@@ -8221,7 +7386,7 @@ function createPan139Driver(getCreds) {
         d: JSON.stringify(payload)
       };
     });
-    return { provider: isEmpty5(req.a) ? PROVIDER4 : req.a, files };
+    return { provider: isEmpty4(req.a) ? PROVIDER4 : req.a, files };
   }
   async function registerProxyStream2(url, streamHeaders) {
     if (url.length === 0) return null;
@@ -8244,7 +7409,7 @@ function createPan139Driver(getCreds) {
         linkID: payload.shareCode,
         account: ""
       };
-      if (!isEmpty5(payload.passCode)) req["passwd"] = payload.passCode;
+      if (!isEmpty4(payload.passCode)) req["passwd"] = payload.passCode;
       const json = await postJson4(
         CONTENT_INFO_URL,
         JSON.stringify({
@@ -8255,14 +7420,14 @@ function createPan139Driver(getCreds) {
         "移动极速"
       );
       ensureBusinessOk(11, "移动极速", json);
-      const contentInfo = jobj5(jobj5(json, "data"), "contentInfo");
+      const contentInfo = jobj4(jobj4(json, "data"), "contentInfo");
       const link = firstNonEmpty(contentInfo, [
         "presentURL",
         "presentUURL",
         "presentHURL",
         "presentLURL"
       ]);
-      if (isEmpty5(link)) {
+      if (isEmpty4(link)) {
         throw pan139Error(11, "fast", "移动极速播放地址为空", JSON.stringify(json));
       }
       return link;
@@ -8284,7 +7449,7 @@ function createPan139Driver(getCreds) {
         account: session.account,
         coIDLst: { item: [payload.path] }
       };
-      if (!isEmpty5(payload.passCode)) inner3["passwd"] = payload.passCode;
+      if (!isEmpty4(payload.passCode)) inner3["passwd"] = payload.passCode;
       const json = await postJson4(
         ORIGINAL_URL,
         JSON.stringify({ dlFromOutLinkReqV3: inner3 }),
@@ -8292,9 +7457,9 @@ function createPan139Driver(getCreds) {
         "移动原画"
       );
       ensureBusinessOk(12, "移动原画", json);
-      const data = jobj5(json, "data");
-      const url = data === null ? "" : jstr5(data, "redrUrl");
-      if (isEmpty5(url)) {
+      const data = jobj4(json, "data");
+      const url = data === null ? "" : jstr4(data, "redrUrl");
+      if (isEmpty4(url)) {
         throw pan139Error(12, "original", "移动原画播放地址为空", JSON.stringify(json));
       }
       return url;
@@ -8305,16 +7470,16 @@ function createPan139Driver(getCreds) {
     }
   }
   async function parseToken6(token) {
-    const o = parseJson6(token.b);
+    const o = parseJson5(token.b);
     const payload = {
-      shareCode: jstr5(o, "shareCode"),
-      passCode: jstr5(o, "passCode"),
-      path: jstr5(o, "path"),
-      contentId: jstr5(o, "contentId"),
-      fileName: jstr5(o, "fileName"),
-      fastUrl: jstr5(o, "fastUrl")
+      shareCode: jstr4(o, "shareCode"),
+      passCode: jstr4(o, "passCode"),
+      path: jstr4(o, "path"),
+      contentId: jstr4(o, "contentId"),
+      fileName: jstr4(o, "fileName"),
+      fastUrl: jstr4(o, "fastUrl")
     };
-    if (isEmpty5(payload.contentId)) {
+    if (isEmpty4(payload.contentId)) {
       throw panError(11, PROVIDER4, "resolvePlay", "移动播放参数无效");
     }
     const speed = token.c === "speed";
@@ -8330,7 +7495,7 @@ function createPan139Driver(getCreds) {
         headers = {};
       }
     }
-    if (isEmpty5(url)) {
+    if (isEmpty4(url)) {
       throw panError(11, PROVIDER4, "resolvePlay", "移动播放地址为空");
     }
     const name = payload.fileName.toLowerCase();
@@ -8348,7 +7513,7 @@ function createPan139Driver(getCreds) {
     if (encrypted !== null) {
       try {
         const decoded = loadNiMaDecode("xxxx" + (encrypted[1] ?? ""));
-        if (isEmpty5(decoded)) throw new Error("empty result");
+        if (isEmpty4(decoded)) throw new Error("empty result");
         text2 = decoded.trim();
       } catch (err) {
         throw panError(
@@ -8439,13 +7604,13 @@ var COOLDOWN_CACHE_LIMIT = 256;
 var RESTORE_CACHE_LIMIT = 128;
 var CRED_FIELD = "thunderCfg";
 var LEGACY_TOKEN_FIELDS = ["accessToken", "refreshToken", "tokenType"];
-function isEmpty6(value2) {
+function isEmpty5(value2) {
   return value2 === null || value2 === void 0 || value2.length === 0;
 }
 function asJson(value2) {
   return value2 !== null && typeof value2 === "object" && !Array.isArray(value2) ? value2 : null;
 }
-function parseJson7(text2) {
+function parseJson6(text2) {
   if (typeof text2 !== "string" || text2.length === 0) return null;
   try {
     return asJson(JSON.parse(text2));
@@ -8453,14 +7618,14 @@ function parseJson7(text2) {
     return null;
   }
 }
-function jstr6(node, key, fallback = "") {
+function jstr5(node, key, fallback = "") {
   if (node === null || node === void 0) return fallback;
   const value2 = node[key];
   if (typeof value2 === "string") return value2;
   if (typeof value2 === "number" || typeof value2 === "boolean") return String(value2);
   return fallback;
 }
-function jlong5(node, key, fallback = 0) {
+function jlong4(node, key, fallback = 0) {
   if (node === null || node === void 0) return fallback;
   const value2 = node[key];
   if (typeof value2 === "number" && Number.isFinite(value2)) return Math.trunc(value2);
@@ -8470,17 +7635,17 @@ function jlong5(node, key, fallback = 0) {
   }
   return fallback;
 }
-function jobj6(node, key) {
+function jobj5(node, key) {
   if (node === null || node === void 0) return null;
   return asJson(node[key]);
 }
-function jarr6(node, key) {
+function jarr5(node, key) {
   if (node === null || node === void 0) return null;
   const value2 = node[key];
   return Array.isArray(value2) ? value2 : null;
 }
 function jsonObjects(node, key) {
-  const list = jarr6(node, key);
+  const list = jarr5(node, key);
   const out = [];
   if (list === null) return out;
   for (const item of list) {
@@ -8491,7 +7656,7 @@ function jsonObjects(node, key) {
 }
 function firstNonEmpty2(node, keys) {
   for (const key of keys) {
-    const value2 = jstr6(node, key);
+    const value2 = jstr5(node, key);
     if (value2.length > 0) return value2;
   }
   return "";
@@ -8536,7 +7701,7 @@ function sizePrefix4(size) {
   return "[" + value2.toFixed(1) + (units[index] ?? "B") + "]";
 }
 function displayName2(size, name, dir) {
-  return sizePrefix4(size) + name + (isEmpty6(dir) ? "" : "【" + dir + "】");
+  return sizePrefix4(size) + name + (isEmpty5(dir) ? "" : "【" + dir + "】");
 }
 function playTypeOf(fileName) {
   const lower = fileName.toLowerCase();
@@ -8568,13 +7733,13 @@ function shareOf(url) {
   return makeShare(PROVIDER5, url, shareId, extractSharePassword2(url));
 }
 function classifyApiError(stage, body) {
-  if (isEmpty6(body)) return panError(15, PROVIDER5, stage, "迅雷接口返回为空", body);
-  const json = parseJson7(body);
-  const code = jstr6(json, "error", jstr6(json, "code", ""));
-  const message = jstr6(
+  if (isEmpty5(body)) return panError(15, PROVIDER5, stage, "迅雷接口返回为空", body);
+  const json = parseJson6(body);
+  const code = jstr5(json, "error", jstr5(json, "code", ""));
+  const message = jstr5(
     json,
     "error_description",
-    jstr6(json, "message", jstr6(json, "errorDesc", ""))
+    jstr5(json, "message", jstr5(json, "errorDesc", ""))
   );
   const lower = (code + " " + message).toLowerCase();
   if (lower.includes("space") || lower.includes("quota") || message.includes("空间") || message.includes("容量")) {
@@ -8587,24 +7752,24 @@ function classifyApiError(stage, body) {
     return panError(3, PROVIDER5, stage, "迅雷分享链接失效或已取消", body);
   }
   if (!lower.includes("unauthorized") && !lower.includes("token") && !lower.includes("login") && !message.includes("登录")) {
-    if (!isEmpty6(message)) return panError(15, PROVIDER5, stage, "迅雷接口异常：" + message, body);
+    if (!isEmpty5(message)) return panError(15, PROVIDER5, stage, "迅雷接口异常：" + message, body);
     return panError(15, PROVIDER5, stage, "迅雷接口返回异常", body);
   }
   return panError(6, PROVIDER5, stage, "迅雷登录已失效，请重新进行短信登录", body);
 }
 function apiErrorMessage(json) {
-  const details = json === null ? null : jarr6(json, "error_details");
+  const details = json === null ? null : jarr5(json, "error_details");
   if (details !== null) {
     for (const item of details) {
       const obj = asJson(item);
-      const message = obj === null ? "" : jstr6(obj, "message");
+      const message = obj === null ? "" : jstr5(obj, "message");
       if (message.length > 0) return message;
     }
   }
-  let text2 = jstr6(json, "error_description");
-  if (text2.length === 0) text2 = jstr6(json, "errorDesc");
-  if (text2.length === 0) text2 = jstr6(json, "message");
-  if (text2.length === 0) text2 = jstr6(json, "error");
+  let text2 = jstr5(json, "error_description");
+  if (text2.length === 0) text2 = jstr5(json, "errorDesc");
+  if (text2.length === 0) text2 = jstr5(json, "message");
+  if (text2.length === 0) text2 = jstr5(json, "error");
   return text2.length === 0 ? "未知错误" : text2;
 }
 function httpFailure(stage, res) {
@@ -8623,7 +7788,7 @@ async function getApiJson(url, stage, headers) {
     throw panError(15, PROVIDER5, stage, "迅雷请求失败：" + messageOf5(err), "");
   }
   if (res.status < 200 || res.status >= 300) throw httpFailure(stage, res);
-  const json = parseJson7(res.body);
+  const json = parseJson6(res.body);
   if (json === null) {
     throw panError(15, PROVIDER5, "parseResponse", "迅雷接口返回格式异常", res.body);
   }
@@ -8643,7 +7808,7 @@ async function postApiJson(url, body, headers, stage) {
     throw panError(15, PROVIDER5, stage, "迅雷请求失败：" + messageOf5(err), "");
   }
   if (res.status < 200 || res.status >= 300) throw httpFailure(stage, res);
-  const json = parseJson7(res.body);
+  const json = parseJson6(res.body);
   if (json === null) {
     throw panError(15, PROVIDER5, "parseResponse", "迅雷接口返回格式异常", res.body);
   }
@@ -8651,33 +7816,33 @@ async function postApiJson(url, body, headers, stage) {
   return json;
 }
 function decodePlayPayload4(text2) {
-  const node = parseJson7(text2);
+  const node = parseJson6(text2);
   if (node === null) return null;
   return {
-    shareId: jstr6(node, "shareId"),
-    fileId: jstr6(node, "fileId"),
-    passCodeToken: jstr6(node, "passCodeToken"),
-    fileName: jstr6(node, "fileName"),
-    ancestorId: jstr6(node, "ancestorId"),
-    passCode: jstr6(node, "passCode")
+    shareId: jstr5(node, "shareId"),
+    fileId: jstr5(node, "fileId"),
+    passCodeToken: jstr5(node, "passCodeToken"),
+    fileName: jstr5(node, "fileName"),
+    ancestorId: jstr5(node, "ancestorId"),
+    passCode: jstr5(node, "passCode")
   };
 }
 function nextPageTokenOf(node) {
-  const next = jstr6(node, "next_page_token");
-  return next.length > 0 ? next : jstr6(node, "page_token");
+  const next = jstr5(node, "next_page_token");
+  return next.length > 0 ? next : jstr5(node, "page_token");
 }
 function parentIdOf(node) {
-  const direct = jstr6(node, "parent_id");
+  const direct = jstr5(node, "parent_id");
   if (direct.length > 0) return direct;
-  const parent = jobj6(node, "parent");
+  const parent = jobj5(node, "parent");
   if (parent === null) return "";
-  const nested = jstr6(parent, "parent_id");
-  return nested.length > 0 ? nested : jstr6(parent, "id");
+  const nested = jstr5(parent, "parent_id");
+  return nested.length > 0 ? nested : jstr5(parent, "id");
 }
 function checkShareStatus(node, stage) {
-  const status = jstr6(node, "share_status");
+  const status = jstr5(node, "share_status");
   if (status.length === 0 || status.toUpperCase() === "OK") return;
-  const text2 = jstr6(node, "share_status_text");
+  const text2 = jstr5(node, "share_status_text");
   throw panError(
     3,
     PROVIDER5,
@@ -8784,9 +7949,9 @@ function createThunderDriver(getCreds) {
   }
   function authKeyOf(node) {
     return accountFingerprint({
-      userId: jstr6(node, "userId"),
-      accessToken: jstr6(node, "accessToken"),
-      refreshToken: jstr6(node, "refreshToken")
+      userId: jstr5(node, "userId"),
+      accessToken: jstr5(node, "accessToken"),
+      refreshToken: jstr5(node, "refreshToken")
     });
   }
   function clearAccountCaches() {
@@ -8796,41 +7961,41 @@ function createThunderDriver(getCreds) {
   }
   function ensureDeviceFields(node) {
     let changed = false;
-    let deviceId = jstr6(node, "deviceId");
-    if (isEmpty6(deviceId)) {
+    let deviceId = jstr5(node, "deviceId");
+    if (isEmpty5(deviceId)) {
       deviceId = randomHexId();
       node["deviceId"] = deviceId;
       changed = true;
     }
-    if (isEmpty6(jstr6(node, "deviceSign"))) {
+    if (isEmpty5(jstr5(node, "deviceSign"))) {
       node["deviceSign"] = buildDeviceSign(deviceId);
       changed = true;
     }
-    if (isEmpty6(jstr6(node, "peerId"))) {
+    if (isEmpty5(jstr5(node, "peerId"))) {
       node["peerId"] = randomHexId();
       changed = true;
     }
-    if (isEmpty6(jstr6(node, "authVersion"))) {
+    if (isEmpty5(jstr5(node, "authVersion"))) {
       node["authVersion"] = AUTH_VERSION;
       changed = true;
     }
-    if (isEmpty6(jstr6(node, "authPackage"))) {
+    if (isEmpty5(jstr5(node, "authPackage"))) {
       node["authPackage"] = AUTH_PACKAGE;
       changed = true;
     }
-    if (isEmpty6(jstr6(node, "authClientId"))) {
+    if (isEmpty5(jstr5(node, "authClientId"))) {
       node["authClientId"] = CLIENT_ID;
       changed = true;
     }
     return changed;
   }
   function normalizeCreds(raw) {
-    const parsed = parseJson7(raw[CRED_FIELD]);
+    const parsed = parseJson6(raw[CRED_FIELD]);
     const node = parsed === null ? {} : { ...parsed };
     let changed = parsed === null;
     for (const key of LEGACY_TOKEN_FIELDS) {
       const value2 = raw[key];
-      if (typeof value2 === "string" && value2.length > 0 && isEmpty6(jstr6(node, key))) {
+      if (typeof value2 === "string" && value2.length > 0 && isEmpty5(jstr5(node, key))) {
         node[key] = value2;
         changed = true;
       }
@@ -8860,16 +8025,16 @@ function createThunderDriver(getCreds) {
     return cachedConfig;
   }
   function hasLoginTokens(node) {
-    return jstr6(node, "accessToken").length > 0 && jstr6(node, "refreshToken").length > 0;
+    return jstr5(node, "accessToken").length > 0 && jstr5(node, "refreshToken").length > 0;
   }
   function hasCurrentAuth(node) {
-    return jstr6(node, "authVersion") === AUTH_VERSION && jstr6(node, "authPackage") === AUTH_PACKAGE && jstr6(node, "authClientId") === CLIENT_ID;
+    return jstr5(node, "authVersion") === AUTH_VERSION && jstr5(node, "authPackage") === AUTH_PACKAGE && jstr5(node, "authClientId") === CLIENT_ID;
   }
   function accessTokenFresh(node) {
-    return jlong5(node, "expireTime", 0) - TOKEN_REFRESH_MARGIN_MS > Date.now();
+    return jlong4(node, "expireTime", 0) - TOKEN_REFRESH_MARGIN_MS > Date.now();
   }
   function deviceIdOf(node) {
-    const existing = jstr6(node, "deviceId");
+    const existing = jstr5(node, "deviceId");
     if (existing.length > 0) return existing;
     const fresh = randomHexId();
     node["deviceId"] = fresh;
@@ -8892,8 +8057,8 @@ function createThunderDriver(getCreds) {
     }
   }
   async function ensureAccessToken() {
-    const cfg2 = currentConfig();
-    if (!hasLoginTokens(cfg2)) {
+    const cfg = currentConfig();
+    if (!hasLoginTokens(cfg)) {
       throw panError(
         5,
         PROVIDER5,
@@ -8902,12 +8067,12 @@ function createThunderDriver(getCreds) {
         ""
       );
     }
-    if (!hasCurrentAuth(cfg2)) {
+    if (!hasCurrentAuth(cfg)) {
       staleAuth = true;
       throw authExpiredError();
     }
-    if (!accessTokenFresh(cfg2)) await refreshAccessToken();
-    const token = jstr6(currentConfig(), "accessToken");
+    if (!accessTokenFresh(cfg)) await refreshAccessToken();
+    const token = jstr5(currentConfig(), "accessToken");
     if (token.length === 0) {
       staleAuth = true;
       throw authExpiredError();
@@ -8918,13 +8083,13 @@ function createThunderDriver(getCreds) {
     const flightConfig = currentConfig();
     const flightIdentity = authKeyOf(flightConfig);
     await withSingleFlight("thunder:refresh", async () => {
-      const cfg2 = currentConfig();
-      if (!hasCurrentAuth(cfg2)) {
+      const cfg = currentConfig();
+      if (!hasCurrentAuth(cfg)) {
         staleAuth = true;
         throw authExpiredError();
       }
-      if (accessTokenFresh(cfg2)) return;
-      const refreshToken = jstr6(cfg2, "refreshToken");
+      if (accessTokenFresh(cfg)) return;
+      const refreshToken = jstr5(cfg, "refreshToken");
       if (refreshToken.length === 0) {
         staleAuth = true;
         throw authExpiredError();
@@ -8942,7 +8107,7 @@ function createThunderDriver(getCreds) {
           headers: {
             "Content-Type": "application/json;charset=utf-8",
             "User-Agent": USER_AGENT2,
-            "x-device-id": deviceIdOf(cfg2),
+            "x-device-id": deviceIdOf(cfg),
             "x-client-id": CLIENT_ID
           },
           body: JSON.stringify(payload),
@@ -8952,7 +8117,7 @@ function createThunderDriver(getCreds) {
         staleAuth = true;
         throw panError(6, PROVIDER5, "auth", "迅雷刷新登录失败：" + messageOf5(err), "");
       }
-      const json = parseJson7(res.body);
+      const json = parseJson6(res.body);
       if (res.status < 200 || res.status >= 300 || json === null || json["error"] !== void 0) {
         staleAuth = true;
         let detail23;
@@ -8961,23 +8126,23 @@ function createThunderDriver(getCreds) {
         else detail23 = "HTTP " + res.status;
         throw panError(6, PROVIDER5, "auth", "迅雷登录已失效，请重新进行短信登录", detail23);
       }
-      const accessToken = jstr6(json, "access_token");
+      const accessToken = jstr5(json, "access_token");
       if (accessToken.length === 0) {
         staleAuth = true;
         throw panError(6, PROVIDER5, "auth", "迅雷登录已失效，请重新进行短信登录", res.body);
       }
-      cfg2["accessToken"] = accessToken;
-      const nextRefresh = jstr6(json, "refresh_token");
-      if (nextRefresh.length > 0) cfg2["refreshToken"] = nextRefresh;
-      const tokenType = jstr6(json, "token_type");
-      if (tokenType.length > 0) cfg2["tokenType"] = tokenType;
-      const userId = jstr6(json, "user_id");
-      if (userId.length > 0) cfg2["userId"] = userId;
-      let expiresIn = jlong5(json, "expires_in", 0);
+      cfg["accessToken"] = accessToken;
+      const nextRefresh = jstr5(json, "refresh_token");
+      if (nextRefresh.length > 0) cfg["refreshToken"] = nextRefresh;
+      const tokenType = jstr5(json, "token_type");
+      if (tokenType.length > 0) cfg["tokenType"] = tokenType;
+      const userId = jstr5(json, "user_id");
+      if (userId.length > 0) cfg["userId"] = userId;
+      let expiresIn = jlong4(json, "expires_in", 0);
       if (expiresIn <= 0) expiresIn = 7200;
-      cfg2["expireTime"] = String(expiresIn * 1e3 + Date.now());
+      cfg["expireTime"] = String(expiresIn * 1e3 + Date.now());
       staleAuth = false;
-      persistConfig(cfg2, flightIdentity);
+      persistConfig(cfg, flightIdentity);
     }, flightIdentity);
     const latest = currentConfig();
     if (!accessTokenFresh(latest)) {
@@ -8992,18 +8157,18 @@ function createThunderDriver(getCreds) {
       }
     }
   }
-  function baseHeaders3(cfg2) {
+  function baseHeaders3(cfg) {
     return {
       "content-type": "application/json",
       "User-Agent": USER_AGENT2,
       "x-client-id": CLIENT_ID,
-      "x-device-id": deviceIdOf(cfg2)
+      "x-device-id": deviceIdOf(cfg)
     };
   }
   async function authorizedHeaders(captcha) {
     const token = await ensureAccessToken();
-    const cfg2 = currentConfig();
-    const headers = baseHeaders3(cfg2);
+    const cfg = currentConfig();
+    const headers = baseHeaders3(cfg);
     headers["authorization"] = "Bearer " + token;
     if (captcha.length > 0) headers["x-captcha-token"] = captcha;
     return headers;
@@ -9013,23 +8178,23 @@ function createThunderDriver(getCreds) {
     if (captcha.length > 0) headers["x-captcha-token"] = captcha;
     return headers;
   }
-  function rememberCaptchaToken(cfg2, json) {
-    const token = jstr6(json, "captcha_token");
+  function rememberCaptchaToken(cfg, json) {
+    const token = jstr5(json, "captcha_token");
     if (token.length > 0) {
-      cfg2["captchaToken"] = token;
-      persistConfig(cfg2);
+      cfg["captchaToken"] = token;
+      persistConfig(cfg);
     }
     return token;
   }
   async function captchaTokenForShare() {
-    const cfg2 = currentConfig();
-    const deviceId = deviceIdOf(cfg2);
+    const cfg = currentConfig();
+    const deviceId = deviceIdOf(cfg);
     const timestamp = String(Date.now());
     const body = {
       client_id: CLIENT_ID,
       action: "GET:/drive/v1/share",
       device_id: deviceId,
-      captcha_token: jstr6(cfg2, "captchaToken"),
+      captcha_token: jstr5(cfg, "captchaToken"),
       meta: {
         package_name: AUTH_PACKAGE,
         client_version: CLIENT_VERSION,
@@ -9040,40 +8205,40 @@ function createThunderDriver(getCreds) {
       redirect_uri: REDIRECT_URI
     };
     const json = await postApiJson(CAPTCHA_INIT_URL, body, guestHeaders(""), "captcha");
-    return rememberCaptchaToken(cfg2, json);
+    return rememberCaptchaToken(cfg, json);
   }
   async function captchaTokenForApi(action) {
     const headers = await authorizedHeaders("");
-    const cfg2 = currentConfig();
-    const deviceId = deviceIdOf(cfg2);
+    const cfg = currentConfig();
+    const deviceId = deviceIdOf(cfg);
     const timestamp = String(Date.now());
     const body = {
       client_id: CLIENT_ID,
       action,
       device_id: deviceId,
-      captcha_token: jstr6(cfg2, "captchaToken"),
+      captcha_token: jstr5(cfg, "captchaToken"),
       meta: {
         package_name: AUTH_PACKAGE,
         client_version: CLIENT_VERSION,
         captcha_sign: buildCaptchaSign(deviceId, timestamp),
         timestamp,
-        user_id: jstr6(cfg2, "userId")
+        user_id: jstr5(cfg, "userId")
       },
       redirect_uri: REDIRECT_URI
     };
     const json = await postApiJson(CAPTCHA_INIT_URL, body, headers, "captcha");
-    return rememberCaptchaToken(cfg2, json);
+    return rememberCaptchaToken(cfg, json);
   }
   async function collectShareEntries(node, shareId, passCodeToken, parentId, dirName, depth, out) {
-    const list = jarr6(node, "files");
+    const list = jarr5(node, "files");
     if (list === null) return;
     for (const raw of list) {
       const file = asJson(raw);
       if (file === null) continue;
-      const name = jstr6(file, "name");
-      const id = jstr6(file, "id");
-      const kind = jstr6(file, "kind");
-      const mime = jstr6(file, "mime_type");
+      const name = jstr5(file, "name");
+      const id = jstr5(file, "id");
+      const kind = jstr5(file, "kind");
+      const mime = jstr5(file, "mime_type");
       const isFile = kind !== "drive#folder" && (mime.length > 0 || id.length === 0);
       if (isFile) {
         if (name.length > 0 && MEDIA_FILE_RE.test(name)) {
@@ -9082,7 +8247,7 @@ function createThunderDriver(getCreds) {
             name,
             dirName,
             ancestorId: parentId,
-            size: jlong5(file, "size", 0)
+            size: jlong4(file, "size", 0)
           });
         }
         continue;
@@ -9115,7 +8280,7 @@ function createThunderDriver(getCreds) {
     const url = SHARE_URL + "?share_id=" + encodeValue2(shareId) + "&pass_code=" + encodeValue2(passCode) + "&limit=1&page_token=&thumbnail_size=SIZE_SMALL";
     const node = await getApiJson(url, "shareList", guestHeaders(captcha));
     checkShareStatus(node, "shareList");
-    const token = jstr6(node, "pass_code_token");
+    const token = jstr5(node, "pass_code_token");
     if (token.length === 0) {
       throw panError(15, PROVIDER5, "shareList", "迅雷分享列表读取失败：迅雷分享令牌获取失败", "");
     }
@@ -9130,7 +8295,7 @@ function createThunderDriver(getCreds) {
       const url = SHARE_URL + "?share_id=" + encodeValue2(shareId) + "&pass_code=" + encodeValue2(passCode) + "&limit=999&page_token=" + encodeValue2(pageToken) + "&thumbnail_size=SIZE_SMALL";
       const node = await getApiJson(url, "shareList", guestHeaders(captcha));
       checkShareStatus(node, "shareList");
-      if (passCodeToken.length === 0) passCodeToken = jstr6(node, "pass_code_token");
+      if (passCodeToken.length === 0) passCodeToken = jstr5(node, "pass_code_token");
       if (passCodeToken.length === 0) {
         throw panError(
           15,
@@ -9156,7 +8321,7 @@ function createThunderDriver(getCreds) {
     return { shareId, passCodeToken, files };
   }
   async function requestShare(req) {
-    if (isEmpty6(req.c)) {
+    if (isEmpty5(req.c)) {
       throw panError(2, PROVIDER5, "parse", "不是有效的迅雷分享链接");
     }
     let info;
@@ -9201,8 +8366,8 @@ function createThunderDriver(getCreds) {
       const url = FILES_URL + "?parent_id=&filters=" + FILES_FILTER_COMPLETE + "&with_audit=true&limit=999&page_token=" + encodeValue2(pageToken) + "&scene=NORMAL&order=NAME_ASC_V2&thumbnail_size=SIZE_MEDIUM";
       const node = await getApiJson(url, "saveDir", await authorizedHeaders(action));
       for (const item of jsonObjects(node, "files")) {
-        if (jstr6(item, "kind") === "drive#folder" && jstr6(item, "name") === TEMP_DIR_NAME2) {
-          return jstr6(item, "id");
+        if (jstr5(item, "kind") === "drive#folder" && jstr5(item, "name") === TEMP_DIR_NAME2) {
+          return jstr5(item, "id");
         }
       }
       const next = nextPageTokenOf(node);
@@ -9216,7 +8381,7 @@ function createThunderDriver(getCreds) {
       await authorizedHeaders(createAction),
       "saveDir"
     );
-    const id = jstr6(jobj6(created, "file"), "id");
+    const id = jstr5(jobj5(created, "file"), "id");
     if (id.length === 0) {
       throw panError(8, PROVIDER5, "saveDir", "迅雷临时目录创建失败", JSON.stringify(created));
     }
@@ -9257,7 +8422,7 @@ function createThunderDriver(getCreds) {
       const files = jsonObjects(node, "files");
       let first = "";
       for (const item of files) {
-        const id = jstr6(item, "id");
+        const id = jstr5(item, "id");
         if (first.length === 0) first = id;
         const sourceFileId = firstNonEmpty2(item, [
           "source_file_id",
@@ -9290,7 +8455,7 @@ function createThunderDriver(getCreds) {
       await authorizedHeaders(action),
       "restore"
     );
-    const restoreStatus = jstr6(node, "restore_status");
+    const restoreStatus = jstr5(node, "restore_status");
     if (restoreStatus.length > 0 && restoreStatus.toUpperCase() !== "RESTORE_COMPLETE") {
       throw panError(
         9,
@@ -9300,7 +8465,7 @@ function createThunderDriver(getCreds) {
         JSON.stringify(node)
       );
     }
-    const shareStatus = jstr6(node, "share_status");
+    const shareStatus = jstr5(node, "share_status");
     if (shareStatus.length > 0 && shareStatus.toUpperCase() !== "OK") {
       throw panError(
         9,
@@ -9310,11 +8475,11 @@ function createThunderDriver(getCreds) {
         JSON.stringify(node)
       );
     }
-    const params = jobj6(node, "params");
+    const params = jobj5(node, "params");
     const trace = params === null ? void 0 : params["trace_file_ids"];
     let restored = trace === void 0 ? "" : extractMappedFileId(trace, payload.fileId);
     if (restored.length === 0) {
-      const ids = jarr6(node, "file_ids");
+      const ids = jarr5(node, "file_ids");
       if (ids !== null && ids.length > 0) restored = extractFileId(ids[0]);
     }
     if (restored.length === 0) {
@@ -9369,7 +8534,7 @@ function createThunderDriver(getCreds) {
       let byName = "";
       let found = "";
       for (const item of files) {
-        const id = jstr6(item, "id");
+        const id = jstr5(item, "id");
         if (first.length === 0) first = id;
         if (id === saved) continue;
         const sourceFileId = firstNonEmpty2(item, [
@@ -9381,7 +8546,7 @@ function createThunderDriver(getCreds) {
         const sourceShareId = firstNonEmpty2(item, ["source_share_id", "share_id"]);
         const matched = sourceShareId.length > 0 && sourceFileId.length > 0 && sourceShareId === payload.shareId && sourceFileId === payload.fileId;
         if (id.length > 0 && (sourceFileId === payload.fileId || matched)) found = id;
-        if (id.length > 0 && byName.length === 0 && payload.fileName.length > 0 && jstr6(item, "name") === payload.fileName) {
+        if (id.length > 0 && byName.length === 0 && payload.fileName.length > 0 && jstr5(item, "name") === payload.fileName) {
           byName = id;
         }
       }
@@ -9398,13 +8563,13 @@ function createThunderDriver(getCreds) {
       "fileDetail",
       await authorizedHeaders(action)
     );
-    const source = jobj6(node, "file") ?? node;
-    const link = jstr6(source, "web_content_link");
+    const source = jobj5(node, "file") ?? node;
+    const link = jstr5(source, "web_content_link");
     if (link.length > 0) return link;
-    const links = jobj6(source, "links");
+    const links = jobj5(source, "links");
     if (links === null) return "";
-    const octet = jobj6(links, "application/octet-stream");
-    return octet === null ? "" : jstr6(octet, "url");
+    const octet = jobj5(links, "application/octet-stream");
+    return octet === null ? "" : jstr5(octet, "url");
   }
   async function deleteTempFile2(fileId, action) {
     let captcha = action;
@@ -9447,7 +8612,7 @@ function createThunderDriver(getCreds) {
     const cached2 = readPlayCache(cacheKey);
     if (cached2.length > 0) return wrapStream(cached2, payload.fileName);
     try {
-      if (isEmpty6(payload.passCodeToken)) {
+      if (isEmpty5(payload.passCodeToken)) {
         payload.passCodeToken = await fetchPassCodeToken(payload.shareId, payload.passCode);
       }
       const dirId = await ensureSaveDir2();
@@ -9556,7 +8721,7 @@ function hasKey(o, key) {
 function asObject(value2) {
   return value2 !== null && typeof value2 === "object" && !Array.isArray(value2) ? value2 : null;
 }
-function parseJson8(text2) {
+function parseJson7(text2) {
   if (text2 === null || text2 === void 0 || text2.length === 0) return null;
   try {
     return asObject(JSON.parse(text2));
@@ -9595,7 +8760,7 @@ function optArray(o, key) {
   const v = o[key];
   return Array.isArray(v) ? v : null;
 }
-function isEmpty7(value2) {
+function isEmpty6(value2) {
   return value2 === null || value2 === void 0 || value2.length === 0;
 }
 function messageOf6(err) {
@@ -9613,7 +8778,7 @@ function safeDecode6(text2) {
     return text2;
   }
 }
-function urlEncode3(text2) {
+function urlEncode2(text2) {
   return encodeURIComponent(text2).replace(/%20/g, "+");
 }
 function randomUuid() {
@@ -9715,14 +8880,14 @@ function compareEntries(a, b) {
 }
 function isSuccessBody(o) {
   const code = optString(o, "res_code", optString(o, "code", ""));
-  return isEmpty7(code) || code === "0" || code === "200";
+  return isEmpty6(code) || code === "0" || code === "200";
 }
 function apiErrorFromBody(stage, body) {
-  if (isEmpty7(body)) return panError(15, PROVIDER6, stage, "天翼接口返回为空", body);
+  if (isEmpty6(body)) return panError(15, PROVIDER6, stage, "天翼接口返回为空", body);
   let code = "";
   let message = "";
   let codeLabel = "";
-  const o = parseJson8(body);
+  const o = parseJson7(body);
   if (o !== null) {
     code = optString(o, "res_code", optString(o, "errorCode", optString(o, "code", "")));
     message = optString(o, "res_message", optString(o, "message", optString(o, "msg", "")));
@@ -9753,15 +8918,15 @@ function isTokenFailure(body) {
   return lower.includes("invalidaccesstoken") || lower.includes("accesstokenhasexpired") || lower.includes("invalidopentoken") || lower.includes("userinvalidopentoken") || lower.includes("invalidtoken") || lower.includes("invalidsessionkey") || lower.includes("usessionbo is null") || lower.includes("usersessionbo is null");
 }
 function shareHeaders(shareCode, accessCode) {
-  const label = isEmpty7(accessCode) ? shareCode : shareCode + "（访问码：" + accessCode + "）";
+  const label = isEmpty6(accessCode) ? shareCode : shareCode + "（访问码：" + accessCode + "）";
   const headers = {
     "User-Agent": UA2,
     Accept: "application/json;charset=UTF-8",
-    Referer: SHARE_REFERER + urlEncode3(label),
+    Referer: SHARE_REFERER + urlEncode2(label),
     "Sign-Type": "1",
     "browser-id": SHARE_BROWSER_ID
   };
-  if (!isEmpty7(accessCode)) headers["Cookie"] = "share_" + shareCode + "=" + accessCode;
+  if (!isEmpty6(accessCode)) headers["Cookie"] = "share_" + shareCode + "=" + accessCode;
   return headers;
 }
 function baseHeaders(cookie) {
@@ -9769,18 +8934,18 @@ function baseHeaders(cookie) {
     "User-Agent": UA2,
     Accept: "application/json;charset=UTF-8"
   };
-  if (!isEmpty7(cookie)) headers["Cookie"] = cookie;
+  if (!isEmpty6(cookie)) headers["Cookie"] = cookie;
   return headers;
 }
 function firstNonEmpty3(primary, secondary, keys) {
   for (const key of keys) {
     const v = optString(primary, key, "");
-    if (!isEmpty7(v)) return v;
+    if (!isEmpty6(v)) return v;
   }
   if (secondary !== null) {
     for (const key of keys) {
       const v = optString(secondary, key, "");
-      if (!isEmpty7(v)) return v;
+      if (!isEmpty6(v)) return v;
     }
   }
   return "";
@@ -9827,7 +8992,7 @@ function parseShareInfoHtml(html) {
   const sizeText = htmlTag(html, "fileSize");
   const sizeNum = sizeText.length > 0 ? Number(sizeText) : 0;
   const resCode = htmlTag(html, "res_code");
-  if (!isEmpty7(resCode) && resCode !== "0" && resCode !== "200") {
+  if (!isEmpty6(resCode) && resCode !== "0" && resCode !== "200") {
     throw apiErrorFromBody("shareInfo", html);
   }
   const info = {
@@ -9838,14 +9003,14 @@ function parseShareInfoHtml(html) {
     isFolder: folder.toLowerCase() === "true" || folder === "1",
     size: Number.isFinite(sizeNum) ? Math.trunc(sizeNum) : 0
   };
-  if (isEmpty7(info.shareId) || isEmpty7(info.fileId)) {
+  if (isEmpty6(info.shareId) || isEmpty6(info.fileId)) {
     throw panError(15, PROVIDER6, "shareInfo", "天翼分享信息缺少 shareId 或 fileId", snippet3(html));
   }
   return info;
 }
 function parseShareInfo(body) {
   if (body.trim().startsWith("<")) return parseShareInfoHtml(body);
-  const root = parseJson8(body);
+  const root = parseJson7(body);
   if (root === null) {
     throw panError(15, PROVIDER6, "shareInfo", "天翼接口返回不是 JSON", snippet3(body));
   }
@@ -9860,7 +9025,7 @@ function parseShareInfo(body) {
     isFolder: firstBool(data, fileInfo, ["isFolder", "folder"]),
     size: firstLong(data, fileInfo, ["size", "fileSize"])
   };
-  if (isEmpty7(info.fileId)) {
+  if (isEmpty6(info.fileId)) {
     throw panError(15, PROVIDER6, "shareInfo", "天翼分享信息缺少 fileId", snippet3(body));
   }
   return info;
@@ -9869,14 +9034,14 @@ async function collectDir(info, fileId, dirName, isFolder, shareCode, accessCode
   if (depth > MAX_DEPTH7) return;
   for (let page = 1; page <= MAX_LIST_PAGES; page += 1) {
     try {
-      const url = LIST_DIR_API + String(Math.random()) + "&pageNum=" + page + "&pageSize=" + LIST_PAGE_SIZE3 + "&fileId=" + urlEncode3(fileId) + "&shareDirFileId=" + urlEncode3(fileId) + "&isFolder=" + (isFolder ? "true" : "false") + "&shareId=" + urlEncode3(info.shareId) + "&shareMode=" + urlEncode3(info.shareMode) + "&iconOption=5&orderBy=filename&descending=false&accessCode=" + urlEncode3(accessCode);
+      const url = LIST_DIR_API + String(Math.random()) + "&pageNum=" + page + "&pageSize=" + LIST_PAGE_SIZE3 + "&fileId=" + urlEncode2(fileId) + "&shareDirFileId=" + urlEncode2(fileId) + "&isFolder=" + (isFolder ? "true" : "false") + "&shareId=" + urlEncode2(info.shareId) + "&shareMode=" + urlEncode2(info.shareMode) + "&iconOption=5&orderBy=filename&descending=false&accessCode=" + urlEncode2(accessCode);
       const res = await request(url, {
         method: "GET",
         headers: shareHeaders(shareCode, accessCode),
         followRedirect: true
       });
       const body = res.body ?? "";
-      const root = parseJson8(body);
+      const root = parseJson7(body);
       if (root === null) {
         throw panError(15, PROVIDER6, "listShareDir", "天翼目录读取失败: 返回不是 JSON", snippet3(body));
       }
@@ -9902,7 +9067,7 @@ async function collectDir(info, fileId, dirName, isFolder, shareCode, accessCode
           const folder = asObject(raw);
           if (folder === null) continue;
           const folderId = optString(folder, "id");
-          if (isEmpty7(folderId) || visited.has(folderId)) continue;
+          if (isEmpty6(folderId) || visited.has(folderId)) continue;
           visited.add(folderId);
           await collectDir(
             info,
@@ -9994,31 +9159,31 @@ function createTianyiDriver(getCreds) {
     headers["Timestamp"] = timestamp;
     headers["AppKey"] = OPEN_APP_KEY;
     headers["Sign-Type"] = "1";
-    const url = SESSION_KEY_API + "?sessionKey=" + urlEncode3(sessionKey4);
+    const url = SESSION_KEY_API + "?sessionKey=" + urlEncode2(sessionKey4);
     const res = await request(url, { method: "GET", headers, followRedirect: true });
     const body = res.body ?? "";
-    const json = parseJson8(body);
+    const json = parseJson7(body);
     const token = optString(json, "accessToken", "");
-    if (isEmpty7(token)) throw apiErrorFromBody("accessToken", body);
+    if (isEmpty6(token)) throw apiErrorFromBody("accessToken", body);
     const fields = credsFieldsFromSession(json ?? {});
     fields.access_token = token;
     remember(fields, expectedOwner);
     return token;
   }
   async function sessionByAccessToken(accessToken, cookie, expectedOwner) {
-    const url = PC_SESSION_API + "?appId=" + PC_APP_ID + "&accessToken=" + urlEncode3(accessToken) + "&" + PC_CLIENT_SUFFIX + "&rand=" + Math.floor(1 + Math.random() * 99999) + "_" + Math.floor(1 + Math.random() * 9999999999);
+    const url = PC_SESSION_API + "?appId=" + PC_APP_ID + "&accessToken=" + urlEncode2(accessToken) + "&" + PC_CLIENT_SUFFIX + "&rand=" + Math.floor(1 + Math.random() * 99999) + "_" + Math.floor(1 + Math.random() * 9999999999);
     const headers = baseHeaders(cookie);
     headers["X-Request-ID"] = randomUuid();
     const res = await request(url, { method: "GET", headers, followRedirect: true });
     const body = res.body ?? "";
-    const root = parseJson8(body);
+    const root = parseJson7(body);
     if (root === null) throw apiErrorFromBody("session", body);
     const code = optString(root, "res_code", optString(root, "errorCode", ""));
-    if (!isEmpty7(code) && code !== "0" && code !== "200") {
+    if (!isEmpty6(code) && code !== "0" && code !== "200") {
       throw apiErrorFromBody("session", body);
     }
     const session = optObject(root, "data") ?? root;
-    if (isEmpty7(optString(session, "sessionKey"))) {
+    if (isEmpty6(optString(session, "sessionKey"))) {
       throw apiErrorFromBody("session", body);
     }
     remember(credsFieldsFromSession(session), expectedOwner);
@@ -10027,12 +9192,12 @@ function createTianyiDriver(getCreds) {
   async function accessTokenByRefreshToken(refreshToken, cookie, expectedOwner) {
     const headers = baseHeaders(cookie);
     headers["Content-Type"] = "application/x-www-form-urlencoded";
-    const body = "clientId=" + PC_APP_ID + "&refreshToken=" + urlEncode3(refreshToken) + "&grantType=refresh_token&format=json";
+    const body = "clientId=" + PC_APP_ID + "&refreshToken=" + urlEncode2(refreshToken) + "&grantType=refresh_token&format=json";
     const res = await request(REFRESH_TOKEN_API, { method: "POST", headers, body });
     const text2 = res.body ?? "";
-    const root = parseJson8(text2);
+    const root = parseJson7(text2);
     const token = optString(root, "accessToken", "");
-    if (isEmpty7(token)) throw apiErrorFromBody("refreshToken", text2);
+    if (isEmpty6(token)) throw apiErrorFromBody("refreshToken", text2);
     const fields = credsFieldsFromSession(root ?? {});
     fields.access_token = token;
     remember(fields, expectedOwner);
@@ -10081,7 +9246,7 @@ function createTianyiDriver(getCreds) {
         }
       }
       if (lastError instanceof PanError2) throw lastError;
-      if (isEmpty7(accessToken) && isEmpty7(refreshToken) && isEmpty7(sessionKey4)) {
+      if (isEmpty6(accessToken) && isEmpty6(refreshToken) && isEmpty6(sessionKey4)) {
         throw panError(5, PROVIDER6, "auth", "还没有配置天翼云盘登录凭据，请先登录天翼云盘", "");
       }
       throw panError(
@@ -10100,8 +9265,8 @@ function createTianyiDriver(getCreds) {
     return refreshAccessToken("");
   }
   async function fetchShareInfo2(shareCode, accessCode) {
-    const label = isEmpty7(accessCode) ? shareCode : shareCode + "（访问码：" + accessCode + "）";
-    const url = SHARE_INFO_API + String(Math.random()) + "&shareCode=" + urlEncode3(label);
+    const label = isEmpty6(accessCode) ? shareCode : shareCode + "（访问码：" + accessCode + "）";
+    const url = SHARE_INFO_API + String(Math.random()) + "&shareCode=" + urlEncode2(label);
     const res = await request(url, {
       method: "GET",
       headers: shareHeaders(shareCode, accessCode),
@@ -10112,7 +9277,7 @@ function createTianyiDriver(getCreds) {
   async function requestShare(share2) {
     const shareCode = share2.c ?? "";
     const accessCode = share2.d ?? "";
-    if (isEmpty7(shareCode)) {
+    if (isEmpty6(shareCode)) {
       throw panError(2, PROVIDER6, "parseShare", "不是有效的天翼网盘分享链接", "");
     }
     try {
@@ -10120,7 +9285,7 @@ function createTianyiDriver(getCreds) {
       const entries = [];
       if (info.isFolder) {
         const visited = /* @__PURE__ */ new Set();
-        if (!isEmpty7(info.fileId)) visited.add(info.fileId);
+        if (!isEmpty6(info.fileId)) visited.add(info.fileId);
         await collectDir(
           info,
           info.fileId,
@@ -10152,7 +9317,7 @@ function createTianyiDriver(getCreds) {
           c: entry.name
         };
         let display = sizePrefix5(entry.size) + entry.name;
-        if (!isEmpty7(entry.dirName)) display += "【" + entry.dirName + "】";
+        if (!isEmpty6(entry.dirName)) display += "【" + entry.dirName + "】";
         return {
           a: entry.id,
           b: display,
@@ -10160,14 +9325,14 @@ function createTianyiDriver(getCreds) {
           d: JSON.stringify(payload)
         };
       });
-      return { provider: isEmpty7(share2.a) ? PROVIDER6 : share2.a, files };
+      return { provider: isEmpty6(share2.a) ? PROVIDER6 : share2.a, files };
     } catch (err) {
       if (err instanceof PanError2) throw err;
       throw panError(3, PROVIDER6, "shareInfo", "天翼分享信息获取失败: " + messageOf6(err), "");
     }
   }
   function decodePlayPayload6(text2) {
-    const o = parseJson8(text2);
+    const o = parseJson7(text2);
     if (o === null) return null;
     return {
       a: optString(o, "a", ""),
@@ -10188,16 +9353,16 @@ function createTianyiDriver(getCreds) {
   }
   async function fetchDownloadUrl2(payload, accessToken) {
     const timestamp = String(Date.now());
-    const url = DOWNLOAD_API + urlEncode3(payload.a) + "&dt=1&shareId=" + urlEncode3(payload.b);
+    const url = DOWNLOAD_API + urlEncode2(payload.a) + "&dt=1&shareId=" + urlEncode2(payload.b);
     const res = await request(url, {
       method: "GET",
       headers: downloadHeaders(accessToken, timestamp, payload),
       followRedirect: true
     });
     const body = res.body ?? "";
-    const json = parseJson8(body);
+    const json = parseJson7(body);
     const downloadUrl = optString(json, "fileDownloadUrl", "").replace(/amp;/g, "");
-    if (isEmpty7(downloadUrl)) throw apiErrorFromBody("downloadUrl", body);
+    if (isEmpty6(downloadUrl)) throw apiErrorFromBody("downloadUrl", body);
     return downloadUrl.startsWith("//") ? "https:" + downloadUrl : downloadUrl;
   }
   async function resolveLocation(url, cookie) {
@@ -10210,7 +9375,7 @@ function createTianyiDriver(getCreds) {
       for (const key of Object.keys(res.headers)) {
         if (key.toLowerCase() === "location") {
           const loc = res.headers[key];
-          if (!isEmpty7(loc)) return loc ?? "";
+          if (!isEmpty6(loc)) return loc ?? "";
         }
       }
     } catch {
@@ -10219,7 +9384,7 @@ function createTianyiDriver(getCreds) {
   }
   async function parseToken6(token) {
     const payload = decodePlayPayload6(token.b ?? "");
-    if (payload === null || isEmpty7(payload.a)) {
+    if (payload === null || isEmpty6(payload.a)) {
       throw panError(11, PROVIDER6, "resolvePlay", "天翼播放参数无效", "");
     }
     try {
@@ -10241,12 +9406,12 @@ function createTianyiDriver(getCreds) {
           throw err;
         }
       }
-      if (isEmpty7(downloadUrl)) {
+      if (isEmpty6(downloadUrl)) {
         throw panError(12, PROVIDER6, "resolvePlay", "天翼下载链接获取失败: 下载地址为空", "");
       }
       const cookie = currentCreds().cookie ?? "";
       const redirected = await resolveLocation(downloadUrl, cookie);
-      if (!isEmpty7(redirected)) downloadUrl = redirected;
+      if (!isEmpty6(redirected)) downloadUrl = redirected;
       const name = (payload.c ?? "").toLowerCase();
       let type = "";
       if (name.endsWith(".iso")) type = "video/x-iso";
@@ -10262,7 +9427,7 @@ function createTianyiDriver(getCreds) {
   }
   function share(url) {
     const shareCode = extractShareCode(url);
-    if (isEmpty7(shareCode)) {
+    if (isEmpty6(shareCode)) {
       throw panError(2, PROVIDER6, "parseShare", "不是有效的天翼网盘分享链接", "");
     }
     return makeShare(PROVIDER6, url, shareCode, extractAccessCode(url));
@@ -10282,32 +9447,22 @@ function createTianyiDriver(getCreds) {
   };
 }
 
-// src/engine/sites/_bases/pan/drivers/panExtra.ts
-init_net();
-init_util();
-var isEmpty8 = (s) => s === null || s === void 0 || s.length === 0;
+// src/engine/sites/_bases/pan/drivers/panDirect.ts
 var DIRECT_EXTS = [".mp4", ".mkv", ".m3u8", ".mov", ".ts", ".webm"];
 function createDirect() {
   const driver = {
-    /* ── C0415a L68-72 mo1049id ─────────────────────────────────────────── */
     id() {
       return "direct";
     },
-    /* ── C0415a L43-60 mo1047d ──────────────────────────────────────────── */
     match(url) {
       if (url === null || url === void 0) return false;
       const lower = url.toLowerCase();
       if (!lower.startsWith("http://") && !lower.startsWith("https://")) return false;
-      for (const ext of DIRECT_EXTS) {
-        if (lower.includes(ext)) return true;
-      }
-      return false;
+      return DIRECT_EXTS.some((ext) => lower.includes(ext));
     },
-    /* ── C0415a L62-66 mo1048e ──────────────────────────────────────────── */
     share(url) {
       return makeShare("direct", url, url, "");
     },
-    /* ── C0415a L20-35 mo1045b ──────────────────────────────────────────── */
     async request(req) {
       const fileId = req.c;
       let name = req.b;
@@ -10320,15 +9475,13 @@ function createDirect() {
         files: [{ a: fileId, b: name, c: 0, d: req.b }]
       };
     },
-    /* ── C0415a L11-18 mo1044a ──────────────────────────────────────────── */
     async parse(token) {
       const url = token.b ?? "";
-      if (isEmpty8(url)) {
+      if (url.length === 0) {
         throw new PanError2(1, "direct", "play", "Empty direct url");
       }
       return { url, type: "", headers: {} };
     },
-    /* ── C0415a L37-41 mo1046c ──────────────────────────────────────────── */
     credential() {
       return null;
     },
@@ -10385,7 +9538,7 @@ var VIDEO_EXTS = [
 ];
 var SUBTITLE_EXTS2 = ["srt", "ass", "ssa", "vtt", "sup", "sub", "idx"];
 var CRED_BLOB_KEYS = ["Wex_GuangYa_Cache", "cache", "token"];
-function isEmpty9(value2) {
+function isEmpty7(value2) {
   return value2 === null || value2 === void 0 || value2.length === 0;
 }
 function messageOf7(error) {
@@ -10395,7 +9548,7 @@ function isObject(value2) {
   return typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
 }
 function parseJsonObject(text2) {
-  if (isEmpty9(text2)) return null;
+  if (isEmpty7(text2)) return null;
   try {
     const value2 = JSON.parse(text2 ?? "");
     return isObject(value2) ? value2 : null;
@@ -10408,14 +9561,14 @@ function readJsonObject(text2) {
   if (!isObject(value2)) throw new Error("接口返回不是 JSON 对象");
   return value2;
 }
-function jstr7(o, key, fallback = "") {
+function jstr6(o, key, fallback = "") {
   if (o === null || o === void 0) return fallback;
   const v = o[key];
   if (typeof v === "string") return v;
   if (typeof v === "number" || typeof v === "boolean") return String(v);
   return fallback;
 }
-function jint4(o, key, fallback = 0) {
+function jint3(o, key, fallback = 0) {
   if (o === null || o === void 0) return fallback;
   const v = o[key];
   if (typeof v === "number" && Number.isFinite(v)) return Math.trunc(v);
@@ -10434,15 +9587,15 @@ function gyError(code, stage, message, detail23 = "") {
   return panError(code, PROVIDER7, stage, message, detail23);
 }
 function gyErrorFromBody(stage, text2) {
-  if (isEmpty9(text2)) return gyError(15, stage, "光鸭接口返回为空", text2);
+  if (isEmpty7(text2)) return gyError(15, stage, "光鸭接口返回为空", text2);
   let message = "";
   let lower = "";
   let code = 0;
   const json = parseJsonObject(text2);
   if (json !== null) {
-    message = jstr7(json, "msg", jstr7(json, "message", ""));
+    message = jstr6(json, "msg", jstr6(json, "message", ""));
     lower = message.toLowerCase();
-    code = jint4(json, "code", jint4(json, "status", 0));
+    code = jint3(json, "code", jint3(json, "status", 0));
   }
   const shareGone = (stage === "shareToken" || stage === "shareList") && (code === 404 || code === 410 || message.includes("分享") && (message.includes("失效") || message.includes("不存在") || message.includes("取消") || message.includes("过期")));
   if (shareGone) return gyError(3, stage, "光鸭分享链接失效或已取消", text2);
@@ -10452,7 +9605,7 @@ function gyErrorFromBody(stage, text2) {
   if (message.includes("提取码") || lower.includes("code")) {
     return gyError(4, stage, "光鸭分享链接需要或检查提取码", text2);
   }
-  if (!isEmpty9(message)) return gyError(15, stage, "光鸭接口异常: " + message, text2);
+  if (!isEmpty7(message)) return gyError(15, stage, "光鸭接口异常: " + message, text2);
   return gyError(15, stage, "光鸭接口返回异常", text2);
 }
 function extOf3(name) {
@@ -10497,7 +9650,7 @@ function bestResourceIndex(list) {
   const areaOf = (item) => {
     const resolution = objField(infoOf(item), "resolution");
     if (resolution === null) return 0;
-    return jint4(resolution, "width", 0) * jint4(resolution, "height", 0);
+    return jint3(resolution, "width", 0) * jint3(resolution, "height", 0);
   };
   let best = 0;
   for (let i = 1; i < list.length; i += 1) {
@@ -10509,26 +9662,26 @@ function bestResourceIndex(list) {
       if (currentArea > topArea) best = i;
       continue;
     }
-    const currentRate = jint4(infoOf(current), "bitRate", 0);
-    const topRate = jint4(infoOf(top), "bitRate", 0);
+    const currentRate = jint3(infoOf(current), "bitRate", 0);
+    const topRate = jint3(infoOf(top), "bitRate", 0);
     if (currentRate !== topRate) {
       if (currentRate > topRate) best = i;
       continue;
     }
-    if (resolutionRank(jstr7(infoOf(current), "resolutionName")) > resolutionRank(jstr7(infoOf(top), "resolutionName"))) {
+    if (resolutionRank(jstr6(infoOf(current), "resolutionName")) > resolutionRank(jstr6(infoOf(top), "resolutionName"))) {
       best = i;
     }
   }
   return best;
 }
 function tokenFromObject(o) {
-  const tokenType = jstr7(o, "token_type");
+  const tokenType = jstr6(o, "token_type");
   return {
-    access_token: jstr7(o, "access_token"),
-    refresh_token: jstr7(o, "refresh_token"),
+    access_token: jstr6(o, "access_token"),
+    refresh_token: jstr6(o, "refresh_token"),
     token_type: tokenType.length > 0 ? tokenType : "Bearer",
-    sub: jstr7(o, "sub"),
-    kaiser_folder: jstr7(o, "kaiser_folder")
+    sub: jstr6(o, "sub"),
+    kaiser_folder: jstr6(o, "kaiser_folder")
   };
 }
 function tokenFromCreds(creds2) {
@@ -10573,12 +9726,12 @@ function tokenFromCreds(creds2) {
   };
 }
 function tokenNeedsRefresh(accessToken) {
-  if (isEmpty9(accessToken)) return true;
+  if (isEmpty7(accessToken)) return true;
   try {
     const parts = accessToken.split(".");
     if (parts.length < 2) return false;
     const payload = readJsonObject(base64UrlDecode(parts[1] ?? ""));
-    const exp = jint4(payload, "exp", 0);
+    const exp = jint3(payload, "exp", 0);
     if (exp <= 0) return false;
     if (exp > Math.floor(Date.now() / 1e3) + TOKEN_REFRESH_LEEWAY_SECONDS) return false;
     return true;
@@ -10592,13 +9745,13 @@ function parseFileList(raw) {
   for (const item of raw) {
     if (!isObject(item)) continue;
     out.push({
-      fileId: jstr7(item, "fileId"),
-      fileName: jstr7(item, "fileName"),
-      resType: jint4(item, "resType", 0),
-      fileType: jint4(item, "fileType", 0),
-      fileSize: jint4(item, "fileSize", 0),
-      accessToken: jstr7(item, "accessToken"),
-      gcid: jstr7(item, "gcid"),
+      fileId: jstr6(item, "fileId"),
+      fileName: jstr6(item, "fileName"),
+      resType: jint3(item, "resType", 0),
+      fileType: jint3(item, "fileType", 0),
+      fileSize: jint3(item, "fileSize", 0),
+      accessToken: jstr6(item, "accessToken"),
+      gcid: jstr6(item, "gcid"),
       parentPath: ""
     });
   }
@@ -10608,10 +9761,10 @@ function decodePlayPayload5(text2) {
   const o = parseJsonObject(text2);
   if (o === null) return null;
   return {
-    fileId: jstr7(o, "fileId", jstr7(o, "a", "")),
-    fileName: jstr7(o, "fileName", jstr7(o, "b", "")),
-    accessToken: jstr7(o, "accessToken", jstr7(o, "c", "")),
-    shareUrl: jstr7(o, "shareUrl", jstr7(o, "d", ""))
+    fileId: jstr6(o, "fileId", jstr6(o, "a", "")),
+    fileName: jstr6(o, "fileName", jstr6(o, "b", "")),
+    accessToken: jstr6(o, "accessToken", jstr6(o, "c", "")),
+    shareUrl: jstr6(o, "shareUrl", jstr6(o, "d", ""))
   };
 }
 function createGuangyaDriver(getCreds) {
@@ -10723,11 +9876,11 @@ function createGuangyaDriver(getCreds) {
       });
       const text2 = typeof res.body === "string" ? res.body : "";
       const json = readJsonObject(text2);
-      const access = jstr7(json, "access_token");
+      const access = jstr6(json, "access_token");
       if (access.length === 0) throw gyErrorFromBody("refreshToken", text2);
-      const tokenType = jstr7(json, "token_type");
-      const refresh = jstr7(json, "refresh_token");
-      const sub = jstr7(json, "sub");
+      const tokenType = jstr6(json, "token_type");
+      const refresh = jstr6(json, "refresh_token");
+      const sub = jstr6(json, "sub");
       token.access_token = access;
       if (tokenType.length > 0) token.token_type = tokenType;
       if (refresh.length > 0) token.refresh_token = refresh;
@@ -10785,7 +9938,7 @@ function createGuangyaDriver(getCreds) {
     const body = code.length === 0 ? JSON.stringify({ shareId }) : JSON.stringify({ code, shareId });
     const text2 = await apiPost("/get_share_access_token", body);
     const data = objField(readJsonObject(text2), "data");
-    const accessToken = data === null ? "" : jstr7(data, "accessToken");
+    const accessToken = data === null ? "" : jstr6(data, "accessToken");
     if (accessToken.length === 0) throw gyErrorFromBody("shareToken", text2);
     return accessToken;
   }
@@ -10831,7 +9984,7 @@ function createGuangyaDriver(getCreds) {
         JSON.stringify({ parentId: "", dirName: TEMP_DIR_NAME3 })
       );
       const data = objField(readJsonObject(text2), "data");
-      const fileId = data === null ? "" : jstr7(data, "fileId");
+      const fileId = data === null ? "" : jstr6(data, "fileId");
       if (fileId.length === 0) throw gyErrorFromBody("saveDir", text2);
       token.kaiser_folder = fileId;
       persistToken(token);
@@ -10858,7 +10011,7 @@ function createGuangyaDriver(getCreds) {
       try {
         const text2 = await apiPost("/get_task_status", JSON.stringify({ taskId }));
         const data = objField(parseJsonObject(text2), "data");
-        if (data !== null && jint4(data, "status", 0) === 2) return true;
+        if (data !== null && jint3(data, "status", 0) === 2) return true;
       } catch {
       }
       if (i < TASK_POLL_LIMIT3 - 1) await sleep(TASK_POLL_INTERVAL_MS3);
@@ -10872,7 +10025,7 @@ function createGuangyaDriver(getCreds) {
       if (fileIds.length === 0) return true;
       const text2 = await apiPost("/file/delete_file", JSON.stringify({ fileIds }));
       const data = objField(parseJsonObject(text2), "data");
-      const taskId = data === null ? "" : jstr7(data, "taskId");
+      const taskId = data === null ? "" : jstr6(data, "taskId");
       if (taskId.length === 0) return false;
       if (!await waitTask(taskId)) return false;
       try {
@@ -10911,7 +10064,7 @@ function createGuangyaDriver(getCreds) {
         })
       );
       const data = objField(readJsonObject(text2), "data");
-      const taskId = data === null ? "" : jstr7(data, "taskId");
+      const taskId = data === null ? "" : jstr6(data, "taskId");
       if (taskId.length === 0) return false;
       return await waitTask(taskId);
     } catch (error) {
@@ -10922,7 +10075,7 @@ function createGuangyaDriver(getCreds) {
     try {
       const text2 = await apiPost(path3, body);
       const data = objField(readJsonObject(text2), "data");
-      const signed = data === null ? "" : jstr7(data, "signedURL");
+      const signed = data === null ? "" : jstr6(data, "signedURL");
       if (signed.length === 0) throw gyErrorFromBody(stage, text2);
       return signed;
     } catch (error) {
@@ -10944,14 +10097,14 @@ function createGuangyaDriver(getCreds) {
       const raw = data === null ? null : data["videoResource"];
       if (Array.isArray(raw)) {
         const resources = raw.filter((item) => isObject(item));
-        const candidates = resources.filter((item) => jstr7(item, "gcid").length > 0);
+        const candidates = resources.filter((item) => jstr6(item, "gcid").length > 0);
         while (candidates.length > 0) {
           const index = bestResourceIndex(candidates);
           const picked = candidates.splice(index, 1)[0];
           try {
             return await requestSignedUrl(
               "/file/get_vod_download_url",
-              JSON.stringify({ fileId, gcid: jstr7(picked ?? null, "gcid") }),
+              JSON.stringify({ fileId, gcid: jstr6(picked ?? null, "gcid") }),
               "speed"
             );
           } catch {
@@ -11003,7 +10156,7 @@ function createGuangyaDriver(getCreds) {
       const json = parseJsonObject(typeof res.body === "string" ? res.body : "");
       const data = objField(json, "data");
       if (data !== null && "vipStatus" in data) {
-        const vip = jint4(data, "vipStatus", 3) !== 3;
+        const vip = jint3(data, "vipStatus", 3) !== 3;
         vipCache = { token: access, at: Date.now(), vip };
         return vip;
       }
@@ -11028,7 +10181,7 @@ function createGuangyaDriver(getCreds) {
       let display = "";
       if (file.fileSize > 0) display += "[" + formatSize3(file.fileSize) + "]";
       display += file.fileName.replace(/#/g, "").replace(/\$/g, "");
-      if (!isEmpty9(file.parentPath)) display += " [" + file.parentPath + "]";
+      if (!isEmpty7(file.parentPath)) display += " [" + file.parentPath + "]";
       files.push({
         a: file.fileId,
         b: display,
@@ -11065,8 +10218,8 @@ function createGuangyaDriver(getCreds) {
       }
     });
     try {
-      if (isEmpty9(payload.accessToken)) {
-        if (isEmpty9(payload.shareUrl)) {
+      if (isEmpty7(payload.accessToken)) {
+        if (isEmpty7(payload.shareUrl)) {
           throw gyError(11, "resolvePlay", "光鸭播放参数缺少分享标识", "");
         }
         payload.accessToken = await fetchShareAccessToken(payload.shareUrl);
@@ -11384,29 +10537,29 @@ function parseSuggestPayload(text2) {
     const data = JSON.parse(trimmed);
     const rawList = Array.isArray(data) ? data : data && typeof data === "object" ? data.list : void 0;
     if (!Array.isArray(rawList) || rawList.length === 0) return null;
-    const items2 = rawList.filter((x) => !!x && typeof x === "object");
-    return items2.length > 0 ? items2 : null;
+    const items = rawList.filter((x) => !!x && typeof x === "object");
+    return items.length > 0 ? items : null;
   } catch {
     return null;
   }
 }
-function createPanCmsSite(cfg2) {
-  const suggestPath = cfg2.suggestPath ?? "/index.php/ajax/suggest";
-  const detailPath = cfg2.detailPath ?? "/index.php/vod/detail/id/{id}.html";
-  const searchPath = cfg2.searchPath ?? "/index.php/vod/search.html?wd={kw}";
+function createPanCmsSite(cfg) {
+  const suggestPath = cfg.suggestPath ?? "/index.php/ajax/suggest";
+  const detailPath = cfg.detailPath ?? "/index.php/vod/detail/id/{id}.html";
+  const searchPath = cfg.searchPath ?? "/index.php/vod/search.html?wd={kw}";
   const htmlSearchPaths = [];
   const addSearchPath = (p) => {
     if (p && !htmlSearchPaths.includes(p)) htmlSearchPaths.push(p);
   };
-  if (cfg2.key === "duoduo") {
+  if (cfg.key === "duoduo") {
     addSearchPath("/index.php/vod/search.html?wd={kw}");
     addSearchPath(searchPath);
   } else {
     addSearchPath(searchPath);
     addSearchPath("/index.php/vod/search.html?wd={kw}");
   }
-  const filterSuggest = cfg2.filterSuggestByKeyword ?? cfg2.key === "huajuan";
-  const extraHosts = cfg2.fallbackHosts ?? (cfg2.key === "huajuan" ? ["https://www.guangyashe.top"] : []);
+  const filterSuggest = cfg.filterSuggestByKeyword ?? cfg.key === "huajuan";
+  const extraHosts = cfg.fallbackHosts ?? (cfg.key === "huajuan" ? ["https://www.guangyashe.top"] : []);
   async function fetchFromHost(ctx, base2, path3, deadline) {
     const remain = deadline - Date.now();
     if (remain < 300) return null;
@@ -11567,15 +10720,15 @@ function createPanCmsSite(cfg2) {
   }
   async function search23(ctx, wd, pg) {
     const pageNo = Math.max(1, Number(pg) || 1);
-    if (cfg2.useSuggest !== false) {
+    if (cfg.useSuggest !== false) {
       const sep = suggestPath.includes("?") ? "&" : "?";
       const suggestUrl = `${suggestPath}${sep}mid=1&wd=${encodeURIComponent(wd)}&limit=50`;
       const hit = await fetchPath(ctx, suggestUrl);
       if (hit) {
-        const items2 = parseSuggestPayload(hit.text);
-        if (items2) {
+        const items = parseSuggestPayload(hit.text);
+        if (items) {
           const needle = wd.trim().toLowerCase();
-          const filtered = filterSuggest ? items2.filter((it) => String(it.name ?? "").toLowerCase().includes(needle)) : items2;
+          const filtered = filterSuggest ? items.filter((it) => String(it.name ?? "").toLowerCase().includes(needle)) : items;
           const list = filtered.filter((it) => it && (it.id !== void 0 || it.name)).map((it) => ({
             vod_id: String(it.id ?? ""),
             vod_name: String(it.name ?? ""),
@@ -11606,7 +10759,7 @@ function createPanCmsSite(cfg2) {
     const raw = String(id ?? "").trim();
     if (!raw) return { list: [], error_code: "SITE_UNAVAILABLE", message: "影片 ID 无效" };
     if (panOfUrl(raw)) {
-      const vod2 = { vod_id: raw, vod_name: cfg2.fallbackName ?? raw, vod_play_from: "", vod_play_url: "" };
+      const vod2 = { vod_id: raw, vod_name: cfg.fallbackName ?? raw, vod_play_from: "", vod_play_url: "" };
       return expand5(vod2, [raw], ctx);
     }
     const digits = extractDetailId2(raw);
@@ -11615,7 +10768,7 @@ function createPanCmsSite(cfg2) {
     if (!hit) return { list: [], error_code: "SITE_UNAVAILABLE", message: "详情页获取失败（站点不可用或已更换域名）" };
     const vod = {
       vod_id: raw,
-      vod_name: pageTitle(hit.text).replace(/详情介绍.*$/, "").trim() || (cfg2.fallbackName ?? ""),
+      vod_name: pageTitle(hit.text).replace(/详情介绍.*$/, "").trim() || (cfg.fallbackName ?? ""),
       vod_play_from: "",
       vod_play_url: ""
     };
@@ -12020,7 +11173,7 @@ function parseSearchHtml(html, base2, pg) {
       /<div\b[^>]*\bclass=["'][^"']*\bvod-item\b[^"']*["'][^>]*>/gi
     )
   ];
-  const items2 = [];
+  const items = [];
   const seen = /* @__PURE__ */ new Set();
   for (let index = 0; index < starts.length; index += 1) {
     const marker = starts[index];
@@ -12050,11 +11203,11 @@ function parseSearchHtml(html, base2, pg) {
     if (pic) item.vod_pic = pic;
     const remark = textOf3(remarks);
     if (remark) item.vod_remarks = remark;
-    items2.push(item);
+    items.push(item);
   }
   return {
-    items: items2,
-    pagecount: inferPageCount(html, pg, items2.length)
+    items,
+    pagecount: inferPageCount(html, pg, items.length)
   };
 }
 async function searchAt(ctx, base2, wd, pg) {
@@ -12188,7 +11341,7 @@ function parseResourceStream(body) {
   if (payloads.length === 0) {
     return { kind: "error", message: "盘库资源接口返回了无法解析的内容" };
   }
-  const items2 = [];
+  const items = [];
   const errors = [];
   const gateMessages = [];
   let eventCount = 0;
@@ -12202,7 +11355,7 @@ function parseResourceStream(body) {
     const type = strValue(event.type).toLowerCase();
     if (type === "item") {
       const item = resourceFromJson(event.item);
-      if (item) items2.push(item);
+      if (item) items.push(item);
       continue;
     }
     if (type === "error") {
@@ -12214,11 +11367,11 @@ function parseResourceStream(body) {
   if (parsedCount === 0) {
     return { kind: "error", message: "盘库资源接口没有可解析的 SSE 事件" };
   }
-  if (items2.length > 0) {
+  if (items.length > 0) {
     const warning = errors.length > 0 ? errors.join("；") : void 0;
     return {
       kind: "ok",
-      items: items2,
+      items,
       eventCount,
       ...warning ? { warning } : {}
     };
@@ -12378,10 +11531,10 @@ function providerRank(provider) {
 function isNeutralPlatformLabel(name) {
   return name === "" || /^(?:other|unknown|none|null|undefined)$/i.test(name.trim());
 }
-function selectCandidates(items2) {
+function selectCandidates(items) {
   const buckets = /* @__PURE__ */ new Map();
   const seen = /* @__PURE__ */ new Set();
-  for (const item of items2) {
+  for (const item of items) {
     if (item.kind.trim().toLowerCase() === "magnet") continue;
     if (!item.link.includes(OPEN_PATH)) continue;
     const provider = providerOfPlatform(item.platform);
@@ -12697,6 +11850,10 @@ var POSTER_BASE = "https://img.1234cdn.com/img";
 var REQUEST_TIMEOUT_MS2 = 15e3;
 var SESSION_SOFT_TTL_MS = 30 * 60 * 1e3;
 var POW_MAX_T = 5e6;
+var POW_MAX_HEX_LENGTH = 2048;
+var POW_SOLVE_BUDGET_MS = 1e4;
+var POW_TIME_SLICE_MS = 4;
+var POW_BATCH_ITEMS = 2048;
 var SiteRequestError = class extends Error {
   constructor(kind, message) {
     super(message);
@@ -12756,8 +11913,8 @@ function updateJar(jar, setCookies) {
         const n = Number(v);
         if (Number.isFinite(n)) maxAge = n;
       } else if (k === "expires") {
-        const at5 = Date.parse(v);
-        if (Number.isFinite(at5)) expiresAt = at5;
+        const at4 = Date.parse(v);
+        if (Number.isFinite(at4)) expiresAt = at4;
       }
     }
     if (maxAge !== null && maxAge <= 0 || value2 === "" || value2.toLowerCase() === "deleted") {
@@ -12884,17 +12041,54 @@ function parsePowChallenge(body) {
   const N = typeof o.N === "string" ? o.N.trim() : "";
   const x = typeof o.x === "string" ? o.x.trim() : "";
   const t = Number(o.t);
-  if (!/^[0-9a-fA-F]+$/.test(N) || !/^[0-9a-fA-F]+$/.test(x) || !Number.isInteger(t) || t < 0 || t > POW_MAX_T) {
+  if (!/^[0-9a-fA-F]+$/.test(N) || !/^[0-9a-fA-F]+$/.test(x) || N.length > POW_MAX_HEX_LENGTH || x.length > POW_MAX_HEX_LENGTH || !Number.isInteger(t) || t < 0 || t > POW_MAX_T) {
     throw new SiteRequestError("transport", "/res/pow 挑战字段无效");
   }
   return { N, x, t, challenge_id: typeof o.challenge_id === "string" ? o.challenge_id : "" };
 }
-function solvePowHex(challenge) {
+function yieldToEventLoop() {
+  return new Promise((resolve) => {
+    const g = globalThis;
+    if (typeof g.setTimeout === "function") g.setTimeout(resolve, 0);
+    else resolve();
+  });
+}
+async function solvePowHexAsync(challenge, options = {}) {
+  const deadlineMs = options.deadlineMs ?? POW_SOLVE_BUDGET_MS;
+  const now = options.now ?? (() => Date.now());
+  const yieldFn = options.yieldFn ?? yieldToEventLoop;
+  const batchSize = Math.max(1, Math.floor(options.batchSize ?? POW_BATCH_ITEMS));
+  const signal = options.signal;
+  const abortError = () => new SiteRequestError("transport", "PoW 求解已取消");
+  const timeoutError = () => new SiteRequestError("transport", "PoW 求解超时");
+  if (signal?.aborted) throw abortError();
+  if (!Number.isFinite(deadlineMs) || deadlineMs <= 0) throw timeoutError();
+  if (!Number.isInteger(challenge.t) || challenge.t < 0 || challenge.t > POW_MAX_T) {
+    throw new SiteRequestError("transport", "/res/pow 挑战字段无效");
+  }
+  if (challenge.N.length === 0 || challenge.N.length > POW_MAX_HEX_LENGTH || challenge.x.length === 0 || challenge.x.length > POW_MAX_HEX_LENGTH) {
+    throw new SiteRequestError("transport", "/res/pow 挑战字段无效");
+  }
   const modulus = BigInt("0x" + challenge.N);
   if (modulus <= 0n) throw new SiteRequestError("transport", "/res/pow 模数无效");
   let y = BigInt("0x" + challenge.x) % modulus;
+  const started = now();
+  const deadline = started + deadlineMs;
+  let lastYield = started;
   for (let i = 0; i < challenge.t; i += 1) {
     y = y * y % modulus;
+    const completed = i + 1;
+    const current = now();
+    if (signal?.aborted) throw abortError();
+    if (current >= deadline) throw timeoutError();
+    if (completed >= challenge.t) break;
+    if (completed % batchSize === 0 || current - lastYield >= POW_TIME_SLICE_MS) {
+      await yieldFn();
+      if (signal?.aborted) throw abortError();
+      const after = now();
+      if (after >= deadline) throw timeoutError();
+      lastYield = after;
+    }
   }
   return y.toString(16);
 }
@@ -12972,7 +12166,9 @@ async function createSession(ctx, base2) {
     throw new SiteRequestError("transport", `/res/pow HTTP ${powGet.status}`);
   }
   const challenge = parsePowChallenge(strOf(powGet.body));
-  const yHex = solvePowHex(challenge);
+  const yHex = await solvePowHexAsync(challenge, {
+    deadlineMs: POW_SOLVE_BUDGET_MS
+  });
   const postHeaders = {
     "User-Agent": UA4,
     Accept: "application/json, text/plain, */*",
@@ -13590,8 +12786,8 @@ function parseSearchHtml2(html) {
     const inner3 = ul[1] ?? "";
     for (const li of inner3.matchAll(/<li\b[^>]*class=["'][^"']*\bitem\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
       const block = li[1] ?? "";
-      const main = /<div\b[^>]*class=["'][^"']*\ba\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(block);
-      collect(main ? main[1] ?? "" : block);
+      const main2 = /<div\b[^>]*class=["'][^"']*\ba\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(block);
+      collect(main2 ? main2[1] ?? "" : block);
     }
   }
   if (out.length === 0) {
@@ -13698,9 +12894,9 @@ async function search3(ctx, wd, pg) {
       const target = `${session.base}/search/?keyword=${encodeURIComponent(wd)}&page=${pageNo}`;
       const r = await jutouGet(ctx, target, session, session.base);
       if (!r || r.status < 200 || r.status >= 400 || !r.body.trim()) continue;
-      const items2 = parseSearchHtml2(r.body);
-      if (items2.length === 0 && !looksLikeResultPage(r.body)) continue;
-      return { page: pageNo, pagecount: inferPageCount2(r.body, items2.length, pageNo), list: items2 };
+      const items = parseSearchHtml2(r.body);
+      if (items.length === 0 && !looksLikeResultPage(r.body)) continue;
+      return { page: pageNo, pagecount: inferPageCount2(r.body, items.length, pageNo), list: items };
     } catch {
     }
   }
@@ -13970,13 +13166,13 @@ function rawHeadersOf(res) {
 async function getFollowing(ctx, initialUrl, session, timeoutMs) {
   let current = initialUrl;
   for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
-    const sameOrigin = originOfUrl(current) === session.origin;
+    const sameOrigin2 = originOfUrl(current) === session.origin;
     let res = null;
     let lastErrorType = "";
     let lastErrorMessage = "";
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
-        const cookie = sameOrigin ? cookieHeader2(session, Date.now()) : "";
+        const cookie = sameOrigin2 ? cookieHeader2(session, Date.now()) : "";
         const req = {
           url: current,
           method: "GET",
@@ -14016,7 +13212,7 @@ async function getFollowing(ctx, initialUrl, session, timeoutMs) {
     }
     const headers = rawHeadersOf(res);
     const now = Date.now();
-    if (sameOrigin) absorbSetCookies2(session, res.setCookies, now);
+    if (sameOrigin2) absorbSetCookies2(session, res.setCookies, now);
     if ([301, 302, 303, 307, 308].includes(res.status)) {
       const location = headerValue(headers, "location");
       if (!location) {
@@ -14802,8 +13998,8 @@ function absorbSetCookies3(jar, setCookies) {
         const n = Number(v);
         if (Number.isFinite(n)) maxAge = n;
       } else if (k === "expires") {
-        const at5 = Date.parse(v);
-        if (Number.isFinite(at5)) expiresAt = at5;
+        const at4 = Date.parse(v);
+        if (Number.isFinite(at4)) expiresAt = at4;
       }
     }
     if (maxAge !== null && maxAge <= 0 || value2 === "" || value2.toLowerCase() === "deleted") {
@@ -15216,8 +14412,8 @@ function labelValue(html, label) {
 function parseDetailMeta(html, pageUrl) {
   const clean = stripNoise3(html);
   const urlSection = /<div\b[^>]*\bid=["']url["']/i.exec(clean);
-  const main = urlSection?.index !== void 0 ? clean.slice(0, urlSection.index) : clean;
-  const h1Raw = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(main)?.[1] ?? "";
+  const main2 = urlSection?.index !== void 0 ? clean.slice(0, urlSection.index) : clean;
+  const h1Raw = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(main2)?.[1] ?? "";
   const yearSpan = /<span[^>]*class=["'][^"']*\byear\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(h1Raw)?.[1] ?? "";
   const titleRaw = h1Raw.replace(
     /<span[^>]*class=["'][^"']*\byear\b[^"']*["'][^>]*>[\s\S]*?<\/span>/gi,
@@ -15229,7 +14425,7 @@ function parseDetailMeta(html, pageUrl) {
     title = textOf3(docTitle).replace(/\s*-\s*七五网.*$/i, "").replace(/\s*在线观看.*$/i, "").trim();
   }
   let pic = "";
-  const imgBlock = /<div\b[^>]*class=["'][^"']*\bimg\b[^"']*["'][^>]*>[\s\S]{0,800}?<img\b([^>]*)>/i.exec(main)?.[1] ?? "";
+  const imgBlock = /<div\b[^>]*class=["'][^"']*\bimg\b[^"']*["'][^>]*>[\s\S]{0,800}?<img\b([^>]*)>/i.exec(main2)?.[1] ?? "";
   if (imgBlock) pic = attrOf4(imgBlock, "src") || attrOf4(imgBlock, "data-src") || attrOf4(imgBlock, "data-original");
   if (!pic) {
     const og = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(html) ?? /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i.exec(html);
@@ -15237,15 +14433,15 @@ function parseDetailMeta(html, pageUrl) {
   }
   if (!pic) {
     const img = /<img\b[^>]+(?:src|data-src|data-original)=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i.exec(
-      main
+      main2
     );
     pic = img?.[1] ?? "";
   }
   if (pic) pic = resolveUrl2(pageUrl, pic);
-  const area = labelValue(main, "地区");
-  const actor = labelValue(main, "主演");
-  const director = labelValue(main, "导演");
-  const release = labelValue(main, "上映");
+  const area = labelValue(main2, "地区");
+  const actor = labelValue(main2, "主演");
+  const director = labelValue(main2, "导演");
+  const release = labelValue(main2, "上映");
   let year = /(\d{4})/.exec(textOf3(yearSpan))?.[1] ?? "";
   if (!year) year = /(\d{4})/.exec(release)?.[1] ?? "";
   if (!year) year = /\((19\d{2}|20\d{2})\)/.exec(h1Raw)?.[1] ?? "";
@@ -15260,7 +14456,7 @@ function parseDetailMeta(html, pageUrl) {
     const desc = /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i.exec(html)?.[1] ?? /<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i.exec(html)?.[1] ?? "";
     content = decodeEntities2(desc).trim();
   }
-  const remarkHtml = /<div\b[^>]*class=["'][^"']*\botherbox\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(main)?.[1] ?? "";
+  const remarkHtml = /<div\b[^>]*class=["'][^"']*\botherbox\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(main2)?.[1] ?? "";
   const remark = /<em[^>]*>([\s\S]*?)<\/em>/i.exec(remarkHtml)?.[1] ?? "";
   const remarks = textOf3(remark);
   return { title, pic, year, area, actor, director, content, remarks };
@@ -15973,16 +15169,16 @@ async function search6(ctx, wd, pg) {
       lastReason = "接口返回空列表";
       continue;
     }
-    const items2 = env.list.map((v) => buildVod(v)).filter((v) => v !== null);
-    if (items2.length === 0) {
+    const items = env.list.map((v) => buildVod(v)).filter((v) => v !== null);
+    if (items.length === 0) {
       lastReason = "接口返回的条目缺少 vod_id 或 vod_name";
       continue;
     }
-    if (!items2.some((v) => isRelevantTitle(v.vod_name, keyword))) {
-      lastReason = `接口忽略关键词（返回 ${items2.length} 条内容，标题均与“${keyword}”无关）`;
+    if (!items.some((v) => isRelevantTitle(v.vod_name, keyword))) {
+      lastReason = `接口忽略关键词（返回 ${items.length} 条内容，标题均与“${keyword}”无关）`;
       continue;
     }
-    return resultFromEnvelope(env, pageNo, items2);
+    return resultFromEnvelope(env, pageNo, items);
   }
   if (emptyResult) {
     return lastReason === "接口返回空列表" ? { ...emptyResult, message: "未找到匹配内容" } : emptyResult;
@@ -16026,12 +15222,12 @@ async function detail6(ctx, id) {
       lastReason = `接口返回 ${env.list.length} 条内容均未命中 id=${requestedId}`;
       continue;
     }
-    const items2 = matched.map((v) => buildDetail(v)).filter((v) => v !== null);
-    if (items2.length === 0) {
+    const items = matched.map((v) => buildDetail(v)).filter((v) => v !== null);
+    if (items.length === 0) {
       lastReason = `命中 id=${requestedId} 的条目缺少有效字段`;
       continue;
     }
-    return { list: [items2[0]] };
+    return { list: [items[0]] };
   }
   return {
     list: [],
@@ -16313,8 +15509,8 @@ function pickMagnetToken(tok) {
     let part = piece.trim();
     if (!part) continue;
     if (!/^magnet:/i.test(part)) {
-      const at5 = part.toLowerCase().indexOf("magnet:");
-      if (at5 >= 0) part = part.slice(at5);
+      const at4 = part.toLowerCase().indexOf("magnet:");
+      if (at4 >= 0) part = part.slice(at4);
     }
     if (!/^magnet:/i.test(part)) continue;
     const url = normalizeMagnet(part);
@@ -16797,9 +15993,9 @@ function parseSearchCards(html, base2) {
     if (seen.has(id)) continue;
     const title = cleanText(m[2] ?? "") || cleanText(attrs.title ?? "");
     if (!title) continue;
-    const at5 = m.index ?? 0;
-    const itemAt = html.lastIndexOf('<div class="module-item">', at5);
-    const before = html.slice(itemAt >= 0 ? itemAt : Math.max(0, at5 - 2200), at5);
+    const at4 = m.index ?? 0;
+    const itemAt = html.lastIndexOf('<div class="module-item">', at4);
+    const before = html.slice(itemAt >= 0 ? itemAt : Math.max(0, at4 - 2200), at4);
     const imgTag = /<img\b[^>]*>/i.exec(before)?.[0] ?? "";
     const img = imgTag ? tagAttrs(imgTag) : {};
     const pic = img["data-src"] || img["data-original"] || img.src || "";
@@ -17144,8 +16340,8 @@ function parseSearch(html, origin) {
     if (seen.has(id)) continue;
     const title = cleanText(m[2] ?? "") || cleanText(attrs.title ?? "");
     if (!title) continue;
-    const at5 = m.index ?? 0;
-    const tail = area.slice(at5, Math.min(area.length, at5 + 2400));
+    const at4 = m.index ?? 0;
+    const tail = area.slice(at4, Math.min(area.length, at4 + 2400));
     const nextItem = tail.indexOf("<li", 4);
     const itemText = nextItem > 0 ? tail.slice(0, nextItem) : tail;
     const size = cleanText(firstMatch(/文件大小[:：]?\s*(?:<\/em>)?\s*([^<]+)/i, itemText));
@@ -17370,9 +16566,9 @@ function parseSearch3(html, base2) {
     if (!hit?.[1] || seen.has(hit[1])) continue;
     const title = cleanText(m[2] ?? "") || cleanText(attrs.title ?? "");
     if (!title) continue;
-    const at5 = m.index ?? 0;
-    const rowEnd = html.indexOf("</tr>", at5);
-    const row = html.slice(at5, rowEnd > at5 ? rowEnd : Math.min(html.length, at5 + 2500));
+    const at4 = m.index ?? 0;
+    const rowEnd = html.indexOf("</tr>", at4);
+    const row = html.slice(at4, rowEnd > at4 ? rowEnd : Math.min(html.length, at4 + 2500));
     const size = cleanText(firstMatch(/<td\b[^>]*class=["'][^"']*\bsize\b[^"']*["'][^>]*>([\s\S]*?)<\/td>/i, row));
     seen.add(hit[1]);
     out.push({
@@ -18165,6 +17361,46 @@ init_log();
 
 // src/engine/sites/online/helpers.ts
 init_fetch();
+
+// src/engine/sites/online/site-compat.ts
+var ONLINE_SITE_COMPAT = {
+  detailSiteSuffixes: [
+    { site: "奈飞工厂", pattern: "奈飞工厂" },
+    { site: "NetflixGC", pattern: "NetflixGC" },
+    { site: "独播库", pattern: "独播库" },
+    { site: "片库", pattern: "片库" },
+    { site: "看看鸭", pattern: "看看鸭" },
+    { site: "好片严选", pattern: "好片严选" },
+    { site: "剧踪影院", pattern: "剧踪影院" },
+    { site: "66大片网", pattern: "66\\s*大片网" },
+    { site: "APP影院", pattern: "APP影院" },
+    { site: "影夕视频", pattern: "影夕视频" }
+  ],
+  cardGenericSuffixes: ["在线观看", "免费在线观看", "高清完整版", "详情介绍"],
+  cardSiteSuffixes: [
+    { site: "奈飞工厂", pattern: "奈飞工厂" },
+    { site: "NetflixGC", pattern: "NetflixGC" },
+    { site: "好片严选", pattern: "好片严选" },
+    { site: "看看鸭", pattern: "看看鸭" },
+    { site: "APP影院", pattern: "APP影院" },
+    { site: "片库", pattern: "片库" },
+    { site: "独播库", pattern: "独播库" },
+    { site: "剧踪影院", pattern: "剧踪影院" },
+    { site: "66大片网", pattern: "66\\s*大片网" },
+    { site: "影夕视频", pattern: "影夕视频" }
+  ]
+};
+function detailTitleSiteSuffixSource() {
+  return ONLINE_SITE_COMPAT.detailSiteSuffixes.map((rule) => rule.pattern).join("|");
+}
+function cardTitleSuffixSource() {
+  return [
+    ...ONLINE_SITE_COMPAT.cardGenericSuffixes,
+    ...ONLINE_SITE_COMPAT.cardSiteSuffixes.map((rule) => rule.pattern)
+  ].join("|");
+}
+
+// src/engine/sites/online/helpers.ts
 var UA5 = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 function decodeEntities4(input) {
   return String(input ?? "").replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (all, code) => {
@@ -18284,7 +17520,7 @@ async function tryFetchText(ctx, pathOrUrl, opt = {}) {
     return null;
   }
 }
-function parseJson9(text2) {
+function parseJson8(text2) {
   let s = String(text2 ?? "").replace(/^\uFEFF/, "").trim();
   if (!s) return null;
   try {
@@ -18343,7 +17579,7 @@ function detailTitle2(html) {
       ""
     );
     raw = raw.replace(
-      /\s*[-–—|]\s*[^-–—|]*(?:奈飞工厂|NetflixGC|独播库|片库|看看鸭|好片严选|剧踪影院|66\s*大片网|APP影院|影夕视频).*$/i,
+      new RegExp(`\\s*[-–—|]\\s*[^-–—|]*(?:${detailTitleSiteSuffixSource()}).*$`, "i"),
       ""
     );
     title = raw.trim();
@@ -18396,7 +17632,7 @@ function normalizeCardTitle(raw) {
   let s = cleanCardText(raw);
   s = s.replace(/\s*[-_|–—]\s*第\s*\d+\s*集(?:\s*[（(].*?[)）])?\s*$/i, "");
   s = s.replace(
-    /\s*[-_|–—]\s*(?:在线观看|免费在线观看|高清完整版|详情介绍|奈飞工厂|NetflixGC|好片严选|看看鸭|APP影院|片库|独播库|剧踪影院|66\s*大片网|影夕视频).*$/i,
+    new RegExp(`\\s*[-_|–—]\\s*(?:${cardTitleSuffixSource()}).*$`, "i"),
     ""
   );
   s = s.replace(
@@ -19442,7 +18678,7 @@ function computeToken(videoId, eToken) {
 function parseResList(raw) {
   let value2 = raw;
   for (let i = 0; i < 2 && typeof value2 === "string"; i += 1) {
-    value2 = parseJson9(value2);
+    value2 = parseJson8(value2);
   }
   if (!Array.isArray(value2)) return [];
   const out = [];
@@ -19477,7 +18713,7 @@ async function fetchAikanLines(ctx, id) {
       timeoutMs: 15e3
     }
   );
-  const env = api ? parseJson9(api.html) : null;
+  const env = api ? parseJson8(api.html) : null;
   const data = asRecord(env?.data);
   const rawLines = Array.isArray(data?.list) ? data.list : null;
   if (!api || !env || !data || !rawLines) {
@@ -19600,87 +18836,28 @@ var aikanbotModule = {
   }
 };
 
-// src/engine/sites/online/maccmsHtml.ts
+// src/engine/sites/online/maccms/common.ts
 function looksLikeHtml(html) {
   return /^\s*(?:<!doctype\b|<!--|<[a-z])/i.test(html);
 }
 function htmlDocumentOf(body) {
   if (/^\s*"/.test(body)) {
-    const decoded = parseJson9(body);
+    const decoded = parseJson8(body);
     return typeof decoded === "string" && looksLikeHtml(decoded) ? decoded : null;
   }
   return looksLikeHtml(body) ? body : null;
-}
-async function tryFetchHtml(ctx, pathOrUrl, opt) {
-  const res = await tryFetchText(ctx, pathOrUrl, opt);
-  if (!res) return null;
-  const html = htmlDocumentOf(res.html);
-  return html ? { ...res, html } : null;
 }
 function fill(template, vars) {
   let out = template;
   for (const [k, v] of Object.entries(vars)) out = out.split(`{${k}}`).join(v);
   return out;
 }
-function escapeRe2(s) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
 function maskNonContent(html) {
   return String(html ?? "").replace(/<!--[\s\S]*?-->/g, (m) => " ".repeat(m.length)).replace(/<script\b[\s\S]*?<\/script>/gi, (m) => " ".repeat(m.length)).replace(/<style\b[\s\S]*?<\/style>/gi, (m) => " ".repeat(m.length));
 }
-var LAZY_COVER_ATTRS = [
-  "data-original",
-  "data-src",
-  "data-lazy-src",
-  "data-lazy",
-  "data-echo",
-  "data-bg",
-  "data-bg-src",
-  "data-background",
-  "data-background-image",
-  "data-lazy-bg",
-  "data-poster",
-  "data-cover",
-  "data-thumb",
-  "data-image"
-];
-function isPlaceholderCover(raw) {
-  const u = raw.trim();
-  if (!u || /^(?:data|javascript|about):/i.test(u)) return true;
-  return /\/(?:loading|load|placeholder|blank|spacer|pixel)(?:[-_.][^/?#]*)?\.(?:gif|png|jpe?g|svg|webp)(?:[?#]|$)/i.test(u);
-}
-function lazyCoverFromAnchor(attrs) {
-  for (const name of LAZY_COVER_ATTRS) {
-    const v = attrValue2(attrs, name);
-    if (v && !isPlaceholderCover(v) && /^(?:https?:)?\/\/|^\//i.test(v)) return v;
-  }
-  const style = attrValue2(attrs, "style");
-  const m = /background(?:-image)?\s*:[^;]*url\(\s*["']?([^"')]+)["']?\s*\)/i.exec(style);
-  const fromStyle = decodeEntities4(m?.[1] ?? "").trim();
-  if (fromStyle && !isPlaceholderCover(fromStyle) && /^(?:https?:)?\/\/|^\//i.test(fromStyle)) return fromStyle;
-  return "";
-}
-function fillCoversFromLazyAnchors(html, pageUrl, items2, linkRe) {
-  const missing = new Set(
-    items2.filter((it) => !it.vod_pic || isPlaceholderCover(it.vod_pic)).map((it) => it.vod_id)
-  );
-  if (missing.size === 0) return items2;
-  const covers = /* @__PURE__ */ new Map();
-  for (const m of maskNonContent(html).matchAll(/<a\b([^>]*)>/gi)) {
-    const attrs = m[1] ?? "";
-    const href = attrValue2(attrs, "href");
-    if (!href) continue;
-    linkRe.lastIndex = 0;
-    const id = linkRe.exec(href)?.[1] ?? "";
-    if (!id || !missing.has(id) || covers.has(id)) continue;
-    const raw = lazyCoverFromAnchor(attrs);
-    if (raw) covers.set(id, absUrl3(pageUrl, raw));
-  }
-  if (covers.size === 0) return items2;
-  return items2.map((it) => {
-    const pic = covers.get(it.vod_id);
-    return pic ? { ...it, vod_pic: pic } : it;
-  });
+function attrValue2(attrs, name) {
+  const m = new RegExp(`\\b${escapeRe(name)}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(attrs);
+  return decodeEntities4(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
 }
 function cleanLineName(raw) {
   return stripTags(raw).replace(/\[object Object\]/gi, " ").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
@@ -19689,10 +18866,6 @@ function cleanEpisodeName(raw, nid) {
   let s = cleanLineName(raw);
   if (!s || /^(?:立即播放|立即观看|点击播放|播放|详情|查看详情|在线播放)$/i.test(s)) s = `第${nid}集`;
   return s.slice(0, 60);
-}
-function attrValue2(attrs, name) {
-  const m = new RegExp(`\\b${escapeRe2(name)}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(attrs);
-  return decodeEntities4(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
 }
 function nidSort(a, b) {
   const an = Number(a.nid);
@@ -19751,6 +18924,143 @@ function buildPlaylistValue(lines, id) {
   }
   return { from: fromNames.join("$$$"), url: urlGroups.join("$$$") };
 }
+
+// src/engine/sites/online/maccms/cards.ts
+var LAZY_COVER_ATTRS = [
+  "data-original",
+  "data-src",
+  "data-lazy-src",
+  "data-lazy",
+  "data-echo",
+  "data-bg",
+  "data-bg-src",
+  "data-background",
+  "data-background-image",
+  "data-lazy-bg",
+  "data-poster",
+  "data-cover",
+  "data-thumb",
+  "data-image"
+];
+function isPlaceholderCover(raw) {
+  const u = raw.trim();
+  if (!u || /^(?:data|javascript|about):/i.test(u)) return true;
+  return /\/(?:loading|load|placeholder|blank|spacer|pixel)(?:[-_.][^/?#]*)?\.(?:gif|png|jpe?g|svg|webp)(?:[?#]|$)/i.test(u);
+}
+function lazyCoverFromAnchor(attrs) {
+  for (const name of LAZY_COVER_ATTRS) {
+    const v = attrValue2(attrs, name);
+    if (v && !isPlaceholderCover(v) && /^(?:https?:)?\/\/|^\//i.test(v)) return v;
+  }
+  const style = attrValue2(attrs, "style");
+  const m = /background(?:-image)?\s*:[^;]*url\(\s*["']?([^"')]+)["']?\s*\)/i.exec(style);
+  const fromStyle = decodeEntities4(m?.[1] ?? "").trim();
+  if (fromStyle && !isPlaceholderCover(fromStyle) && /^(?:https?:)?\/\/|^\//i.test(fromStyle)) return fromStyle;
+  return "";
+}
+function fillCoversFromLazyAnchors(html, pageUrl, items, linkRe) {
+  const missing = new Set(
+    items.filter((it) => !it.vod_pic || isPlaceholderCover(it.vod_pic)).map((it) => it.vod_id)
+  );
+  if (missing.size === 0) return items;
+  const covers = /* @__PURE__ */ new Map();
+  for (const m of maskNonContent(html).matchAll(/<a\b([^>]*)>/gi)) {
+    const attrs = m[1] ?? "";
+    const href = attrValue2(attrs, "href");
+    if (!href) continue;
+    linkRe.lastIndex = 0;
+    const id = linkRe.exec(href)?.[1] ?? "";
+    if (!id || !missing.has(id) || covers.has(id)) continue;
+    const raw = lazyCoverFromAnchor(attrs);
+    if (raw) covers.set(id, absUrl3(pageUrl, raw));
+  }
+  if (covers.size === 0) return items;
+  return items.map((it) => {
+    const pic = covers.get(it.vod_id);
+    return pic ? { ...it, vod_pic: pic } : it;
+  });
+}
+function parseSuggest(html, pageUrl) {
+  const j = parseJson8(html);
+  if (!j) return null;
+  const arr = Array.isArray(j) ? j : asRecord(j)?.list;
+  if (!Array.isArray(arr)) return null;
+  const out = [];
+  for (const raw of arr) {
+    const it = asRecord(raw);
+    if (!it) continue;
+    const id = text(it.id ?? it.vod_id);
+    const name = text(it.name ?? it.vod_name).replace(/\[object Object\]/gi, "").trim();
+    if (!id || !name) continue;
+    const pic = text(it.pic ?? it.vod_pic);
+    const remark = text(it.remark ?? it.remarks ?? it.vod_remarks).replace(/\[object Object\]/gi, "").trim();
+    out.push({
+      vod_id: id,
+      vod_name: name,
+      ...pic ? { vod_pic: absUrl3(pageUrl, pic) } : {},
+      ...remark ? { vod_remarks: remark } : {}
+    });
+  }
+  return out;
+}
+function isBlockedSearch(html) {
+  if (/<title[^>]*>[^<]*(?:安全验证|人机验证|系统提示)[^<]*<\/title>/i.test(html)) return true;
+  const head = stripTags(maskNonContent(html)).slice(0, 600);
+  return /系统安全验证|人机验证|防火墙正在检查|系统提示/.test(head);
+}
+function mergeSearchItems(htmlItems, suggestItems, siteName) {
+  const merged = /* @__PURE__ */ new Map();
+  for (const it of htmlItems) merged.set(it.vod_id, { ...it });
+  for (const it of suggestItems ?? []) {
+    const old = merged.get(it.vod_id);
+    if (!old) {
+      merged.set(it.vod_id, { ...it });
+    } else {
+      merged.set(it.vod_id, {
+        ...it,
+        ...old,
+        ...old.vod_pic || it.vod_pic ? { vod_pic: old.vod_pic || it.vod_pic } : {},
+        ...old.vod_remarks || it.vod_remarks ? { vod_remarks: old.vod_remarks || it.vod_remarks } : {}
+      });
+    }
+  }
+  return [...merged.values()].map((it) => {
+    let remark = (it.vod_remarks ?? "").replace(/\[object Object\]/gi, "").trim();
+    if (!remark) remark = siteName;
+    return { ...it, vod_remarks: remark };
+  });
+}
+
+// src/engine/sites/online/maccms/anthology.ts
+function parseAnthologyTemplate(html, playRe) {
+  const visible = maskNonContent(html);
+  const tabSeg = /<div\b[^>]*class=["'][^"']*\banthology-tab\b[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<div\b[^>]*class=["'][^"']*\banthology-list\b/i.exec(
+    visible
+  )?.[1];
+  if (!tabSeg) return [];
+  const tabs = [];
+  for (const m of tabSeg.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)) {
+    const inner3 = (m[1] ?? "").replace(/<span\b[^>]*\bbadge\b[^>]*>[\s\S]*?<\/span>/gi, " ");
+    const name = cleanLineName(inner3);
+    if (name) tabs.push(name);
+  }
+  if (tabs.length === 0) return [];
+  const boxOpen = /<div\b[^>]*class=["'][^"']*\banthology-list-box\b[^"']*["'][^>]*>/gi;
+  const marks = [...visible.matchAll(boxOpen)];
+  const lines = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (let i = 0; i < marks.length && i < tabs.length; i += 1) {
+    const start = marks[i].index ?? 0;
+    const end = i + 1 < marks.length ? marks[i + 1].index ?? visible.length : visible.length;
+    const parsed = parseEpisodesFromArea(visible.slice(start, end), playRe);
+    if (!parsed || seen.has(parsed.sid)) continue;
+    seen.add(parsed.sid);
+    lines.push({ sid: parsed.sid, name: tabs[i], eps: parsed.eps });
+  }
+  return lines;
+}
+
+// src/engine/sites/online/maccms/hp.ts
 function parseHpTemplate(html, playRe) {
   const buttons = [];
   for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
@@ -19783,7 +19093,7 @@ function parseHpTemplate(html, playRe) {
     for (const lm of seg.matchAll(
       /<script\b[^>]*class=["'][^"']*\bhp-ep-lazy-data\b[^"']*["'][^>]*>([\s\S]*?)<\/script>/gi
     )) {
-      const arr = parseJson9(lm[1] ?? "");
+      const arr = parseJson8(lm[1] ?? "");
       if (!Array.isArray(arr)) continue;
       for (const raw of arr) {
         const it = asRecord(raw);
@@ -19800,6 +19110,8 @@ function parseHpTemplate(html, playRe) {
   const ordered = [...groups.entries()].sort((a, b) => Number(a[0]) - Number(b[0]));
   return ordered.map(([sid, eps], i) => ({ sid, name: buttons[i] ?? buttons[buttons.length - 1] ?? `线路${sid}`, eps }));
 }
+
+// src/engine/sites/online/maccms/stui.ts
 function parseStuiTemplate(html, playRe) {
   const visible = maskNonContent(html);
   const titleRe = /<h3\b[^>]*class=["'][^"']*\btitle\b[^"']*["'][^>]*>([\s\S]*?)<\/h3>/gi;
@@ -19822,6 +19134,8 @@ function parseStuiTemplate(html, playRe) {
   }
   return lines;
 }
+
+// src/engine/sites/online/maccms/tabs.ts
 function parseSourceTabs(html, playRe) {
   const visible = maskNonContent(html);
   const lines = [];
@@ -19833,7 +19147,7 @@ function parseSourceTabs(html, playRe) {
     const name = cleanLineName(m[3] ?? "");
     const target = attrValue2(attrs, "data-target").replace(/^#/, "");
     if (!name || !target) continue;
-    const idRe = new RegExp(`\\bid\\s*=\\s*["']${escapeRe2(target)}["']`, "i");
+    const idRe = new RegExp(`\\bid\\s*=\\s*["']${escapeRe(target)}["']`, "i");
     const idMatch = idRe.exec(visible);
     if (!idMatch) continue;
     const paneStart = idMatch.index;
@@ -19844,33 +19158,6 @@ function parseSourceTabs(html, playRe) {
     if (!parsed || seen.has(parsed.sid)) continue;
     seen.add(parsed.sid);
     lines.push({ sid: parsed.sid, name, eps: parsed.eps });
-  }
-  return lines;
-}
-function parseAnthologyTemplate(html, playRe) {
-  const visible = maskNonContent(html);
-  const tabSeg = /<div\b[^>]*class=["'][^"']*\banthology-tab\b[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<div\b[^>]*class=["'][^"']*\banthology-list\b/i.exec(
-    visible
-  )?.[1];
-  if (!tabSeg) return [];
-  const tabs = [];
-  for (const m of tabSeg.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)) {
-    const inner3 = (m[1] ?? "").replace(/<span\b[^>]*\bbadge\b[^>]*>[\s\S]*?<\/span>/gi, " ");
-    const name = cleanLineName(inner3);
-    if (name) tabs.push(name);
-  }
-  if (tabs.length === 0) return [];
-  const boxOpen = /<div\b[^>]*class=["'][^"']*\banthology-list-box\b[^"']*["'][^>]*>/gi;
-  const marks = [...visible.matchAll(boxOpen)];
-  const lines = [];
-  const seen = /* @__PURE__ */ new Set();
-  for (let i = 0; i < marks.length && i < tabs.length; i += 1) {
-    const start = marks[i].index ?? 0;
-    const end = i + 1 < marks.length ? marks[i + 1].index ?? visible.length : visible.length;
-    const parsed = parseEpisodesFromArea(visible.slice(start, end), playRe);
-    if (!parsed || seen.has(parsed.sid)) continue;
-    seen.add(parsed.sid);
-    lines.push({ sid: parsed.sid, name: tabs[i], eps: parsed.eps });
   }
   return lines;
 }
@@ -19887,17 +19174,14 @@ function moduleTabNames(html) {
   }
   return names;
 }
-function parsePlaylist(html, cfg2, id) {
-  const template = fill(cfg2.playPath, { id, sid: "{sid}", nid: "{nid}" });
+
+// src/engine/sites/online/maccms/playlist.ts
+function buildPlayRegex(playPath, id) {
+  const template = fill(playPath, { id, sid: "{sid}", nid: "{nid}" });
   const reStr = template.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace("\\{sid\\}", "(\\d+)").replace("\\{nid\\}", "(\\d+)");
-  const playRe = new RegExp(reStr, "i");
-  const specialized = [
-    parseHpTemplate(html, playRe),
-    parseStuiTemplate(html, playRe),
-    parseSourceTabs(html, playRe),
-    parseAnthologyTemplate(html, playRe)
-  ].find((lines2) => lines2.length > 0);
-  if (specialized) return buildPlaylistValue(specialized, id);
+  return new RegExp(reStr, "i");
+}
+function parseGenericPlaylist(html, playRe, id) {
   const groups = collectAnchorGroups(html, playRe);
   if (groups.size === 0) return { from: "", url: "" };
   const orderedSids = [...groups.keys()];
@@ -19927,31 +19211,21 @@ function parsePlaylist(html, cfg2, id) {
   }));
   return buildPlaylistValue(lines, id);
 }
-function parseSuggest(html, pageUrl) {
-  const j = parseJson9(html);
-  if (!j) return null;
-  const arr = Array.isArray(j) ? j : asRecord(j)?.list;
-  if (!Array.isArray(arr)) return null;
-  const out = [];
-  for (const raw of arr) {
-    const it = asRecord(raw);
-    if (!it) continue;
-    const id = text(it.id ?? it.vod_id);
-    const name = text(it.name ?? it.vod_name).replace(/\[object Object\]/gi, "").trim();
-    if (!id || !name) continue;
-    const pic = text(it.pic ?? it.vod_pic);
-    const remark = text(it.remark ?? it.remarks ?? it.vod_remarks).replace(/\[object Object\]/gi, "").trim();
-    out.push({
-      vod_id: id,
-      vod_name: name,
-      ...pic ? { vod_pic: absUrl3(pageUrl, pic) } : {},
-      ...remark ? { vod_remarks: remark } : {}
-    });
-  }
-  return out;
+function parsePlaylist(html, cfg, id) {
+  const playRe = buildPlayRegex(cfg.playPath, id);
+  const specialized = [
+    parseHpTemplate(html, playRe),
+    parseStuiTemplate(html, playRe),
+    parseSourceTabs(html, playRe),
+    parseAnthologyTemplate(html, playRe)
+  ].find((lines) => lines.length > 0);
+  if (specialized) return buildPlaylistValue(specialized, id);
+  return parseGenericPlaylist(html, playRe, id);
 }
-function buildDetail2(html, cfg2, id, pageUrl) {
-  const title = detailTitle2(html) || cfg2.name;
+
+// src/engine/sites/online/maccms/detail.ts
+function buildDetail2(html, cfg, id, pageUrl) {
+  const title = detailTitle2(html) || cfg.name;
   const picRaw = metaContent3(html, "og:image") || firstImgSrc(html.slice(0, 6e4));
   const content = metaContent3(html, "description") || metaContent3(html, "og:description");
   const remarks = extractRemarks(html);
@@ -19959,7 +19233,7 @@ function buildDetail2(html, cfg2, id, pageUrl) {
   const area = labeledField(html, ["地区", "国家", "制片地区"], ["类型", "语言", "年份", "更新", "集数", "导演", "主演", "简介", "剧情"]);
   const actor = labeledField(html, ["主演", "演员"], ["导演", "年份", "地区", "类型", "语言", "更新", "集数", "简介", "剧情"]);
   const director = labeledField(html, ["导演"], ["主演", "演员", "年份", "地区", "类型", "语言", "更新", "集数", "简介", "剧情"]);
-  const playlist = parsePlaylist(html, cfg2, id);
+  const playlist = parsePlaylist(html, cfg, id);
   return {
     vod_id: id,
     vod_name: title,
@@ -19974,8 +19248,10 @@ function buildDetail2(html, cfg2, id, pageUrl) {
     vod_play_url: playlist.url
   };
 }
+
+// src/engine/sites/online/maccms/player.ts
 function extractAssignedObject(html, name) {
-  const m = new RegExp(`(?:window\\.)?${escapeRe2(name)}\\s*=\\s*\\{`).exec(html);
+  const m = new RegExp(`(?:window\\.)?${escapeRe(name)}\\s*=\\s*\\{`).exec(html);
   if (!m) return null;
   const start = (m.index ?? 0) + m[0].length - 1;
   let depth = 0;
@@ -19998,7 +19274,7 @@ function extractAssignedObject(html, name) {
     } else if (c === "}") {
       depth -= 1;
       if (depth === 0) {
-        const rec = asRecord(parseJson9(html.slice(start, i + 1)));
+        const rec = asRecord(parseJson8(html.slice(start, i + 1)));
         return rec;
       }
     }
@@ -20020,34 +19296,37 @@ function directResult(ctx, url, pageUrl, referer, hint) {
   if (out.parse === 0) out.header = directHeaders(ctx, pageUrl);
   return out;
 }
-function isBlockedSearch(html) {
-  if (/<title[^>]*>[^<]*(?:安全验证|人机验证|系统提示)[^<]*<\/title>/i.test(html)) return true;
-  const head = stripTags(maskNonContent(html)).slice(0, 600);
-  return /系统安全验证|人机验证|防火墙正在检查|系统提示/.test(head);
+
+// src/engine/sites/online/maccmsHtml.ts
+async function tryFetchHtml(ctx, pathOrUrl, opt) {
+  const res = await tryFetchText(ctx, pathOrUrl, opt);
+  if (!res) return null;
+  const html = htmlDocumentOf(res.html);
+  return html ? { ...res, html } : null;
 }
-function createMacCmsHtmlSite(cfg2) {
-  const detailPath = cfg2.detailPath;
-  const playPath = cfg2.playPath;
-  const suggestTpl = cfg2.suggestPath ?? "/index.php/ajax/suggest?mid=1&wd={kw}&limit=10";
-  const htmlSearchTpl = cfg2.searchPath ?? (cfg2.suggestPath ? "/vodsearch/-------------.html?wd={kw}&page={pg}" : "");
+function createMacCmsHtmlSite(cfg) {
+  const detailPath = cfg.detailPath;
+  const playPath = cfg.playPath;
+  const suggestTpl = cfg.suggestPath ?? "/index.php/ajax/suggest?mid=1&wd={kw}&limit=10";
+  const htmlSearchTpl = cfg.searchPath ?? (cfg.suggestPath ? "/vodsearch/-------------.html?wd={kw}&page={pg}" : "");
   async function search23(ctx, wd, pg) {
     const kw = String(wd ?? "").trim();
     const pageNo = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
     if (!kw) return { page: 1, pagecount: 1, list: [] };
-    if (!cfg2.suggestPath && !htmlSearchTpl) return { page: pageNo, pagecount: pageNo, list: [] };
+    if (!cfg.suggestPath && !htmlSearchTpl) return { page: pageNo, pagecount: pageNo, list: [] };
     const suggestPath = suggestTpl.replace("{kw}", encodeURIComponent(kw));
     const htmlPath = fill(htmlSearchTpl, { kw: encodeURIComponent(kw), pg: String(pageNo) });
     const [hit, res] = await Promise.all([
-      cfg2.suggestPath ? tryFetchText(ctx, suggestPath, { accept: "application/json, text/plain, */*" }) : Promise.resolve(null),
+      cfg.suggestPath ? tryFetchText(ctx, suggestPath, { accept: "application/json, text/plain, */*" }) : Promise.resolve(null),
       htmlSearchTpl ? tryFetchHtml(ctx, htmlPath) : Promise.resolve(null)
     ]);
     let htmlItems = [];
     let pageCount = 1;
     const htmlUsable = !htmlSearchTpl || Boolean(res && !isBlockedSearch(res.html));
     if (res && htmlUsable) {
-      const scanHtml = cfg2.searchAreaRe ? cfg2.searchAreaRe.exec(res.html)?.[0] ?? "" : res.html;
+      const scanHtml = cfg.searchAreaRe ? cfg.searchAreaRe.exec(res.html)?.[0] ?? "" : res.html;
       if (scanHtml) {
-        const linkRe = cfg2.searchLinkRe ?? /(?:\/voddetail\/|\/detail\/)(\d+)\.html/i;
+        const linkRe = cfg.searchLinkRe ?? /(?:\/voddetail\/|\/detail\/)(\d+)\.html/i;
         htmlItems = parseLinkCards(scanHtml, res.finalUrl, (href) => {
           linkRe.lastIndex = 0;
           return linkRe.exec(href)?.[1] ?? null;
@@ -20059,9 +19338,9 @@ function createMacCmsHtmlSite(cfg2) {
     let suggestItems = null;
     let suggestUsable = false;
     if (hit) {
-      const items2 = parseSuggest(hit.html, hit.finalUrl);
-      if (items2) {
-        suggestItems = items2;
+      const items = parseSuggest(hit.html, hit.finalUrl);
+      if (items) {
+        suggestItems = items;
         suggestUsable = true;
       }
     }
@@ -20071,29 +19350,10 @@ function createMacCmsHtmlSite(cfg2) {
         pagecount: pageNo,
         list: [],
         error_code: "SITE_UNAVAILABLE",
-        message: `${cfg2.name} 搜索失败：响应为空或不是有效 HTML/JSON`
+        message: `${cfg.name} 搜索失败：响应为空或不是有效 HTML/JSON`
       };
     }
-    const merged = /* @__PURE__ */ new Map();
-    for (const it of htmlItems) merged.set(it.vod_id, { ...it });
-    for (const it of suggestItems ?? []) {
-      const old = merged.get(it.vod_id);
-      if (!old) {
-        merged.set(it.vod_id, { ...it });
-      } else {
-        merged.set(it.vod_id, {
-          ...it,
-          ...old,
-          ...old.vod_pic || it.vod_pic ? { vod_pic: old.vod_pic || it.vod_pic } : {},
-          ...old.vod_remarks || it.vod_remarks ? { vod_remarks: old.vod_remarks || it.vod_remarks } : {}
-        });
-      }
-    }
-    const list = [...merged.values()].map((it) => {
-      let remark = (it.vod_remarks ?? "").replace(/\[object Object\]/gi, "").trim();
-      if (!remark) remark = cfg2.name;
-      return { ...it, vod_remarks: remark };
-    });
+    const list = mergeSearchItems(htmlItems, suggestItems, cfg.name);
     return {
       page: pageNo,
       pagecount: htmlItems.length > 0 ? Math.max(1, pageCount) : 1,
@@ -20109,14 +19369,14 @@ function createMacCmsHtmlSite(cfg2) {
       return {
         list: [],
         error_code: "SITE_UNAVAILABLE",
-        message: `${cfg2.name} 详情页获取失败：响应为空或不是有效 HTML`
+        message: `${cfg.name} 详情页获取失败：响应为空或不是有效 HTML`
       };
     }
     const pageError = classifyErrorHtml(res.html);
     if (pageError) {
-      return errorDetail(pageError, pageError === "SHARE_INVALID" ? `${cfg2.name} 该影片已失效或不存在` : `${cfg2.name} 详情页被验证或不可用`);
+      return errorDetail(pageError, pageError === "SHARE_INVALID" ? `${cfg.name} 该影片已失效或不存在` : `${cfg.name} 详情页被验证或不可用`);
     }
-    return { list: [buildDetail2(res.html, cfg2, rawId2, res.finalUrl)] };
+    return { list: [buildDetail2(res.html, cfg, rawId2, res.finalUrl)] };
   }
   async function play23(ctx, tok, _flag) {
     const raw = String(tok ?? "").trim();
@@ -20130,22 +19390,22 @@ function createMacCmsHtmlSite(cfg2) {
     const path3 = fill(playPath, { id, sid, nid });
     const pageUrl = absUrl3(base(ctx), path3);
     const rawRes = await tryFetchText(ctx, path3, { referer: originOf3(pageUrl) + "/" });
-    if (!rawRes) return errorPlay(`${cfg2.name} 播放页获取失败`, "SITE_UNAVAILABLE");
+    if (!rawRes) return errorPlay(`${cfg.name} 播放页获取失败`, "SITE_UNAVAILABLE");
     const documentHtml = htmlDocumentOf(rawRes.html);
     if (!documentHtml) {
       const code = classifyUpstreamError(rawRes.html.slice(0, 2e3), "SITE_UNAVAILABLE");
-      return errorPlay(`${cfg2.name} 播放页返回空响应、错误体或非 HTML 内容`, code);
+      return errorPlay(`${cfg.name} 播放页返回空响应、错误体或非 HTML 内容`, code);
     }
     const res = { ...rawRes, html: documentHtml };
     const upstreamError = classifyErrorHtml(res.html, { play: true });
     if (upstreamError) {
       return errorPlay(
-        `${cfg2.name} ${upstreamError === "EPISODE_UNAVAILABLE" ? "该剧集/片源已失效或被拦截" : "播放页被风控或暂不可用"}`,
+        `${cfg.name} ${upstreamError === "EPISODE_UNAVAILABLE" ? "该剧集/片源已失效或被拦截" : "播放页被风控或暂不可用"}`,
         upstreamError
       );
     }
     const finalPage = res.finalUrl || pageUrl;
-    const pd = extractPlayerData(res.html, cfg2.playerVars ?? ["player_aaaa", "player_data"]);
+    const pd = extractPlayerData(res.html, cfg.playerVars ?? ["player_aaaa", "player_data"]);
     if (pd && typeof pd.url === "string") {
       const rawUrl = pd.url;
       const from = text(pd.from);
@@ -20162,7 +19422,7 @@ function createMacCmsHtmlSite(cfg2) {
           message: `播放源 ${from || "未知"} 指向外部页面，交客户端/解析器打开真实目标`
         };
       }
-      if (cfg2.key === "kankanya" && rawUrl) {
+      if (cfg.key === "kankanya" && rawUrl) {
         const target = absUrl3(finalPage, `/kkyplayer/index.php?vid=${encodeURIComponent(rawUrl)}`);
         return {
           parse: 1,
@@ -20202,12 +19462,12 @@ function createMacCmsHtmlSite(cfg2) {
       }
     }
     const fallbackError = classifyErrorHtml(res.html, { play: true });
-    if (fallbackError) return errorPlay(`${cfg2.name} 播放页未找到可用片源或被拦截`, fallbackError);
+    if (fallbackError) return errorPlay(`${cfg.name} 播放页未找到可用片源或被拦截`, fallbackError);
     return {
       parse: 1,
       url: finalPage,
       header: navHeaders(finalPage, finalPage, originOf3(finalPage)),
-      message: pd ? `${cfg2.name} 播放页（${text(pd.from) || "未知源"} 自定义令牌，交客户端 WebView/站点解析器）` : `${cfg2.name} 播放页（交客户端 WebView 解析）`
+      message: pd ? `${cfg.name} 播放页（${text(pd.from) || "未知源"} 自定义令牌，交客户端 WebView/站点解析器）` : `${cfg.name} 播放页（交客户端 WebView 解析）`
     };
   }
   return { search: search23, detail: detail23, play: play23 };
@@ -20220,11 +19480,11 @@ function rawPlayGroups(fromRaw, urlRaw) {
   return groups.map((group, gi) => {
     const eps = [];
     for (const seg of group.split("#")) {
-      const at5 = seg.indexOf("$");
-      if (at5 <= 0) continue;
-      const url = seg.slice(at5 + 1).trim();
+      const at4 = seg.indexOf("$");
+      if (at4 <= 0) continue;
+      const url = seg.slice(at4 + 1).trim();
       if (!/^https?:\/\//i.test(url)) continue;
-      eps.push({ name: seg.slice(0, at5).trim() || `第${eps.length + 1}集`, url });
+      eps.push({ name: seg.slice(0, at4).trim() || `第${eps.length + 1}集`, url });
     }
     return { from: froms[gi] || `线路${gi + 1}`, eps };
   });
@@ -20277,7 +19537,7 @@ var ddmfModule = {
       accept: "application/json, text/plain, */*",
       timeoutMs: 25e3
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     if (!j || !Array.isArray(j.list)) {
       return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "蛋蛋魔法搜索失败：响应为空或不是有效 JSON" };
     }
@@ -20299,7 +19559,7 @@ var ddmfModule = {
       accept: "application/json, text/plain, */*",
       timeoutMs: 25e3
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     if (!j || !Array.isArray(j.list)) {
       const upstream = res ? res.html.slice(0, 2e3) : "";
       const code = classifyUpstreamError(upstream, "SITE_UNAVAILABLE");
@@ -20323,10 +19583,10 @@ var ddmfModule = {
     if (/^https?:\/\//i.test(raw)) {
       url = raw;
     } else if (!raw.startsWith("{")) {
-      const at5 = raw.indexOf("$");
-      if (at5 >= 0) {
-        hint = raw.slice(0, at5);
-        url = raw.slice(at5 + 1).trim();
+      const at4 = raw.indexOf("$");
+      if (at4 >= 0) {
+        hint = raw.slice(0, at4);
+        url = raw.slice(at4 + 1).trim();
       }
     }
     if (!url) {
@@ -20345,7 +19605,7 @@ var ddmfModule = {
           accept: "application/json, text/plain, */*",
           timeoutMs: 25e3
         });
-        const j = res ? parseJson9(res.html) : null;
+        const j = res ? parseJson8(res.html) : null;
         if (!j || !Array.isArray(j.list)) {
           const code = classifyUpstreamError(res?.html.slice(0, 2e3) ?? "", "SITE_UNAVAILABLE");
           return errorPlay("蛋蛋魔法详情获取失败：响应为空、错误体或不是有效 JSON", code);
@@ -20386,7 +19646,7 @@ var duoduoModule = {
       `/api.php/web/search/index?wd=${encodeURIComponent(kw)}&page=${pageNo}&limit=15`,
       { headers: API_HEADERS, accept: "application/json, text/plain, */*" }
     );
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     if (!j || Number(j.code) !== 200 || !Array.isArray(j.data)) {
       return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: text(j?.msg) || "多多影视搜索失败" };
     }
@@ -20416,7 +19676,7 @@ var duoduoModule = {
       headers: API_HEADERS,
       accept: "application/json, text/plain, */*"
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     if (!j || Number(j.code) !== 200 || !Array.isArray(j.data) || j.data.length === 0) return { list: [] };
     const v = asRecord(j.data[0]);
     if (!v) return { list: [] };
@@ -20437,10 +19697,10 @@ var duoduoModule = {
       if (!src || !group) continue;
       const eps = [];
       for (const seg of group.split("#")) {
-        const at5 = seg.indexOf("$");
-        if (at5 <= 0) continue;
-        const name = seg.slice(0, at5).trim();
-        const epId = seg.slice(at5 + 1).trim();
+        const at4 = seg.indexOf("$");
+        if (at4 <= 0) continue;
+        const name = seg.slice(0, at4).trim();
+        const epId = seg.slice(at4 + 1).trim();
         if (!name || !epId) continue;
         eps.push(`${name}$${makeToken2({ v: vodId, s: src, e: epId })}`);
       }
@@ -20753,11 +20013,11 @@ var jianyunysModule = {
         logger.warn(`jianyunys /api/play-url 请求异常（line=${line}，index=${index}）：${e instanceof Error ? e.message : String(e)}`);
         break;
       }
-      const rec = res.status >= 200 && res.status < 400 ? asRecord(parseJson9(res.body ?? "")) : null;
+      const rec = res.status >= 200 && res.status < 400 ? asRecord(parseJson8(res.body ?? "")) : null;
       if (res.status === 429 || Number(rec?.code) === 429) {
         if (attempt < MAX_ATTEMPTS) {
           const backoff = BACKOFF_MS[Math.min(attempt - 1, BACKOFF_MS.length - 1)] ?? 3500;
-          const delay = Math.max(backoff, retryAfterMs(res.headers));
+          const delay = Math.max(backoff, retryAfterMs2(res.headers));
           logger.warn(`jianyunys /api/play-url HTTP 429（第 ${attempt}/${MAX_ATTEMPTS} 次，line=${line}，index=${index}），${delay}ms 后重试`);
           await sleep5(delay);
           continue;
@@ -20800,13 +20060,13 @@ async function waitApiSlot() {
     release();
   }
 }
-function retryAfterMs(headers) {
+function retryAfterMs2(headers) {
   const raw = String(headers?.["retry-after"] ?? "").trim();
   if (!raw) return 0;
   const seconds = Number(raw);
   if (Number.isFinite(seconds)) return Math.min(8e3, Math.max(0, Math.round(seconds * 1e3)));
-  const at5 = Date.parse(raw);
-  if (Number.isFinite(at5)) return Math.min(8e3, Math.max(0, at5 - Date.now()));
+  const at4 = Date.parse(raw);
+  if (Number.isFinite(at4)) return Math.min(8e3, Math.max(0, at4 - Date.now()));
   return 0;
 }
 function requestPlayApi(ctx, apiPath, referer) {
@@ -20840,7 +20100,7 @@ function catalogOf(html, attr3) {
   const re = new RegExp(`<script[^>]*\\b${attr3}\\b[^>]*>([\\s\\S]*?)<\\/script>`, "i");
   const m = re.exec(html);
   if (!m?.[1]) return null;
-  const j = parseJson9(m[1]);
+  const j = parseJson8(m[1]);
   return asRecord(j) ? j : null;
 }
 function classTokens(attrs) {
@@ -21043,7 +20303,7 @@ async function postJson2(ctx, origin, path3, payload, referer) {
       cancelToken: ctx.cancelToken
     });
     if (res.status < 200 || res.status >= 400 || !res.body.trim()) return null;
-    return asRecord(parseJson9(res.body));
+    return asRecord(parseJson8(res.body));
   } catch {
     return null;
   }
@@ -21196,8 +20456,8 @@ function normalizeTitle(input) {
 }
 function sourceKeyOf(v) {
   const apiId = text(v.apiId);
-  const at5 = apiId.indexOf("~");
-  return text(v.sourceKey) || (at5 > 0 ? apiId.slice(0, at5) : "");
+  const at4 = apiId.indexOf("~");
+  return text(v.sourceKey) || (at4 > 0 ? apiId.slice(0, at4) : "");
 }
 function sourceNameOf(v) {
   const key = sourceKeyOf(v);
@@ -21216,10 +20476,10 @@ function parseItemGroups(playFrom, playUrl) {
     let firstUrl = "";
     let epIndex = 0;
     for (const seg of rawGroup.split("#")) {
-      const at5 = seg.indexOf("$");
-      if (at5 <= 0) continue;
-      const rawName = seg.slice(0, at5).trim();
-      const u = seg.slice(at5 + 1).trim();
+      const at4 = seg.indexOf("$");
+      if (at4 <= 0) continue;
+      const rawName = seg.slice(0, at4).trim();
+      const u = seg.slice(at4 + 1).trim();
       if (!/^https?:\/\//i.test(u)) continue;
       epIndex += 1;
       const name = rawName || `第${epIndex}集`;
@@ -21242,19 +20502,19 @@ function itemSourceRank(v) {
 }
 async function fetchDetailLines(ctx, name) {
   const basePath = `/api/detail-lines?name=${encodeURIComponent(name)}&adult=0`;
-  let items2 = [];
+  let items = [];
   for (let attempt = 0; attempt <= 4; attempt += 1) {
     const path3 = attempt === 0 ? basePath : `${basePath}&wait=6`;
     const res = await tryFetchText(ctx, path3, {
       accept: "application/json, text/plain, */*",
       timeoutMs: 15e3
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     if (!j || !Array.isArray(j.items)) continue;
-    items2 = j.items;
+    items = j.items;
     if (j.complete === true) break;
   }
-  return items2;
+  return items;
 }
 function orderedKanGroups(groups, sourceKey, sourceName) {
   const preferred2 = (raw) => {
@@ -21343,7 +20603,7 @@ var kanmovieModule = {
       accept: "application/json, text/plain, */*",
       timeoutMs: 2e4
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     const arr = Array.isArray(j?.list) ? j.list : null;
     if (!arr) return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "西瓜影视搜索失败" };
     const seen = /* @__PURE__ */ new Set();
@@ -21379,7 +20639,7 @@ var kanmovieModule = {
       accept: "application/json, text/plain, */*",
       timeoutMs: 2e4
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     const v = asRecord(j?.video);
     if (!res || !j) return errorDetail("SITE_UNAVAILABLE", "西瓜影视详情接口不可用");
     if (!v) return errorDetail("SHARE_INVALID", "西瓜影视未找到该影片或已下架");
@@ -21440,7 +20700,7 @@ var kanmovieModule = {
       accept: "application/json, text/plain, */*",
       timeoutMs: 2e4
     });
-    const j = snapshot ? parseJson9(snapshot.html) : null;
+    const j = snapshot ? parseJson8(snapshot.html) : null;
     const v = asRecord(j?.video);
     if (!snapshot || !j) return errorPlay("西瓜影视详情接口不可用", "SITE_UNAVAILABLE");
     if (!v) return errorPlay("西瓜影视该影片已失效或不存在", "EPISODE_UNAVAILABLE");
@@ -21571,16 +20831,16 @@ async function fillLxyyPosters(ctx, origin, list) {
         timeoutMs: POSTER_BACKFILL_TIMEOUT_MS
       }
     );
-    const dj = dr ? parseJson9(dr.html) : null;
+    const dj = dr ? parseJson8(dr.html) : null;
     const dd = asRecord(Array.isArray(dj?.details) ? dj.details[0] : null);
     const pic = text(dd?.pic);
     return pic ? absUrl3(dr?.finalUrl || origin, pic) : "";
   });
-  const done2 = await runTasksWithinBudget(tasks, {
+  const done = await runTasksWithinBudget(tasks, {
     concurrency: POSTER_BACKFILL_CONCURRENCY,
     totalTimeoutMs: POSTER_BACKFILL_BUDGET_MS
   });
-  for (const { index, value: value2 } of done2) {
+  for (const { index, value: value2 } of done) {
     const job = jobs[index];
     if (!job || !value2) continue;
     posterCache.set(job.key, value2);
@@ -21594,7 +20854,7 @@ async function loadOfficialCfg(ctx, origin) {
   const now = Date.now();
   if (officialCfgCache && officialCfgCache.at >= now - 10 * 60 * 1e3) return officialCfgCache;
   const r = await tryFetchText(ctx, "/api/proxy.php?action=config", { accept: "application/json, text/plain, */*", referer: `${origin}/` });
-  const j = r ? parseJson9(r.html) : null;
+  const j = r ? parseJson8(r.html) : null;
   if (!j) return officialCfgCache;
   const routesRaw = Array.isArray(j.official_routes) ? j.official_routes : [];
   const pp = asRecord(j.official_platform_parsers) ?? {};
@@ -21651,7 +20911,7 @@ async function fetchLxyyDetailData(ctx, source, vid) {
     `/api/proxy.php?action=detail&source=${encodeURIComponent(source)}&id=${encodeURIComponent(vid)}`,
     { accept: "application/json, text/plain, */*", referer: `${origin}/` }
   );
-  const j = res ? parseJson9(res.html) : null;
+  const j = res ? parseJson8(res.html) : null;
   if (!res || !j) return { ok: false, code: "SITE_UNAVAILABLE", message: "洛雪TV 详情页获取失败" };
   const details = Array.isArray(j.details) ? j.details : [];
   const d = asRecord(details[0]);
@@ -21660,23 +20920,23 @@ async function fetchLxyyDetailData(ctx, source, vid) {
   if (groups.length === 0) return { ok: false, code: "EPISODE_UNAVAILABLE", message: "洛雪TV 该影片暂无可播放剧集" };
   return { ok: true, data: { d, finalUrl: res.finalUrl || origin, origin, groups } };
 }
-function pickOfficialRoute(cfg2, platform) {
+function pickOfficialRoute(cfg, platform) {
   const code = platform.toLowerCase();
-  const mapped = (cfg2.platformParsers[code] || "").trim();
+  const mapped = (cfg.platformParsers[code] || "").trim();
   if (mapped && mapped !== "true") return mapped;
-  const byCodes = cfg2.routes.find((r) => r.enabled !== false && r.id && (r.player_codes || []).map((c) => c.toLowerCase()).includes(code));
+  const byCodes = cfg.routes.find((r) => r.enabled !== false && r.id && (r.player_codes || []).map((c) => c.toLowerCase()).includes(code));
   return byCodes?.id || "";
 }
 function decodeAttr2(v) {
   return v.replace(/&#34;/g, '"').replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&#38;/g, "&");
 }
 async function resolveOfficialPlay(ctx, origin, platform, srcId, url, grant) {
-  const cfg2 = await loadOfficialCfg(ctx, origin);
-  if (!cfg2) return null;
-  const jsonRoutes = cfg2.routes.filter((r) => r.enabled !== false && r.id && String(r.api || "").startsWith("/json-player.php"));
+  const cfg = await loadOfficialCfg(ctx, origin);
+  if (!cfg) return null;
+  const jsonRoutes = cfg.routes.filter((r) => r.enabled !== false && r.id && String(r.api || "").startsWith("/json-player.php"));
   if (jsonRoutes.length === 0) return null;
   const preferred2 = [];
-  const mapped = pickOfficialRoute(cfg2, platform);
+  const mapped = pickOfficialRoute(cfg, platform);
   if (mapped) preferred2.push(mapped);
   for (const want of ["official_muh2g0rz", "official_mwieue15", "official_mxlngch0", "official_musbpyqz", "official_mxc8lzvc"]) if (!preferred2.includes(want)) preferred2.push(want);
   const ordered = [...jsonRoutes].sort((a, b) => {
@@ -21699,7 +20959,7 @@ async function resolveOfficialPlay(ctx, origin, platform, srcId, url, grant) {
       body,
       timeoutMs: 3e4
     });
-    const j = pr ? parseJson9(pr.html) : null;
+    const j = pr ? parseJson8(pr.html) : null;
     const playUrl = text(j?.url);
     if (j?.success === true && /^https?:\/\//i.test(playUrl) && !playUrl.includes("/api/json-manifest.php")) {
       return { url: playUrl, format: mediaFormat(playUrl, j?.format) };
@@ -21717,7 +20977,7 @@ var lxyyModule = {
       accept: "application/json, text/plain, */*",
       referer: `${origin}/`
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     const rows = Array.isArray(j?.results) ? j.results : null;
     if (!j || !rows) return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "洛雪TV 搜索失败" };
     const list = [];
@@ -22053,7 +21313,7 @@ var m101Module = {
       referer,
       headers: { Origin: origin }
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     const rows = Array.isArray(j?.results) ? j.results : null;
     if (!j || !rows) return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "101Movies 搜索失败" };
     const list = [];
@@ -22090,7 +21350,7 @@ var m101Module = {
       referer,
       headers: { Origin: origin }
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     if (!res || !j) return errorDetail("SITE_UNAVAILABLE", "101Movies 详情接口不可用");
     if (!Array.isArray(j.sources) || j.sources.length === 0) return errorDetail("SHARE_INVALID", "101Movies 未找到该影片或已下架");
     const built = buildM101Lines(j);
@@ -22154,7 +21414,7 @@ var m101Module = {
           referer,
           headers: { Origin: origin }
         });
-        const j = res ? parseJson9(res.html) : null;
+        const j = res ? parseJson8(res.html) : null;
         if (!res || !j) return errorPlay("101Movies 详情接口不可用", "SITE_UNAVAILABLE");
         const line = buildM101Lines(j).lines.find((x) => x.key === lineKey);
         const ep = line?.episodes[epIndex] && (!wantedName || line.episodes[epIndex].name === wantedName) ? line.episodes[epIndex] : line?.episodes.find((x) => wantedName && x.name === wantedName) ?? line?.episodes[epIndex];
@@ -22679,10 +21939,10 @@ function encodePlaylist(fromRaw, urlRaw, vodId, sourceName, sourceKey, challenge
     const eps = [];
     let direct = false;
     group.split("#").forEach((seg, epIndex) => {
-      const at5 = seg.indexOf("$");
-      if (at5 < 0) return;
-      const name2 = seg.slice(0, at5).trim().slice(0, 60) || `第${epIndex + 1}集`;
-      const url = seg.slice(at5 + 1).trim();
+      const at4 = seg.indexOf("$");
+      if (at4 < 0) return;
+      const name2 = seg.slice(0, at4).trim().slice(0, 60) || `第${epIndex + 1}集`;
+      const url = seg.slice(at4 + 1).trim();
       if (!/^https?:\/\//i.test(url)) return;
       if (mediaFormat(url)) direct = true;
       eps.push(`${name2}$${makeToken2({ v: vodId, s: sourceKey, g: gi, e: eps.length, n: name2 })}`);
@@ -22708,7 +21968,7 @@ var yingshidaquanModule = {
       `/api_proxy.php?do=search&wd=${encodeURIComponent(kw)}&page=${pageNo}`,
       { accept: "application/json, text/plain, */*", referer: `${origin}/search.php?q=${encodeURIComponent(kw)}` }
     );
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     const rows = Array.isArray(j?.list) ? j.list : null;
     if (!j || !rows) {
       return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "影视大全搜索失败" };
@@ -22776,7 +22036,7 @@ var yingshidaquanModule = {
       accept: "application/json, text/plain, */*",
       referer: `${originOf3(base(ctx))}/play.php?id=${encodeURIComponent(vodId)}${srcKey ? `&source=${encodeURIComponent(srcKey)}` : ""}`
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     if (!res || !j) return errorDetail("SITE_UNAVAILABLE", "影视大全详情接口不可用");
     if (!text(j.vod_name)) return errorDetail("SHARE_INVALID", "影视大全未找到该影片或已下架");
     const originKey = originOf3(res?.finalUrl || base(ctx)) || originOf3(base(ctx));
@@ -22841,16 +22101,16 @@ var yingshidaquanModule = {
           accept: "application/json, text/plain, */*",
           referer: `${originOf3(base(ctx))}/play.php?id=${encodeURIComponent(vid)}${srcKey ? `&source=${encodeURIComponent(srcKey)}` : ""}`
         });
-        const j = res ? parseJson9(res.html) : null;
+        const j = res ? parseJson8(res.html) : null;
         if (!res || !j) return errorPlay("影视大全详情接口不可用", "SITE_UNAVAILABLE");
         const fromRaw = text(j.vod_play_from).split("$$$");
         const groupRaw = text(j.vod_play_url).split("$$$")[groupIndex] ?? "";
         const eps = [];
         for (const seg of groupRaw.split("#")) {
-          const at5 = seg.indexOf("$");
-          if (at5 < 0) continue;
-          const name = seg.slice(0, at5).trim().slice(0, 60) || `第${eps.length + 1}集`;
-          const u = seg.slice(at5 + 1).trim();
+          const at4 = seg.indexOf("$");
+          if (at4 < 0) continue;
+          const name = seg.slice(0, at4).trim().slice(0, 60) || `第${eps.length + 1}集`;
+          const u = seg.slice(at4 + 1).trim();
           if (/^https?:\/\//i.test(u)) eps.push({ name, url: u });
         }
         const ep = eps[epIndex] && (!wantedName || eps[epIndex].name === wantedName) ? eps[epIndex] : eps.find((x) => wantedName && x.name === wantedName) ?? eps[epIndex];
@@ -23006,7 +22266,7 @@ var zndyModule = {
           },
           accept: "application/json, text/plain, */*"
         });
-        const j = post ? asRecord(parseJson9(post.html)) : null;
+        const j = post ? asRecord(parseJson8(post.html)) : null;
         const url = text(j?.url);
         if (j && Number(j.code) === 1 && /^https?:\/\//i.test(url)) {
           return resultForUrl(url, void 0, pageUrl);
@@ -23104,11 +22364,11 @@ async function fillMissingPosters(ctx, entries) {
     });
     return res ? watchPosterFromHtml(res.html, res.finalUrl || absUrl3(base(ctx), source.watchUrl)) : "";
   });
-  const done2 = await runTasksWithinBudget(fetchTasks, {
+  const done = await runTasksWithinBudget(fetchTasks, {
     concurrency: POSTER_CONCURRENCY,
     totalTimeoutMs: POSTER_BUDGET_MS
   });
-  for (const { index, value: value2 } of done2) {
+  for (const { index, value: value2 } of done) {
     const task = tasks[index];
     if (!task || !value2) continue;
     const [key, idxs] = task;
@@ -23145,7 +22405,7 @@ var zip0Module = {
     const res = await tryFetchText(useCtx, `/api/videos/search?query=${encodeURIComponent(kw)}&page=${pageNo}&limit=20`, {
       accept: "application/json, text/plain, */*"
     });
-    const j = res ? parseJson9(res.html) : null;
+    const j = res ? parseJson8(res.html) : null;
     const rows = Array.isArray(j?.data) ? j.data : null;
     if (!j || j.success === false || !rows) {
       return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "ZIP0 搜索失败" };
@@ -23383,7 +22643,16 @@ function rotr(x, n) {
   return x >>> n | x << 32 - n;
 }
 function sha256(msg) {
-  const h = [1779033703, 3144134277, 1013904242, 2773480762, 1359893119, 2600822924, 528734635, 1541459225];
+  const h = [
+    1779033703,
+    3144134277,
+    1013904242,
+    2773480762,
+    1359893119,
+    2600822924,
+    528734635,
+    1541459225
+  ];
   const len = msg.length;
   const total = len + 9 + 63 >> 6 << 6;
   const buf = new Uint8Array(total);
@@ -23477,20 +22746,20 @@ function expandKey256(key) {
   const w = new Uint8Array(240);
   w.set(key);
   for (let i = 8; i < 60; i += 1) {
-    let t02 = w[(i - 1) * 4], t1 = w[(i - 1) * 4 + 1], t2 = w[(i - 1) * 4 + 2], t3 = w[(i - 1) * 4 + 3];
+    let t0 = w[(i - 1) * 4], t1 = w[(i - 1) * 4 + 1], t2 = w[(i - 1) * 4 + 2], t3 = w[(i - 1) * 4 + 3];
     if (i % 8 === 0) {
-      const tmp = t02;
-      t02 = SBOX[t1] ^ RCON[i / 8];
+      const tmp = t0;
+      t0 = SBOX[t1] ^ RCON[i / 8];
       t1 = SBOX[t2];
       t2 = SBOX[t3];
       t3 = SBOX[tmp];
     } else if (i % 8 === 4) {
-      t02 = SBOX[t02];
+      t0 = SBOX[t0];
       t1 = SBOX[t1];
       t2 = SBOX[t2];
       t3 = SBOX[t3];
     }
-    w[i * 4] = w[(i - 8) * 4] ^ t02;
+    w[i * 4] = w[(i - 8) * 4] ^ t0;
     w[i * 4 + 1] = w[(i - 8) * 4 + 1] ^ t1;
     w[i * 4 + 2] = w[(i - 8) * 4 + 2] ^ t2;
     w[i * 4 + 3] = w[(i - 8) * 4 + 3] ^ t3;
@@ -23498,7 +22767,7 @@ function expandKey256(key) {
   return w;
 }
 function addRoundKey(s, w, round) {
-  for (let i = 0; i < 16; i += 1) s[i] ^= w[round * 16 + i];
+  for (let i = 0; i < 16; i += 1) s[i] = s[i] ^ w[round * 16 + i];
 }
 function invMixColumns(s) {
   for (let c = 0; c < 4; c += 1) {
@@ -23606,14 +22875,18 @@ var BitReader = class {
 function buildHuffman(lengths) {
   const maxBits = 15;
   const counts = new Int32Array(maxBits + 1);
-  for (const l of lengths) counts[l] += 1;
+  for (const l of lengths) counts[l] = counts[l] + 1;
   counts[0] = 0;
   const offs = new Int32Array(maxBits + 1);
   for (let i = 1; i < maxBits; i += 1) offs[i + 1] = offs[i] + counts[i];
   const symbols = new Int32Array(lengths.length);
   for (let sym = 0; sym < lengths.length; sym += 1) {
     const l = lengths[sym];
-    if (l) symbols[offs[l]++] = sym;
+    if (l) {
+      const pos = offs[l];
+      symbols[pos] = sym;
+      offs[l] = pos + 1;
+    }
   }
   return { counts, symbols };
 }
@@ -23849,8 +23122,8 @@ var saVideoModule = {
     const episodes = [];
     for (const g of linkGroups) {
       const gr = asRecord(g);
-      const items2 = Array.isArray(gr?.items) ? gr.items : [];
-      for (const it of items2) {
+      const items = Array.isArray(gr?.items) ? gr.items : [];
+      for (const it of items) {
         const ir = asRecord(it);
         const lid = text(ir?.id);
         if (!lid) continue;
@@ -23959,7 +23232,7 @@ function requestHeaders4(ctx, extra = {}) {
     ...extra
   };
 }
-function withCookie(ctx, jar) {
+function withCookie2(ctx, jar) {
   if (!jar) return ctx;
   return {
     ...ctx,
@@ -24068,7 +23341,7 @@ async function ensureSession2(ctx) {
   return pending;
 }
 async function scoped(ctx) {
-  return withCookie(ctx, await ensureSession2(ctx));
+  return withCookie2(ctx, await ensureSession2(ctx));
 }
 async function withSearchSlot(origin, task) {
   let gate = searchGates.get(origin);
@@ -24198,18 +23471,18 @@ function expandKey128(key) {
   const w = new Uint8Array(176);
   w.set(key);
   for (let i = 4; i < 44; i += 1) {
-    let t02 = w[(i - 1) * 4] ?? 0;
+    let t0 = w[(i - 1) * 4] ?? 0;
     let t1 = w[(i - 1) * 4 + 1] ?? 0;
     let t2 = w[(i - 1) * 4 + 2] ?? 0;
     let t3 = w[(i - 1) * 4 + 3] ?? 0;
     if (i % 4 === 0) {
-      const tmp = t02;
-      t02 = (SBOX2[t1] ?? 0) ^ (RCON2[i / 4] ?? 0);
+      const tmp = t0;
+      t0 = (SBOX2[t1] ?? 0) ^ (RCON2[i / 4] ?? 0);
       t1 = SBOX2[t2] ?? 0;
       t2 = SBOX2[t3] ?? 0;
       t3 = SBOX2[tmp] ?? 0;
     }
-    w[i * 4] = (w[(i - 4) * 4] ?? 0) ^ t02;
+    w[i * 4] = (w[(i - 4) * 4] ?? 0) ^ t0;
     w[i * 4 + 1] = (w[(i - 4) * 4 + 1] ?? 0) ^ t1;
     w[i * 4 + 2] = (w[(i - 4) * 4 + 2] ?? 0) ^ t2;
     w[i * 4 + 3] = (w[(i - 4) * 4 + 3] ?? 0) ^ t3;
@@ -25174,9 +24447,9 @@ var guangsuModule = {
       if (nowResult.parse === 0) return nowResult;
       try {
         const share = await sseaFetch(ctx, nowUrl, { referer: pageUrl });
-        const main = extractMainUrl(share.html);
-        if (main) {
-          const mediaUrl = absUrl3(share.finalUrl || nowUrl, main);
+        const main2 = extractMainUrl(share.html);
+        if (main2) {
+          const mediaUrl = absUrl3(share.finalUrl || nowUrl, main2);
           if (/^https?:\/\//i.test(mediaUrl)) {
             return resultForUrl(mediaUrl, share.finalUrl || nowUrl, share.finalUrl || nowUrl);
           }
@@ -25270,7 +24543,7 @@ async function postJson3(ctx, origin, path3, payload, referer) {
       cancelToken: ctx.cancelToken
     });
     if (res.status < 200 || res.status >= 400 || !res.body.trim()) return null;
-    const j = parseJson9(res.body);
+    const j = parseJson8(res.body);
     return asObject3(j);
   } catch {
     return null;
@@ -25376,7 +24649,7 @@ function parseDetail4(html, id, pageUrl) {
 function parseCatalog(html) {
   const m = /<script[^>]*\bdata-play-catalog\b[^>]*>([\s\S]*?)<\/script>/i.exec(html);
   if (!m) return null;
-  const j = parseJson9(m[1] ?? "");
+  const j = parseJson8(m[1] ?? "");
   const rec = asObject3(j);
   const lines = Array.isArray(rec?.lines) ? rec?.lines : [];
   const vodId = Number(rec?.vod_id);
@@ -25423,13 +24696,13 @@ var yxxqModule = {
     const page = await getHtml(ctx, path3);
     if (!page) return errorPlay("映像星球播放页获取失败");
     const referer = `${page.origin}${path3.startsWith("/") ? path3 : "/"}`;
-    const catalog2 = parseCatalog(page.html);
-    if (!catalog2) return { parse: 1, url: page.finalUrl, header: navHeaders(page.finalUrl, referer, page.origin) };
+    const catalog = parseCatalog(page.html);
+    if (!catalog) return { parse: 1, url: page.finalUrl, header: navHeaders(page.finalUrl, referer, page.origin) };
     const sidNum = Number(t?.s ?? "");
-    let line = Number.isFinite(sidNum) && sidNum >= 1 ? catalog2.lines[sidNum - 1] ?? null : null;
-    if (!line && Number.isFinite(sidNum)) line = catalog2.lines.find((l) => Number(l.line_id) === sidNum) ?? null;
-    if (!line && t?.s) line = catalog2.lines.find((l) => String(l.play_from ?? "").includes(String(t.s)) || String(l.source_label ?? "").includes(String(t.s))) ?? null;
-    if (!line) line = catalog2.lines[0] ?? null;
+    let line = Number.isFinite(sidNum) && sidNum >= 1 ? catalog.lines[sidNum - 1] ?? null : null;
+    if (!line && Number.isFinite(sidNum)) line = catalog.lines.find((l) => Number(l.line_id) === sidNum) ?? null;
+    if (!line && t?.s) line = catalog.lines.find((l) => String(l.play_from ?? "").includes(String(t.s)) || String(l.source_label ?? "").includes(String(t.s))) ?? null;
+    if (!line) line = catalog.lines[0] ?? null;
     if (!line) return { parse: 1, url: page.finalUrl, header: navHeaders(page.finalUrl, referer, page.origin) };
     const eps = Array.isArray(line.episodes) ? line.episodes.map(asObject3).filter((x) => Boolean(x)) : [];
     const nidNum = Number(t?.n ?? "");
@@ -25439,13 +24712,13 @@ var yxxqModule = {
     if (!ep || !Number.isFinite(lineId) || lineId <= 0 || !Number.isFinite(urlId) || urlId <= 0) {
       return { parse: 1, url: page.finalUrl, header: navHeaders(page.finalUrl, referer, page.origin) };
     }
-    const sourceVod = Number(line.source_vod_id) || catalog2.vodId;
-    const ticketPath = `/api/v2/vods/${catalog2.vodId}/play/ticket`;
+    const sourceVod = Number(line.source_vod_id) || catalog.vodId;
+    const ticketPath = `/api/v2/vods/${catalog.vodId}/play/ticket`;
     const ticket = await postJson3(
       ctx,
       page.origin,
       ticketPath,
-      { vod_id: catalog2.vodId, line_id: lineId, url_id: urlId, source_vod_id: sourceVod },
+      { vod_id: catalog.vodId, line_id: lineId, url_id: urlId, source_vod_id: sourceVod },
       referer
     );
     const ticketToken = String(asObject3(ticket?.data)?.token ?? "");
@@ -25578,7 +24851,7 @@ var lineHealthCache = new BoundedTtlCache(500, LINE_HEALTH_TTL_MS);
 function normalizeSkrTitle(input) {
   return String(input ?? "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
 }
-function sortSearchItems(items2, keyword) {
+function sortSearchItems(items, keyword) {
   const kw = normalizeSkrTitle(keyword);
   const rank = (title) => {
     const normalized = normalizeSkrTitle(title);
@@ -25587,7 +24860,7 @@ function sortSearchItems(items2, keyword) {
     if (normalized.includes(kw)) return 2;
     return 3;
   };
-  return items2.map((item, index) => ({ item, index, rank: rank(item.vod_name) })).sort((a, b) => a.rank - b.rank || a.index - b.index).map((row) => row.item);
+  return items.map((item, index) => ({ item, index, rank: rank(item.vod_name) })).sort((a, b) => a.rank - b.rank || a.index - b.index).map((row) => row.item);
 }
 function parseSearch12(html, pageUrl, keyword) {
   const out = [];
@@ -26502,28 +25775,11 @@ function setupHost() {
 
 // scripts/health-probe.ts
 init_log();
-var argv = process.argv.slice(2);
-var arg = (name, def = "") => {
-  const eq = argv.find((a) => a.startsWith(`--${name}=`));
-  if (eq) return eq.slice(name.length + 3);
-  const i = argv.indexOf(`--${name}`);
-  return i >= 0 ? argv[i + 1] ?? def : def;
-};
-var DIST = path2.resolve(arg("dist", "dist"));
-var APPLY = argv.includes("--apply");
-var ONLY = [...new Set(arg("only", "").split(",").map((s) => s.trim()).filter(Boolean))];
-var CONCURRENCY = Math.max(1, Number(arg("concurrency", "6")) || 6);
-var MIN_PUBLISHED_SITES = Math.max(1, Number(process.env.IRIS_MIN_PUBLISHED_SITES ?? "1") || 1);
-if (ONLY.length && APPLY) {
-  console.error("[health] 拒绝 --only + --apply：子集探测结果不能覆盖全量 health.json / sites.json；请去掉 --apply 或执行全量探活");
-  process.exit(2);
-}
-setupHost();
-function readJson(p, fb = null) {
+function readJson(p, fallback = null) {
   try {
     return JSON.parse(fs2.readFileSync(p, "utf8"));
   } catch {
-    return fb;
+    return fallback;
   }
 }
 function writeJson(p, obj, indent = 1) {
@@ -26536,31 +25792,8 @@ function md5(p) {
 function sha2562(p) {
   return crypto.createHash("sha256").update(fs2.readFileSync(p)).digest("hex");
 }
-var catalog = readJson(path2.join(DIST, "catalog.json"), null);
-if (!catalog || !Array.isArray(catalog.sites)) {
-  console.error("dist/catalog.json 不存在或格式错误（先 build）");
-  process.exit(1);
-}
-var manifest = readJson(path2.join(DIST, "manifest.json"), null);
-if (!manifest || !manifest.version) {
-  console.error("dist/manifest.json 不存在或缺少 version（先 build）");
-  process.exit(1);
-}
-if (manifest.version !== catalog.version) {
-  console.error(`dist/manifest.json version=${manifest.version} 与 catalog.json version=${String(catalog.version)} 不一致，拒绝探活`);
-  process.exit(1);
-}
-var version = manifest.version;
-var sitesRel = String(manifest.sitesConfig?.url ?? `./${version}/sites.json`).replace(/^\.\//, "");
-var sitesPath = path2.join(DIST, sitesRel);
-var healthPath = path2.join(DIST, "health.json");
-var prevHealth = readJson(healthPath, null);
-var prevMap = new Map((prevHealth?.items ?? []).map((x) => [x.key, x]));
-var catalogKeys = new Set(catalog.sites.map((s) => String(s.key ?? "")));
-var unknownOnly = ONLY.filter((key) => !catalogKeys.has(key));
-if (unknownOnly.length) {
-  console.error(`[health] --only 含 catalog 中不存在的 key：${unknownOnly.join(", ")}`);
-  process.exit(1);
+function errorText3(error) {
+  return String(error?.message ?? error);
 }
 var creds = void 0;
 var KEYWORDS = {
@@ -26633,11 +25866,13 @@ function withTimeout(promise, ms, label) {
   const t = new Promise((_, reject) => {
     timer = setTimeout(() => reject(new Error(`timeout(${label} ${Math.round(ms / 1e3)}s)`)), ms);
   });
-  return Promise.race([promise, t]).finally(() => clearTimeout(timer));
+  return Promise.race([promise, t]).finally(() => {
+    if (timer !== void 0) clearTimeout(timer);
+  });
 }
-async function probeOne(site) {
+async function probeOne(site, deps) {
   const started = Date.now();
-  const prev = prevMap.get(site.key);
+  const prev = deps.prevMap?.get(site.key);
   const tier = Number(site.tier) || 0;
   const checkedAt = (/* @__PURE__ */ new Date()).toISOString();
   const base2 = {
@@ -26647,7 +25882,7 @@ async function probeOne(site) {
     module: site.module ?? site.key,
     checkedAt
   };
-  const mod = PORTED[site.module ?? site.key];
+  const mod = deps.modules[site.module ?? site.key];
   if (!mod) {
     return {
       ...base2,
@@ -26663,7 +25898,10 @@ async function probeOne(site) {
     };
   }
   const ctx = makeCtx(site);
-  const kws = KEYWORDS[tier] ?? KEYWORDS[2];
+  const keywords = deps.keywords ?? KEYWORDS;
+  const timeouts = deps.timeouts ?? SITE_TIMEOUT_MS;
+  const checkMedia = deps.mediaReachable ?? mediaReachable;
+  const kws = keywords[tier] ?? keywords[2] ?? [];
   const panStyle = tier === 1 || PAN_AGGREGATOR_KEYS.has(site.key);
   let best = { search: 0, lines: 0, play: null, stage: "search", reason: "no result", keyword: "" };
   let ok = null;
@@ -26676,7 +25914,7 @@ async function probeOne(site) {
             const r = await mod.search(ctx, kw, 1);
             list = Array.isArray(r?.list) ? r.list : [];
           } catch (e) {
-            best = { ...best, keyword: kw, reason: String(e?.message ?? e).slice(0, 140) };
+            best = { ...best, keyword: kw, reason: errorText3(e).slice(0, 140) };
             continue;
           }
           if (list.length === 0) {
@@ -26685,13 +25923,14 @@ async function probeOne(site) {
           }
           best.search = Math.max(best.search, list.length);
           best.keyword = kw;
-          const items2 = panStyle ? list.slice(0, TIER1_MAX_RESULTS) : list.slice(0, 1);
-          for (const item of items2) {
+          const items = panStyle ? list.slice(0, TIER1_MAX_RESULTS) : list.slice(0, 1);
+          for (const item of items) {
             let d;
             try {
-              d = await mod.detail(ctx, String(item.vod_id ?? item.vodId ?? ""));
+              const rawItem = item;
+              d = await mod.detail(ctx, String(rawItem.vod_id ?? rawItem.vodId ?? ""));
             } catch (e) {
-              best = { ...best, stage: "detail", keyword: kw, reason: String(e?.message ?? e).slice(0, 140) };
+              best = { ...best, stage: "detail", keyword: kw, reason: errorText3(e).slice(0, 140) };
               continue;
             }
             const v = d?.list?.[0];
@@ -26701,7 +25940,8 @@ async function probeOne(site) {
               best.stage = "detail";
             }
             if (lines === 0) {
-              if (d?.message) best.reason = String(d.message).slice(0, 140);
+              const detailMessage = d?.message;
+              if (detailMessage) best.reason = String(detailMessage).slice(0, 140);
               else if (best.lines === 0) best.reason = "detail no lines";
               continue;
             }
@@ -26714,12 +25954,12 @@ async function probeOne(site) {
             try {
               p = await mod.play(ctx, tok, flag);
             } catch (e) {
-              best = { ...best, stage: "play", keyword: kw, reason: String(e?.message ?? e).slice(0, 140) };
+              best = { ...best, stage: "play", keyword: kw, reason: errorText3(e).slice(0, 140) };
               continue;
             }
             let pOk = playOk(p);
             if (pOk && tier === 2 && p?.parse !== 1 && typeof p?.url === "string") {
-              const reachable = await mediaReachable(p.url, p.header);
+              const reachable = await checkMedia(p.url, p.header);
               if (!reachable) {
                 pOk = false;
                 best = { ...best, stage: "play", keyword: kw, reason: "media unreachable (stream check failed)" };
@@ -26746,14 +25986,16 @@ async function probeOne(site) {
           if (ok) break;
         }
       })(),
-      SITE_TIMEOUT_MS[tier] ?? 12e4,
+      timeouts[tier] ?? 12e4,
       site.key
     );
   } catch (e) {
-    best.reason = String(e?.message ?? e).slice(0, 140);
+    best.reason = errorText3(e).slice(0, 140);
   }
-  if (ok) {
-    return { ...ok, lastOkAt: checkedAt, consecutiveFails: 0, probe: { keyword: ok.keyword, search: ok.search, lines: ok.lines, play: ok.play } };
+  const takeOk = () => ok;
+  const success = takeOk();
+  if (success) {
+    return { ...success, lastOkAt: checkedAt, consecutiveFails: 0, probe: { keyword: success.keyword, search: success.search, lines: success.lines, play: success.play } };
   }
   return {
     ...base2,
@@ -26770,173 +26012,235 @@ async function probeOne(site) {
     elapsedMs: Date.now() - started
   };
 }
-async function runPool(items2, worker, n) {
-  const out = new Array(items2.length);
+async function runPool(items, worker, n) {
+  const out = new Array(items.length);
   let i = 0;
-  const runners = Array.from({ length: Math.min(n, items2.length) }, async () => {
+  const runners = Array.from({ length: Math.min(n, items.length) }, async () => {
     while (true) {
       const idx = i++;
-      if (idx >= items2.length) break;
-      out[idx] = await worker(items2[idx]);
+      if (idx >= items.length) break;
+      out[idx] = await worker(items[idx]);
     }
   });
   await Promise.all(runners);
   return out;
 }
-var targets = catalog.sites.filter((s) => ONLY.length ? ONLY.includes(s.key) : true);
-console.log(`[health] probing ${targets.length}/${catalog.sites.length} sites, concurrency=${CONCURRENCY}, creds=${creds ? "yes" : "no"}`);
-var t0 = Date.now();
-var done = 0;
-var items = await runPool(
-  targets,
-  async (s) => {
-    const r = await probeOne(s);
-    done += 1;
-    console.log(
-      `[${String(done).padStart(3)}/${targets.length}] t${r.tier} ${String(r.key).padEnd(18)} ${r.state === "ok" ? "OK  " : "DOWN"} stage=${String(r.stage).padEnd(6)} s=${String(r.search).padStart(3)} l=${String(r.lines).padStart(3)} p=${String(r.play ?? "-").padEnd(12)} ${r.reason ? String(r.reason).slice(0, 60) : ""} ${r.elapsedMs ?? 0}ms`
-    );
-    return r;
-  },
-  CONCURRENCY
-);
-var okCount = items.filter((x) => x.state === "ok").length;
-var byTier = {};
-for (const x of items) {
-  const t = String(x.tier);
-  byTier[t] = byTier[t] || { ok: 0, total: 0 };
-  byTier[t].total += 1;
-  if (x.state === "ok") byTier[t].ok += 1;
-}
-var generatedAt = (/* @__PURE__ */ new Date()).toISOString();
-var healthDoc = {
-  schemaVersion: 1,
-  generatedAt,
-  version,
-  criteria: {
-    tier1: "search + detail(lines>0)；不从探活发起 play",
-    tier234: "search + detail + play 全通",
-    publish: "只发布 state===ok 的站点",
-    keywords: KEYWORDS
-  },
-  summary: { total: items.length, ok: okCount, down: items.length - okCount, byTier, elapsedMs: Date.now() - t0 },
-  items
-};
-if (APPLY) {
-  const okKeysPreview = new Set(items.filter((x) => x.state === "ok").map((x) => x.key));
-  const wouldPublish = catalog.sites.filter((s) => okKeysPreview.has(s.key)).length;
-  if (items.length !== catalog.sites.length || wouldPublish < MIN_PUBLISHED_SITES) {
-    console.error(`[health] 全量 apply 门禁失败：items=${items.length}/${catalog.sites.length}, 拟发布=${wouldPublish}, 下限=${MIN_PUBLISHED_SITES}；未写入任何正式文件`);
+async function main() {
+  const argv = process.argv.slice(2);
+  const arg = (name, def = "") => {
+    const eq = argv.find((a) => a.startsWith(`--${name}=`));
+    if (eq) return eq.slice(name.length + 3);
+    const i = argv.indexOf(`--${name}`);
+    return i >= 0 ? argv[i + 1] ?? def : def;
+  };
+  const DIST = path2.resolve(arg("dist", "dist"));
+  const APPLY = argv.includes("--apply");
+  const ONLY = [...new Set(arg("only", "").split(",").map((s) => s.trim()).filter(Boolean))];
+  const CONCURRENCY = Math.max(1, Number(arg("concurrency", "6")) || 6);
+  const MIN_PUBLISHED_SITES = Math.max(1, Number(process.env.IRIS_MIN_PUBLISHED_SITES ?? "1") || 1);
+  if (ONLY.length && APPLY) {
+    console.error("[health] 拒绝 --only + --apply：子集探测结果不能覆盖全量 health.json / sites.json；请去掉 --apply 或执行全量探活");
+    process.exit(2);
+  }
+  setupHost();
+  const catalog = readJson(path2.join(DIST, "catalog.json"), null);
+  if (!catalog || !Array.isArray(catalog.sites)) {
+    console.error("dist/catalog.json 不存在或格式错误（先 build）");
     process.exit(1);
   }
-}
-var partial = ONLY.length > 0;
-var outputPath = healthPath;
-if (partial) {
-  const requested = arg("out", "");
-  outputPath = requested ? path2.resolve(requested) : path2.join(DIST, "health-partial.json");
-  const protectedPaths = new Set([
-    healthPath,
-    path2.join(DIST, "manifest.json"),
-    path2.join(DIST, "catalog.json"),
-    path2.join(DIST, "version.json"),
-    sitesPath
-  ].map((p) => path2.resolve(p)));
-  if (protectedPaths.has(outputPath)) {
-    console.error(`[health] 子集报告不得写入正式发布文件：${outputPath}`);
+  const manifest = readJson(path2.join(DIST, "manifest.json"), null);
+  if (!manifest || !manifest.version) {
+    console.error("dist/manifest.json 不存在或缺少 version（先 build）");
     process.exit(1);
   }
-  healthDoc.partial = true;
-  healthDoc.scope = { only: ONLY, catalogTotal: catalog.sites.length };
-}
-writeJson(outputPath, healthDoc, 1);
-console.log(`[health] done: ${partial ? "PARTIAL " : ""}ok=${okCount}/${items.length} ${JSON.stringify(byTier)} in ${Math.round((Date.now() - t0) / 1e3)}s -> ${outputPath}`);
-if (partial) {
-  console.log("[health] 子集复测仅写独立报告，未修改全量 health.json / sites.json / manifest.json / version.json");
-  process.exit(0);
-}
-if (APPLY) {
-  if (items.length !== catalog.sites.length || items.length === 0) {
-    console.error(`[health] 全量 apply 校验失败：items=${items.length}, catalog=${catalog.sites.length}`);
+  if (manifest.version !== catalog.version) {
+    console.error(`dist/manifest.json version=${manifest.version} 与 catalog.json version=${String(catalog.version)} 不一致，拒绝探活`);
     process.exit(1);
   }
-  const byKey = new Map(items.map((x) => [x.key, x]));
-  const decorated = catalog.sites.map((s) => {
-    const h = byKey.get(s.key);
-    const health = h ? {
-      state: h.state,
-      checkedAt: h.checkedAt,
-      okAt: h.lastOkAt ?? null,
-      stage: h.stage,
-      keyword: h.keyword ?? void 0,
-      search: h.search ?? 0,
-      lines: h.lines ?? 0,
-      play: h.play ?? void 0,
-      reason: h.reason ?? void 0,
-      consecutiveFails: h.consecutiveFails ?? 0
-    } : { state: "unverified", checkedAt: null, okAt: null, stage: "none", consecutiveFails: 0 };
-    return { ...s, health };
-  });
-  const published = decorated.filter((s) => s.health && s.health.state === "ok");
-  const prevSitesDoc = readJson(sitesPath, null) || {};
-  const oldVer = String(prevSitesDoc.version ?? manifest.sitesConfig?.version ?? `${version}.1`);
-  const prefix = `${version}.`;
-  let nextSuffix = 1;
-  if (oldVer.startsWith(prefix)) {
-    const n = parseInt(oldVer.slice(prefix.length), 10);
-    if (Number.isFinite(n) && n >= 0) nextSuffix = n + 1;
+  const version = manifest.version;
+  const sitesRel = String(manifest.sitesConfig?.url ?? `./${version}/sites.json`).replace(/^\.\//, "");
+  const sitesPath = path2.join(DIST, sitesRel);
+  const healthPath = path2.join(DIST, "health.json");
+  const prevHealth = readJson(healthPath, null);
+  const prevMap = new Map((prevHealth?.items ?? []).map((x) => [x.key, x]));
+  const catalogKeys = new Set(catalog.sites.map((s) => String(s.key ?? "")));
+  const unknownOnly = ONLY.filter((key) => !catalogKeys.has(key));
+  if (unknownOnly.length) {
+    console.error(`[health] --only 含 catalog 中不存在的 key：${unknownOnly.join(", ")}`);
+    process.exit(1);
   }
-  const sitesVersion = `${prefix}${nextSuffix}`;
-  const sitesDoc = {
+  const targets = catalog.sites.filter((s) => ONLY.length ? ONLY.includes(s.key) : true);
+  console.log(`[health] probing ${targets.length}/${catalog.sites.length} sites, concurrency=${CONCURRENCY}, creds=${creds ? "yes" : "no"}`);
+  const t0 = Date.now();
+  let done = 0;
+  const items = await runPool(
+    targets,
+    async (s) => {
+      const r = await probeOne(s, { modules: PORTED, prevMap });
+      done += 1;
+      console.log(
+        `[${String(done).padStart(3)}/${targets.length}] t${r.tier} ${String(r.key).padEnd(18)} ${r.state === "ok" ? "OK  " : "DOWN"} stage=${String(r.stage).padEnd(6)} s=${String(r.search).padStart(3)} l=${String(r.lines).padStart(3)} p=${String(r.play ?? "-").padEnd(12)} ${r.reason ? String(r.reason).slice(0, 60) : ""} ${r.elapsedMs ?? 0}ms`
+      );
+      return r;
+    },
+    CONCURRENCY
+  );
+  const okCount = items.filter((x) => x.state === "ok").length;
+  const byTier = {};
+  for (const x of items) {
+    const t = String(x.tier);
+    const bucket = byTier[t] ??= { ok: 0, total: 0 };
+    bucket.total += 1;
+    if (x.state === "ok") bucket.ok += 1;
+  }
+  const generatedAt = (/* @__PURE__ */ new Date()).toISOString();
+  const healthDoc = {
     schemaVersion: 1,
-    version: sitesVersion,
-    tempDirDefault: prevSitesDoc.tempDirDefault ?? "/IrisopticTemp",
-    generatedAt,
-    sites: published
-  };
-  writeJson(sitesPath, sitesDoc, 1);
-  manifest.sitesConfig = {
-    ...manifest.sitesConfig || {},
-    url: manifest.sitesConfig?.url ?? `./${version}/sites.json`,
-    sha256: sha2562(sitesPath),
-    md5: md5(sitesPath),
-    size: fs2.statSync(sitesPath).size,
-    version: sitesVersion
-  };
-  const pt = {};
-  for (const s of published) pt[String(s.tier)] = (pt[String(s.tier)] || 0) + 1;
-  manifest.releaseNotes = `sites=${published.length} enabled=${published.length} tiers=${JSON.stringify(pt)}`;
-  manifest.health = {
     generatedAt,
     version,
-    total: items.length,
-    ok: okCount,
-    down: items.length - okCount,
-    byTier
+    criteria: {
+      tier1: "search + detail(lines>0)；不从探活发起 play",
+      tier234: "search + detail + play 全通",
+      publish: "只发布 state===ok 的站点",
+      keywords: KEYWORDS
+    },
+    summary: { total: items.length, ok: okCount, down: items.length - okCount, byTier, elapsedMs: Date.now() - t0 },
+    items
   };
-  manifest.updatedAt = generatedAt;
-  writeJson(path2.join(DIST, "manifest.json"), manifest, 2);
-  const versionPath = path2.join(DIST, "version.json");
-  const vdoc = readJson(versionPath, null);
-  if (vdoc) {
-    const names = new Set((vdoc.files || []).map((f) => f.name));
-    names.add("health.json");
-    names.add("manifest.json");
-    const files = [...names].filter((n) => fs2.existsSync(path2.join(DIST, n))).map((n) => {
-      const p = path2.join(DIST, n);
-      return { name: n, size: fs2.statSync(p).size, md5: md5(p), sha256: sha2562(p) };
-    });
-    vdoc.files = files;
-    vdoc.version = version;
-    vdoc.sitesVersion = sitesVersion;
-    vdoc.releaseNotes = manifest.releaseNotes;
-    vdoc.updatedAt = generatedAt;
-    vdoc.bundleMd5 = files.find((f) => f.name.endsWith("bundle.js"))?.md5 ?? vdoc.bundleMd5 ?? "";
-    vdoc.sitesMd5 = files.find((f) => f.name.endsWith("sites.json"))?.md5 ?? vdoc.sitesMd5 ?? "";
-    vdoc.healthMd5 = files.find((f) => f.name === "health.json")?.md5 ?? "";
-    vdoc.health = manifest.health;
-    writeJson(versionPath, vdoc, 2);
+  if (APPLY) {
+    const okKeysPreview = new Set(items.filter((x) => x.state === "ok").map((x) => x.key));
+    const wouldPublish = catalog.sites.filter((s) => okKeysPreview.has(s.key)).length;
+    if (items.length !== catalog.sites.length || wouldPublish < MIN_PUBLISHED_SITES) {
+      console.error(`[health] 全量 apply 门禁失败：items=${items.length}/${catalog.sites.length}, 拟发布=${wouldPublish}, 下限=${MIN_PUBLISHED_SITES}；未写入任何正式文件`);
+      process.exit(1);
+    }
   }
-  console.log(`[health] applied: published=${published.length}/${decorated.length}, sitesVersion=${sitesVersion}`);
-  console.log(`[health] published keys: ${published.map((s) => s.key).join(",")}`);
+  const partial = ONLY.length > 0;
+  let outputPath = healthPath;
+  if (partial) {
+    const requested = arg("out", "");
+    outputPath = requested ? path2.resolve(requested) : path2.join(DIST, "health-partial.json");
+    const protectedPaths = new Set([
+      healthPath,
+      path2.join(DIST, "manifest.json"),
+      path2.join(DIST, "catalog.json"),
+      path2.join(DIST, "version.json"),
+      sitesPath
+    ].map((p) => path2.resolve(p)));
+    if (protectedPaths.has(outputPath)) {
+      console.error(`[health] 子集报告不得写入正式发布文件：${outputPath}`);
+      process.exit(1);
+    }
+    healthDoc.partial = true;
+    healthDoc.scope = { only: ONLY, catalogTotal: catalog.sites.length };
+  }
+  writeJson(outputPath, healthDoc, 1);
+  console.log(`[health] done: ${partial ? "PARTIAL " : ""}ok=${okCount}/${items.length} ${JSON.stringify(byTier)} in ${Math.round((Date.now() - t0) / 1e3)}s -> ${outputPath}`);
+  if (partial) {
+    console.log("[health] 子集复测仅写独立报告，未修改全量 health.json / sites.json / manifest.json / version.json");
+    process.exit(0);
+  }
+  if (APPLY) {
+    if (items.length !== catalog.sites.length || items.length === 0) {
+      console.error(`[health] 全量 apply 校验失败：items=${items.length}, catalog=${catalog.sites.length}`);
+      process.exit(1);
+    }
+    const byKey = new Map(items.map((x) => [x.key, x]));
+    const decorated = catalog.sites.map((s) => {
+      const h = byKey.get(s.key);
+      const health = h ? {
+        state: h.state,
+        checkedAt: h.checkedAt,
+        okAt: h.lastOkAt ?? null,
+        stage: h.stage,
+        keyword: h.keyword ?? void 0,
+        search: h.search ?? 0,
+        lines: h.lines ?? 0,
+        play: h.play ?? void 0,
+        reason: h.reason ?? void 0,
+        consecutiveFails: h.consecutiveFails ?? 0
+      } : { state: "unverified", checkedAt: null, okAt: null, stage: "none", consecutiveFails: 0 };
+      return { ...s, health };
+    });
+    const published = decorated.filter((s) => s.health && s.health.state === "ok");
+    const prevSitesDoc = readJson(sitesPath, null) || {};
+    const oldVer = String(prevSitesDoc.version ?? manifest.sitesConfig?.version ?? `${version}.1`);
+    const prefix = `${version}.`;
+    let nextSuffix = 1;
+    if (oldVer.startsWith(prefix)) {
+      const n = parseInt(oldVer.slice(prefix.length), 10);
+      if (Number.isFinite(n) && n >= 0) nextSuffix = n + 1;
+    }
+    const sitesVersion = `${prefix}${nextSuffix}`;
+    const sitesDoc = {
+      schemaVersion: 1,
+      version: sitesVersion,
+      tempDirDefault: prevSitesDoc.tempDirDefault ?? "/IrisopticTemp",
+      generatedAt,
+      sites: published
+    };
+    writeJson(sitesPath, sitesDoc, 1);
+    manifest.sitesConfig = {
+      ...manifest.sitesConfig || {},
+      url: manifest.sitesConfig?.url ?? `./${version}/sites.json`,
+      sha256: sha2562(sitesPath),
+      md5: md5(sitesPath),
+      size: fs2.statSync(sitesPath).size,
+      version: sitesVersion
+    };
+    const pt = {};
+    for (const s of published) pt[String(s.tier)] = (pt[String(s.tier)] || 0) + 1;
+    manifest.releaseNotes = `sites=${published.length} enabled=${published.length} tiers=${JSON.stringify(pt)}`;
+    manifest.health = {
+      generatedAt,
+      version,
+      total: items.length,
+      ok: okCount,
+      down: items.length - okCount,
+      byTier
+    };
+    manifest.updatedAt = generatedAt;
+    writeJson(path2.join(DIST, "manifest.json"), manifest, 2);
+    const versionPath = path2.join(DIST, "version.json");
+    const vdoc = readJson(versionPath, null);
+    if (vdoc) {
+      const names = new Set((vdoc.files || []).map((f) => f.name));
+      names.add("health.json");
+      names.add("manifest.json");
+      const files = [...names].filter((n) => fs2.existsSync(path2.join(DIST, n))).map((n) => {
+        const p = path2.join(DIST, n);
+        return { name: n, size: fs2.statSync(p).size, md5: md5(p), sha256: sha2562(p) };
+      });
+      vdoc.files = files;
+      vdoc.version = version;
+      vdoc.sitesVersion = sitesVersion;
+      vdoc.releaseNotes = manifest.releaseNotes;
+      vdoc.updatedAt = generatedAt;
+      vdoc.bundleMd5 = files.find((f) => f.name.endsWith("bundle.js"))?.md5 ?? vdoc.bundleMd5 ?? "";
+      vdoc.sitesMd5 = files.find((f) => f.name.endsWith("sites.json"))?.md5 ?? vdoc.sitesMd5 ?? "";
+      vdoc.healthMd5 = files.find((f) => f.name === "health.json")?.md5 ?? "";
+      vdoc.health = manifest.health;
+      writeJson(versionPath, vdoc, 2);
+    }
+    console.log(`[health] applied: published=${published.length}/${decorated.length}, sitesVersion=${sitesVersion}`);
+    console.log(`[health] published keys: ${published.map((s) => s.key).join(",")}`);
+  }
+  process.exit(0);
 }
-process.exit(0);
+var isMain = process.argv[1] !== void 0 && path2.resolve(process.argv[1]) === path2.resolve(fileURLToPath(new URL(import.meta.url)));
+if (isMain) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}
+export {
+  firstEpisode,
+  main,
+  makeCtx,
+  mediaReachable,
+  playOk,
+  probeOne,
+  runPool,
+  withTimeout
+};

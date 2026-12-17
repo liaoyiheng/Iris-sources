@@ -1,6 +1,8 @@
 name: daily-health-refresh
 
 # 每天北京时间 03:30（= UTC 19:30 前一天）探活并更新发布包
+# 远端 origin/main 是客户端读取的发布树（dist + README + .github/workflows），不是开发源码树。
+# 探活工具已随 dist/tools/health-probe.mjs 发布，Actions 检出后直接运行，无需安装依赖。
 on:
   schedule:
     - cron: "30 19 * * *"
@@ -20,21 +22,29 @@ jobs:
     timeout-minutes: 150
     steps:
       - name: Checkout published tree
-        uses: actions/checkout@v4
+        # v4.4.0：2026-12-17 用 `git ls-remote https://github.com/actions/checkout.git refs/tags/v4` 核对提交，固定到 commit 防 tag 漂移。
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
-      - name: Show runtime
+      - name: Show runtime and configure git network guard
         run: |
           node -v
-          git log --oneline -1
+          git --version
+          git log -1 --oneline
+          git remote -v
+          # VPS → GitHub 偶发建连后无响应/低速：低速超过 20s（低于 1000 B/s）让 git 自行失败；
+          # 外层 GNU timeout 提供每次 push 60s 的硬截止，到时先 TERM、5s 后 KILL。
+          git config --local http.lowSpeedLimit 1000
+          git config --local http.lowSpeedTime 20
+          git config --local --get-regexp '^http\.(lowSpeedLimit|lowSpeedTime)$'
 
       - name: Probe all sites (health.json + filter sites.json to ok only)
-
         run: |
           node dist/tools/health-probe.mjs --dist dist --apply --concurrency 6
 
-      - name: Commit & push dist updates
+      - name: Commit & push dist updates (hard timeout + bounded retries)
+        shell: bash
         run: |
           git config user.name "Irisoptic Bot"
           git config user.email "bot@irisoptic.local"
@@ -45,14 +55,47 @@ jobs:
           fi
           VERSION=$(node -e "const v=require('./dist/version.json'); console.log(v.version+' sites='+v.sitesVersion+' ok='+(v.health&&v.health.ok)+'/'+(v.health&&v.health.total))")
           git commit -m "health: $VERSION [skip ci]"
-          # VPS 到 github.com 偶发 SSL EOF/断连：重试 push，避免探活成功但结果没推上去
-          ok=0
-          for i in 1 2 3 4 5; do
-            if git push origin HEAD:main; then ok=1; break; fi
-            echo "git push attempt $i failed; retry in $((i*8))s"
-            sleep $((i*8))
+          # VPS 到 github.com 偶发 SSL EOF/断连/挂起：最多 5 次，每次 60s 硬超时，退避 5/10/20/30s。
+          # 重试是安全的：若上一次其实已在远端成功，下一次普通 push 会报告 up-to-date。
+          pushed=0
+          attempt=0
+          for delay in 0 5 10 20 30; do
+            attempt=$((attempt + 1))
+            if [ "$delay" -gt 0 ]; then
+              echo "git push retry ${attempt}/5 after ${delay}s backoff"
+              sleep "$delay"
+            fi
+            rc=0
+            timeout --signal=TERM --kill-after=5s 60s git push origin HEAD:main || rc=$?
+            if [ "$rc" -eq 0 ]; then
+              pushed=1
+              echo "git push succeeded on attempt ${attempt}/5: $(git rev-parse --short HEAD)"
+              break
+            fi
+            if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
+              echo "::warning::git push attempt ${attempt}/5 timed out after 60s (exit=${rc})"
+            else
+              echo "::warning::git push attempt ${attempt}/5 failed (exit=${rc})"
+            fi
           done
-          if [ "$ok" != "1" ]; then
-            echo "git push failed after 5 attempts"
+          if [ "$pushed" -ne 1 ]; then
+            echo "::error::git push failed after 5 attempts; commit $(git rev-parse --short HEAD) is only local"
+            git status --short --branch
+            git log -3 --oneline
+            git remote -v
+            git config --local --get-regexp '^http\.(lowSpeedLimit|lowSpeedTime)$' || true
             exit 1
           fi
+          git log -1 --oneline
+          git status --short --branch
+
+      - name: Diagnostics
+        if: always()
+        shell: bash
+        run: |
+          echo "::group::health refresh diagnostics"
+          git log -3 --oneline || true
+          git status --short --branch || true
+          git remote -v || true
+          git config --local --get-regexp '^http\.(lowSpeedLimit|lowSpeedTime)$' || true
+          echo "::endgroup::"
