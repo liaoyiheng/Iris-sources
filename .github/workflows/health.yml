@@ -1,8 +1,14 @@
 name: daily-health-refresh
 
 # 每天北京时间 03:30（= UTC 19:30 前一天）探活并更新发布包
-# 远端 origin/main 是客户端读取的发布树（dist + README + .github/workflows），不是开发源码树。
-# 探活工具已随 dist/tools/health-probe.mjs 发布，Actions 检出后直接运行，无需安装依赖。
+# 远端 origin/main 是客户端读取的发布树（dist + README + .github/workflows + scripts/ci-publish-api.mjs），不是开发源码树。
+# 探活工具随 dist/tools/health-probe.mjs 发布，Actions 检出后直接运行，无需安装依赖，也不下载任何 actions/*。
+#
+# 2026-12-18 抗网络故障改造：VPS → github.com:443 的 git 链路会建连后挂起/低速/超时（actions/checkout 的 git fetch 与 git push 均会失败），
+# 但 codeload.github.com 与 api.github.com 稳定可达。因此：
+#   1) 发布树由 codeload.github.com 下载 tarball 并校验解压（5 次重试，curl 自带 connect/max 超时）；
+#   2) 提交改用 scripts/ci-publish-api.mjs 调 GitHub REST API（Git Data API：blobs → tree → commit → PATCH ref force=false），
+#      不再执行任何 git fetch / git push / actions/checkout；提交后回读 ref 校验。
 on:
   schedule:
     - cron: "30 19 * * *"
@@ -21,81 +27,62 @@ jobs:
     runs-on: [self-hosted, iris-vps]
     timeout-minutes: 150
     steps:
-      - name: Checkout published tree
-        # v4.4.0：2026-12-17 用 `git ls-remote https://github.com/actions/checkout.git refs/tags/v4` 核对提交，固定到 commit 防 tag 漂移。
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          fetch-depth: 0
+      - name: Download published tree (codeload tarball)
+        shell: bash
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TARBALL="$RUNNER_TEMP/iris-main.tar.gz"
+          mkdir -p "$GITHUB_WORKSPACE"
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            rm -f "$TARBALL"
+            if curl -fsSL --connect-timeout 10 --max-time 180 -o "$TARBALL" "https://codeload.github.com/${REPO}/tar.gz/refs/heads/main"; then
+              if tar tzf "$TARBALL" >/dev/null 2>&1 && [ -s "$TARBALL" ]; then
+                ok=1
+                echo "tarball downloaded attempt=${attempt} bytes=$(stat -c%s "$TARBALL")"
+                break
+              fi
+              echo "::warning::tarball invalid on attempt ${attempt}"
+            else
+              echo "::warning::tarball download attempt ${attempt} failed"
+            fi
+            sleep $((attempt * 5))
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::failed to download published tree after 5 attempts"
+            exit 1
+          fi
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+          tar xzf "$TARBALL" -C "$GITHUB_WORKSPACE" --strip-components=1
+          ls -la "$GITHUB_WORKSPACE"
+          test -f dist/version.json
+          test -f dist/tools/health-probe.mjs
+          test -f scripts/ci-publish-api.mjs
 
-      - name: Show runtime and configure git network guard
+      - name: Show runtime
         run: |
           node -v
-          git --version
-          git log -1 --oneline
-          git remote -v
-          # VPS → GitHub 偶发建连后无响应/低速：低速超过 20s（低于 1000 B/s）让 git 自行失败；
-          # 外层 GNU timeout 提供每次 push 60s 的硬截止，到时先 TERM、5s 后 KILL。
-          git config --local http.lowSpeedLimit 1000
-          git config --local http.lowSpeedTime 20
-          git config --local --get-regexp '^http\.(lowSpeedLimit|lowSpeedTime)$'
+          curl --version | head -1
+          node -e "const v=require('./dist/version.json'); console.log('published version', v.version, 'sites', v.sitesVersion)"
 
       - name: Probe all sites (health.json + filter sites.json to ok only)
         run: |
           node dist/tools/health-probe.mjs --dist dist --apply --concurrency 6
 
-      - name: Commit & push dist updates (hard timeout + bounded retries)
+      - name: Commit & publish dist updates (GitHub REST API, fast-forward only)
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "Irisoptic Bot"
-          git config user.email "bot@irisoptic.local"
-          git add -A dist
-          if git diff --cached --quiet; then
-            echo "no changes to publish"
-            exit 0
-          fi
-          VERSION=$(node -e "const v=require('./dist/version.json'); console.log(v.version+' sites='+v.sitesVersion+' ok='+(v.health&&v.health.ok)+'/'+(v.health&&v.health.total))")
-          git commit -m "health: $VERSION [skip ci]"
-          # VPS 到 github.com 偶发 SSL EOF/断连/挂起：最多 5 次，每次 60s 硬超时，退避 5/10/20/30s。
-          # 重试是安全的：若上一次其实已在远端成功，下一次普通 push 会报告 up-to-date。
-          pushed=0
-          attempt=0
-          for delay in 0 5 10 20 30; do
-            attempt=$((attempt + 1))
-            if [ "$delay" -gt 0 ]; then
-              echo "git push retry ${attempt}/5 after ${delay}s backoff"
-              sleep "$delay"
-            fi
-            rc=0
-            timeout --signal=TERM --kill-after=5s 60s git push origin HEAD:main || rc=$?
-            if [ "$rc" -eq 0 ]; then
-              pushed=1
-              echo "git push succeeded on attempt ${attempt}/5: $(git rev-parse --short HEAD)"
-              break
-            fi
-            if [ "$rc" -eq 124 ] || [ "$rc" -eq 137 ]; then
-              echo "::warning::git push attempt ${attempt}/5 timed out after 60s (exit=${rc})"
-            else
-              echo "::warning::git push attempt ${attempt}/5 failed (exit=${rc})"
-            fi
-          done
-          if [ "$pushed" -ne 1 ]; then
-            echo "::error::git push failed after 5 attempts; commit $(git rev-parse --short HEAD) is only local"
-            git status --short --branch
-            git log -3 --oneline
-            git remote -v
-            git config --local --get-regexp '^http\.(lowSpeedLimit|lowSpeedTime)$' || true
-            exit 1
-          fi
-          git log -1 --oneline
-          git status --short --branch
+          node scripts/ci-publish-api.mjs --dir "$GITHUB_WORKSPACE" --repo "$GITHUB_REPOSITORY" --branch main
 
       - name: Diagnostics
         if: always()
         shell: bash
         run: |
           echo "::group::health refresh diagnostics"
-          git log -3 --oneline || true
-          git status --short --branch || true
-          git remote -v || true
-          git config --local --get-regexp '^http\.(lowSpeedLimit|lowSpeedTime)$' || true
+          ls -la "$GITHUB_WORKSPACE" | head -30 || true
+          node -e "try{const v=require('./dist/version.json'); console.log('version', v.version, 'sitesVersion', v.sitesVersion, 'health', JSON.stringify(v.health));}catch(e){console.log('version.json unreadable:', e.message)}" || true
           echo "::endgroup::"
