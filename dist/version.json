@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "packId": "irisoptic-sources-official",
   "version": "2026.12.18",
-  "sitesVersion": "2026.12.18.6",
+  "sitesVersion": "2026.12.18.7",
   "publishedAt": "2026-12-18T05:18:15.590Z",
-  "releaseNotes": "sites=91 enabled=91 tiers={\"1\":10,\"2\":23,\"3\":50,\"4\":8}",
+  "releaseNotes": "sites=91 enabled=91 tiers={\"1\":10,\"2\":22,\"3\":50,\"4\":9}",
   "files": [
     {
       "name": "2026.12.18/bundle.js",
@@ -14,9 +14,9 @@
     },
     {
       "name": "2026.12.18/sites.json",
-      "size": 69193,
-      "md5": "4f6b94424a3ee15c21eb824316664936",
-      "sha256": "84ed41a582f8e9cb8838f2a9e9093fe2dcb960f027f32fccfcb97225a78d50e6"
+      "size": 69144,
+      "md5": "b3e8742e7def40f83daf56da8d02b575",
+      "sha256": "09863c297b1a1b969ef1a0b5ec3f79d302ff6ef3c189b33b42de942623ceb528"
     },
     {
       "name": "2026.12.18/pools.json",
@@ -27,21 +27,21 @@
     {
       "name": "manifest.json",
       "size": 1421,
-      "md5": "104c720788d877afc0f5d2dd92237744",
-      "sha256": "9a30eef5e54f0e8aa601edefadb7e8a41c0695ef12dc9f57efb3ca630c7b3df2"
+      "md5": "462ca21aeb8555b065a29156b3365863",
+      "sha256": "ddb8753325095aedce2589e89afcf24cf3d3787c6ddcbccbf2bf5ac99bc5927f"
     },
     {
       "name": "health.json",
-      "size": 58076,
-      "md5": "02766c5231e0a696939a31d5809b74bd",
-      "sha256": "5746e6a05a0129709ef646b3370719dc141f0c06146ae57c3542b23ec2819168"
+      "size": 58097,
+      "md5": "730f4d6b7b3728055ebea575189f133d",
+      "sha256": "d666315183388c5ea0a0521f6f8a8e6e476b0e35e875a3852995999594dab434"
     }
   ],
   "bundleMd5": "14f41f743457adc03fdedcf8528bfe30",
-  "sitesMd5": "4f6b94424a3ee15c21eb824316664936",
-  "healthMd5": "02766c5231e0a696939a31d5809b74bd",
+  "sitesMd5": "b3e8742e7def40f83daf56da8d02b575",
+  "healthMd5": "730f4d6b7b3728055ebea575189f133d",
   "health": {
-    "generatedAt": "2026-12-20T22:42:53.241Z",
+    "generatedAt": "2026-12-22T01:47:13.756Z",
     "version": "2026.12.18",
     "total": 118,
     "ok": 91,
@@ -52,7 +52,7 @@
         "total": 16
       },
       "2": {
-        "ok": 23,
+        "ok": 22,
         "total": 36
       },
       "3": {
@@ -60,10 +60,10 @@
         "total": 52
       },
       "4": {
-        "ok": 8,
+        "ok": 9,
         "total": 14
       }
     }
   },
-  "updatedAt": "2026-12-20T22:42:53.241Z"
+  "updatedAt": "2026-12-22T01:47:13.756Z"
 }
