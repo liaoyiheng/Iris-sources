@@ -26049,6 +26049,25 @@ async function probeOne(site, deps) {
     elapsedMs: Date.now() - started
   };
 }
+function applyStaleGrace(items, prevMap, nowMs, graceMs) {
+  if (!Number.isFinite(graceMs) || graceMs < 0) return 0;
+  let kept = 0;
+  for (const it of items) {
+    if (it.state === "ok") continue;
+    const prev = prevMap.get(it.key);
+    if (!prev || prev.state !== "ok") continue;
+    const lastOk = prev.lastOkAt ?? prev.checkedAt;
+    const lastMs = Date.parse(lastOk);
+    if (!Number.isFinite(lastMs)) continue;
+    const age = nowMs - lastMs;
+    if (age < 0 || age > graceMs) continue;
+    it.staleReason = it.reason ?? "";
+    it.state = "ok";
+    it.stale = true;
+    kept += 1;
+  }
+  return kept;
+}
 async function runPool(items, worker, n) {
   const out = new Array(items.length);
   let i = 0;
@@ -26122,6 +26141,13 @@ async function main() {
     },
     CONCURRENCY
   );
+  let staleKept = 0;
+  if (APPLY && ONLY.length === 0) {
+    const configured = Number(process.env.IRIS_HEALTH_GRACE_DAYS ?? "14");
+    const graceDays = Number.isFinite(configured) && configured >= 0 ? Math.min(configured, 60) : 14;
+    staleKept = applyStaleGrace(items, prevMap, Date.now(), graceDays * 24 * 60 * 60 * 1e3);
+    if (staleKept > 0) console.log(`[health] grace(${graceDays}d): kept ${staleKept} recently-ok sites as ok(stale)`);
+  }
   const okCount = items.filter((x) => x.state === "ok").length;
   const byTier = {};
   for (const x of items) {
@@ -26138,7 +26164,7 @@ async function main() {
     criteria: {
       tier1: "search + detail(lines>0)；不从探活发起 play",
       tier234: "search + detail + play 全通",
-      publish: "只发布 state===ok 的站点",
+      publish: "发布 state===ok 的站点；全量 --apply 时本次失败但 14 天内曾 ok 的站点按 ok(stale:true) 宽限保留（环境变量 IRIS_HEALTH_GRACE_DAYS 可调，0 关闭）",
       keywords: KEYWORDS
     },
     summary: { total: items.length, ok: okCount, down: items.length - okCount, byTier, elapsedMs: Date.now() - t0 },
@@ -26195,7 +26221,9 @@ async function main() {
         lines: h.lines ?? 0,
         play: h.play ?? void 0,
         reason: h.reason ?? void 0,
-        consecutiveFails: h.consecutiveFails ?? 0
+        consecutiveFails: h.consecutiveFails ?? 0,
+        ...h.stale ? { stale: true } : {},
+        ...h.stale ? { staleReason: h.staleReason ?? h.reason ?? void 0 } : {}
       } : { state: "unverified", checkedAt: null, okAt: null, stage: "none", consecutiveFails: 0 };
       return { ...s, health };
     });
@@ -26272,6 +26300,7 @@ if (isMain) {
   });
 }
 export {
+  applyStaleGrace,
   firstEpisode,
   main,
   makeCtx,
