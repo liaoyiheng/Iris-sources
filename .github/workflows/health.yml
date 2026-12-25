@@ -9,10 +9,21 @@ name: daily-health-refresh
 #   1) 发布树由 codeload.github.com 下载 tarball 并校验解压（5 次重试，curl 自带 connect/max 超时）；
 #   2) 提交改用 scripts/ci-publish-api.mjs 调 GitHub REST API（Git Data API：blobs → tree → commit → PATCH ref force=false），
 #      不再执行任何 git fetch / git push / actions/checkout；提交后回读 ref 校验。
+# 2026-12-25：VPS 出口访问部分站点被 Cloudflare/风控拦（探活假阴性，站点被健康过滤下架）；新增 workflow_dispatch mode=cloud-preview
+#   在 GitHub 托管 ubuntu-latest 上只读对比探活结果（不提交），用于评估改用托管 runner 做每日探活。
 on:
   schedule:
     - cron: "30 19 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "运行模式：vps=生产 VPS 探活并提交；cloud-preview=GitHub 托管 runner 只读对比探活（不提交）"
+        required: false
+        default: "vps"
+        type: choice
+        options:
+          - vps
+          - cloud-preview
 
 permissions:
   contents: write
@@ -24,6 +35,7 @@ concurrency:
 jobs:
   health:
     # VPS 自建 self-hosted runner（与 iris-relay / ddddocr OCR 同机；标签 iris-vps）
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'cloud-preview' }}
     runs-on: [self-hosted, iris-vps]
     timeout-minutes: 150
     steps:
@@ -85,4 +97,60 @@ jobs:
           echo "::group::health refresh diagnostics"
           ls -la "$GITHUB_WORKSPACE" | head -30 || true
           node -e "try{const v=require('./dist/version.json'); console.log('version', v.version, 'sitesVersion', v.sitesVersion, 'health', JSON.stringify(v.health));}catch(e){console.log('version.json unreadable:', e.message)}" || true
+          echo "::endgroup::"
+
+  health-cloud-preview:
+    # 只读对比探活：GitHub 托管 ubuntu-latest 出口（Azure）→ 判断是否是 VPS 出口被墙/被风控导致假阴性；不提交、不改远端
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'cloud-preview' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Download published tree (codeload tarball)
+        shell: bash
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          TARBALL="$RUNNER_TEMP/iris-main.tar.gz"
+          mkdir -p "$GITHUB_WORKSPACE"
+          ok=0
+          for attempt in 1 2 3 4 5; do
+            rm -f "$TARBALL"
+            if curl -fsSL --connect-timeout 10 --max-time 180 -o "$TARBALL" "https://codeload.github.com/${REPO}/tar.gz/refs/heads/main"; then
+              if tar tzf "$TARBALL" >/dev/null 2>&1 && [ -s "$TARBALL" ]; then
+                ok=1
+                echo "tarball downloaded attempt=${attempt} bytes=$(stat -c%s "$TARBALL")"
+                break
+              fi
+              echo "::warning::tarball invalid on attempt ${attempt}"
+            else
+              echo "::warning::tarball download attempt ${attempt} failed"
+            fi
+            sleep $((attempt * 5))
+          done
+          if [ "$ok" -ne 1 ]; then
+            echo "::error::failed to download published tree after 5 attempts"
+            exit 1
+          fi
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+          tar xzf "$TARBALL" -C "$GITHUB_WORKSPACE" --strip-components=1
+          test -f dist/version.json
+          test -f dist/tools/health-probe.mjs
+
+      - name: Show runtime (cloud preview)
+        run: |
+          node -v
+          curl --version | head -1
+          uname -a
+
+      - name: Probe all sites (cloud preview; no publish)
+        run: |
+          node dist/tools/health-probe.mjs --dist dist --apply --concurrency 6
+
+      - name: Print cloud preview summary
+        if: always()
+        shell: bash
+        run: |
+          echo "::group::cloud preview health summary"
+          node -e "try{const h=require('./dist/health.json'); console.log('CLOUD_PREVIEW', JSON.stringify(h.summary)); for(const t of [1,2,3,4]){const a=h.items.filter(x=>x.tier===t&&x.state==='ok'); const d=h.items.filter(x=>x.tier===t&&x.state!=='ok'); console.log('T'+t+' ok '+a.length+'/'+(a.length+d.length)+': '+a.map(x=>x.key).join(',')); console.log('T'+t+' down: '+d.map(x=>x.key+'['+x.stage+':'+String(x.reason||'').slice(0,60)+']').join(' | '));}}catch(e){console.log('health.json unreadable', e.message)}"
           echo "::endgroup::"

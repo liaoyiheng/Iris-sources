@@ -16107,7 +16107,7 @@ async function play9(ctx, tok) {
 var btYingshi = { search: search9, detail: detail9, play: play9 };
 
 // src/engine/sites/magnet/dianyinggang.ts
-var DYG_AUX_ORIGINS = ["https://dyg22.com"];
+var DYG_AUX_ORIGINS = ["https://dyg22.com", "https://*.dyg22.com"];
 function parseSearchRows(html, base2) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
@@ -21244,6 +21244,51 @@ function siteHeaders(ctx) {
   const origin = originOf3(base(ctx)) || "https://101movies.pages.dev";
   return { origin, referer: `${origin}/` };
 }
+var apiTokenCache = /* @__PURE__ */ new Map();
+var API_TOKEN_TTL_MS = 30 * 60 * 1e3;
+function extractM101Token(bundle) {
+  const direct = /\bwo\s*=\s*["']([A-Za-z0-9_-]{8,64})["']\s*\.trim\(\)/.exec(bundle);
+  if (direct?.[1]) return direct[1];
+  const ref = /["']tk=["']\s*\)\s*\.concat\(\s*encodeURIComponent\(\s*([A-Za-z_$][\w$]*)\s*\)\s*\)/.exec(bundle);
+  if (ref?.[1]) {
+    const id = ref[1].replace(/\$/g, "\\$");
+    const decl = new RegExp(`\\b${id}\\s*=\\s*["']([A-Za-z0-9_-]{8,64})["']`).exec(bundle);
+    if (decl?.[1]) return decl[1];
+  }
+  return "";
+}
+async function resolveApiToken(ctx, origin, referer, force = false) {
+  const hit = apiTokenCache.get(origin);
+  if (!force && hit && Date.now() - hit.at < API_TOKEN_TTL_MS) return hit.token;
+  const home = await tryFetchText(ctx, "/", { accept: "text/html,application/xhtml+xml,*/*;q=0.8", referer });
+  const scriptPath = /<script[^>]+src=["']([^"']*\/assets\/index-[^"']+\.js)["']/i.exec(home?.html ?? "")?.[1] ?? "";
+  if (!scriptPath) return "";
+  const js = await tryFetchText(ctx, scriptPath, { accept: "*/*", referer, headers: { Origin: origin } });
+  const token = extractM101Token(js?.html ?? "");
+  if (token) apiTokenCache.set(origin, { token, at: Date.now() });
+  return token;
+}
+function withApiToken(path3, token) {
+  if (!token) return path3;
+  return path3 + (path3.includes("?") ? "&" : "?") + "tk=" + encodeURIComponent(token);
+}
+async function m101ApiJson(ctx, path3, origin, referer) {
+  const call = async (token2) => {
+    const res = await tryFetchText(ctx, withApiToken(path3, token2), {
+      accept: "application/json, text/plain, */*",
+      referer,
+      headers: { Origin: origin }
+    });
+    return res ? parseJson8(res.html) : null;
+  };
+  let token = await resolveApiToken(ctx, origin, referer);
+  let j = await call(token);
+  if (j && /token_invalid|forbidden/i.test(String(j.error ?? ""))) {
+    token = await resolveApiToken(ctx, origin, referer, true);
+    j = await call(token);
+  }
+  return j;
+}
 function buildM101Lines(j) {
   const sources = Array.isArray(j.sources) ? j.sources : [];
   let pic = "";
@@ -21308,12 +21353,7 @@ var m101Module = {
     const pageNo = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
     if (!kw) return { page: 1, pagecount: 1, list: [] };
     const { origin, referer } = siteHeaders(ctx);
-    const res = await tryFetchText(ctx, `/api/tmdb/search?q=${encodeURIComponent(kw)}&v=16`, {
-      accept: "application/json, text/plain, */*",
-      referer,
-      headers: { Origin: origin }
-    });
-    const j = res ? parseJson8(res.html) : null;
+    const j = await m101ApiJson(ctx, `/api/tmdb/search?q=${encodeURIComponent(kw)}&v=16`, origin, referer);
     const rows = Array.isArray(j?.results) ? j.results : null;
     if (!j || !rows) return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "101Movies 搜索失败" };
     const list = [];
@@ -21345,13 +21385,8 @@ var m101Module = {
     const mediaType = (m[1] ?? "movie").toLowerCase();
     const tid = m[2] ?? "";
     const { origin, referer } = siteHeaders(ctx);
-    const res = await tryFetchText(ctx, `/api/vod/resolve?type=${mediaType}&id=${encodeURIComponent(tid)}&v=17`, {
-      accept: "application/json, text/plain, */*",
-      referer,
-      headers: { Origin: origin }
-    });
-    const j = res ? parseJson8(res.html) : null;
-    if (!res || !j) return errorDetail("SITE_UNAVAILABLE", "101Movies 详情接口不可用");
+    const j = await m101ApiJson(ctx, `/api/vod/resolve?type=${mediaType}&id=${encodeURIComponent(tid)}&v=17`, origin, referer);
+    if (!j) return errorDetail("SITE_UNAVAILABLE", "101Movies 详情接口不可用");
     if (!Array.isArray(j.sources) || j.sources.length === 0) return errorDetail("SHARE_INVALID", "101Movies 未找到该影片或已下架");
     const built = buildM101Lines(j);
     const from = [];
@@ -21409,13 +21444,8 @@ var m101Module = {
         if (!/^(movie|tv)$/.test(mediaType) || !/^\d+$/.test(tid) || !lineKey || !Number.isInteger(epIndex) || epIndex < 0) {
           return errorPlay("101Movies 播放令牌无效", "EPISODE_UNAVAILABLE");
         }
-        const res = await tryFetchText(ctx, `/api/vod/resolve?type=${mediaType}&id=${encodeURIComponent(tid)}&v=17`, {
-          accept: "application/json, text/plain, */*",
-          referer,
-          headers: { Origin: origin }
-        });
-        const j = res ? parseJson8(res.html) : null;
-        if (!res || !j) return errorPlay("101Movies 详情接口不可用", "SITE_UNAVAILABLE");
+        const j = await m101ApiJson(ctx, `/api/vod/resolve?type=${mediaType}&id=${encodeURIComponent(tid)}&v=17`, origin, referer);
+        if (!j) return errorPlay("101Movies 详情接口不可用", "SITE_UNAVAILABLE");
         const line = buildM101Lines(j).lines.find((x) => x.key === lineKey);
         const ep = line?.episodes[epIndex] && (!wantedName || line.episodes[epIndex].name === wantedName) ? line.episodes[epIndex] : line?.episodes.find((x) => wantedName && x.name === wantedName) ?? line?.episodes[epIndex];
         if (!line || !ep) return errorPlay("101Movies 该剧集或片源已失效，请重新获取详情", "EPISODE_UNAVAILABLE");
@@ -25804,6 +25834,7 @@ var KEYWORDS = {
 };
 var SITE_TIMEOUT_MS = { 1: 22e4, 2: 16e4, 3: 12e4, 4: 9e4 };
 var TIER1_MAX_RESULTS = 4;
+var NON_PAN_MAX_RESULTS = 3;
 var PAN_AGGREGATOR_KEYS = /* @__PURE__ */ new Set(["aipan-me-25", "yingmao-cangku"]);
 function makeCtx(site) {
   return {
@@ -25910,20 +25941,24 @@ async function probeOne(site, deps) {
       (async () => {
         for (const kw of kws) {
           let list = [];
+          let searchErr = "";
           try {
             const r = await mod.search(ctx, kw, 1);
             list = Array.isArray(r?.list) ? r.list : [];
+            const code = typeof r?.error_code === "string" ? r.error_code : "";
+            const msg = typeof r?.message === "string" ? r.message : "";
+            if (code || msg) searchErr = `${code}${code && msg ? ": " : ""}${msg}`.slice(0, 140);
           } catch (e) {
             best = { ...best, keyword: kw, reason: errorText3(e).slice(0, 140) };
             continue;
           }
           if (list.length === 0) {
-            if (best.search === 0) best = { ...best, keyword: kw, reason: "search empty" };
+            if (best.search === 0) best = { ...best, keyword: kw, reason: searchErr || "search empty" };
             continue;
           }
           best.search = Math.max(best.search, list.length);
           best.keyword = kw;
-          const items = panStyle ? list.slice(0, TIER1_MAX_RESULTS) : list.slice(0, 1);
+          const items = list.slice(0, panStyle ? TIER1_MAX_RESULTS : NON_PAN_MAX_RESULTS);
           for (const item of items) {
             let d;
             try {
@@ -25941,7 +25976,9 @@ async function probeOne(site, deps) {
             }
             if (lines === 0) {
               const detailMessage = d?.message;
-              if (detailMessage) best.reason = String(detailMessage).slice(0, 140);
+              const detailCode = d?.error_code;
+              const composed = `${typeof detailCode === "string" ? detailCode : ""}${detailCode && detailMessage ? ": " : ""}${detailMessage ? String(detailMessage) : ""}`.trim();
+              if (composed) best.reason = composed.slice(0, 140);
               else if (best.lines === 0) best.reason = "detail no lines";
               continue;
             }
