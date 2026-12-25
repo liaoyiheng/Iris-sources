@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packId": "irisoptic-sources-official",
   "version": "2026.12.25.5",
-  "sitesVersion": "2026.12.25.5.2",
+  "sitesVersion": "2026.12.25.5.3",
   "publishedAt": "2026-12-25T14:39:32.605Z",
   "releaseNotes": "sites=102 enabled=102 tiers={\"1\":11,\"2\":27,\"3\":51,\"4\":13}",
   "files": [
@@ -14,9 +14,9 @@
     },
     {
       "name": "2026.12.25.5/sites.json",
-      "size": 78989,
-      "md5": "ef7abd90ab630ea2964ebda6a645dd59",
-      "sha256": "1063c70379f2257db4f4f5f7f0f5f45dafe181a45314fe2871992099c575b86f"
+      "size": 78433,
+      "md5": "d8fbe55dee505f5ff8c3129bfa06a4f2",
+      "sha256": "41e7bdf24bcaec4fc691c5a1b063ff27551c067f1aafe13163bf808f0c6427b0"
     },
     {
       "name": "2026.12.25.5/pools.json",
@@ -27,21 +27,21 @@
     {
       "name": "manifest.json",
       "size": 1438,
-      "md5": "92a9f24af772707b0559224941b3049a",
-      "sha256": "a9ed2323018a1e2bc5b5e86c17bd8fb6a0c0cfbd76c024e5304bbff005c98fb3"
+      "md5": "f750b258406f0d805fdb64f20babd23b",
+      "sha256": "d1381f8b7c4eea2e978c521372efc4f6a2c5d71e910bebbb3a3191195f3213cd"
     },
     {
       "name": "health.json",
-      "size": 60164,
-      "md5": "2ba9b9e94ad00807ffdd2bb7efbdb757",
-      "sha256": "2029acedbf80d07430ed8e324a0ef1b76afb305afd5be950e01d2461f0822f79"
+      "size": 59648,
+      "md5": "22c7c17f6109cc94601835085a55baf0",
+      "sha256": "286ffa3e33327dac16941311021fd9aed8351002bb24de937758ae599ad9ad2c"
     }
   ],
   "bundleMd5": "da2626e337b31806213c5ecdb02a419a",
-  "sitesMd5": "ef7abd90ab630ea2964ebda6a645dd59",
-  "healthMd5": "2ba9b9e94ad00807ffdd2bb7efbdb757",
+  "sitesMd5": "d8fbe55dee505f5ff8c3129bfa06a4f2",
+  "healthMd5": "22c7c17f6109cc94601835085a55baf0",
   "health": {
-    "generatedAt": "2026-12-25T14:45:35.085Z",
+    "generatedAt": "2026-12-25T23:33:24.593Z",
     "version": "2026.12.25.5",
     "total": 118,
     "ok": 102,
@@ -65,5 +65,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-25T14:45:35.085Z"
+  "updatedAt": "2026-12-25T23:33:24.593Z"
 }
