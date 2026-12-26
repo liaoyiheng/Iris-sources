@@ -7606,18 +7606,6 @@ var AUTH_PACKAGE = "com.xunlei.downloadprovider";
 var AUTH_VERSION = "downloadprovider-" + CLIENT_VERSION;
 var DEVICE_SIGN_SALT = "com.xunlei.downloadprovider4034a062aaa22f906fca4fefe9fb3a3021";
 var REDIRECT_URI = "xlaccsdk01://xunlei.com/callback?state=harbor";
-var CAPTCHA_SALTS = [
-  "XhvXbDCsIpHOv",
-  "+8",
-  "S7s6eqNZaaFAfmWw79yKhnctfmtMb3M875rUy4OT",
-  "7Hp2AiQpMHhGDO9v89zFCGmf7WMUC7yhZgqVfH6+t0X",
-  "zgPPNt1SkGhjYzjKTUsS5QI",
-  "b4dYDYcuIU3Q8ve",
-  "bA74zKOF",
-  "R9vJzmmY3L3CPNxHSErgWyRwQwIhkCi/CxaFmzPb2MPN9y0IrljJQB",
-  "k70w",
-  "OFurbEp2lN54uNXMUp1xj4DFTtqYNj0Fgnn5xT2ckco/eLvy"
-];
 var USER_AGENT2 = "ANDROID-com.xunlei.downloadprovider/25.0.6.30 netWorkType/WIFI appid/40 deviceName/Android_Android deviceModel/Android OSVersion/12 protocolVersion/301 platformVersion/10 sdkVersion/513006 Oauth2Client/0.9 (Linux 4_14_186-g844fd19c60e0) (JAVA 0)";
 var DOWNLOAD_UA = "AndroidDownloadManager/12 (Linux; U; Android 12; Android Build/unknown)";
 var CAPTCHA_INIT_URL = "https://xluser-ssl.xunlei.com/v1/shield/captcha/init";
@@ -7731,11 +7719,6 @@ function md5Hex(text2) {
 function buildDeviceSign(deviceId) {
   const sha1Hex2 = getHost().crypto.sha1(deviceId + DEVICE_SIGN_SALT).toLowerCase();
   return "div101." + deviceId + md5Hex(sha1Hex2);
-}
-function buildCaptchaSign(deviceId, timestamp) {
-  let text2 = CLIENT_ID + CLIENT_VERSION + AUTH_PACKAGE + deviceId + timestamp;
-  for (const salt of CAPTCHA_SALTS) text2 = md5Hex(text2 + salt);
-  return "1." + text2;
 }
 function sizePrefix4(size) {
   if (size <= 0) return "";
@@ -8246,7 +8229,6 @@ function createThunderDriver(getCreds) {
       meta: {
         package_name: AUTH_PACKAGE,
         client_version: CLIENT_VERSION,
-        captcha_sign: buildCaptchaSign(deviceId, timestamp),
         timestamp,
         user_id: ""
       },
@@ -8268,7 +8250,6 @@ function createThunderDriver(getCreds) {
       meta: {
         package_name: AUTH_PACKAGE,
         client_version: CLIENT_VERSION,
-        captcha_sign: buildCaptchaSign(deviceId, timestamp),
         timestamp,
         user_id: jstr5(cfg, "userId")
       },
