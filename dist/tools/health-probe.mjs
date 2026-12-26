@@ -14205,6 +14205,14 @@ function extractCtaLinks(html) {
     if (!/\bnetdisk-cta\b|\bjs-netdisk-link\b/i.test(cls)) continue;
     const href = attrOf3(attrs, "href");
     if (href && panOfUrl(href)) out.push(href);
+    const dataU = attrOf3(attrs, "data-u");
+    if (dataU) {
+      try {
+        const decoded = b64decode(dataU).trim();
+        if (decoded && panOfUrl(decoded)) out.push(decoded);
+      } catch {
+      }
+    }
   }
   return out;
 }
@@ -15907,7 +15915,7 @@ function classifyUpstreamError(message, fallback = "SITE_UNAVAILABLE") {
 function classifyErrorHtml(html, opts = {}) {
   const raw = String(html ?? "");
   if (!raw.trim()) return null;
-  if (/player_(?:aaaa|data)\s*=|HP_PLAYER_CONFIG|data-play-catalog|data-detail-play-catalog|data-authorization=/i.test(raw)) return null;
+  if (/player_(?:aaaa|data)\s*=|HP_PLAYER_CONFIG|data-play-catalog|data-detail-play-catalog|data-authorization=|__NBHC_MODULE|nfpsPlayer/i.test(raw)) return null;
   const title = stripTags(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(raw)?.[1] ?? "").slice(0, 160);
   const visible = stripTags(raw).slice(0, 700);
   const probe = `${title} ${visible}`;
@@ -18220,6 +18228,28 @@ function parseSearch5(html, base2) {
   }
   return out;
 }
+function extractDirectEntries(html, baseUrl) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = tagAttrs(`<a ${m[1] ?? ""}>`);
+    const href = (attrs.href ?? "").trim();
+    if (!href) continue;
+    const hit = /https?:\/\/[^"'\s<>]+?\.m3u8(?:\?[^"'\s<>]*)?/i.exec(href);
+    if (!hit) continue;
+    let url = hit[0];
+    const idx = url.toLowerCase().indexOf(".m3u8");
+    if (idx >= 0) {
+      const tail = url.slice(idx + 5);
+      if (tail.startsWith("?") && /[\u4e00-\u9fff]/.test(tail)) url = url.slice(0, idx + 5);
+    }
+    if (!/^https?:\/\//i.test(url) || seen.has(url)) continue;
+    seen.add(url);
+    const name = cleanText((m[2] ?? "").replace(/<[^>]+>/g, " ")) || `第${out.length + 1}集`;
+    out.push({ name, url });
+  }
+  return out;
+}
 async function search16(ctx, wd, pg) {
   const kw = String(wd ?? "").trim();
   const pageNo = Math.max(1, Math.floor(Number(pg) || 1));
@@ -18264,21 +18294,35 @@ async function detail16(ctx, id) {
       resUrl = a ? tagAttrs(`<a ${a[1] ?? ""}>`).href ?? "" : "";
     }
     let entries = [];
+    let directEntries = [];
     if (resUrl) {
       const resourceUrl = absoluteUrl2(base2, resUrl);
       if (isUrlAllowed(resourceUrl, allowedOriginsFor(ctx, AINUNU_AUX_ORIGINS))) {
         const resource = await fetchHtml(ctx, resourceUrl, { referer: page.url || url, timeoutMs: 2e4 });
         entries = extractMagnetEntries(stripScripts2(resource.html));
+        if (entries.length === 0) directEntries = extractDirectEntries(stripScripts2(resource.html), resourceUrl);
       }
     }
     if (entries.length === 0) entries = extractMagnetEntries(stripScripts2(html));
-    const vod = detailFromEntries(raw, title, pic, entries);
-    return { list: [vod], ...entries.length ? {} : { message: resUrl ? "资源页面未找到磁力链接" : "详情页未找到资源页面入口" } };
+    if (entries.length === 0 && directEntries.length === 0) directEntries = extractDirectEntries(stripScripts2(html), base2);
+    const vod = entries.length > 0 ? detailFromEntries(raw, title, pic, entries, "磁力") : {
+      vod_id: raw,
+      vod_name: title.trim() || "磁力资源",
+      ...pic ? { vod_pic: pic } : {},
+      ...directEntries.length > 0 ? {
+        vod_play_from: "在线播放",
+        vod_play_url: makeTokenPlaylist(directEntries.map((e) => ({ name: e.name, token: e.url })))
+      } : {}
+    };
+    return { list: [vod], ...entries.length || directEntries.length ? {} : { message: resUrl ? "资源页面未找到磁力或直链" : "详情页未找到资源页面入口" } };
   } catch (e) {
     return { list: [], message: errorText2(e) };
   }
 }
 async function play16(_ctx, tok) {
+  const raw = String(tok ?? "").trim();
+  const direct = /https?:\/\/[^"'\s<>]+?\.m3u8(?:\?[^"'\s<>]*)?/i.exec(raw)?.[0] ?? "";
+  if (direct) return { parse: 0, url: direct };
   return directPlay(tok) ?? playMissing("磁力令牌无效");
 }
 var ainunu = { search: search16, detail: detail16, play: play16 };
@@ -24962,7 +25006,7 @@ function parsePlaylist3(html, pageUrl) {
       if (!sid || !nid) continue;
       const titleAttr = /\btitle=["']([^"']+)["']/i.exec(attrs)?.[1] ?? "";
       const epName = cleanLabel(stripTags(decodeEntities3(titleAttr) || stripTags(m[2] ?? ""))) || `第${nid}集`;
-      const path3 = `/play-${sid}-${nid}.html`;
+      const path3 = absUrl3(pageUrl, href);
       let group = groups.get(sid);
       if (!group) {
         group = { name: lineName, eps: /* @__PURE__ */ new Map() };
@@ -24979,7 +25023,7 @@ function parsePlaylist3(html, pageUrl) {
     const eps = [...group.eps.entries()].sort((a, b) => Number(a[0]) - Number(b[0]));
     const rows = eps.map(([nid, ep]) => {
       const sid = /\/play-(\d+)-/.exec(ep.path)?.[1] ?? "";
-      return `${ep.name}$${makeToken2({ s: sid, n: nid })}`;
+      return `${ep.name}$${makeToken2({ u: ep.path, s: sid, n: nid })}`;
     });
     urlGroups.push(rows.join("#"));
   }
@@ -25408,10 +25452,29 @@ async function getHtml(ctx, pathOrUrl, referer = "") {
     if (origin && !origins.some((x) => x.toLowerCase() === origin.toLowerCase())) origins.push(origin);
   }
   if (origins.length === 0) return null;
-  for (const origin of origins) {
+  let discovered = false;
+  for (let oi = 0; oi < origins.length; oi += 1) {
+    const origin = origins[oi];
     const target = /^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : `${origin}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
     const html = await relayGet(ctx, target, referer || `${origin}/`);
-    if (html) return { html, finalUrl: target, origin };
+    if (!html) continue;
+    if (!discovered && /fetch\(\s*["']\/target\.txt|<title>\s*跳转中|正在跳转/i.test(html)) {
+      discovered = true;
+      const addMirror = (raw) => {
+        const host2 = raw.trim().replace(/^\/+/, "").replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
+        if (!/^[A-Za-z0-9.-]+(?::\d+)?$/.test(host2)) return;
+        const mirror = `https://${host2}`;
+        if (!origins.some((x) => x.toLowerCase() === mirror.toLowerCase())) origins.push(mirror);
+      };
+      const txt = await relayGet(ctx, `${origin}/target.txt`, `${origin}/`);
+      for (const line of txt.split(/\r?\n/)) addMirror(line);
+      for (const m of html.matchAll(/<link\b[^>]*rel=["']dns-prefetch["'][^>]*href=["']\/\/([^"']+)["']/gi)) {
+        addMirror(m[1] ?? "");
+      }
+      if (origins.length > 8) origins.splice(8);
+      continue;
+    }
+    return { html, finalUrl: target, origin };
   }
   return null;
 }
