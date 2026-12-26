@@ -10747,9 +10747,7 @@ function hostApi() {
   const h = globalThis.irisHost;
   return h ?? null;
 }
-function readCreds(panId) {
-  const local = activeCreds[panId];
-  if (local && Object.keys(local).length > 0) return local;
+function hostCredsFor(panId) {
   const api2 = hostApi();
   try {
     const v = api2?.getPanCreds?.(panId);
@@ -10758,33 +10756,65 @@ function readCreds(panId) {
   }
   return null;
 }
-function setActiveCreds(creds2) {
-  const src = creds2 && typeof creds2 === "object" ? creds2 : {};
+function readCredsFrom(localMap, panId) {
+  const local = localMap[panId];
+  if (local && Object.keys(local).length > 0) return local;
+  return hostCredsFor(panId);
+}
+function readCreds(panId) {
+  return readCredsFrom(activeCreds, panId);
+}
+function cloneCreds(src) {
+  const from = src && typeof src === "object" ? src : {};
   const copy = {};
-  for (const pan of Object.keys(src)) {
-    const v = src[pan];
+  for (const pan of Object.keys(from)) {
+    const v = from[pan];
     copy[pan] = v && typeof v === "object" ? { ...v } : {};
   }
-  activeCreds = copy;
+  return copy;
 }
-var credQueue = Promise.resolve();
-function buildPanDrivers() {
+function setActiveCreds(creds2) {
+  activeCreds = cloneCreds(creds2);
+}
+function buildPanDrivers(credsOverride) {
+  const credsFor = credsOverride ? (panId) => readCredsFrom(credsOverride, panId) : readCreds;
   return {
-    // 本次请求的 creds 优先，其次宿主 getPanCreds（与其它驱动共用 readCreds 语义）
-    quark: createQuarkDriver(() => readCreds("quark")?.cookie ?? ""),
-    uc: createUcDriver(() => readCreds("uc")?.cookie ?? ""),
-    baidu: createBaiduDriver(() => readCreds("baidu")?.cookie ?? "", () => readCreds("baidu")?.ukWhitelist ?? ""),
-    pan189: createTianyiDriver(() => readCreds("p189") ?? {}),
-    pan139: createPan139Driver(() => readCreds("p139") ?? {}),
-    pan115: createPan115Driver(() => readCreds("p115")?.cookie ?? ""),
-    pan123: createPan123Driver(() => readCreds("p123")?.cookie ?? ""),
-    guangya: createGuangyaDriver(() => readCreds("guangya") ?? {}),
-    thunder: createThunderDriver(() => readCreds("thunder") ?? {}),
-    aliyun: createAliyunDriver(() => readCreds("aliyun") ?? {}),
+    // 绑定请求的驱动闭包只读取不可变快照（缺项回退宿主），避免并发 A/B 串号。
+    quark: createQuarkDriver(() => credsFor("quark")?.cookie ?? ""),
+    uc: createUcDriver(() => credsFor("uc")?.cookie ?? ""),
+    baidu: createBaiduDriver(() => credsFor("baidu")?.cookie ?? "", () => credsFor("baidu")?.ukWhitelist ?? ""),
+    pan189: createTianyiDriver(() => credsFor("p189") ?? {}),
+    pan139: createPan139Driver(() => credsFor("p139") ?? {}),
+    pan115: createPan115Driver(() => credsFor("p115")?.cookie ?? ""),
+    pan123: createPan123Driver(() => credsFor("p123")?.cookie ?? ""),
+    guangya: createGuangyaDriver(() => credsFor("guangya") ?? {}),
+    thunder: createThunderDriver(() => credsFor("thunder") ?? {}),
+    aliyun: createAliyunDriver(() => credsFor("aliyun") ?? {}),
     direct: createDirect()
   };
 }
+function makeSettingGetter(localCreds) {
+  return (key, fallback) => {
+    try {
+      const v = hostApi()?.getSetting?.(key);
+      if (typeof v === "string") return v;
+    } catch {
+    }
+    if (key === "Wex_ucpan_cookie") {
+      const cookie = localCreds ? readCredsFrom(localCreds, "uc")?.cookie : readCreds("uc")?.cookie;
+      if (typeof cookie === "string" && cookie.length > 0) return cookie;
+    }
+    return fallback;
+  };
+}
 function getPanHub() {
+  const snapshot = cloneCreds(activeCreds);
+  if (Object.keys(snapshot).length > 0) {
+    return createPanHub(buildPanDrivers(snapshot), {
+      getSetting: makeSettingGetter(snapshot),
+      ucPanCookieConfigured: Boolean((readCredsFrom(snapshot, "uc")?.cookie ?? "").trim())
+    });
+  }
   if (cached) return cached;
   bindPan369Settings(
     (key, fallback) => {
@@ -10802,20 +10832,8 @@ function getPanHub() {
       persistPanCreds(map.pan, { [map.field]: value2 });
     }
   );
-  const getSetting = (key, fallback) => {
-    try {
-      const v = hostApi()?.getSetting?.(key);
-      if (typeof v === "string") return v;
-    } catch {
-    }
-    if (key === "Wex_ucpan_cookie") {
-      const cookie = readCreds("uc")?.cookie;
-      if (typeof cookie === "string" && cookie.length > 0) return cookie;
-    }
-    return fallback;
-  };
   cached = createPanHub(buildPanDrivers(), {
-    getSetting,
+    getSetting: makeSettingGetter(null),
     ucPanCookieConfigured: Boolean((readCreds("uc")?.cookie ?? "").trim())
   });
   return cached;
@@ -12297,10 +12315,11 @@ var FALLBACK_HOSTS = [
 var APP_AUTH_URL = "http://103.36.222.35:9595/wexfnwshinidie/wuming/cookie.php";
 var POSTER_BASE = "https://img.1234cdn.com/img";
 var REQUEST_TIMEOUT_MS2 = 15e3;
+var OPERATION_BUDGET_MS = 23e3;
 var SESSION_SOFT_TTL_MS = 30 * 60 * 1e3;
 var POW_MAX_T = 5e6;
 var POW_MAX_HEX_LENGTH = 2048;
-var POW_SOLVE_BUDGET_MS = 1e4;
+var POW_SOLVE_BUDGET_MS = 12e3;
 var POW_TIME_SLICE_MS = 4;
 var POW_BATCH_ITEMS = 2048;
 var SiteRequestError = class extends Error {
@@ -12405,12 +12424,12 @@ function appAuthFromResponse(res) {
   if (/^[A-Za-z0-9_-]{16,}$/.test(body)) return body;
   return "";
 }
-async function fetchAppAuth(ctx) {
+async function fetchAppAuth(ctx, timeoutMs = REQUEST_TIMEOUT_MS2) {
   const req = {
     url: APP_AUTH_URL,
     method: "GET",
     headers: { "User-Agent": UA4, Accept: "*/*" },
-    timeoutMs: REQUEST_TIMEOUT_MS2,
+    timeoutMs,
     followRedirect: true,
     responseType: "text",
     charset: "utf-8"
@@ -12566,11 +12585,16 @@ function candidateBases(ctx) {
   }
   return out;
 }
-async function createSession(ctx, base2) {
+async function createSession(ctx, base2, deadline) {
   const jar = /* @__PURE__ */ new Map();
   let origin = base2;
+  const timeoutFor = () => {
+    if (deadline === void 0) return REQUEST_TIMEOUT_MS2;
+    const remaining = deadline - Date.now();
+    if (remaining <= 500) throw new SiteRequestError("transport", "站点请求超出总预算");
+    return Math.max(1e3, Math.min(REQUEST_TIMEOUT_MS2, remaining));
+  };
   const common = {
-    timeoutMs: REQUEST_TIMEOUT_MS2,
     followRedirect: true,
     responseType: "text",
     charset: "utf-8",
@@ -12580,6 +12604,7 @@ async function createSession(ctx, base2) {
     url: origin + "/",
     method: "GET",
     headers: { "User-Agent": UA4 },
+    timeoutMs: timeoutFor(),
     ...common
   });
   if (home.status === 0) {
@@ -12598,6 +12623,7 @@ async function createSession(ctx, base2) {
   const powGet = await sendHttp({
     url: origin + "/res/pow",
     method: "GET",
+    timeoutMs: timeoutFor(),
     headers: {
       "User-Agent": UA4,
       Accept: "application/json, text/plain, */*",
@@ -12615,9 +12641,9 @@ async function createSession(ctx, base2) {
     throw new SiteRequestError("transport", `/res/pow HTTP ${powGet.status}`);
   }
   const challenge = parsePowChallenge(strOf(powGet.body));
-  const yHex = await solvePowHexAsync(challenge, {
-    deadlineMs: POW_SOLVE_BUDGET_MS
-  });
+  const solveBudget = deadline === void 0 ? POW_SOLVE_BUDGET_MS : Math.min(POW_SOLVE_BUDGET_MS, deadline - Date.now() - 300);
+  if (solveBudget <= 0) throw new SiteRequestError("transport", "PoW 求解超出总预算");
+  const yHex = await solvePowHexAsync(challenge, { deadlineMs: solveBudget });
   const postHeaders = {
     "User-Agent": UA4,
     Accept: "application/json, text/plain, */*",
@@ -12630,6 +12656,7 @@ async function createSession(ctx, base2) {
   const powPost = await sendHttp({
     url: origin + "/res/pow",
     method: "POST",
+    timeoutMs: timeoutFor(),
     headers: postHeaders,
     body: `y=${encodeURIComponent(yHex)}&id=${encodeURIComponent(challengeId)}`,
     ...common
@@ -12663,6 +12690,7 @@ async function createSession(ctx, base2) {
   const login = await sendHttp({
     url: origin + "/user/login",
     method: "GET",
+    timeoutMs: timeoutFor(),
     headers: loginHeaders,
     ...common
   });
@@ -12677,7 +12705,7 @@ async function createSession(ctx, base2) {
   if (loginOrigin) origin = loginOrigin;
   let appAuthAt = 0;
   try {
-    const appAuth = await fetchAppAuth(ctx);
+    const appAuth = await fetchAppAuth(ctx, timeoutFor());
     if (appAuth) {
       jar.set("app_auth", { value: appAuth });
       appAuthAt = Date.now();
@@ -12690,7 +12718,7 @@ async function createSession(ctx, base2) {
   if (verifiedExpiry !== void 0 && verifiedExpiry < expiresAt) expiresAt = verifiedExpiry;
   return { key: base2.toLowerCase(), origin, jar, expiresAt, appAuthAt };
 }
-function getSession2(ctx, base2) {
+function getSession2(ctx, base2, deadline) {
   const key = sessionKey(base2);
   const cached2 = sessions2.get(key);
   if (cached2 && cached2.expiresAt > Date.now() && cached2.jar.has("browser_verified")) {
@@ -12700,7 +12728,7 @@ function getSession2(ctx, base2) {
   if (cached2) sessions2.delete(key);
   const pending = sessionsInFlight.get(key);
   if (pending) return pending;
-  const promise = createSession(ctx, base2).then((session) => {
+  const promise = createSession(ctx, base2, deadline).then((session) => {
     sessions2.set(key, session);
     return session;
   }).finally(() => {
@@ -12756,6 +12784,7 @@ async function sessionFetch(ctx, session, pathOrUrl, opts = {}) {
 async function withSession2(ctx, task) {
   const all = candidateBases(ctx);
   if (all.length === 0) throw new SiteRequestError("transport", "站点没有可用域名");
+  const deadline = Date.now() + OPERATION_BUDGET_MS;
   const ordered = [...all];
   if (preferredBase2) {
     const index = ordered.findIndex((b) => b.toLowerCase() === preferredBase2.toLowerCase());
@@ -12766,9 +12795,13 @@ async function withSession2(ctx, task) {
   }
   let last = "";
   for (const base2 of ordered) {
+    if (Date.now() >= deadline - 500) {
+      last = last || "站点请求超出总预算";
+      break;
+    }
     let session;
     try {
-      session = await getSession2(ctx, base2);
+      session = await getSession2(ctx, base2, deadline);
     } catch (e) {
       last = errorMessage2(e);
       continue;
@@ -12791,8 +12824,9 @@ async function withSession2(ctx, task) {
           freshRetries += 1;
           const key = sessionKey(base2);
           sessions2.delete(key);
+          if (Date.now() >= deadline - 500) break;
           try {
-            session = await getSession2(ctx, base2);
+            session = await getSession2(ctx, base2, deadline);
           } catch (e2) {
             last = errorMessage2(e2);
             break;
@@ -21548,6 +21582,7 @@ function decodeAttr2(v) {
   return v.replace(/&#34;/g, '"').replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&#38;/g, "&");
 }
 async function resolveOfficialPlay(ctx, origin, platform, srcId, url, grant) {
+  const deadline = Date.now() + 16e3;
   const cfg = await loadOfficialCfg(ctx, origin);
   if (!cfg) return null;
   const jsonRoutes = cfg.routes.filter((r) => r.enabled !== false && r.id && String(r.api || "").startsWith("/json-player.php"));
@@ -21562,11 +21597,17 @@ async function resolveOfficialPlay(ctx, origin, platform, srcId, url, grant) {
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
   });
   for (const r of ordered.slice(0, 5)) {
+    if (deadline - Date.now() < 1e3) break;
     const rid = r.id || "";
     const pageUrl = `${origin}/json-player.php?route=${encodeURIComponent(rid)}&url=${encodeURIComponent(url)}&source=${encodeURIComponent(srcId)}&grant=${encodeURIComponent(grant)}`;
-    const page = await tryFetchText(ctx, pageUrl, { accept: "text/html,application/xhtml+xml,*/*;q=0.8", referer: `${origin}/`, timeoutMs: 1e4 });
+    const page = await tryFetchText(ctx, pageUrl, {
+      accept: "text/html,application/xhtml+xml,*/*;q=0.8",
+      referer: `${origin}/`,
+      timeoutMs: Math.max(1e3, Math.min(6e3, deadline - Date.now()))
+    });
     const auth = page ? /data-authorization="([^"]*)"/.exec(page.html)?.[1] || "" : "";
     if (!auth) continue;
+    if (deadline - Date.now() < 1e3) break;
     const body = JSON.stringify({ route: rid, url, source: srcId, authorization: decodeAttr2(auth) });
     const pr = await tryFetchText(ctx, "/api/json-parse.php", {
       method: "POST",
@@ -21574,7 +21615,7 @@ async function resolveOfficialPlay(ctx, origin, platform, srcId, url, grant) {
       referer: `${origin}/`,
       headers: { Origin: origin, "Content-Type": "application/json" },
       body,
-      timeoutMs: 3e4
+      timeoutMs: Math.max(1e3, Math.min(1e4, deadline - Date.now()))
     });
     const j = pr ? parseJson8(pr.html) : null;
     const playUrl = text(j?.url);
@@ -23174,20 +23215,28 @@ var zip0Module = {
         ref = cached2;
         res = await tryFetchText(useCtx, zipWatchPath(ref));
       } else {
-        for (const source of Object.keys(SOURCE_LINE)) {
-          const candidate = { source, id: ref.id };
-          const hit = await tryFetchText(useCtx, zipWatchPath(candidate));
-          if (!hit) continue;
-          if (!res) res = hit;
-          if (parseEpisodes(hit.html).length > 0) {
-            ref = candidate;
-            res = hit;
-            break;
+        const legacyId = ref.id;
+        const probes = Object.keys(SOURCE_LINE).map((source) => async () => {
+          const candidate = { source, id: legacyId };
+          const hit = await tryFetchText(useCtx, zipWatchPath(candidate), { timeoutMs: 4e3 });
+          if (!hit) return null;
+          return { candidate, hit, episodes: parseEpisodes(hit.html).length };
+        });
+        const probed = await runTasksWithinBudget(probes, { concurrency: 4, totalTimeoutMs: 7e3 });
+        const matched = probed.map((x) => x.value).find((x) => x && x.episodes > 0);
+        if (matched) {
+          ref = matched.candidate;
+          res = matched.hit;
+        } else {
+          const anyHit = probed.map((x) => x.value).find((x) => x !== null);
+          if (anyHit) {
+            ref = anyHit.candidate;
+            res = anyHit.hit;
           }
         }
       }
     } else {
-      res = await tryFetchText(useCtx, zipWatchPath(ref));
+      res = await tryFetchText(useCtx, zipWatchPath(ref), { timeoutMs: 1e4 });
     }
     if (!res) return { list: [], error_code: "SITE_UNAVAILABLE", message: "ZIP0 详情页获取失败" };
     if (!ref.source) return errorDetail("EPISODE_UNAVAILABLE", "ZIP0 旧版影片 ID 未找到匹配来源");
@@ -23490,6 +23539,16 @@ function gmul(a, b) {
   }
   return p & 255;
 }
+var MUL9 = new Uint8Array(256);
+var MUL11 = new Uint8Array(256);
+var MUL13 = new Uint8Array(256);
+var MUL14 = new Uint8Array(256);
+for (let i = 0; i < 256; i += 1) {
+  MUL9[i] = gmul(i, 9);
+  MUL11[i] = gmul(i, 11);
+  MUL13[i] = gmul(i, 13);
+  MUL14[i] = gmul(i, 14);
+}
 function expandKey256(key) {
   const w = new Uint8Array(240);
   w.set(key);
@@ -23521,10 +23580,10 @@ function invMixColumns(s) {
   for (let c = 0; c < 4; c += 1) {
     const i = c * 4;
     const a0 = s[i], a1 = s[i + 1], a2 = s[i + 2], a3 = s[i + 3];
-    s[i] = gmul(a0, 14) ^ gmul(a1, 11) ^ gmul(a2, 13) ^ gmul(a3, 9);
-    s[i + 1] = gmul(a0, 9) ^ gmul(a1, 14) ^ gmul(a2, 11) ^ gmul(a3, 13);
-    s[i + 2] = gmul(a0, 13) ^ gmul(a1, 9) ^ gmul(a2, 14) ^ gmul(a3, 11);
-    s[i + 3] = gmul(a0, 11) ^ gmul(a1, 13) ^ gmul(a2, 9) ^ gmul(a3, 14);
+    s[i] = MUL14[a0] ^ MUL11[a1] ^ MUL13[a2] ^ MUL9[a3];
+    s[i + 1] = MUL9[a0] ^ MUL14[a1] ^ MUL11[a2] ^ MUL13[a3];
+    s[i + 2] = MUL13[a0] ^ MUL9[a1] ^ MUL14[a2] ^ MUL11[a3];
+    s[i + 3] = MUL11[a0] ^ MUL13[a1] ^ MUL9[a2] ^ MUL14[a3];
   }
 }
 function mixColumns(s) {
@@ -23549,11 +23608,12 @@ function aesEncryptBlock(block, w) {
   }
   return s;
 }
-function aesDecryptBlock(block, w) {
-  const s = Uint8Array.from(block);
+function aesDecryptBlock(block, w, s = new Uint8Array(16)) {
+  s.set(block);
   addRoundKey(s, w, 14);
+  const t = new Uint8Array(16);
   for (let round = 13; round >= 0; round -= 1) {
-    const t = Uint8Array.from(s);
+    t.set(s);
     for (let r = 1; r < 4; r += 1) for (let c = 0; c < 4; c += 1) s[r + c * 4] = t[r + (c + 4 - r) % 4 * 4];
     for (let i = 0; i < 16; i += 1) s[i] = INV_SBOX[s[i]];
     addRoundKey(s, w, round);
@@ -23583,9 +23643,10 @@ function aesCbcDecrypt(ct, key, iv) {
   const w = expandKey256(key);
   const out = new Uint8Array(ct.length);
   let prev = Uint8Array.from(iv);
+  const decBlock = new Uint8Array(16);
   for (let off = 0; off < ct.length; off += 16) {
     const blk = ct.subarray(off, off + 16);
-    const dec = aesDecryptBlock(blk, w);
+    const dec = aesDecryptBlock(blk, w, decBlock);
     for (let i = 0; i < 16; i += 1) out[off + i] = dec[i] ^ prev[i];
     prev = blk;
   }
@@ -23593,19 +23654,39 @@ function aesCbcDecrypt(ct, key, iv) {
   if (pad < 1 || pad > 16) throw new Error("bad padding");
   return out.subarray(0, out.length - pad);
 }
-var BitReader = class {
+var LEN_BASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+var LEN_EXTRA = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+var DIST_BASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+var DIST_EXTRA = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+var CL_ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+var MAX_INFLATE_BYTES = 16 * 1024 * 1024;
+var FastBitReader = class {
   constructor(data, start) {
     this.data = data;
     this.bitBuf = 0;
     this.bitCnt = 0;
     this.pos = start;
   }
-  bits(n) {
-    while (this.bitCnt < n) {
-      if (this.pos >= this.data.length) throw new Error("deflate truncated");
+  fill(n) {
+    while (this.bitCnt < n && this.pos < this.data.length) {
       this.bitBuf |= this.data[this.pos++] << this.bitCnt;
       this.bitCnt += 8;
     }
+  }
+  peek(n) {
+    if (n <= 0) return 0;
+    this.fill(n);
+    return this.bitBuf & (1 << n) - 1;
+  }
+  drop(n) {
+    if (this.bitCnt < n) throw new Error("deflate truncated");
+    this.bitBuf >>>= n;
+    this.bitCnt -= n;
+  }
+  bits(n) {
+    if (n <= 0) return 0;
+    this.fill(n);
+    if (this.bitCnt < n) throw new Error("deflate truncated");
     const v = this.bitBuf & (1 << n) - 1;
     this.bitBuf >>>= n;
     this.bitCnt -= n;
@@ -23620,46 +23701,76 @@ var BitReader = class {
     return this.data[this.pos++];
   }
 };
-function buildHuffman(lengths) {
-  const maxBits = 15;
-  const counts = new Int32Array(maxBits + 1);
-  for (const l of lengths) counts[l] = counts[l] + 1;
-  counts[0] = 0;
-  const offs = new Int32Array(maxBits + 1);
-  for (let i = 1; i < maxBits; i += 1) offs[i + 1] = offs[i] + counts[i];
-  const symbols = new Int32Array(lengths.length);
-  for (let sym = 0; sym < lengths.length; sym += 1) {
-    const l = lengths[sym];
-    if (l) {
-      const pos = offs[l];
-      symbols[pos] = sym;
-      offs[l] = pos + 1;
-    }
+function reverseBits(code, len) {
+  let out = 0;
+  for (let i = 0; i < len; i += 1) {
+    out = out << 1 | code & 1;
+    code >>>= 1;
   }
-  return { counts, symbols };
+  return out;
 }
-function decodeSymbol(br, h) {
+function buildFastHuffman(lengths) {
+  const counts = new Int32Array(16);
+  for (let i = 0; i < lengths.length; i += 1) {
+    const len = lengths[i];
+    if (len < 0 || len > 15) throw new Error("bad huffman length");
+    if (len) counts[len] = counts[len] + 1;
+  }
+  let maxBits = 15;
+  while (maxBits > 0 && counts[maxBits] === 0) maxBits -= 1;
+  if (maxBits === 0) return { table: new Int32Array(1), maxBits: 0, mask: 0 };
+  const next = new Int32Array(16);
   let code = 0;
-  let first = 0;
-  let index = 0;
-  for (let len = 1; len <= 15; len += 1) {
-    code |= br.bits(1);
-    const count = h.counts[len];
-    if (code - first < count) return h.symbols[index + code - first];
-    index += count;
-    first = first + count << 1;
-    code <<= 1;
+  for (let bits = 1; bits <= maxBits; bits += 1) {
+    code = code + counts[bits - 1] << 1;
+    next[bits] = code;
   }
-  throw new Error("bad huffman code");
+  const size = 1 << maxBits;
+  const table2 = new Int32Array(size);
+  for (let sym = 0; sym < lengths.length; sym += 1) {
+    const len = lengths[sym];
+    if (!len) continue;
+    const c = next[len];
+    next[len] = c + 1;
+    const rev = reverseBits(c, len);
+    const entry = len << 16 | sym;
+    const step = 1 << len;
+    for (let idx = rev; idx < size; idx += step) table2[idx] = entry;
+  }
+  return { table: table2, maxBits, mask: size - 1 };
 }
-var LEN_BASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
-var LEN_EXTRA = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
-var DIST_BASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
-var DIST_EXTRA = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
-var CL_ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
-function inflateRaw(data, start) {
-  const br = new BitReader(data, start);
-  const out = [];
+function fastDecode(br, h) {
+  const entry = h.table[br.peek(h.maxBits) & h.mask];
+  if (!entry) throw new Error("bad huffman code");
+  const len = entry >>> 16;
+  br.drop(len);
+  return entry & 65535;
+}
+var fixedLitFast = null;
+var fixedDistFast = null;
+function fixedTables() {
+  if (!fixedLitFast || !fixedDistFast) {
+    const ll = [];
+    for (let i = 0; i < 288; i += 1) ll.push(i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8);
+    const dl = [];
+    for (let i = 0; i < 30; i += 1) dl.push(5);
+    fixedLitFast = buildFastHuffman(ll);
+    fixedDistFast = buildFastHuffman(dl);
+  }
+  return { lit: fixedLitFast, dist: fixedDistFast };
+}
+function inflateRawFast(data, start) {
+  const br = new FastBitReader(data, start);
+  let out = new Uint8Array(Math.max(1024, Math.min(MAX_INFLATE_BYTES, data.length * 4)));
+  let outLen = 0;
+  const grow = (need) => {
+    if (need > MAX_INFLATE_BYTES) throw new Error("inflate output too large");
+    let cap = out.length || 1024;
+    while (cap < need) cap = Math.min(MAX_INFLATE_BYTES, Math.max(cap * 2, need));
+    const next = new Uint8Array(cap);
+    next.set(out.subarray(0, outLen));
+    out = next;
+  };
   let final = 0;
   while (!final) {
     final = br.bits(1);
@@ -23669,60 +23780,89 @@ function inflateRaw(data, start) {
       const len = br.byte() | br.byte() << 8;
       br.byte();
       br.byte();
-      for (let i = 0; i < len; i += 1) out.push(br.byte());
+      if (outLen + len > MAX_INFLATE_BYTES) throw new Error("inflate output too large");
+      if (outLen + len > out.length) grow(outLen + len);
+      if (br.pos + len > data.length) throw new Error("deflate truncated");
+      out.set(data.subarray(br.pos, br.pos + len), outLen);
+      br.pos += len;
+      outLen += len;
       continue;
     }
     let lit;
     let dist;
     if (type === 1) {
-      const ll = [];
-      for (let i = 0; i < 288; i += 1) ll.push(i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8);
-      const dl = [];
-      for (let i = 0; i < 30; i += 1) dl.push(5);
-      lit = buildHuffman(ll);
-      dist = buildHuffman(dl);
+      const fixed = fixedTables();
+      lit = fixed.lit;
+      dist = fixed.dist;
     } else if (type === 2) {
       const hlit = br.bits(5) + 257;
       const hdist = br.bits(5) + 1;
       const hclen = br.bits(4) + 4;
       const clLens = new Array(19).fill(0);
       for (let i = 0; i < hclen; i += 1) clLens[CL_ORDER[i]] = br.bits(3);
-      const cl = buildHuffman(clLens);
+      const cl = buildFastHuffman(clLens);
       const lens = [];
       while (lens.length < hlit + hdist) {
-        const sym = decodeSymbol(br, cl);
+        const sym = fastDecode(br, cl);
         if (sym < 16) lens.push(sym);
         else if (sym === 16) {
           const prev = lens[lens.length - 1] ?? 0;
           const rep = br.bits(2) + 3;
+          if (lens.length + rep > hlit + hdist) throw new Error("bad code lengths");
           for (let i = 0; i < rep; i += 1) lens.push(prev);
         } else if (sym === 17) {
           const rep = br.bits(3) + 3;
+          if (lens.length + rep > hlit + hdist) throw new Error("bad code lengths");
+          for (let i = 0; i < rep; i += 1) lens.push(0);
+        } else if (sym === 18) {
+          const rep = br.bits(7) + 11;
+          if (lens.length + rep > hlit + hdist) throw new Error("bad code lengths");
           for (let i = 0; i < rep; i += 1) lens.push(0);
         } else {
-          const rep = br.bits(7) + 11;
-          for (let i = 0; i < rep; i += 1) lens.push(0);
+          throw new Error("bad code length symbol");
         }
       }
-      lit = buildHuffman(lens.slice(0, hlit));
-      dist = buildHuffman(lens.slice(hlit, hlit + hdist));
+      lit = buildFastHuffman(lens.slice(0, hlit));
+      dist = buildFastHuffman(lens.slice(hlit, hlit + hdist));
     } else {
       throw new Error("bad deflate block type");
     }
+    const litTable = lit.table;
+    const litMask = lit.mask;
+    const litBits = lit.maxBits;
+    const distTable = dist.table;
+    const distMask = dist.mask;
+    const distBits = dist.maxBits;
     for (; ; ) {
-      const sym = decodeSymbol(br, lit);
-      if (sym < 256) out.push(sym);
-      else if (sym === 256) break;
-      else {
-        const li = sym - 257;
-        const length = LEN_BASE[li] + br.bits(LEN_EXTRA[li]);
-        const di = decodeSymbol(br, dist);
-        const distance = DIST_BASE[di] + br.bits(DIST_EXTRA[di]);
-        for (let i = 0; i < length; i += 1) out.push(out[out.length - distance]);
+      const entry = litTable[br.peek(litBits) & litMask];
+      if (!entry) throw new Error("bad huffman code");
+      br.drop(entry >>> 16);
+      const sym = entry & 65535;
+      if (sym < 256) {
+        if (outLen >= out.length) {
+          if (outLen >= MAX_INFLATE_BYTES) throw new Error("inflate output too large");
+          grow(outLen + 1);
+        }
+        out[outLen++] = sym;
+        continue;
       }
+      if (sym === 256) break;
+      const li = sym - 257;
+      if (li < 0 || li >= LEN_BASE.length) throw new Error("bad length symbol");
+      const length = LEN_BASE[li] + br.bits(LEN_EXTRA[li]);
+      const dEntry = distTable[br.peek(distBits) & distMask];
+      if (!dEntry) throw new Error("bad distance code");
+      br.drop(dEntry >>> 16);
+      const di = dEntry & 65535;
+      if (di >= DIST_BASE.length) throw new Error("bad distance symbol");
+      const distance = DIST_BASE[di] + br.bits(DIST_EXTRA[di]);
+      if (distance <= 0 || distance > outLen) throw new Error("bad deflate distance");
+      if (outLen + length > out.length) grow(outLen + length);
+      let src = outLen - distance;
+      for (let i = 0; i < length; i += 1) out[outLen++] = out[src++];
     }
   }
-  return Uint8Array.from(out);
+  return out.slice(0, outLen);
 }
 function gunzip(data) {
   if (data.length < 18 || data[0] !== 31 || data[1] !== 139) throw new Error("not gzip");
@@ -23732,7 +23872,7 @@ function gunzip(data) {
   if (flg & 8) while (data[pos++] !== 0) ;
   if (flg & 16) while (data[pos++] !== 0) ;
   if (flg & 2) pos += 2;
-  return inflateRaw(data, pos);
+  return inflateRawFast(data, pos);
 }
 var crcTable = null;
 function crc32(data) {
