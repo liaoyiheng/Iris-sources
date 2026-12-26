@@ -1,8 +1,8 @@
 {
  "schemaVersion": 1,
- "version": "2026.12.25.5.3",
+ "version": "2026.12.26.2",
  "tempDirDefault": "/IrisopticTemp",
- "generatedAt": "2026-12-25T23:33:24.593Z",
+ "generatedAt": "2026-12-26T05:42:28.114Z",
  "sites": [
   {
    "key": "wogg",
@@ -34,14 +34,14 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:27.175Z",
+    "checkedAt": "2026-12-26T05:38:30.022Z",
     "okAt": "2026-12-25T14:34:57.436Z",
     "stage": "search",
     "keyword": "流浪地球",
     "search": 0,
     "lines": 0,
     "reason": "SITE_UNAVAILABLE: 站点没有可用域名",
-    "consecutiveFails": 2,
+    "consecutiveFails": 1,
     "stale": true,
     "staleReason": "SITE_UNAVAILABLE: 站点没有可用域名"
    }
@@ -75,8 +75,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:27.194Z",
-    "okAt": "2026-12-25T23:30:27.194Z",
+    "checkedAt": "2026-12-26T05:38:30.025Z",
+    "okAt": "2026-12-26T05:38:30.025Z",
     "stage": "detail",
     "keyword": "庆余年",
     "search": 3,
@@ -115,14 +115,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:27.195Z",
-    "okAt": "2026-12-25T23:30:27.195Z",
-    "stage": "detail",
-    "keyword": "庆余年",
-    "search": 4,
-    "lines": 2,
-    "play": "skip(tier1)",
-    "consecutiveFails": 0
+    "checkedAt": "2026-12-26T05:38:30.025Z",
+    "okAt": "2026-12-24T23:41:20.401Z",
+    "stage": "search",
+    "keyword": "流浪地球",
+    "search": 0,
+    "lines": 0,
+    "reason": "SITE_UNAVAILABLE: 站点没有可用域名",
+    "consecutiveFails": 2,
+    "stale": true,
+    "staleReason": "SITE_UNAVAILABLE: 站点没有可用域名"
    }
   },
   {
@@ -158,12 +160,12 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:27.195Z",
-    "okAt": "2026-12-25T23:30:27.195Z",
+    "checkedAt": "2026-12-26T05:38:30.025Z",
+    "okAt": "2026-12-26T05:38:30.025Z",
     "stage": "detail",
     "keyword": "庆余年",
     "search": 25,
-    "lines": 10,
+    "lines": 11,
     "play": "skip(tier1)",
     "consecutiveFails": 0
    }
@@ -198,8 +200,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:27.202Z",
-    "okAt": "2026-12-25T23:30:27.202Z",
+    "checkedAt": "2026-12-26T05:38:30.048Z",
+    "okAt": "2026-12-26T05:38:30.048Z",
     "stage": "detail",
     "keyword": "庆余年",
     "search": 3,
@@ -235,8 +237,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:27.203Z",
-    "okAt": "2026-12-25T23:30:27.203Z",
+    "checkedAt": "2026-12-26T05:38:30.048Z",
+    "okAt": "2026-12-26T05:38:30.048Z",
     "stage": "detail",
     "keyword": "庆余年",
     "search": 10,
@@ -272,14 +274,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:29.074Z",
-    "okAt": "2026-12-25T23:30:29.074Z",
-    "stage": "detail",
-    "keyword": "庆余年",
-    "search": 10,
-    "lines": 1,
-    "play": "skip(tier1)",
-    "consecutiveFails": 0
+    "checkedAt": "2026-12-26T05:38:32.206Z",
+    "okAt": "2026-12-24T23:41:22.219Z",
+    "stage": "search",
+    "keyword": "流浪地球",
+    "search": 0,
+    "lines": 0,
+    "reason": "SITE_UNAVAILABLE: 站点没有可用域名",
+    "consecutiveFails": 2,
+    "stale": true,
+    "staleReason": "SITE_UNAVAILABLE: 站点没有可用域名"
    }
   },
   {
@@ -309,8 +313,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:29.917Z",
-    "okAt": "2026-12-25T23:30:29.917Z",
+    "checkedAt": "2026-12-26T05:38:33.846Z",
+    "okAt": "2026-12-26T05:38:33.846Z",
     "stage": "detail",
     "keyword": "庆余年",
     "search": 3,
@@ -359,14 +363,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:30.516Z",
-    "okAt": "2026-12-25T23:30:30.516Z",
-    "stage": "detail",
+    "checkedAt": "2026-12-26T05:38:35.724Z",
+    "okAt": "2026-12-24T23:41:23.573Z",
+    "stage": "search",
     "keyword": "流浪地球",
-    "search": 4,
-    "lines": 12,
-    "play": "skip(tier1)",
-    "consecutiveFails": 0
+    "search": 0,
+    "lines": 0,
+    "reason": "SITE_UNAVAILABLE: 七味搜索失败：https://www.qmp4.com: status=403",
+    "consecutiveFails": 2,
+    "stale": true,
+    "staleReason": "SITE_UNAVAILABLE: 七味搜索失败：https://www.qmp4.com: status=403"
    }
   },
   {
@@ -402,12 +408,12 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:32.636Z",
-    "okAt": "2026-12-25T23:30:32.636Z",
+    "checkedAt": "2026-12-26T05:38:39.530Z",
+    "okAt": "2026-12-26T05:38:39.530Z",
     "stage": "detail",
     "keyword": "庆余年",
     "search": 6,
-    "lines": 15,
+    "lines": 14,
     "play": "skip(tier1)",
     "consecutiveFails": 0
    }
@@ -439,14 +445,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:34.443Z",
-    "okAt": "2026-12-25T23:30:34.443Z",
-    "stage": "detail",
-    "keyword": "庆余年",
-    "search": 10,
-    "lines": 1,
-    "play": "skip(tier1)",
-    "consecutiveFails": 0
+    "checkedAt": "2026-12-26T05:38:39.684Z",
+    "okAt": "2026-12-24T23:41:28.733Z",
+    "stage": "search",
+    "keyword": "流浪地球",
+    "search": 0,
+    "lines": 0,
+    "reason": "SITE_UNAVAILABLE: 站点没有可用域名",
+    "consecutiveFails": 2,
+    "stale": true,
+    "staleReason": "SITE_UNAVAILABLE: 站点没有可用域名"
    }
   },
   {
@@ -476,14 +484,14 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:37.593Z",
+    "checkedAt": "2026-12-26T05:38:57.134Z",
     "okAt": "2026-12-25T14:35:22.240Z",
     "stage": "search",
     "keyword": "三体",
     "search": 0,
     "lines": 0,
     "reason": "SITE_UNAVAILABLE: 多多影视搜索失败",
-    "consecutiveFails": 2,
+    "consecutiveFails": 1,
     "stale": true,
     "staleReason": "SITE_UNAVAILABLE: 多多影视搜索失败"
    }
@@ -515,12 +523,12 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:43.053Z",
-    "okAt": "2026-12-25T23:30:43.053Z",
+    "checkedAt": "2026-12-26T05:38:58.648Z",
+    "okAt": "2026-12-26T05:38:58.648Z",
     "stage": "play",
-    "keyword": "庆余年",
-    "search": 9,
-    "lines": 6,
+    "keyword": "三体",
+    "search": 4,
+    "lines": 1,
     "play": "parse0",
     "consecutiveFails": 0
    }
@@ -552,8 +560,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:49.762Z",
-    "okAt": "2026-12-25T23:30:49.762Z",
+    "checkedAt": "2026-12-26T05:39:02.775Z",
+    "okAt": "2026-12-26T05:39:02.775Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 2,
@@ -589,16 +597,14 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:53.477Z",
-    "okAt": "2026-12-25T14:35:29.349Z",
-    "stage": "search",
-    "keyword": "三体",
-    "search": 0,
-    "lines": 0,
-    "reason": "SITE_UNAVAILABLE: sotvla 搜索页获取失败",
-    "consecutiveFails": 2,
-    "stale": true,
-    "staleReason": "SITE_UNAVAILABLE: sotvla 搜索页获取失败"
+    "checkedAt": "2026-12-26T05:39:02.914Z",
+    "okAt": "2026-12-26T05:39:02.914Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 16,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
    }
   },
   {
@@ -628,8 +634,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:54.652Z",
-    "okAt": "2026-12-25T23:30:54.652Z",
+    "checkedAt": "2026-12-26T05:39:07.945Z",
+    "okAt": "2026-12-26T05:39:07.945Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 12,
@@ -665,14 +671,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:55.352Z",
-    "okAt": "2026-12-25T23:30:55.352Z",
-    "stage": "play",
-    "keyword": "庆余年",
-    "search": 6,
-    "lines": 3,
-    "play": "parse0",
-    "consecutiveFails": 0
+    "checkedAt": "2026-12-26T05:39:12.088Z",
+    "okAt": "2026-12-24T23:41:54.412Z",
+    "stage": "search",
+    "keyword": "三体",
+    "search": 0,
+    "lines": 0,
+    "reason": "SITE_UNAVAILABLE: APP影院 搜索失败：响应为空或不是有效 HTML/JSON",
+    "consecutiveFails": 2,
+    "stale": true,
+    "staleReason": "SITE_UNAVAILABLE: APP影院 搜索失败：响应为空或不是有效 HTML/JSON"
    }
   },
   {
@@ -702,8 +710,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:30:59.725Z",
-    "okAt": "2026-12-25T23:30:59.725Z",
+    "checkedAt": "2026-12-26T05:39:15.209Z",
+    "okAt": "2026-12-26T05:39:15.209Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 4,
@@ -739,8 +747,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:02.730Z",
-    "okAt": "2026-12-25T23:31:02.730Z",
+    "checkedAt": "2026-12-26T05:39:25.484Z",
+    "okAt": "2026-12-26T05:39:25.484Z",
     "stage": "play",
     "keyword": "三体",
     "search": 3,
@@ -776,8 +784,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:08.042Z",
-    "okAt": "2026-12-25T23:31:08.042Z",
+    "checkedAt": "2026-12-26T05:39:28.522Z",
+    "okAt": "2026-12-26T05:39:28.522Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 24,
@@ -813,8 +821,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:09.405Z",
-    "okAt": "2026-12-25T23:31:09.405Z",
+    "checkedAt": "2026-12-26T05:39:33.096Z",
+    "okAt": "2026-12-26T05:39:33.096Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 2,
@@ -850,16 +858,17 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:10.900Z",
+    "checkedAt": "2026-12-26T05:39:36.339Z",
     "okAt": "2026-12-25T14:36:02.135Z",
-    "stage": "search",
+    "stage": "play",
     "keyword": "三体",
-    "search": 0,
-    "lines": 0,
-    "reason": "SITE_UNAVAILABLE: 爱看机器人搜索页获取失败",
-    "consecutiveFails": 2,
+    "search": 10,
+    "lines": 35,
+    "play": "fail",
+    "reason": "play failed",
+    "consecutiveFails": 1,
     "stale": true,
-    "staleReason": "SITE_UNAVAILABLE: 爱看机器人搜索页获取失败"
+    "staleReason": "play failed"
    }
   },
   {
@@ -893,8 +902,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:12.292Z",
-    "okAt": "2026-12-25T23:31:12.292Z",
+    "checkedAt": "2026-12-26T05:39:37.852Z",
+    "okAt": "2026-12-26T05:39:37.852Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 14,
@@ -930,16 +939,14 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:12.670Z",
-    "okAt": "2026-12-25T14:36:06.162Z",
-    "stage": "search",
-    "keyword": "三体",
-    "search": 0,
-    "lines": 0,
-    "reason": "SITE_UNAVAILABLE: 4k影视搜索失败",
-    "consecutiveFails": 2,
-    "stale": true,
-    "staleReason": "SITE_UNAVAILABLE: 4k影视搜索失败"
+    "checkedAt": "2026-12-26T05:39:38.329Z",
+    "okAt": "2026-12-26T05:39:38.329Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 2,
+    "lines": 1,
+    "play": "parse1",
+    "consecutiveFails": 0
    }
   },
   {
@@ -969,8 +976,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:14.209Z",
-    "okAt": "2026-12-25T23:31:14.209Z",
+    "checkedAt": "2026-12-26T05:39:46.898Z",
+    "okAt": "2026-12-26T05:39:46.898Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 5,
@@ -1006,8 +1013,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:16.648Z",
-    "okAt": "2026-12-25T23:31:16.648Z",
+    "checkedAt": "2026-12-26T05:39:51.378Z",
+    "okAt": "2026-12-26T05:39:51.378Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 20,
@@ -1043,8 +1050,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:16.908Z",
-    "okAt": "2026-12-25T23:31:16.908Z",
+    "checkedAt": "2026-12-26T05:39:51.859Z",
+    "okAt": "2026-12-26T05:39:51.859Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 23,
@@ -1080,8 +1087,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:18.368Z",
-    "okAt": "2026-12-25T23:31:18.368Z",
+    "checkedAt": "2026-12-26T05:39:58.178Z",
+    "okAt": "2026-12-26T05:39:58.178Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 3,
@@ -1117,8 +1124,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:21.003Z",
-    "okAt": "2026-12-25T23:31:21.003Z",
+    "checkedAt": "2026-12-26T05:39:59.373Z",
+    "okAt": "2026-12-26T05:39:59.373Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 6,
@@ -1154,8 +1161,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:23.460Z",
-    "okAt": "2026-12-25T23:31:23.460Z",
+    "checkedAt": "2026-12-26T05:40:00.031Z",
+    "okAt": "2026-12-26T05:40:00.031Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 12,
@@ -1191,8 +1198,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:25.347Z",
-    "okAt": "2026-12-25T23:31:25.347Z",
+    "checkedAt": "2026-12-26T05:40:05.529Z",
+    "okAt": "2026-12-26T05:40:05.529Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 24,
@@ -1228,8 +1235,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:25.701Z",
-    "okAt": "2026-12-25T23:31:25.701Z",
+    "checkedAt": "2026-12-26T05:40:06.023Z",
+    "okAt": "2026-12-26T05:40:06.023Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 20,
@@ -1265,8 +1272,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:25.949Z",
-    "okAt": "2026-12-25T23:31:25.949Z",
+    "checkedAt": "2026-12-26T05:40:08.922Z",
+    "okAt": "2026-12-26T05:40:08.922Z",
     "stage": "detail",
     "keyword": "庆余年",
     "search": 2,
@@ -1302,8 +1309,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:28.845Z",
-    "okAt": "2026-12-25T23:31:28.845Z",
+    "checkedAt": "2026-12-26T05:40:13.834Z",
+    "okAt": "2026-12-26T05:40:13.834Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 38,
@@ -1339,12 +1346,49 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:29.223Z",
-    "okAt": "2026-12-25T23:31:29.223Z",
+    "checkedAt": "2026-12-26T05:40:13.860Z",
+    "okAt": "2026-12-26T05:40:13.860Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 7,
     "lines": 4,
+    "play": "parse1",
+    "consecutiveFails": 0
+   }
+  },
+  {
+   "key": "yingxivod-com-53",
+   "tier": 2,
+   "name": "影夕视频",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "yingxivod-com-53",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://yingxivod.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   },
+   "health": {
+    "state": "ok",
+    "checkedAt": "2026-12-26T05:40:15.824Z",
+    "okAt": "2026-12-26T05:40:15.824Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 21,
+    "lines": 1,
     "play": "parse1",
     "consecutiveFails": 0
    }
@@ -1376,12 +1420,12 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:34.075Z",
-    "okAt": "2026-12-25T23:31:34.075Z",
+    "checkedAt": "2026-12-26T05:40:19.354Z",
+    "okAt": "2026-12-26T05:40:19.354Z",
     "stage": "play",
-    "keyword": "庆余年",
-    "search": 1,
-    "lines": 13,
+    "keyword": "流浪地球",
+    "search": 4,
+    "lines": 7,
     "play": "parse0",
     "consecutiveFails": 0
    }
@@ -1413,14 +1457,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:40.768Z",
-    "okAt": "2026-12-25T23:31:40.768Z",
-    "stage": "play",
-    "keyword": "庆余年",
-    "search": 11,
-    "lines": 4,
-    "play": "parse0",
-    "consecutiveFails": 0
+    "checkedAt": "2026-12-26T05:40:22.366Z",
+    "okAt": "2026-12-24T23:42:38.694Z",
+    "stage": "search",
+    "keyword": "三体",
+    "search": 0,
+    "lines": 0,
+    "reason": "SITE_UNAVAILABLE: 剧场tv搜索页获取失败",
+    "consecutiveFails": 2,
+    "stale": true,
+    "staleReason": "SITE_UNAVAILABLE: 剧场tv搜索页获取失败"
    }
   },
   {
@@ -1454,14 +1500,17 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:42.777Z",
-    "okAt": "2026-12-25T23:31:42.777Z",
+    "checkedAt": "2026-12-26T05:40:22.467Z",
+    "okAt": "2026-12-25T14:36:42.287Z",
     "stage": "play",
-    "keyword": "庆余年",
-    "search": 11,
-    "lines": 13,
-    "play": "parse0",
-    "consecutiveFails": 0
+    "keyword": "三体",
+    "search": 16,
+    "lines": 39,
+    "play": "fail",
+    "reason": "play failed",
+    "consecutiveFails": 1,
+    "stale": true,
+    "staleReason": "play failed"
    }
   },
   {
@@ -1491,8 +1540,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:44.840Z",
-    "okAt": "2026-12-25T23:31:44.840Z",
+    "checkedAt": "2026-12-26T05:40:27.500Z",
+    "okAt": "2026-12-26T05:40:27.500Z",
     "stage": "play",
     "keyword": "流浪地球",
     "search": 3,
@@ -1528,14 +1577,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:46.220Z",
-    "okAt": "2026-12-25T23:31:46.220Z",
-    "stage": "play",
-    "keyword": "庆余年",
-    "search": 24,
-    "lines": 1,
-    "play": "parse0",
-    "consecutiveFails": 0
+    "checkedAt": "2026-12-26T05:40:30.988Z",
+    "okAt": "2026-12-24T23:42:44.930Z",
+    "stage": "search",
+    "keyword": "三体",
+    "search": 0,
+    "lines": 0,
+    "reason": "SITE_UNAVAILABLE: juhebd 全部域名失败：status=403",
+    "consecutiveFails": 2,
+    "stale": true,
+    "staleReason": "SITE_UNAVAILABLE: juhebd 全部域名失败：status=403"
    }
   },
   {
@@ -1565,8 +1616,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:47.590Z",
-    "okAt": "2026-12-25T23:31:47.590Z",
+    "checkedAt": "2026-12-26T05:40:35.773Z",
+    "okAt": "2026-12-26T05:40:35.773Z",
     "stage": "play",
     "keyword": "流浪地球",
     "search": 3,
@@ -1602,8 +1653,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:50.569Z",
-    "okAt": "2026-12-25T23:31:50.569Z",
+    "checkedAt": "2026-12-26T05:40:37.547Z",
+    "okAt": "2026-12-26T05:40:37.547Z",
     "stage": "play",
     "keyword": "三体",
     "search": 1,
@@ -1639,8 +1690,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:51.310Z",
-    "okAt": "2026-12-25T23:31:51.310Z",
+    "checkedAt": "2026-12-26T05:40:40.264Z",
+    "okAt": "2026-12-26T05:40:40.264Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 1,
@@ -1676,16 +1727,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:52.728Z",
+    "checkedAt": "2026-12-26T05:40:43.640Z",
     "okAt": "2026-12-25T14:37:09.492Z",
     "stage": "search",
     "keyword": "三体",
     "search": 0,
     "lines": 0,
-    "reason": "SITE_UNAVAILABLE: cilidi 全部域名失败：status=0",
-    "consecutiveFails": 2,
+    "reason": "SITE_UNAVAILABLE: cilidi 全部域名失败：status=403",
+    "consecutiveFails": 1,
     "stale": true,
-    "staleReason": "SITE_UNAVAILABLE: cilidi 全部域名失败：status=0"
+    "staleReason": "SITE_UNAVAILABLE: cilidi 全部域名失败：status=403"
    }
   },
   {
@@ -1715,8 +1766,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:53.335Z",
-    "okAt": "2026-12-25T23:31:53.335Z",
+    "checkedAt": "2026-12-26T05:40:47.643Z",
+    "okAt": "2026-12-26T05:40:47.643Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 3,
@@ -1752,14 +1803,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:54.257Z",
-    "okAt": "2026-12-25T23:31:54.257Z",
-    "stage": "play",
-    "keyword": "庆余年",
-    "search": 2,
-    "lines": 1,
-    "play": "parse0",
-    "consecutiveFails": 0
+    "checkedAt": "2026-12-26T05:40:48.585Z",
+    "okAt": "2026-12-24T23:42:56.453Z",
+    "stage": "search",
+    "keyword": "三体",
+    "search": 0,
+    "lines": 0,
+    "reason": "SITE_UNAVAILABLE: 4k-yuanpan 全部域名失败：status=0",
+    "consecutiveFails": 2,
+    "stale": true,
+    "staleReason": "SITE_UNAVAILABLE: 4k-yuanpan 全部域名失败：status=0"
    }
   },
   {
@@ -1789,8 +1842,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:54.562Z",
-    "okAt": "2026-12-25T23:31:54.562Z",
+    "checkedAt": "2026-12-26T05:40:50.669Z",
+    "okAt": "2026-12-26T05:40:50.669Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 27,
@@ -1826,8 +1879,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:55.026Z",
-    "okAt": "2026-12-25T23:31:55.026Z",
+    "checkedAt": "2026-12-26T05:40:52.014Z",
+    "okAt": "2026-12-26T05:40:52.014Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 2,
@@ -1863,11 +1916,11 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:56.340Z",
-    "okAt": "2026-12-25T23:31:56.340Z",
+    "checkedAt": "2026-12-26T05:40:52.108Z",
+    "okAt": "2026-12-26T05:40:52.108Z",
     "stage": "play",
-    "keyword": "庆余年",
-    "search": 1,
+    "keyword": "流浪地球",
+    "search": 18,
     "lines": 1,
     "play": "parse0",
     "consecutiveFails": 0
@@ -1900,14 +1953,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:57.136Z",
-    "okAt": "2026-12-25T23:31:57.136Z",
-    "stage": "play",
-    "keyword": "流浪地球",
-    "search": 2,
-    "lines": 1,
-    "play": "parse0",
-    "consecutiveFails": 0
+    "checkedAt": "2026-12-26T05:40:55.896Z",
+    "okAt": "2026-12-25T14:24:52.799Z",
+    "stage": "search",
+    "keyword": "三体",
+    "search": 0,
+    "lines": 0,
+    "reason": "SITE_UNAVAILABLE: gaoqingzu 全部域名失败：status=200",
+    "consecutiveFails": 2,
+    "stale": true,
+    "staleReason": "SITE_UNAVAILABLE: gaoqingzu 全部域名失败：status=200"
    }
   },
   {
@@ -1937,16 +1992,16 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:58.982Z",
+    "checkedAt": "2026-12-26T05:40:57.331Z",
     "okAt": "2026-12-25T14:37:18.611Z",
     "stage": "search",
     "keyword": "三体",
     "search": 0,
     "lines": 0,
-    "reason": "SITE_UNAVAILABLE: acg-rip-10 全部域名失败：status=0",
-    "consecutiveFails": 2,
+    "reason": "search empty",
+    "consecutiveFails": 1,
     "stale": true,
-    "staleReason": "SITE_UNAVAILABLE: acg-rip-10 全部域名失败：status=0"
+    "staleReason": "search empty"
    }
   },
   {
@@ -1976,8 +2031,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:31:59.697Z",
-    "okAt": "2026-12-25T23:31:59.697Z",
+    "checkedAt": "2026-12-26T05:40:57.389Z",
+    "okAt": "2026-12-26T05:40:57.389Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 2,
@@ -2013,8 +2068,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:00.339Z",
-    "okAt": "2026-12-25T23:32:00.339Z",
+    "checkedAt": "2026-12-26T05:41:00.699Z",
+    "okAt": "2026-12-26T05:41:00.699Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 16,
@@ -2050,8 +2105,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:01.351Z",
-    "okAt": "2026-12-25T23:32:01.351Z",
+    "checkedAt": "2026-12-26T05:41:02.033Z",
+    "okAt": "2026-12-26T05:41:02.033Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 3,
@@ -2087,8 +2142,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:02.146Z",
-    "okAt": "2026-12-25T23:32:02.146Z",
+    "checkedAt": "2026-12-26T05:41:04.359Z",
+    "okAt": "2026-12-26T05:41:04.359Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 3,
@@ -2124,8 +2179,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:03.997Z",
-    "okAt": "2026-12-25T23:32:03.997Z",
+    "checkedAt": "2026-12-26T05:41:05.903Z",
+    "okAt": "2026-12-26T05:41:05.903Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 2,
@@ -2161,8 +2216,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:06.578Z",
-    "okAt": "2026-12-25T23:32:06.578Z",
+    "checkedAt": "2026-12-26T05:41:07.402Z",
+    "okAt": "2026-12-26T05:41:07.402Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 1,
@@ -2198,8 +2253,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:08.740Z",
-    "okAt": "2026-12-25T23:32:08.740Z",
+    "checkedAt": "2026-12-26T05:41:07.539Z",
+    "okAt": "2026-12-26T05:41:07.539Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 1,
@@ -2235,8 +2290,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:10.730Z",
-    "okAt": "2026-12-25T23:32:10.730Z",
+    "checkedAt": "2026-12-26T05:41:08.421Z",
+    "okAt": "2026-12-26T05:41:08.421Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -2272,8 +2327,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:12.010Z",
-    "okAt": "2026-12-25T23:32:12.010Z",
+    "checkedAt": "2026-12-26T05:41:09.427Z",
+    "okAt": "2026-12-26T05:41:09.427Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -2309,8 +2364,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:14.515Z",
-    "okAt": "2026-12-25T23:32:14.515Z",
+    "checkedAt": "2026-12-26T05:41:11.036Z",
+    "okAt": "2026-12-26T05:41:11.036Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 3,
@@ -2346,8 +2401,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:15.854Z",
-    "okAt": "2026-12-25T23:32:15.854Z",
+    "checkedAt": "2026-12-26T05:41:11.150Z",
+    "okAt": "2026-12-26T05:41:11.150Z",
     "stage": "play",
     "keyword": "三体",
     "search": 20,
@@ -2383,8 +2438,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:16.001Z",
-    "okAt": "2026-12-25T23:32:16.001Z",
+    "checkedAt": "2026-12-26T05:41:11.865Z",
+    "okAt": "2026-12-26T05:41:11.865Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 3,
@@ -2420,8 +2475,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:16.386Z",
-    "okAt": "2026-12-25T23:32:16.386Z",
+    "checkedAt": "2026-12-26T05:41:12.108Z",
+    "okAt": "2026-12-26T05:41:12.108Z",
     "stage": "play",
     "keyword": "三体",
     "search": 20,
@@ -2457,8 +2512,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:18.125Z",
-    "okAt": "2026-12-25T23:32:18.125Z",
+    "checkedAt": "2026-12-26T05:41:12.283Z",
+    "okAt": "2026-12-26T05:41:12.283Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 1,
@@ -2494,16 +2549,14 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:20.995Z",
-    "okAt": "2026-12-25T14:43:34.315Z",
-    "stage": "search",
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "reason": "cms-apilj-com 全部域名失败：status=0",
-    "consecutiveFails": 1,
-    "stale": true,
-    "staleReason": "cms-apilj-com 全部域名失败：status=0"
+    "checkedAt": "2026-12-26T05:41:13.664Z",
+    "okAt": "2026-12-26T05:41:13.664Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 20,
+    "lines": 1,
+    "play": "parse0",
+    "consecutiveFails": 0
    }
   },
   {
@@ -2533,8 +2586,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:21.397Z",
-    "okAt": "2026-12-25T23:32:21.397Z",
+    "checkedAt": "2026-12-26T05:41:14.400Z",
+    "okAt": "2026-12-26T05:41:14.400Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 5,
@@ -2570,8 +2623,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:23.641Z",
-    "okAt": "2026-12-25T23:32:23.641Z",
+    "checkedAt": "2026-12-26T05:41:15.931Z",
+    "okAt": "2026-12-26T05:41:15.931Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 5,
@@ -2607,8 +2660,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:23.886Z",
-    "okAt": "2026-12-25T23:32:23.886Z",
+    "checkedAt": "2026-12-26T05:41:18.308Z",
+    "okAt": "2026-12-26T05:41:18.308Z",
     "stage": "play",
     "keyword": "流浪地球",
     "search": 20,
@@ -2644,8 +2697,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:26.405Z",
-    "okAt": "2026-12-25T23:32:26.405Z",
+    "checkedAt": "2026-12-26T05:41:18.550Z",
+    "okAt": "2026-12-26T05:41:18.550Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 3,
@@ -2681,8 +2734,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:26.479Z",
-    "okAt": "2026-12-25T23:32:26.479Z",
+    "checkedAt": "2026-12-26T05:41:19.243Z",
+    "okAt": "2026-12-26T05:41:19.243Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 5,
@@ -2718,8 +2771,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:28.315Z",
-    "okAt": "2026-12-25T23:32:28.315Z",
+    "checkedAt": "2026-12-26T05:41:20.535Z",
+    "okAt": "2026-12-26T05:41:20.535Z",
     "stage": "play",
     "keyword": "爱",
     "search": 20,
@@ -2755,10 +2808,10 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:28.527Z",
-    "okAt": "2026-12-25T23:32:28.527Z",
+    "checkedAt": "2026-12-26T05:41:21.597Z",
+    "okAt": "2026-12-26T05:41:21.597Z",
     "stage": "play",
-    "keyword": "流浪地球",
+    "keyword": "庆余年",
     "search": 20,
     "lines": 1,
     "play": "parse0",
@@ -2792,8 +2845,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:28.810Z",
-    "okAt": "2026-12-25T23:32:28.810Z",
+    "checkedAt": "2026-12-26T05:41:22.168Z",
+    "okAt": "2026-12-26T05:41:22.168Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 20,
@@ -2829,8 +2882,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:33.244Z",
-    "okAt": "2026-12-25T23:32:33.244Z",
+    "checkedAt": "2026-12-26T05:41:22.713Z",
+    "okAt": "2026-12-26T05:41:22.713Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -2866,8 +2919,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:35.256Z",
-    "okAt": "2026-12-25T23:32:35.256Z",
+    "checkedAt": "2026-12-26T05:41:23.139Z",
+    "okAt": "2026-12-26T05:41:23.139Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -2903,8 +2956,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:35.296Z",
-    "okAt": "2026-12-25T23:32:35.296Z",
+    "checkedAt": "2026-12-26T05:41:25.760Z",
+    "okAt": "2026-12-26T05:41:25.760Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 1,
@@ -2940,16 +2993,14 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:35.309Z",
-    "okAt": "2026-12-25T14:37:55.578Z",
-    "stage": "search",
-    "keyword": "1",
-    "search": 0,
-    "lines": 0,
-    "reason": "cms-hsckzy888-com 全部域名失败：status=0",
-    "consecutiveFails": 2,
-    "stale": true,
-    "staleReason": "cms-hsckzy888-com 全部域名失败：status=0"
+    "checkedAt": "2026-12-26T05:41:26.039Z",
+    "okAt": "2026-12-26T05:41:26.039Z",
+    "stage": "play",
+    "keyword": "庆余年",
+    "search": 1,
+    "lines": 2,
+    "play": "parse1",
+    "consecutiveFails": 0
    }
   },
   {
@@ -2979,8 +3030,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:37.093Z",
-    "okAt": "2026-12-25T23:32:37.093Z",
+    "checkedAt": "2026-12-26T05:41:26.238Z",
+    "okAt": "2026-12-26T05:41:26.238Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -3016,8 +3067,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:37.212Z",
-    "okAt": "2026-12-25T23:32:37.212Z",
+    "checkedAt": "2026-12-26T05:41:26.398Z",
+    "okAt": "2026-12-26T05:41:26.398Z",
     "stage": "play",
     "keyword": "爱",
     "search": 20,
@@ -3053,8 +3104,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:39.220Z",
-    "okAt": "2026-12-25T23:32:39.220Z",
+    "checkedAt": "2026-12-26T05:41:27.568Z",
+    "okAt": "2026-12-26T05:41:27.568Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -3090,8 +3141,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:40.897Z",
-    "okAt": "2026-12-25T23:32:40.897Z",
+    "checkedAt": "2026-12-26T05:41:28.209Z",
+    "okAt": "2026-12-26T05:41:28.209Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -3127,8 +3178,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:41.735Z",
-    "okAt": "2026-12-25T23:32:41.735Z",
+    "checkedAt": "2026-12-26T05:41:28.749Z",
+    "okAt": "2026-12-26T05:41:28.749Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -3164,8 +3215,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:42.769Z",
-    "okAt": "2026-12-25T23:32:42.769Z",
+    "checkedAt": "2026-12-26T05:41:28.815Z",
+    "okAt": "2026-12-26T05:41:28.815Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -3201,8 +3252,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:43.717Z",
-    "okAt": "2026-12-25T23:32:43.717Z",
+    "checkedAt": "2026-12-26T05:41:30.068Z",
+    "okAt": "2026-12-26T05:41:30.068Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 12,
@@ -3238,8 +3289,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:44.683Z",
-    "okAt": "2026-12-25T23:32:44.683Z",
+    "checkedAt": "2026-12-26T05:41:30.158Z",
+    "okAt": "2026-12-26T05:41:30.158Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 2,
@@ -3275,8 +3326,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:44.989Z",
-    "okAt": "2026-12-25T23:32:44.989Z",
+    "checkedAt": "2026-12-26T05:41:30.483Z",
+    "okAt": "2026-12-26T05:41:30.483Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 12,
@@ -3312,8 +3363,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:47.361Z",
-    "okAt": "2026-12-25T23:32:47.361Z",
+    "checkedAt": "2026-12-26T05:41:30.645Z",
+    "okAt": "2026-12-26T05:41:30.645Z",
     "stage": "play",
     "keyword": "流浪地球",
     "search": 20,
@@ -3349,8 +3400,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:47.703Z",
-    "okAt": "2026-12-25T23:32:47.703Z",
+    "checkedAt": "2026-12-26T05:41:31.355Z",
+    "okAt": "2026-12-26T05:41:31.355Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -3386,8 +3437,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:50.384Z",
-    "okAt": "2026-12-25T23:32:50.384Z",
+    "checkedAt": "2026-12-26T05:41:32.305Z",
+    "okAt": "2026-12-26T05:41:32.305Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 9,
@@ -3423,8 +3474,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:52.118Z",
-    "okAt": "2026-12-25T23:32:52.118Z",
+    "checkedAt": "2026-12-26T05:41:33.634Z",
+    "okAt": "2026-12-26T05:41:33.634Z",
     "stage": "play",
     "keyword": "爱",
     "search": 20,
@@ -3460,8 +3511,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:53.133Z",
-    "okAt": "2026-12-25T23:32:53.133Z",
+    "checkedAt": "2026-12-26T05:41:35.891Z",
+    "okAt": "2026-12-26T05:41:35.891Z",
     "stage": "play",
     "keyword": "爱",
     "search": 50,
@@ -3497,8 +3548,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:54.847Z",
-    "okAt": "2026-12-25T23:32:54.847Z",
+    "checkedAt": "2026-12-26T05:41:36.489Z",
+    "okAt": "2026-12-26T05:41:36.489Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -3534,8 +3585,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:54.883Z",
-    "okAt": "2026-12-25T23:32:54.883Z",
+    "checkedAt": "2026-12-26T05:41:37.033Z",
+    "okAt": "2026-12-26T05:41:37.033Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -3571,8 +3622,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:56.676Z",
-    "okAt": "2026-12-25T23:32:56.676Z",
+    "checkedAt": "2026-12-26T05:41:37.319Z",
+    "okAt": "2026-12-26T05:41:37.319Z",
     "stage": "play",
     "keyword": "爱",
     "search": 20,
@@ -3608,8 +3659,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:56.813Z",
-    "okAt": "2026-12-25T23:32:56.813Z",
+    "checkedAt": "2026-12-26T05:41:37.733Z",
+    "okAt": "2026-12-26T05:41:37.733Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 3,
@@ -3645,8 +3696,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:57.028Z",
-    "okAt": "2026-12-25T23:32:57.028Z",
+    "checkedAt": "2026-12-26T05:41:39.042Z",
+    "okAt": "2026-12-26T05:41:39.042Z",
     "stage": "play",
     "keyword": "爱",
     "search": 20,
@@ -3682,8 +3733,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:58.893Z",
-    "okAt": "2026-12-25T23:32:58.893Z",
+    "checkedAt": "2026-12-26T05:41:40.056Z",
+    "okAt": "2026-12-26T05:41:40.056Z",
     "stage": "play",
     "keyword": "爱",
     "search": 20,
@@ -3719,8 +3770,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:32:59.610Z",
-    "okAt": "2026-12-25T23:32:59.610Z",
+    "checkedAt": "2026-12-26T05:41:40.253Z",
+    "okAt": "2026-12-26T05:41:40.253Z",
     "stage": "play",
     "keyword": "爱",
     "search": 20,
@@ -3756,8 +3807,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:33:04.506Z",
-    "okAt": "2026-12-25T23:33:04.506Z",
+    "checkedAt": "2026-12-26T05:41:41.483Z",
+    "okAt": "2026-12-26T05:41:41.483Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 20,
@@ -3793,8 +3844,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:33:07.019Z",
-    "okAt": "2026-12-25T23:33:07.019Z",
+    "checkedAt": "2026-12-26T05:41:43.593Z",
+    "okAt": "2026-12-26T05:41:43.593Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,
@@ -3830,8 +3881,8 @@
    },
    "health": {
     "state": "ok",
-    "checkedAt": "2026-12-25T23:33:09.380Z",
-    "okAt": "2026-12-25T23:33:09.380Z",
+    "checkedAt": "2026-12-26T05:41:44.939Z",
+    "okAt": "2026-12-26T05:41:44.939Z",
     "stage": "play",
     "keyword": "庆余年",
     "search": 8,

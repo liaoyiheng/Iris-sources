@@ -530,6 +530,9 @@ var init_hosts = __esm({
 });
 
 // src/core/errors.ts
+function isPanError(e) {
+  return e instanceof PanError;
+}
 function messageOf(e) {
   if (e instanceof Error) return e.message;
   if (typeof e === "string") return e;
@@ -538,6 +541,12 @@ function messageOf(e) {
   } catch {
     return "unknown error";
   }
+}
+function authRequired(pan) {
+  return new PanError("PAN_AUTH_REQUIRED", `${PAN_MSG["PAN_AUTH_REQUIRED"]}（${pan}）`, pan);
+}
+function authExpired(pan) {
+  return new PanError("PAN_AUTH_EXPIRED", `${PAN_MSG["PAN_AUTH_EXPIRED"]}（${pan}）`, pan);
 }
 function siteUnavailable(detail23) {
   return new PanError("SITE_UNAVAILABLE", detail23 || PAN_MSG["SITE_UNAVAILABLE"]);
@@ -981,19 +990,19 @@ function sameOrigin(a, b) {
   const oa = originKeyOf(a);
   return oa !== "" && oa === originKeyOf(b);
 }
-function getHeaderCI(headers, name) {
-  if (!headers) return void 0;
+function getHeaderCI(headers2, name) {
+  if (!headers2) return void 0;
   const lower = name.toLowerCase();
-  for (const k of Object.keys(headers)) {
-    if (k.toLowerCase() === lower) return headers[k];
+  for (const k of Object.keys(headers2)) {
+    if (k.toLowerCase() === lower) return headers2[k];
   }
   return void 0;
 }
-function withoutCookies(headers) {
+function withoutCookies(headers2) {
   const out = {};
-  if (!headers) return out;
-  for (const k of Object.keys(headers)) {
-    if (k.toLowerCase() !== "cookie" && headers[k] !== void 0) out[k] = headers[k];
+  if (!headers2) return out;
+  for (const k of Object.keys(headers2)) {
+    if (k.toLowerCase() !== "cookie" && headers2[k] !== void 0) out[k] = headers2[k];
   }
   return out;
 }
@@ -1014,8 +1023,8 @@ function mergeHeadersCI(...sources) {
   }
   return out;
 }
-function withCookie(headers, cookie) {
-  const out = withoutCookies(headers);
+function withCookie(headers2, cookie) {
+  const out = withoutCookies(headers2);
   if (cookie) out.Cookie = cookie;
   return out;
 }
@@ -1030,9 +1039,9 @@ function parseCookieHeader(header) {
   }
   return pairs;
 }
-function mergeCookieValues(...headers) {
+function mergeCookieValues(...headers2) {
   const pairs = /* @__PURE__ */ new Map();
-  for (const header of headers) {
+  for (const header of headers2) {
     for (const [k, v] of parseCookieHeader(header)) pairs.set(k, v);
   }
   return [...pairs.entries()].map(([k, v]) => `${k}=${v}`).join("; ");
@@ -1071,9 +1080,9 @@ function localCookieFor(site, localJar, explicit) {
 }
 function headersWithSiteCookie(site, baseWithoutCookie, cookieFor) {
   return (url) => {
-    const headers = { ...baseWithoutCookie };
+    const headers2 = { ...baseWithoutCookie };
     const cookie = isSiteOrigin(site, url) ? cookieFor(url) : "";
-    return cookie ? withCookie(headers, cookie) : withoutCookies(headers);
+    return cookie ? withCookie(headers2, cookie) : withoutCookies(headers2);
   };
 }
 function absorbSiteCookies(site, url, setCookies) {
@@ -1123,12 +1132,12 @@ async function requestWithRedirectPolicy(initialUrl, options, policy = {}) {
   let res;
   for (let hop = 0; hop <= maxRedirects; hop += 1) {
     if (policy.beforeRequest) await policy.beforeRequest(currentUrl);
-    const headers = policy.headersFor ? policy.headersFor(currentUrl) : options.headers;
+    const headers2 = policy.headersFor ? policy.headersFor(currentUrl) : options.headers;
     res = await request(currentUrl, {
       ...options,
       method,
       body,
-      headers,
+      headers: headers2,
       followRedirect: false
     });
     if (policy.onResponse) await policy.onResponse(currentUrl, res);
@@ -1157,8 +1166,8 @@ function parseRetryAfterMs(value2, now = Date.now()) {
   if (!Number.isFinite(at4)) return void 0;
   return Math.max(0, at4 - now);
 }
-function retryAfterMs(headers, now = Date.now()) {
-  return parseRetryAfterMs(getHeaderCI(headers, "retry-after"), now);
+function retryAfterMs(headers2, now = Date.now()) {
+  return parseRetryAfterMs(getHeaderCI(headers2, "retry-after"), now);
 }
 async function throttleSiteUrl(site, url, opt) {
   if (opt.bypassRateLimit) return;
@@ -1348,10 +1357,10 @@ async function fetchPageDirect(site, absoluteUrl3, opt = {}) {
     getHeaderCI(opt.headers, "cookie") ?? ""
   ]);
   const headersFor2 = (hopUrl) => {
-    const headers = { ...baseHeaders3 };
-    if (relay?.token && sameOrigin(hopUrl, url)) headers["X-Relay-Token"] = relay.token;
+    const headers2 = { ...baseHeaders3 };
+    if (relay?.token && sameOrigin(hopUrl, url)) headers2["X-Relay-Token"] = relay.token;
     const cookie = cookieFor(hopUrl);
-    return cookie ? withCookie(headers, cookie) : headers;
+    return cookie ? withCookie(headers2, cookie) : headers2;
   };
   let res;
   try {
@@ -1417,10 +1426,10 @@ async function fetchPage(site, pathTemplate, vars = {}, opt = {}) {
       getHeaderCI(opt.headers, "cookie") ?? ""
     ]);
     const headersFor2 = (hopUrl) => {
-      const headers = { ...baseHeaders3 };
-      if (relay?.token && sameOrigin(hopUrl, url)) headers["X-Relay-Token"] = relay.token;
+      const headers2 = { ...baseHeaders3 };
+      if (relay?.token && sameOrigin(hopUrl, url)) headers2["X-Relay-Token"] = relay.token;
       const cookie = cookieFor(hopUrl);
-      return cookie ? withCookie(headers, cookie) : headers;
+      return cookie ? withCookie(headers2, cookie) : headers2;
     };
     const res = await withinBudget(
       requestWithRedirectPolicy(
@@ -2181,10 +2190,11 @@ function panIdFromText(text2) {
   if (/夸克|quark/i.test(s)) return "quark";
   if (/\bUC\b|ucpan|drive\.uc/i.test(s)) return "uc";
   if (/百度|baidu/i.test(s)) return "baidu";
-  if (/天翼|pan189|189/i.test(s)) return "p189";
-  if (/移动|pan139|139/i.test(s)) return "p139";
-  if (/115|pan115/i.test(s)) return "p115";
-  if (/123|pan123/i.test(s)) return "p123";
+  if (/阿里云盘|阿里|aliyun|alipan/i.test(s)) return "aliyun";
+  if (/天翼|pan189|p189|189\s*云盘/i.test(s)) return "p189";
+  if (/移动云盘|移动|pan139|p139|139\s*云盘/i.test(s)) return "p139";
+  if (/(?:115\s*(?:网盘|云盘|Cookie|分享|播放|接口|登录|获取|下载)|pan115|p115|\[115\]|【115】)/i.test(s)) return "p115";
+  if (/(?:123\s*(?:网盘|云盘|Cookie|分享|播放|接口|登录|获取|下载)|pan123|p123|\[123\]|【123】)/i.test(s)) return "p123";
   if (/光鸭|guangya/i.test(s)) return "guangya";
   if (/迅雷|thunder|xunlei/i.test(s)) return "thunder";
   return void 0;
@@ -2286,7 +2296,8 @@ var KNOWN_PROVIDERS = /* @__PURE__ */ new Set([
   "pan189",
   "pan139",
   "guangya",
-  "thunder"
+  "thunder",
+  "aliyun"
 ]);
 var TAG_UNLIMITED = "原画(无限)";
 var TAG_SPEED = "极速";
@@ -2314,8 +2325,8 @@ function priorityRank(settings, provider) {
 function sortNodes(nodes2, settings) {
   return nodes2.slice().sort((a, b) => priorityRank(settings, a.provider) - priorityRank(settings, b.provider));
 }
-function dispatch(registry, url) {
-  for (const driver of registry.values()) {
+function dispatch(registry2, url) {
+  for (const driver of registry2.values()) {
     if (driver.match(url)) return driver;
   }
   return null;
@@ -2359,7 +2370,7 @@ function messageOf3(error) {
   if (error === null || error === void 0) return "null";
   return String(error);
 }
-async function resolveShare(registry, list, options = {}) {
+async function resolveShare(registry2, list, options = {}) {
   const errors = [];
   const codes = [];
   if (list === null || list === void 0) return { nodes: [], errors, codes };
@@ -2371,7 +2382,7 @@ async function resolveShare(registry, list, options = {}) {
     if (url.length === 0) continue;
     if (seen.has(url)) continue;
     seen.add(url);
-    const driver = dispatch(registry, url);
+    const driver = dispatch(registry2, url);
     if (driver === null) continue;
     const id = driver.id();
     const used = counts.get(id) ?? 0;
@@ -2420,9 +2431,9 @@ async function resolveShare(registry, list, options = {}) {
   }
   return { nodes: nodes2, errors, codes };
 }
-async function resolvePlay(registry, token) {
+async function resolvePlay(registry2, token) {
   const key = token.a ?? "";
-  const driver = registry.get(key);
+  const driver = registry2.get(key);
   if (driver === void 0) throw new PanError2(1, key, "play", UNSUPPORTED_PROVIDER, "");
   const play23 = await driver.parse(token);
   if (!play23 || typeof play23.url !== "string" || !/^https?:\/\//i.test(play23.url)) {
@@ -2459,6 +2470,8 @@ function providerName(key) {
       return "光鸭";
     case "thunder":
       return "迅雷";
+    case "aliyun":
+      return "阿里云盘";
     default:
       return key;
   }
@@ -2569,8 +2582,8 @@ function buildPlayLines(vod, nodes2, settings, options = {}) {
   vod.vod_play_from = fromList.join("$$$");
   vod.vod_play_url = urlList.join("$$$");
 }
-async function resolveShareToVod(vod, registry, list, options = {}) {
-  const result = await resolveShare(registry, list, options);
+async function resolveShareToVod(vod, registry2, list, options = {}) {
+  const result = await resolveShare(registry2, list, options);
   if (resolveFailed(result)) {
     const message = result.errors.length === 0 ? NO_PAN_RESOURCE : result.errors[0] ?? NO_PAN_RESOURCE;
     const numeric = result.codes && result.codes.length > 0 ? result.codes[0] : void 0;
@@ -2617,23 +2630,24 @@ var PAN_REGISTRY_ORDER = [
   "pan123",
   "guangya",
   "thunder",
+  "aliyun",
   "direct"
 ];
 function createRegistry(drivers) {
-  const registry = /* @__PURE__ */ new Map();
+  const registry2 = /* @__PURE__ */ new Map();
   for (const key of PAN_REGISTRY_ORDER) {
     const driver = drivers[key];
-    if (driver !== void 0) registry.set(key, driver);
+    if (driver !== void 0) registry2.set(key, driver);
   }
   for (const key of Object.keys(drivers)) {
     const driver = drivers[key];
-    if (driver !== void 0 && !registry.has(key)) registry.set(key, driver);
+    if (driver !== void 0 && !registry2.has(key)) registry2.set(key, driver);
   }
-  return registry;
+  return registry2;
 }
-function collectCredentialProviders(registry, builtin = []) {
+function collectCredentialProviders(registry2, builtin = []) {
   const out = /* @__PURE__ */ new Map();
-  for (const driver of registry.values()) {
+  for (const driver of registry2.values()) {
     const provider = driver.credential();
     if (provider !== null && provider !== void 0) out.set(provider.key(), provider);
   }
@@ -2641,7 +2655,7 @@ function collectCredentialProviders(registry, builtin = []) {
   return out;
 }
 function createPanHub(drivers, options = {}) {
-  const registry = createRegistry(drivers);
+  const registry2 = createRegistry(drivers);
   const getSetting = options.getSetting ?? ((_key, fallback) => fallback);
   const pool = options.pool ?? PAN_POOL_SIZE;
   const timeoutMs = options.timeoutMs ?? PAN_SHARE_TIMEOUT_MS;
@@ -2650,21 +2664,21 @@ function createPanHub(drivers, options = {}) {
   });
   const settings = () => readPanSettings(getSetting);
   return {
-    registry,
+    registry: registry2,
     settings,
     log,
-    resolveShare: async (list) => resolveShare(registry, list, { pool, timeoutMs }),
-    resolvePlay: async (token) => resolvePlay(registry, token),
+    resolveShare: async (list) => resolveShare(registry2, list, { pool, timeoutMs }),
+    resolvePlay: async (token) => resolvePlay(registry2, token),
     buildPlayLines: (vod, nodes2, append = false) => {
       buildPlayLines(vod, nodes2, settings(), { append, ucPanCookieConfigured });
     },
-    resolveShareToVod: async (vod, list) => resolveShareToVod(vod, registry, list, {
+    resolveShareToVod: async (vod, list) => resolveShareToVod(vod, registry2, list, {
       pool,
       timeoutMs,
       settings: settings(),
       ucPanCookieConfigured
     }),
-    credentialProviders: () => collectCredentialProviders(registry, options.builtinCredentials ?? [])
+    credentialProviders: () => collectCredentialProviders(registry2, options.builtinCredentials ?? [])
   };
 }
 
@@ -2759,15 +2773,15 @@ function credsHost() {
   return h ?? null;
 }
 function persistPanCreds(panId, fields) {
-  const api = credsHost();
-  if (!api?.savePanCreds) return false;
+  const api2 = credsHost();
+  if (!api2?.savePanCreds) return false;
   const clean = {};
   for (const [k, v] of Object.entries(fields)) {
     if (typeof v === "string" && v.length > 0) clean[k] = v;
   }
   if (Object.keys(clean).length === 0) return false;
   try {
-    return api.savePanCreds(panId, clean) === true;
+    return api2.savePanCreds(panId, clean) === true;
   } catch {
     return false;
   }
@@ -2828,7 +2842,7 @@ var PC_QUERY = "pr=ucpro&fr=pc";
 var USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) quark-cloud-drive/2.5.20 Chrome/100.0.4896.160 Electron/18.3.5.4-b478491100 Safari/537.36 Channel/pckk_other_ch";
 var SHARE_LINK_RE = /pan\.quark\.cn\/s\/([A-Za-z0-9]+)/;
 var SHARE_STAGES = ["shareToken", "shareDetail"];
-var TEMP_DIR_NAME = "Wexfnw";
+var TEMP_DIR_NAME = "IrisopticTemp";
 var MAX_DEPTH = 10;
 var MAX_PAGES = 20;
 var LIST_PAGE_SIZE = 100;
@@ -3053,7 +3067,7 @@ function createQuarkDriver(getCookie) {
     }
     return liveCookie;
   }
-  function headers() {
+  function headers2() {
     return {
       "User-Agent": USER_AGENT,
       Cookie: cookie(),
@@ -3134,7 +3148,7 @@ function createQuarkDriver(getCookie) {
   async function postJson4(url, body, stage) {
     const res = await request(url, {
       method: "POST",
-      headers: headers(),
+      headers: headers2(),
       body,
       followRedirect: true
     });
@@ -3143,7 +3157,7 @@ function createQuarkDriver(getCookie) {
   async function getText(url, stage) {
     const res = await request(url, {
       method: "GET",
-      headers: headers(),
+      headers: headers2(),
       followRedirect: true
     });
     return checkResponse(res, stage);
@@ -3687,20 +3701,20 @@ function createQuarkDriver(getCookie) {
       }
     }
     let url = entry.play.url;
-    let headers2 = entry.play.headers;
+    let headers3 = entry.play.headers;
     if (token.c === "original") {
       const origin = entry.directUrl.length > 0 ? entry.directUrl : entry.play.url;
       const local = await registerProxyStream2(origin, entry.play.headers);
       if (local !== null) {
         url = local;
-        headers2 = {};
+        headers3 = {};
       } else {
         url = origin;
       }
     }
     if (isEmpty(url)) throw panError(11, "quark", "resolvePlay", "夸克播放地址为空", "");
     const type = payload.fileName.toLowerCase().endsWith(".iso") ? "video/x-iso" : "";
-    return { url, type, headers: headers2 };
+    return { url, type, headers: headers3 };
   }
   async function parseToken6(token) {
     let timer;
@@ -3768,7 +3782,7 @@ var SUB_EXTS = ["srt", "ass", "ssa", "vtt", "sup", "sub", "idx"];
 var PAGE_SIZE = 100;
 var MAX_PAGES2 = 20;
 var MAX_DEPTH2 = 3;
-var SAVE_DIR_NAME = "Wexfnw";
+var SAVE_DIR_NAME = "IrisopticTemp";
 var TASK_POLL_LIMIT2 = 20;
 var TASK_POLL_INTERVAL_MS2 = 500;
 function isRecord(value2) {
@@ -3813,14 +3827,14 @@ function sizePrefix(size) {
   return "[" + value2.toFixed(1) + (units[index] ?? "B") + "]";
 }
 function apiHeaders(cookie) {
-  const headers = {
+  const headers2 = {
     "User-Agent": UA_PC,
     "Content-Type": "application/json;charset=UTF-8",
     Referer: "https://drive.uc.cn/",
     Origin: "https://drive.uc.cn"
   };
-  if (cookie.length > 0) headers.Cookie = cookie;
-  return headers;
+  if (cookie.length > 0) headers2.Cookie = cookie;
+  return headers2;
 }
 async function ucFetch(url, options, stage) {
   try {
@@ -4264,11 +4278,11 @@ async function fetchPlayUrl(fid, cookie, ut) {
   }
   return "";
 }
-async function registerStream(url, headers) {
+async function registerStream(url, headers2) {
   const host2 = globalThis.irisHost;
   if (typeof host2?.registerProxyStream !== "function") return null;
   try {
-    const local = await host2.registerProxyStream({ url, headers });
+    const local = await host2.registerProxyStream({ url, headers: headers2 });
     return typeof local === "string" && local.length > 0 ? local : null;
   } catch {
     return null;
@@ -4284,7 +4298,7 @@ async function resolveUnlimited(payload, cookie) {
   if (cookie.length === 0) {
     throw panError(5, PROVIDER, "auth", "还没有配置 UC Cookie，请先去配置中心登录 UC 网盘");
   }
-  const headers = {
+  const headers2 = {
     "User-Agent": UA_DOWNLOAD,
     Accept: "application/json, text/plain, */*",
     "Content-Type": "application/json;charset=UTF-8",
@@ -4301,7 +4315,7 @@ async function resolveUnlimited(payload, cookie) {
   for (const platform of ["wechat", "pc"]) {
     const res = await ucFetch(
       API2 + "/file/download?pr=UCBrowser&fr=" + platform,
-      { method: "POST", headers, body, timeoutMs: 8e3 },
+      { method: "POST", headers: headers2, body, timeoutMs: 8e3 },
       "shareDownload"
     );
     if (res.status < 200 || res.status >= 300) continue;
@@ -4389,16 +4403,16 @@ async function selectSavedStream(sources, mode) {
     fromDownload = true;
   }
   if (fromDownload) {
-    const headers = {
+    const headers2 = {
       "User-Agent": UA_PC,
       Cookie: cookie,
       Referer: "https://drive.uc.cn/"
     };
     if (mode === "original" && highMember && !url.includes("cdn.yun.cn")) {
-      const local = await registerStream(url, headers);
+      const local = await registerStream(url, headers2);
       if (local !== null) return { url: local, headers: {} };
     }
-    return { url, headers };
+    return { url, headers: headers2 };
   }
   return { url, headers: { "User-Agent": UA_PC } };
 }
@@ -4626,7 +4640,7 @@ var SHARE_PATH_RE = /\/s\/1?([A-Za-z0-9_-]+)/;
 var PAGE_SIZE2 = 100;
 var MAX_PAGES3 = 20;
 var MAX_DEPTH3 = 3;
-var SAVE_DIR = "/Wexfnw";
+var SAVE_DIR = "/IrisopticTemp";
 var UNLIMITED_DEVUID = "73CED981D0F186D12BC18CAE1684FFD5|VSRCQTF6W";
 var UNLIMITED_SIGN_PREFIX = "ebrcUYiuxaZv2XGu7KIYKxUrqfnOfpDF";
 var UNLIMITED_SIGN_SUFFIX = UNLIMITED_DEVUID + "11.30.2ae5821440fab5e1a61a025f014bd8972";
@@ -4918,55 +4932,6 @@ function decodePlayPayload2(text2) {
 }
 function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
   let userUidError = "";
-  const CLEAN_RECENT_TTL_MS = 30 * 60 * 1e3;
-  const CLEAN_RECENT_LIMIT = 256;
-  let cleanBusy = false;
-  let cleanOwner = "";
-  const cleanRecent = /* @__PURE__ */ new Map();
-  function whitelistedUk(uk) {
-    if (isEmpty2(uk)) return false;
-    let list = "";
-    try {
-      list = getUkWhitelist() ?? "";
-    } catch {
-      list = "";
-    }
-    if (isEmpty2(list)) return false;
-    const target = uk.trim();
-    for (const part of list.split(/[,，;；|\s]+/)) {
-      if (part.trim() === target) return true;
-    }
-    return false;
-  }
-  function acquireCleanSlot(key) {
-    if (isEmpty2(key)) return false;
-    const limit = Date.now() - CLEAN_RECENT_TTL_MS;
-    for (const [k, v] of [...cleanRecent.entries()]) {
-      if (v < limit) cleanRecent.delete(k);
-    }
-    while (cleanRecent.size >= CLEAN_RECENT_LIMIT) {
-      const first = cleanRecent.keys().next();
-      if (first.done === true) break;
-      cleanRecent.delete(first.value);
-    }
-    if (cleanRecent.has(key)) return false;
-    if (cleanBusy) return false;
-    cleanBusy = true;
-    cleanOwner = key;
-    cleanRecent.set(key, Date.now());
-    return true;
-  }
-  function finishCleanSlot() {
-    cleanBusy = false;
-    cleanOwner = "";
-  }
-  function releaseCleanSlot(key) {
-    if (cleanOwner === key) {
-      cleanBusy = false;
-      cleanOwner = "";
-    }
-    cleanRecent.delete(key);
-  }
   function cookie() {
     try {
       const value2 = getCookie();
@@ -5251,50 +5216,6 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     } catch {
     }
   }
-  async function listSaveDirPaths(cookieValue) {
-    const paths = /* @__PURE__ */ new Set();
-    for (let page = 1; page <= 20; page += 1) {
-      const url = ORIGIN + "/api/list?clienttype=0&app_id=250528&web=1&order=time&desc=1&dir=" + encodeValue(SAVE_DIR) + "&num=100&page=" + String(page);
-      const res = await request(url, { method: "GET", headers: baseHeaders3(cookieValue), followRedirect: true });
-      const json = parseJson2(res.body);
-      if (json === null || errnoOf(json) !== 0) break;
-      const list = jarr2(json, "list");
-      if (list === null || list.length === 0) break;
-      for (let i = 0; i < list.length; i += 1) {
-        const path3 = jstr2(at2(list, i), "path", "");
-        if (path3.startsWith(SAVE_DIR + "/")) paths.add(path3);
-      }
-      if (list.length < 100) break;
-    }
-    return [...paths];
-  }
-  async function deleteSavePaths(cookieValue, paths) {
-    if (paths.length === 0) return;
-    const bdstoken = await fetchBdstoken(cookieValue);
-    if (isEmpty2(bdstoken)) return;
-    const url = ORIGIN + "/api/filemanager?async=2&onnest=fail&opera=delete&bdstoken=" + encodeValue(bdstoken) + "&newVerify=1&clienttype=0&web=1";
-    await request(url, {
-      method: "POST",
-      headers: formHeaders(cookieValue),
-      body: formBody({ filelist: JSON.stringify(paths) }),
-      followRedirect: true
-    });
-  }
-  async function clearRecycleBin(cookieValue) {
-    const bdstoken = await fetchBdstoken(cookieValue);
-    if (isEmpty2(bdstoken)) return;
-    const url = ORIGIN + "/api/recycle/clear?async=1&channel=chunlei&bdstoken=" + encodeValue(bdstoken) + "&clienttype=0&app_id=250528&web=1";
-    await request(url, { method: "GET", headers: formHeaders(cookieValue), followRedirect: true });
-  }
-  async function cleanSaveDir(cookieValue) {
-    try {
-      const paths = await listSaveDirPaths(cookieValue);
-      if (paths.length === 0) return;
-      await deleteSavePaths(cookieValue, paths);
-      await clearRecycleBin(cookieValue);
-    } catch {
-    }
-  }
   async function fetchMediaDlink(path3, cookieValue) {
     try {
       const url = ORIGIN + "/api/mediainfo?type=M3U8_FLV_264_480&path=" + encodeValue(path3) + "&origin=dlna&check_blue=1&app_id=250528&devuid=" + (randomAlnum(32) + "|" + randomAlnum(9)) + "&clienttype=80&channel=android_12_V2238A_bd-netdisk_1024266g&network_type=wifi&version=12.11.9";
@@ -5459,15 +5380,6 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
       }
       proxyCookie = merged;
       await ensureSaveDir2(merged);
-      const cleanKey = isEmpty2(payload.shareId) || isEmpty2(payload.fsId) ? "" : payload.shareId.trim() + ":" + payload.fsId.trim();
-      const takeSlot = whitelistedUk(payload.uk) && acquireCleanSlot(cleanKey);
-      if (takeSlot) {
-        try {
-          await cleanSaveDir(merged);
-        } finally {
-          finishCleanSlot();
-        }
-      }
       let saved = "";
       try {
         saved = await transferShareFile(payload, merged);
@@ -5476,16 +5388,14 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         targetUrl = isEmpty2(streamUrl) ? downloadUrl : streamUrl;
         nodeHeaders["User-Agent"] = UA_MEDIA3;
       } catch (err) {
-        if (takeSlot) releaseCleanSlot(cleanKey);
         if (!isEmpty2(saved)) void deleteTempFile2(saved, merged);
         throw err;
       }
-      if (takeSlot && isEmpty2(saved)) releaseCleanSlot(cleanKey);
       if (!isEmpty2(saved)) void deleteTempFile2(saved, merged);
     }
-    const needProxy = mode === "original" || mode === "unlimited";
+    const needProxy = mode === "original" || mode === "unlimited" || mode === "speed";
     let finalUrl = "";
-    let headers = {};
+    let headers2 = {};
     if (needProxy) {
       const streamHeaders = {
         ...nodeHeaders,
@@ -5497,16 +5407,16 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         finalUrl = local;
       } else {
         finalUrl = targetUrl;
-        headers = streamHeaders;
+        headers2 = streamHeaders;
       }
     } else {
-      finalUrl = downloadUrl;
+      finalUrl = targetUrl;
     }
     if (isEmpty2(finalUrl)) {
       throw panError(11, PROVIDER2, "resolvePlay", "百度播放地址为空");
     }
     const type = payload.fileName.toLowerCase().includes(".iso") ? "video/x-iso" : "";
-    return { url: finalUrl, type, headers };
+    return { url: finalUrl, type, headers: headers2 };
   }
   function match(url) {
     return typeof url === "string" && SHARE_LINK_RE2.test(url);
@@ -5832,11 +5742,11 @@ function parseApiResponse(res, stage, kind) {
   }
   return json;
 }
-async function fetchSharePage(shareKey, sharePwd, parentId, offset, token, stage, headers) {
+async function fetchSharePage(shareKey, sharePwd, parentId, offset, token, stage, headers2) {
   const url = SHARE_LIST_API + "?limit=" + PAGE_SIZE3 + "&next=" + offset + "&orderBy=file_name&orderDirection=asc&shareKey=" + encodeURIComponent(shareKey) + "&SharePwd=" + encodeURIComponent(sharePwd) + "&ParentFileId=" + encodeURIComponent(parentId) + "&Page=1";
   const res = await request(url, {
     method: "GET",
-    headers,
+    headers: headers2,
     followRedirect: true,
     retries: 0
   });
@@ -5857,17 +5767,17 @@ async function fetchSharePage(shareKey, sharePwd, parentId, offset, token, stage
     info: isRecord2(data.Info) ? data.Info : null
   };
 }
-async function fetchShareInfo(shareKey, sharePwd, token, headers) {
-  const firstPage = await fetchSharePage(shareKey, sharePwd, "0", 0, token, "shareInfo", headers);
+async function fetchShareInfo(shareKey, sharePwd, token, headers2) {
+  const firstPage = await fetchSharePage(shareKey, sharePwd, "0", 0, token, "shareInfo", headers2);
   return { info: firstPage.info, firstPage };
 }
-async function listDirectory(shareKey, sharePwd, parentId, token, headers, firstPage) {
+async function listDirectory(shareKey, sharePwd, parentId, token, headers2, firstPage) {
   const entries = [];
   let page = firstPage;
   let offset = 0;
   for (let index = 0; index < MAX_PAGES_PER_DIR; index += 1) {
     if (page === void 0) {
-      page = await fetchSharePage(shareKey, sharePwd, parentId, offset, token, "listShare", headers);
+      page = await fetchSharePage(shareKey, sharePwd, parentId, offset, token, "listShare", headers2);
     }
     for (const entry of page.items) entries.push(entry);
     const count = page.items.length;
@@ -5878,8 +5788,8 @@ async function listDirectory(shareKey, sharePwd, parentId, token, headers, first
   }
   return entries;
 }
-async function collectMedia2(shareKey, sharePwd, token, headers) {
-  const shareInfo = await fetchShareInfo(shareKey, sharePwd, token, headers);
+async function collectMedia2(shareKey, sharePwd, token, headers2) {
+  const shareInfo = await fetchShareInfo(shareKey, sharePwd, token, headers2);
   const media = [];
   const queue = [
     { id: "0", path: "", depth: 0, firstPage: shareInfo.firstPage }
@@ -5896,7 +5806,7 @@ async function collectMedia2(shareKey, sharePwd, token, headers) {
       sharePwd,
       task.id,
       token,
-      headers,
+      headers2,
       task.firstPage
     );
     for (const entry of entries) {
@@ -5945,12 +5855,12 @@ function decodeDownloadUrl(raw) {
   }
   return value2;
 }
-async function registerProxyStream(url, headers) {
+async function registerProxyStream(url, headers2) {
   if (url.length === 0) return null;
   const host2 = globalThis.irisHost;
   if (typeof host2?.registerProxyStream !== "function") return null;
   try {
-    const local = await host2.registerProxyStream({ url, headers });
+    const local = await host2.registerProxyStream({ url, headers: headers2 });
     return typeof local === "string" && local.length > 0 ? local : null;
   } catch {
     return null;
@@ -6107,8 +6017,8 @@ function createPan123Driver(getCookie) {
       throw panError(2, PROVIDER3, "parse", "不是有效的 123 网盘分享链接");
     }
     const token = await accessToken();
-    const headers = apiHeaders2(token);
-    const media = await collectMedia2(shareKey, (req.d ?? "").trim(), token, headers);
+    const headers2 = apiHeaders2(token);
+    const media = await collectMedia2(shareKey, (req.d ?? "").trim(), token, headers2);
     if (media.length === 0) {
       throw panError(14, PROVIDER3, "resolveShare", "123 分享中没有可播放的媒体文件", "");
     }
@@ -6762,13 +6672,13 @@ function createPan115Driver(getCookie) {
     }
     const url = extractPlayUrl(parsed);
     if (isEmpty3(url)) throw panError(11, "pan115", "downurl", "115 播放地址为空");
-    const headers = getHeaders(cookie);
+    const headers2 = getHeaders(cookie);
     const firstCookie = downRes.setCookies?.[0] ?? "";
     if (firstCookie.length > 0) {
       const extra = firstCookie.split(";")[0] ?? "";
-      if (!isEmpty3(extra)) headers["Cookie"] = cookie + ";" + extra;
+      if (!isEmpty3(extra)) headers2["Cookie"] = cookie + ";" + extra;
     }
-    return { url, type: playMime(fileName), headers };
+    return { url, type: playMime(fileName), headers: headers2 };
   }
   function credential() {
     return null;
@@ -7119,10 +7029,10 @@ function refreshHeaders(device, session) {
     Authorization: session.authorization
   };
 }
-function withSession(headers, session) {
-  if (!isUsableSession(session)) return headers;
+function withSession(headers2, session) {
+  if (!isUsableSession(session)) return headers2;
   return {
-    ...headers,
+    ...headers2,
     "x-yun-uni": session.userDomainId,
     Authorization: session.authorization
   };
@@ -7197,10 +7107,10 @@ function createPan139Driver(getCreds) {
     cachedSession = session;
     cachedSessionSource = creds2().session ?? "";
   }
-  async function postJson4(url, body, headers, label) {
+  async function postJson4(url, body, headers2, label) {
     const res = await request(url, {
       method: "POST",
-      headers,
+      headers: headers2,
       body,
       followRedirect: true
     });
@@ -7484,15 +7394,15 @@ function createPan139Driver(getCreds) {
     }
     const speed = token.c === "speed";
     let url = speed ? await resolveSpeed(payload) : await resolveOriginal(payload);
-    let headers = {
+    let headers2 = {
       "User-Agent": PLAYBACK_UA,
       Referer: PLAYBACK_REFERER
     };
     if (!speed) {
-      const local = await registerProxyStream2(url, headers);
+      const local = await registerProxyStream2(url, headers2);
       if (local !== null) {
         url = local;
-        headers = {};
+        headers2 = {};
       }
     }
     if (isEmpty4(url)) {
@@ -7502,7 +7412,7 @@ function createPan139Driver(getCreds) {
     let type = "";
     if (name.endsWith(".iso")) type = "video/x-iso";
     else if (name.endsWith(".ts") || name.endsWith(".m2ts")) type = "video/mp2t";
-    return { url, type, headers };
+    return { url, type, headers: headers2 };
   }
   function match(url) {
     return typeof url === "string" && (SHARE_LINK_RE4.test(url) || ENCRYPTED_SHARE_RE.test(url));
@@ -7590,7 +7500,7 @@ var FILES_FILTER_COMPLETE = encodeURIComponent(
   JSON.stringify({ phase: { eq: "PHASE_TYPE_COMPLETE" }, trashed: { eq: false } })
 );
 var FILES_FILTER_ACTIVE = encodeURIComponent(JSON.stringify({ trashed: { eq: false } }));
-var TEMP_DIR_NAME2 = "Wexfnw";
+var TEMP_DIR_NAME2 = "IrisopticTemp";
 var MAX_PAGES6 = 200;
 var MAX_DIR_DEPTH = 4;
 var RESTORE_POLL_ATTEMPTS = 15;
@@ -7680,13 +7590,16 @@ function randomHexId() {
   for (let i = 0; i < 32; i += 1) out += Math.floor(Math.random() * 16).toString(16);
   return out;
 }
+function md5Hex(text2) {
+  return getHost().crypto.md5(text2).toLowerCase();
+}
 function buildDeviceSign(deviceId) {
-  const digest = getHost().crypto.sha1(deviceId + DEVICE_SIGN_SALT);
-  return "div101." + deviceId + b64encode(digest);
+  const sha1Hex2 = getHost().crypto.sha1(deviceId + DEVICE_SIGN_SALT).toLowerCase();
+  return "div101." + deviceId + md5Hex(sha1Hex2);
 }
 function buildCaptchaSign(deviceId, timestamp) {
   let text2 = CLIENT_ID + CLIENT_VERSION + AUTH_PACKAGE + deviceId + timestamp;
-  for (const salt of CAPTCHA_SALTS) text2 = b64encode(text2 + salt);
+  for (const salt of CAPTCHA_SALTS) text2 = md5Hex(text2 + salt);
   return "1." + text2;
 }
 function sizePrefix4(size) {
@@ -7780,10 +7693,10 @@ function httpFailure(stage, res) {
   if (body.length > 0) return classifyApiError(stage, body);
   return panError(15, PROVIDER5, stage, "迅雷请求失败：HTTP " + res.status, "");
 }
-async function getApiJson(url, stage, headers) {
+async function getApiJson(url, stage, headers2) {
   let res;
   try {
-    res = await request(url, { method: "GET", headers, followRedirect: true });
+    res = await request(url, { method: "GET", headers: headers2, followRedirect: true });
   } catch (err) {
     throw panError(15, PROVIDER5, stage, "迅雷请求失败：" + messageOf5(err), "");
   }
@@ -7795,12 +7708,12 @@ async function getApiJson(url, stage, headers) {
   if (json["error"] !== void 0) throw classifyApiError(stage, res.body);
   return json;
 }
-async function postApiJson(url, body, headers, stage) {
+async function postApiJson(url, body, headers2, stage) {
   let res;
   try {
     res = await request(url, {
       method: "POST",
-      headers,
+      headers: headers2,
       body: JSON.stringify(body),
       followRedirect: true
     });
@@ -8071,7 +7984,7 @@ function createThunderDriver(getCreds) {
       staleAuth = true;
       throw authExpiredError();
     }
-    if (!accessTokenFresh(cfg)) await refreshAccessToken();
+    if (!accessTokenFresh(cfg)) await refreshAccessToken2();
     const token = jstr5(currentConfig(), "accessToken");
     if (token.length === 0) {
       staleAuth = true;
@@ -8079,7 +7992,7 @@ function createThunderDriver(getCreds) {
     }
     return token;
   }
-  async function refreshAccessToken() {
+  async function refreshAccessToken2() {
     const flightConfig = currentConfig();
     const flightIdentity = authKeyOf(flightConfig);
     await withSingleFlight("thunder:refresh", async () => {
@@ -8168,15 +8081,15 @@ function createThunderDriver(getCreds) {
   async function authorizedHeaders(captcha) {
     const token = await ensureAccessToken();
     const cfg = currentConfig();
-    const headers = baseHeaders3(cfg);
-    headers["authorization"] = "Bearer " + token;
-    if (captcha.length > 0) headers["x-captcha-token"] = captcha;
-    return headers;
+    const headers2 = baseHeaders3(cfg);
+    headers2["authorization"] = "Bearer " + token;
+    if (captcha.length > 0) headers2["x-captcha-token"] = captcha;
+    return headers2;
   }
   function guestHeaders(captcha) {
-    const headers = baseHeaders3(currentConfig());
-    if (captcha.length > 0) headers["x-captcha-token"] = captcha;
-    return headers;
+    const headers2 = baseHeaders3(currentConfig());
+    if (captcha.length > 0) headers2["x-captcha-token"] = captcha;
+    return headers2;
   }
   function rememberCaptchaToken(cfg, json) {
     const token = jstr5(json, "captcha_token");
@@ -8208,7 +8121,7 @@ function createThunderDriver(getCreds) {
     return rememberCaptchaToken(cfg, json);
   }
   async function captchaTokenForApi(action) {
-    const headers = await authorizedHeaders("");
+    const headers2 = await authorizedHeaders("");
     const cfg = currentConfig();
     const deviceId = deviceIdOf(cfg);
     const timestamp = String(Date.now());
@@ -8226,7 +8139,7 @@ function createThunderDriver(getCreds) {
       },
       redirect_uri: REDIRECT_URI
     };
-    const json = await postApiJson(CAPTCHA_INIT_URL, body, headers, "captcha");
+    const json = await postApiJson(CAPTCHA_INIT_URL, body, headers2, "captcha");
     return rememberCaptchaToken(cfg, json);
   }
   async function collectShareEntries(node, shareId, passCodeToken, parentId, dirName, depth, out) {
@@ -8576,8 +8489,8 @@ function createThunderDriver(getCreds) {
     if (captcha.length === 0) {
       captcha = await captchaTokenForApi("POST:/drive/v1/files:batchDelete");
     }
-    const headers = await authorizedHeaders(captcha);
-    await postApiJson(BATCH_DELETE_URL, { ids: [fileId], space: "" }, headers, "delete");
+    const headers2 = await authorizedHeaders(captcha);
+    await postApiJson(BATCH_DELETE_URL, { ids: [fileId], space: "" }, headers2, "delete");
   }
   async function registerProxyStream2(url, streamHeaders) {
     if (url.length === 0) return null;
@@ -8674,6 +8587,7 @@ function createThunderDriver(getCreds) {
 init_net();
 init_log();
 var PROVIDER6 = "pan189";
+var CREDS_ID2 = "p189";
 var UA2 = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36";
 var SHARE_INFO_API = "https://cloud.189.cn/api/open/share/getShareInfoByCodeV2.action?noCache=";
 var LIST_DIR_API = "https://cloud.189.cn/api/open/share/listShareDir.action?noCache=";
@@ -8792,7 +8706,7 @@ function randomUuid() {
   }
   return out;
 }
-function md5Hex(text2) {
+function md5Hex2(text2) {
   try {
     return getHost().crypto.md5(text2).toLowerCase();
   } catch {
@@ -8919,23 +8833,23 @@ function isTokenFailure(body) {
 }
 function shareHeaders(shareCode, accessCode) {
   const label = isEmpty6(accessCode) ? shareCode : shareCode + "（访问码：" + accessCode + "）";
-  const headers = {
+  const headers2 = {
     "User-Agent": UA2,
     Accept: "application/json;charset=UTF-8",
     Referer: SHARE_REFERER + urlEncode2(label),
     "Sign-Type": "1",
     "browser-id": SHARE_BROWSER_ID
   };
-  if (!isEmpty6(accessCode)) headers["Cookie"] = "share_" + shareCode + "=" + accessCode;
-  return headers;
+  if (!isEmpty6(accessCode)) headers2["Cookie"] = "share_" + shareCode + "=" + accessCode;
+  return headers2;
 }
 function baseHeaders(cookie) {
-  const headers = {
+  const headers2 = {
     "User-Agent": UA2,
     Accept: "application/json;charset=UTF-8"
   };
-  if (!isEmpty6(cookie)) headers["Cookie"] = cookie;
-  return headers;
+  if (!isEmpty6(cookie)) headers2["Cookie"] = cookie;
+  return headers2;
 }
 function firstNonEmpty3(primary, secondary, keys) {
   for (const key of keys) {
@@ -9136,7 +9050,7 @@ function createTianyiDriver(getCreds) {
     if (cacheOwner.length > 0 && cacheOwner !== owner) cache = {};
     cacheOwner = owner;
     Object.assign(cache, clean);
-    persistPanCreds(PROVIDER6, clean);
+    persistPanCreds(CREDS_ID2, clean);
   }
   function credsFieldsFromSession(session) {
     return {
@@ -9151,16 +9065,16 @@ function createTianyiDriver(getCreds) {
   }
   async function accessTokenBySessionKey(sessionKey4, cookie, expectedOwner) {
     const timestamp = String(Date.now());
-    const signature = md5Hex(
+    const signature = md5Hex2(
       "AppKey=" + OPEN_APP_KEY + "&Timestamp=" + timestamp + "&sessionKey=" + sessionKey4
     );
-    const headers = baseHeaders(cookie);
-    headers["Signature"] = signature;
-    headers["Timestamp"] = timestamp;
-    headers["AppKey"] = OPEN_APP_KEY;
-    headers["Sign-Type"] = "1";
+    const headers2 = baseHeaders(cookie);
+    headers2["Signature"] = signature;
+    headers2["Timestamp"] = timestamp;
+    headers2["AppKey"] = OPEN_APP_KEY;
+    headers2["Sign-Type"] = "1";
     const url = SESSION_KEY_API + "?sessionKey=" + urlEncode2(sessionKey4);
-    const res = await request(url, { method: "GET", headers, followRedirect: true });
+    const res = await request(url, { method: "GET", headers: headers2, followRedirect: true });
     const body = res.body ?? "";
     const json = parseJson7(body);
     const token = optString(json, "accessToken", "");
@@ -9172,9 +9086,9 @@ function createTianyiDriver(getCreds) {
   }
   async function sessionByAccessToken(accessToken, cookie, expectedOwner) {
     const url = PC_SESSION_API + "?appId=" + PC_APP_ID + "&accessToken=" + urlEncode2(accessToken) + "&" + PC_CLIENT_SUFFIX + "&rand=" + Math.floor(1 + Math.random() * 99999) + "_" + Math.floor(1 + Math.random() * 9999999999);
-    const headers = baseHeaders(cookie);
-    headers["X-Request-ID"] = randomUuid();
-    const res = await request(url, { method: "GET", headers, followRedirect: true });
+    const headers2 = baseHeaders(cookie);
+    headers2["X-Request-ID"] = randomUuid();
+    const res = await request(url, { method: "GET", headers: headers2, followRedirect: true });
     const body = res.body ?? "";
     const root = parseJson7(body);
     if (root === null) throw apiErrorFromBody("session", body);
@@ -9190,10 +9104,10 @@ function createTianyiDriver(getCreds) {
     return session;
   }
   async function accessTokenByRefreshToken(refreshToken, cookie, expectedOwner) {
-    const headers = baseHeaders(cookie);
-    headers["Content-Type"] = "application/x-www-form-urlencoded";
+    const headers2 = baseHeaders(cookie);
+    headers2["Content-Type"] = "application/x-www-form-urlencoded";
     const body = "clientId=" + PC_APP_ID + "&refreshToken=" + urlEncode2(refreshToken) + "&grantType=refresh_token&format=json";
-    const res = await request(REFRESH_TOKEN_API, { method: "POST", headers, body });
+    const res = await request(REFRESH_TOKEN_API, { method: "POST", headers: headers2, body });
     const text2 = res.body ?? "";
     const root = parseJson7(text2);
     const token = optString(root, "accessToken", "");
@@ -9203,7 +9117,7 @@ function createTianyiDriver(getCreds) {
     remember(fields, expectedOwner);
     return token;
   }
-  function refreshAccessToken(failedToken) {
+  function refreshAccessToken2(failedToken) {
     const initial = currentCreds();
     const existing = initial.access_token ?? "";
     if (existing.length > 0 && existing !== failedToken) return Promise.resolve(existing);
@@ -9262,7 +9176,7 @@ function createTianyiDriver(getCreds) {
     const creds2 = currentCreds();
     const token = creds2.access_token ?? "";
     if (token.length > 0) return token;
-    return refreshAccessToken("");
+    return refreshAccessToken2("");
   }
   async function fetchShareInfo2(shareCode, accessCode) {
     const label = isEmpty6(accessCode) ? shareCode : shareCode + "（访问码：" + accessCode + "）";
@@ -9341,15 +9255,15 @@ function createTianyiDriver(getCreds) {
     };
   }
   function downloadHeaders(accessToken, timestamp, payload) {
-    const signature = md5Hex(
+    const signature = md5Hex2(
       "AccessToken=" + accessToken + "&Timestamp=" + timestamp + "&dt=1&fileId=" + payload.a + "&shareId=" + payload.b
     );
-    const headers = baseHeaders(currentCreds().cookie ?? "");
-    headers["Signature"] = signature;
-    headers["Timestamp"] = timestamp;
-    headers["Sign-Type"] = "1";
-    headers["accessToken"] = accessToken;
-    return headers;
+    const headers2 = baseHeaders(currentCreds().cookie ?? "");
+    headers2["Signature"] = signature;
+    headers2["Timestamp"] = timestamp;
+    headers2["Sign-Type"] = "1";
+    headers2["accessToken"] = accessToken;
+    return headers2;
   }
   async function fetchDownloadUrl2(payload, accessToken) {
     const timestamp = String(Date.now());
@@ -9398,7 +9312,7 @@ function createTianyiDriver(getCreds) {
           const body = err instanceof PanError2 ? err.detail : "";
           if (attempt === 0 && isTokenFailure(body)) {
             try {
-              accessToken = await refreshAccessToken(accessToken);
+              accessToken = await refreshAccessToken2(accessToken);
               continue;
             } catch {
             }
@@ -9503,7 +9417,7 @@ var CLIENT_ID2 = "aMe-8VSlkrbQXpUR";
 var API3 = "https://api.guangyapan.com/nd.bizuserres.s/v1";
 var ACCOUNT_TOKEN = "https://account.guangyapan.com/v1/auth/token";
 var ASSETS = "https://api.guangyapan.com/assets/v1/get_assets";
-var TEMP_DIR_NAME3 = "Wexfnw";
+var TEMP_DIR_NAME3 = "IrisopticTemp";
 var SHARE_LINK_RE6 = /https?:\/\/(?:www\.)?guangyapan\.com\/s\/[^\s]+/i;
 var SHARE_ID_RE = /\/s\/([^#?\s]+)/;
 var SHARE_CODE_RE = /[?&]code=([A-Za-z0-9]{4})/;
@@ -9771,7 +9685,8 @@ function createGuangyaDriver(getCreds) {
   let session = null;
   let seenFromCreds = "";
   let vipCache = null;
-  let cleanupScheduled = false;
+  const cleanupScheduled = /* @__PURE__ */ new Set();
+  const fileLastUsedAt = /* @__PURE__ */ new Map();
   let authChain = Promise.resolve();
   function readCreds2() {
     try {
@@ -9839,23 +9754,23 @@ function createGuangyaDriver(getCreds) {
     return run;
   }
   async function apiPost(path3, body, contentType = "application/json") {
-    const headers = {
+    const headers2 = {
       "user-agent": UA3,
       referer: REFERER,
       "content-type": contentType
     };
     const auth = authorization();
-    if (auth.length > 0) headers.authorization = auth;
+    if (auth.length > 0) headers2.authorization = auth;
     const res = await request(API3 + path3, {
       method: "POST",
-      headers,
+      headers: headers2,
       body,
       timeoutMs: REQUEST_TIMEOUT_MS,
       retries: 0
     });
     return typeof res.body === "string" ? res.body : "";
   }
-  async function refreshAccessToken() {
+  async function refreshAccessToken2() {
     const token = session;
     if (token === null || token.refresh_token.length === 0) return;
     try {
@@ -9969,7 +9884,6 @@ function createGuangyaDriver(getCreds) {
   async function ensureTempFolder() {
     const token = session;
     if (token === null) throw new Error("光鸭 Token 未初始化");
-    if (token.kaiser_folder.length > 0) return token.kaiser_folder;
     const list = await listOwnFiles("");
     for (const file of list) {
       if (file.fileName === TEMP_DIR_NAME3) {
@@ -10018,37 +9932,36 @@ function createGuangyaDriver(getCreds) {
     }
     return false;
   }
-  async function clearTempFolder() {
-    try {
-      const list = await listOwnFiles(await ensureTempFolder());
-      const fileIds = list.map((file) => file.fileId).filter((id) => id.length > 0);
-      if (fileIds.length === 0) return true;
-      const text2 = await apiPost("/file/delete_file", JSON.stringify({ fileIds }));
-      const data = objField(parseJsonObject(text2), "data");
-      const taskId = data === null ? "" : jstr6(data, "taskId");
-      if (taskId.length === 0) return false;
-      if (!await waitTask(taskId)) return false;
-      try {
-        await apiPost("/file/clear_recycle_bin", "", "text/plain");
-        return true;
-      } catch {
-        return true;
-      }
-    } catch {
-      return false;
-    }
+  async function deleteTempFiles(fileIds) {
+    const ids = [...new Set(fileIds.filter((id) => id.length > 0))];
+    if (ids.length === 0) return true;
+    const text2 = await apiPost("/file/delete_file", JSON.stringify({ fileIds: ids }));
+    const data = objField(parseJsonObject(text2), "data");
+    const taskId = data === null ? "" : jstr6(data, "taskId");
+    if (taskId.length === 0) return false;
+    return waitTask(taskId);
   }
-  function scheduleCleanup() {
-    if (cleanupScheduled) return;
-    cleanupScheduled = true;
+  function scheduleFileCleanup(fileId) {
+    if (fileId.length === 0) return;
+    fileLastUsedAt.set(fileId, Date.now());
+    if (cleanupScheduled.has(fileId)) return;
+    cleanupScheduled.add(fileId);
     const task = async () => {
+      let rearm = false;
       try {
         await sleep(CLEANUP_DELAY_MS);
-        await clearTempFolder();
+        const lastUsed = fileLastUsedAt.get(fileId) ?? 0;
+        if (Date.now() - lastUsed < CLEANUP_DELAY_MS) {
+          rearm = true;
+        } else {
+          await deleteTempFiles([fileId]);
+        }
       } catch {
       } finally {
-        cleanupScheduled = false;
+        cleanupScheduled.delete(fileId);
+        if (!rearm) fileLastUsedAt.delete(fileId);
       }
+      if (rearm) scheduleFileCleanup(fileId);
     };
     void task();
   }
@@ -10116,17 +10029,17 @@ function createGuangyaDriver(getCreds) {
     return "";
   }
   function playbackHeaders() {
-    const headers = { "User-Agent": UA3 };
+    const headers2 = { "User-Agent": UA3 };
     const auth = authorization();
-    if (auth.length > 0) headers.authorization = auth;
-    return headers;
+    if (auth.length > 0) headers2.authorization = auth;
+    return headers2;
   }
-  async function registerProxyStream2(url, headers) {
+  async function registerProxyStream2(url, headers2) {
     if (url.length === 0) return null;
     const host2 = globalThis.irisHost;
     if (typeof host2?.registerProxyStream !== "function") return null;
     try {
-      const local = await host2.registerProxyStream({ url, headers });
+      const local = await host2.registerProxyStream({ url, headers: headers2 });
       return typeof local === "string" && local.length > 0 ? local : null;
     } catch {
       return null;
@@ -10209,7 +10122,7 @@ function createGuangyaDriver(getCreds) {
           if (loaded.refresh_token.length === 0) {
             throw gyError(6, "auth", "光鸭 Token 已过期且无法刷新，请重新登录光鸭", "");
           }
-          await refreshAccessToken();
+          await refreshAccessToken2();
         }
         await ensureTempFolder();
       } catch (error) {
@@ -10227,14 +10140,7 @@ function createGuangyaDriver(getCreds) {
       let saved = await findSavedFile(payload.fileName);
       let reusable = saved !== null && saved.fileId.length > 0 && payload.fileName.length > 0 && (saved.fileName === payload.fileName || saved.fileName.includes(payload.fileName));
       if (!reusable) {
-        let ok = false;
-        try {
-          ok = await restoreShare(payload);
-        } catch (error) {
-          if (!/空间|容量|quota|full/i.test(messageOf7(error))) throw error;
-          await clearTempFolder();
-          ok = await restoreShare(payload);
-        }
+        const ok = await restoreShare(payload);
         if (!ok) throw gyError(9, "save", "光鸭转存失败", "");
         saved = await findSavedFile(payload.fileName);
         reusable = saved !== null && saved.fileId.length > 0 && (payload.fileName.length === 0 || saved.fileName === payload.fileName || saved.fileName.includes(payload.fileName));
@@ -10244,9 +10150,9 @@ function createGuangyaDriver(getCreds) {
       }
       const downloadUrl = await fetchDownloadUrl2(saved.fileId);
       let speedUrl = await fetchSpeedUrl(saved.fileId);
-      scheduleCleanup();
+      scheduleFileCleanup(saved.fileId);
       if (speedUrl.length === 0) speedUrl = downloadUrl;
-      let headers = playbackHeaders();
+      let headers2 = playbackHeaders();
       const type = payload.fileName.toLowerCase().includes(".iso") ? "video/x-iso" : "";
       const mode = token.c ?? "";
       let url = speedUrl;
@@ -10254,16 +10160,16 @@ function createGuangyaDriver(getCreds) {
         if (await isVip()) {
           url = downloadUrl;
         } else {
-          const local = await registerProxyStream2(downloadUrl, headers);
+          const local = await registerProxyStream2(downloadUrl, headers2);
           if (local !== null) {
             url = local;
-            headers = {};
+            headers2 = {};
           } else {
             url = downloadUrl;
           }
         }
       }
-      if (url.length > 0) return { url, type, headers };
+      if (url.length > 0) return { url, type, headers: headers2 };
       throw gyError(11, "resolvePlay", "光鸭播放地址为空", "");
     } catch (error) {
       if (error instanceof PanError2) throw error;
@@ -10292,6 +10198,425 @@ function createGuangyaDriver(getCreds) {
   };
 }
 
+// src/pan/aliyun.ts
+init_errors();
+init_net();
+
+// src/pan/driver.ts
+var registry = /* @__PURE__ */ new Map();
+function registerDriver(d) {
+  registry.set(d.id, d);
+}
+
+// src/pan/verify.ts
+init_errors();
+function verifyFailure(e) {
+  const auth = isPanError(e) && (e.code === "PAN_AUTH_REQUIRED" || e.code === "PAN_AUTH_EXPIRED");
+  return {
+    valid: false,
+    error_code: auth && isPanError(e) ? e.code : "SITE_UNAVAILABLE",
+    message: e instanceof Error ? e.message : String(e)
+  };
+}
+
+// src/pan/aliyun.ts
+var OPEN_API = "https://openapi.alipan.com";
+var AUTH_API = "https://auth.alipan.com";
+var AUTH_ALIYUNDRIVE = "https://auth.aliyundrive.com";
+var OAUTH_TOKEN = "https://openapi.alipan.com/oauth/access_token";
+var DRIVE_ID = "resource";
+var PAGE_SIZE6 = 200;
+var MAX_PAGES8 = 50;
+function mapItems(items) {
+  return (items ?? []).map((f) => ({
+    fid: f.file_id,
+    name: f.name,
+    dir: f.type === "folder",
+    size: f.size
+  }));
+}
+function itemKey(f) {
+  return f.file_id;
+}
+async function collectMarked(load, keyOf2) {
+  const out = [];
+  const seenMarkers = /* @__PURE__ */ new Set();
+  const seenItems = /* @__PURE__ */ new Set();
+  let marker;
+  for (let page = 0; page < MAX_PAGES8; page += 1) {
+    const slice = await load(marker);
+    if (slice.items.length === 0) break;
+    for (const item of slice.items) {
+      const key = keyOf2(item);
+      if (seenItems.has(key)) continue;
+      seenItems.add(key);
+      out.push(item);
+    }
+    const next = (slice.next ?? "").trim();
+    if (!next || seenMarkers.has(next)) break;
+    seenMarkers.add(next);
+    marker = next;
+  }
+  return out;
+}
+var tokenCache = new TtlLru({ maxEntries: 16, ttlMs: 2 * 60 * 60 * 1e3 });
+function tokenCacheKey(creds2) {
+  return accountFingerprint({
+    refreshToken: creds2["refresh_token"] ?? creds2["refreshToken"] ?? ""
+  });
+}
+function headers(accessToken) {
+  return {
+    Authorization: `Bearer ${accessToken}`,
+    "Content-Type": "application/json",
+    Accept: "application/json"
+  };
+}
+async function refreshAccessToken(creds2) {
+  const rt = creds2["refresh_token"] ?? creds2["refreshToken"];
+  if (!rt) throw authRequired("aliyun");
+  const key = tokenCacheKey(creds2);
+  const cachedToken = tokenCache.get(key);
+  if (cachedToken && cachedToken.expiresAt > Date.now() + 6e4) return cachedToken.accessToken;
+  let j = null;
+  try {
+    const r = await request(`${AUTH_ALIYUNDRIVE}/v2/account/token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Referer: "https://www.aliyundrive.com/" },
+      body: JSON.stringify({ refresh_token: rt, grant_type: "refresh_token" }),
+      timeoutMs: 15e3
+    });
+    if (r.status >= 200 && r.status < 300) {
+      j = JSON.parse(r.body);
+    } else if (r.status !== 400 && r.status !== 401 && r.status !== 404) {
+      throw new Error(`aliyun token http ${r.status}`);
+    }
+  } catch (e) {
+    if (e instanceof Error && /^aliyun token http 5/.test(e.message)) throw e;
+  }
+  if (!j?.access_token) {
+    const r = await request(OAUTH_TOKEN, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ client_id: "76917ccccd4441c39457a04f6084fb2f", grant_type: "refresh_token", refresh_token: rt }),
+      timeoutMs: 15e3
+    });
+    if (r.status === 400 || r.status === 401) throw authExpired("aliyun");
+    if (r.status < 200 || r.status >= 300) throw new Error(`aliyun token http ${r.status}`);
+    j = JSON.parse(r.body);
+  }
+  if (!j.access_token) throw authExpired("aliyun");
+  if (typeof j.refresh_token === "string" && j.refresh_token.length > 0 && j.refresh_token !== rt) {
+    persistPanCreds("aliyun", { refresh_token: j.refresh_token });
+  }
+  const lifetimeMs = Math.max(1e3, (j.expires_in ?? 7200) * 1e3);
+  const next = { accessToken: j.access_token, expiresAt: Date.now() + lifetimeMs };
+  tokenCache.set(key, next, lifetimeMs);
+  return next.accessToken;
+}
+async function api(url, creds2, method = "POST", body) {
+  const cacheKey = tokenCacheKey(creds2);
+  const token = await refreshAccessToken(creds2);
+  const r = await request(url, {
+    method,
+    headers: headers(token),
+    body: body !== void 0 ? JSON.stringify(body) : void 0
+  });
+  if (r.status === 401) {
+    tokenCache.delete(cacheKey);
+    throw authExpired("aliyun");
+  }
+  if (r.status < 200 || r.status >= 300) throw new Error(`aliyun http ${r.status}`);
+  return JSON.parse(r.body);
+}
+var aliyunDriver = {
+  id: "aliyun",
+  // 尚未实现官方 share/save 转存链路：关闭 temp/cleanup，避免把分享 fid 当自有网盘文件。
+  caps: { share: true, list: true, download: true, temp: false, subs: false, cleanup: false },
+  requiredFields() {
+    return ["refresh_token"];
+  },
+  async verify(creds2) {
+    try {
+      const token = await refreshAccessToken(creds2);
+      let r = await request(`${AUTH_API}/v2/user/get`, { headers: headers(token), method: "POST", body: "{}" });
+      if (r.status >= 400) {
+        r = await request(`${AUTH_ALIYUNDRIVE}/v2/user/get`, { headers: headers(token), method: "POST", body: "{}" });
+      }
+      if (r.status >= 400) return { valid: false, error_code: "PAN_AUTH_EXPIRED", message: `http ${r.status}` };
+      const j = JSON.parse(r.body);
+      return { valid: true, nickname: j.nick_name ?? j.name, isVip: Boolean(j.vip) };
+    } catch (e) {
+      return verifyFailure(e);
+    }
+  },
+  async resolveShare(ref, creds2) {
+    const token = await refreshAccessToken(creds2);
+    const shareToken = await request(`${OPEN_API}/adrive/v1.0/share_link/get_share_token`, {
+      method: "POST",
+      headers: headers(token),
+      body: JSON.stringify({ share_id: ref.shareId, share_pwd: ref.pwd ?? "" })
+    });
+    if (shareToken.status >= 400) throw new Error(`aliyun share_link http ${shareToken.status}`);
+    const st = JSON.parse(shareToken.body);
+    if (!st.share_token) throw new Error("aliyun share_token 缺失");
+    const shareTokenValue = st.share_token;
+    const rows = await collectMarked(
+      async (marker) => {
+        const list = await request(`${OPEN_API}/adrive/v1.0/adrive/v2/file/list`, {
+          method: "POST",
+          headers: { ...headers(token), "x-share-token": shareTokenValue },
+          body: JSON.stringify({
+            share_id: ref.shareId,
+            parent_file_id: "root",
+            limit: PAGE_SIZE6,
+            ...marker ? { marker } : {},
+            order_by: "name",
+            order_direction: "ASC"
+          })
+        });
+        if (list.status < 200 || list.status >= 300) throw new Error(`aliyun share list http ${list.status}`);
+        const lj = JSON.parse(list.body);
+        return { items: Array.isArray(lj.items) ? lj.items : [], next: lj.next_marker };
+      },
+      itemKey
+    );
+    return {
+      ref,
+      files: mapItems(rows)
+    };
+  },
+  async listShareDir(ref, dirFid, creds2) {
+    const token = await refreshAccessToken(creds2);
+    const shareToken = await request(`${OPEN_API}/adrive/v1.0/share_link/get_share_token`, {
+      method: "POST",
+      headers: headers(token),
+      body: JSON.stringify({ share_id: ref.shareId, share_pwd: ref.pwd ?? "" })
+    });
+    if (shareToken.status >= 400) throw new Error(`aliyun share_link http ${shareToken.status}`);
+    const st = JSON.parse(shareToken.body);
+    if (!st.share_token) throw new Error("aliyun share_token 缺失");
+    const shareTokenValue = st.share_token;
+    const rows = await collectMarked(
+      async (marker) => {
+        const list = await request(`${OPEN_API}/adrive/v1.0/adrive/v2/file/list`, {
+          method: "POST",
+          headers: { ...headers(token), "x-share-token": shareTokenValue },
+          body: JSON.stringify({
+            share_id: ref.shareId,
+            parent_file_id: dirFid,
+            limit: PAGE_SIZE6,
+            ...marker ? { marker } : {},
+            order_by: "name",
+            order_direction: "ASC"
+          })
+        });
+        if (list.status < 200 || list.status >= 300) throw new Error(`aliyun share list http ${list.status}`);
+        const lj = JSON.parse(list.body);
+        return { items: Array.isArray(lj.items) ? lj.items : [], next: lj.next_marker };
+      },
+      itemKey
+    );
+    return mapItems(rows);
+  },
+  async saveToTemp(tree, creds2, dirPath) {
+    throw new Error("阿里云盘暂不支持逐文件转存，未执行任何写入");
+  },
+  async listDir(dirId, creds2) {
+    const rows = await collectMarked(
+      async (marker) => {
+        const j = await api(
+          `${OPEN_API}/adrive/v1.0/openFile/list`,
+          creds2,
+          "POST",
+          {
+            drive_id: DRIVE_ID,
+            parent_file_id: dirId,
+            limit: PAGE_SIZE6,
+            ...marker ? { marker } : {},
+            order_by: "name",
+            order_direction: "ASC"
+          }
+        );
+        return { items: Array.isArray(j.items) ? j.items : [], next: j.next_marker };
+      },
+      itemKey
+    );
+    return mapItems(rows);
+  },
+  async playable(file, creds2) {
+    const j = await api(
+      `${OPEN_API}/adrive/v1.0/openFile/getDownloadUrl`,
+      creds2,
+      "POST",
+      { drive_id: DRIVE_ID, file_id: file.fid, expire_sec: 14400 }
+    );
+    if (!j.url) throw new Error("aliyun 无下载直链");
+    const originalFormat = mediaFormatFromName(file.name);
+    const out = [
+      {
+        quality: "original",
+        label: "原画",
+        url: j.url,
+        needsProxy: true,
+        ...originalFormat ? { format: originalFormat } : {}
+      }
+    ];
+    try {
+      const play23 = await api(
+        `${OPEN_API}/adrive/v1.0/openFile/getVideoPreviewPlayInfo`,
+        creds2,
+        "POST",
+        { drive_id: DRIVE_ID, file_id: file.fid, category: "live_transcoding" }
+      );
+      for (const t of play23.video_preview_play_info?.live_transcoding_task_list ?? []) {
+        if (!t.url) continue;
+        out.push({ quality: qualityOf(t.template_id ?? ""), label: t.template_id ?? "auto", url: t.url, needsProxy: true });
+      }
+    } catch {
+    }
+    return out;
+  },
+  async cleanup() {
+    return { removed: 0, message: "阿里云盘当前为分享直取模式，无临时转存" };
+  }
+};
+function qualityOf(tpl) {
+  const s = tpl.toUpperCase();
+  if (s.includes("4K") || s.includes("UHD")) return "4k";
+  if (s.includes("FHD") || s.includes("1080")) return "1080";
+  if (s.includes("HD") || s.includes("720")) return "720";
+  if (s.includes("SD")) return "sd";
+  return "unknown";
+}
+registerDriver(aliyunDriver);
+
+// src/engine/sites/_bases/pan/drivers/aliyun.ts
+var PROVIDER8 = "aliyun";
+var META2 = { key: PROVIDER8, name: "阿里云盘" };
+var SHARE_RE2 = /https?:\/\/(?:www\.)?(?:aliyundrive|alipan)\.com\/s\/([A-Za-z0-9_-]+)/i;
+var PWD_RE = /[?&](?:pwd|password|code)=([^&#\s]+)/i;
+var MEDIA_RE = /\.(?:mp4|mkv|mov|ts|m2ts|avi|flv|wmv|webm|iso|mpg|mpeg|rmvb|m4v|3gp)$/i;
+var MAX_DEPTH9 = 3;
+function mapError(err, stage) {
+  if (err instanceof PanError2) return err;
+  const code = err?.code;
+  const msg = err instanceof Error ? err.message : String(err);
+  if (code === "PAN_AUTH_REQUIRED") return panError(5, PROVIDER8, stage, msg, "");
+  if (code === "PAN_AUTH_EXPIRED") return panError(6, PROVIDER8, stage, msg, "");
+  if (code === "PAN_QUOTA_FULL") return panError(7, PROVIDER8, stage, msg, "");
+  if (code === "SHARE_PASSWORD_REQUIRED") return panError(4, PROVIDER8, stage, msg, "");
+  if (code === "SHARE_INVALID") return panError(3, PROVIDER8, stage, msg, "");
+  return panError(15, PROVIDER8, stage, msg, "");
+}
+async function flattenShare(ref, creds2) {
+  const out = [];
+  const visited = /* @__PURE__ */ new Set();
+  async function walk(dirFid, depth) {
+    if (depth > MAX_DEPTH9) return;
+    if (dirFid !== "" && visited.has(dirFid)) return;
+    if (dirFid !== "") visited.add(dirFid);
+    const files = dirFid === "" ? (await aliyunDriver.resolveShare(ref, creds2)).files : await aliyunDriver.listShareDir?.(ref, dirFid, creds2) ?? [];
+    for (const f of files) {
+      if (f.dir) {
+        await walk(f.fid, depth + 1);
+      } else if (MEDIA_RE.test(f.name)) {
+        out.push(f);
+      }
+    }
+  }
+  await walk("", 0);
+  return out;
+}
+function createAliyunDriver(getCreds = () => ({})) {
+  function creds2() {
+    try {
+      const value2 = getCreds();
+      return value2 && typeof value2 === "object" ? value2 : {};
+    } catch {
+      return {};
+    }
+  }
+  function match(url) {
+    return typeof url === "string" && SHARE_RE2.test(url);
+  }
+  function share(url) {
+    const text2 = typeof url === "string" ? url.trim() : "";
+    const m = SHARE_RE2.exec(text2);
+    if (m === null || m[1] === void 0) {
+      throw panError(2, PROVIDER8, "parse", "不是有效的阿里云盘分享链接", "");
+    }
+    const pm = PWD_RE.exec(text2);
+    let pwd = pm?.[1] ?? "";
+    try {
+      pwd = decodeURIComponent(pwd);
+    } catch {
+    }
+    return makeShare(PROVIDER8, text2, m[1], pwd);
+  }
+  async function requestShare(req) {
+    const ref = { pan: "aliyun", url: req.b, shareId: req.c, pwd: req.d };
+    let rows;
+    try {
+      rows = await flattenShare(ref, creds2());
+    } catch (e) {
+      throw mapError(e, "request");
+    }
+    if (rows.length === 0) throw panError(14, PROVIDER8, "resolveShare", "阿里云盘分享中没有可播放的媒体文件", "");
+    return {
+      provider: req.a || PROVIDER8,
+      files: rows.map((f) => ({
+        a: f.fid,
+        b: f.name,
+        c: f.size ?? 0,
+        d: JSON.stringify({ fid: f.fid, name: f.name })
+      }))
+    };
+  }
+  async function parsePlay(token) {
+    let payload;
+    try {
+      payload = JSON.parse(String(token.b ?? ""));
+    } catch {
+      throw panError(11, PROVIDER8, "resolvePlay", "阿里云盘播放参数无效", "");
+    }
+    const fid = String(payload?.fid ?? "");
+    const name = String(payload?.name ?? token.d ?? "");
+    if (!fid) throw panError(11, PROVIDER8, "resolvePlay", "阿里云盘播放参数无效", "");
+    let streams;
+    try {
+      streams = await aliyunDriver.playable({ fid, name, dir: false }, creds2());
+    } catch (e) {
+      throw mapError(e, "resolvePlay");
+    }
+    const best = streams[0];
+    if (!best || !best.url) throw panError(12, PROVIDER8, "resolvePlay", "阿里云盘播放地址为空", "");
+    let url = best.url;
+    let headers2 = { ...best.headers ?? {} };
+    const host2 = globalThis.irisHost;
+    if (best.needsProxy && typeof host2?.registerProxyStream === "function") {
+      try {
+        const local = await host2.registerProxyStream({ url, headers: headers2 });
+        if (typeof local === "string" && local.length > 0) {
+          url = local;
+          headers2 = {};
+        }
+      } catch {
+      }
+    }
+    return { url, type: best.format ?? "", headers: headers2 };
+  }
+  return {
+    id: () => PROVIDER8,
+    match,
+    share,
+    request: requestShare,
+    parse: parsePlay,
+    credential: () => null,
+    meta: () => META2
+  };
+}
+
 // src/engine/sites/_bases/pan/install.ts
 var cached = null;
 var activeCreds = {};
@@ -10317,9 +10642,9 @@ function hostApi() {
 function readCreds(panId) {
   const local = activeCreds[panId];
   if (local && Object.keys(local).length > 0) return local;
-  const api = hostApi();
+  const api2 = hostApi();
   try {
-    const v = api?.getPanCreds?.(panId);
+    const v = api2?.getPanCreds?.(panId);
     if (v && typeof v === "object" && Object.keys(v).length > 0) return v;
   } catch {
   }
@@ -10347,6 +10672,7 @@ function buildPanDrivers() {
     pan123: createPan123Driver(() => readCreds("p123")?.cookie ?? ""),
     guangya: createGuangyaDriver(() => readCreds("guangya") ?? {}),
     thunder: createThunderDriver(() => readCreds("thunder") ?? {}),
+    aliyun: createAliyunDriver(() => readCreds("aliyun") ?? {}),
     direct: createDirect()
   };
 }
@@ -11043,9 +11369,9 @@ function cookieHeaderOf(session) {
   }
   return parts.join("; ");
 }
-function headerValueIgnoreCase(headers, name) {
+function headerValueIgnoreCase(headers2, name) {
   const wanted = name.toLowerCase();
-  for (const [key, value2] of Object.entries(headers ?? {})) {
+  for (const [key, value2] of Object.entries(headers2 ?? {})) {
     if (key.toLowerCase() === wanted) return String(value2 ?? "");
   }
   return "";
@@ -11093,27 +11419,27 @@ function orderedBases(ctx) {
   return out;
 }
 function requestHeaders(ctx, base2, session, extra = {}) {
-  const headers = {};
+  const headers2 = {};
   for (const [key, value2] of Object.entries(ctx.site.headers ?? {})) {
-    if (key.toLowerCase() !== "cookie") headers[key] = String(value2 ?? "");
+    if (key.toLowerCase() !== "cookie") headers2[key] = String(value2 ?? "");
   }
-  headers["User-Agent"] = UA4;
-  headers.Accept = ACCEPT_HTML;
-  headers["Accept-Language"] = ACCEPT_LANGUAGE;
-  headers.Referer = base2 + "/";
+  headers2["User-Agent"] = UA4;
+  headers2.Accept = ACCEPT_HTML;
+  headers2["Accept-Language"] = ACCEPT_LANGUAGE;
+  headers2.Referer = base2 + "/";
   for (const [key, value2] of Object.entries(extra)) {
-    deleteHeaderIgnoreCase(headers, key);
-    headers[key] = value2;
+    deleteHeaderIgnoreCase(headers2, key);
+    headers2[key] = value2;
   }
-  deleteHeaderIgnoreCase(headers, "cookie");
+  deleteHeaderIgnoreCase(headers2, "cookie");
   const jar = cookieHeaderOf(session);
-  if (jar) headers.Cookie = jar;
-  return headers;
+  if (jar) headers2.Cookie = jar;
+  return headers2;
 }
-function deleteHeaderIgnoreCase(headers, name) {
+function deleteHeaderIgnoreCase(headers2, name) {
   const wanted = name.toLowerCase();
-  for (const key of Object.keys(headers)) {
-    if (key.toLowerCase() === wanted) delete headers[key];
+  for (const key of Object.keys(headers2)) {
+    if (key.toLowerCase() === wanted) delete headers2[key];
   }
 }
 function requestTimeout(ctx, minimum = 0) {
@@ -11123,11 +11449,11 @@ function requestTimeout(ctx, minimum = 0) {
 async function requestSite(ctx, base2, session, pathOrUrl, options = {}) {
   const url = resolveSameOriginUrl(base2, pathOrUrl);
   if (!url) throw new PankuSiteError("盘库请求地址无效或不属于当前域名");
-  const headers = requestHeaders(ctx, base2, session, options.headers ?? {});
+  const headers2 = requestHeaders(ctx, base2, session, options.headers ?? {});
   const res = await getHost().http({
     url,
     method: options.method ?? "GET",
-    headers,
+    headers: headers2,
     ...options.body !== void 0 ? { body: options.body } : {},
     timeoutMs: Math.min(
       3e4,
@@ -12278,7 +12604,7 @@ function ensurePageOk(res) {
 async function sessionFetch(ctx, session, pathOrUrl, opts = {}) {
   const url = /^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : session.origin + (pathOrUrl.startsWith("/") ? pathOrUrl : "/" + pathOrUrl);
   const cookie = cookieHeader(session.jar);
-  const headers = {
+  const headers2 = {
     "User-Agent": UA4,
     Referer: opts.referer ?? session.origin + "/",
     ...cookie ? { Cookie: cookie } : {},
@@ -12288,7 +12614,7 @@ async function sessionFetch(ctx, session, pathOrUrl, opts = {}) {
   const req = {
     url,
     method: opts.method ?? "GET",
-    headers,
+    headers: headers2,
     timeoutMs: REQUEST_TIMEOUT_MS2,
     followRedirect: true,
     responseType: "text",
@@ -13130,7 +13456,7 @@ function requestTimeoutMs(ctx) {
   return Math.max(3e3, Math.min(12e3, configured));
 }
 function browserHeaders(cookie, referer) {
-  const headers = {
+  const headers2 = {
     "User-Agent": UA4,
     Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
     "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
@@ -13145,15 +13471,15 @@ function browserHeaders(cookie, referer) {
     "Sec-Fetch-Site": "same-origin",
     Referer: referer
   };
-  if (cookie) headers.Cookie = cookie;
-  return headers;
+  if (cookie) headers2.Cookie = cookie;
+  return headers2;
 }
-function headerValue(headers, name) {
-  if (!headers) return "";
+function headerValue(headers2, name) {
+  if (!headers2) return "";
   const lower = name.toLowerCase();
-  if (typeof headers[lower] === "string") return headers[lower] ?? "";
-  for (const k of Object.keys(headers)) {
-    if (k.toLowerCase() === lower) return String(headers[k] ?? "");
+  if (typeof headers2[lower] === "string") return headers2[lower] ?? "";
+  for (const k of Object.keys(headers2)) {
+    if (k.toLowerCase() === lower) return String(headers2[k] ?? "");
   }
   return "";
 }
@@ -13210,16 +13536,16 @@ async function getFollowing(ctx, initialUrl, session, timeoutMs) {
         ...lastErrorMessage ? { errorMessage: lastErrorMessage } : {}
       };
     }
-    const headers = rawHeadersOf(res);
+    const headers2 = rawHeadersOf(res);
     const now = Date.now();
     if (sameOrigin2) absorbSetCookies2(session, res.setCookies, now);
     if ([301, 302, 303, 307, 308].includes(res.status)) {
-      const location = headerValue(headers, "location");
+      const location = headerValue(headers2, "location");
       if (!location) {
         return {
           status: res.status,
           body: res.body ?? "",
-          headers,
+          headers: headers2,
           finalUrl: current
         };
       }
@@ -13229,7 +13555,7 @@ async function getFollowing(ctx, initialUrl, session, timeoutMs) {
     return {
       status: res.status,
       body: res.body ?? "",
-      headers,
+      headers: headers2,
       finalUrl: current
     };
   }
@@ -13959,10 +14285,10 @@ function attrOf4(tag, name) {
 function stripNoise3(html) {
   return String(html ?? "").replace(/<!--[\s\S]*?-->/g, " ").replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ");
 }
-function headerIgnoreCase(headers, name) {
-  if (!headers) return "";
+function headerIgnoreCase(headers2, name) {
+  if (!headers2) return "";
   const want = name.toLowerCase();
-  for (const [k, v] of Object.entries(headers)) {
+  for (const [k, v] of Object.entries(headers2)) {
     if (k.toLowerCase() === want) return v;
   }
   return "";
@@ -14060,18 +14386,18 @@ async function withLock(session, task) {
   }
 }
 function requestHeaders2(ctx, jar, extra = {}) {
-  const headers = {
+  const headers2 = {
     "User-Agent": UA4,
     // 该站带 application/json 的 Accept 会把 HTML 包成 JSON 字符串返回；页面请求保持纯 HTML Accept。
     Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"
   };
   for (const [k, v] of Object.entries(ctx.site.headers ?? {})) {
-    if (k.toLowerCase() !== "cookie") headers[k] = v;
+    if (k.toLowerCase() !== "cookie") headers2[k] = v;
   }
-  for (const [k, v] of Object.entries(extra)) headers[k] = v;
-  if (jar) headers.Cookie = jar;
-  return headers;
+  for (const [k, v] of Object.entries(extra)) headers2[k] = v;
+  if (jar) headers2.Cookie = jar;
+  return headers2;
 }
 async function sendHttp2(req) {
   try {
@@ -14932,11 +15258,11 @@ function rawId(v) {
 function requestHeaders3(ctx) {
   const existing = ctx.site.headers ?? {};
   const has = (name) => Object.keys(existing).some((k) => k.toLowerCase() === name.toLowerCase());
-  const headers = {};
-  if (!has("accept")) headers["Accept"] = "application/json, application/xml, text/xml, text/plain, */*";
-  if (!has("accept-language")) headers["Accept-Language"] = "zh-CN,zh;q=0.9,en;q=0.5";
-  if (!has("user-agent")) headers["User-Agent"] = DEFAULT_UA;
-  return headers;
+  const headers2 = {};
+  if (!has("accept")) headers2["Accept"] = "application/json, application/xml, text/xml, text/plain, */*";
+  if (!has("accept-language")) headers2["Accept-Language"] = "zh-CN,zh;q=0.9,en;q=0.5";
+  if (!has("user-agent")) headers2["User-Agent"] = DEFAULT_UA;
+  return headers2;
 }
 function apiBase(ctx) {
   const raw = String(ctx.site.hosts?.[0] ?? "").trim().replace(/\/+$/, "");
@@ -15312,7 +15638,7 @@ function absoluteUrl2(base2, href) {
   return joinUrl(base2, h);
 }
 async function fetchHtml(ctx, pathOrUrl, opt = {}) {
-  const headers = {
+  const headers2 = {
     "User-Agent": MAGNET_UA,
     Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.5",
@@ -15323,7 +15649,7 @@ async function fetchHtml(ctx, pathOrUrl, opt = {}) {
   return fetchPage(ctx.site, pathOrUrl, {}, {
     method: opt.method,
     body: opt.body,
-    headers,
+    headers: headers2,
     charset: opt.charset ?? "utf-8",
     timeoutMs,
     perHostMs: timeoutMs,
@@ -15657,7 +15983,7 @@ function base64ToBytes(b64) {
   }
   return Uint8Array.from(out);
 }
-async function fetchBinary(ctx, url, headers = {}, timeoutMs = 2e4, auxOrigins = []) {
+async function fetchBinary(ctx, url, headers2 = {}, timeoutMs = 2e4, auxOrigins = []) {
   if (!isUrlAllowed(url, allowedOriginsFor(ctx, auxOrigins))) return null;
   const relay = ctx.site.relay;
   const target = relay ? `${relay.url}?u=${encodeURIComponent(url)}` : url;
@@ -15665,7 +15991,7 @@ async function fetchBinary(ctx, url, headers = {}, timeoutMs = 2e4, auxOrigins =
     headers: {
       "User-Agent": MAGNET_UA,
       Accept: "*/*",
-      ...headers,
+      ...headers2,
       ...relay?.token ? { "X-Relay-Token": relay.token } : {}
     },
     timeoutMs,
@@ -16734,14 +17060,14 @@ async function detail15(ctx, id) {
     if (!isUrlAllowed(apiUrl2, allowedOriginsFor(ctx, JUHEBD_AUX_ORIGINS))) {
       return { list: [detailFromEntries(raw, title, pic, [])], message: "资源接口地址不在站点允许域名内" };
     }
-    const api = await fetchHtml(ctx, apiUrl2, {
+    const api2 = await fetchHtml(ctx, apiUrl2, {
       referer: resUrl || `${origin}/`,
       headers: { Accept: "application/json, text/plain, */*" },
       timeoutMs: 2e4
     });
     let payload;
     try {
-      payload = JSON.parse(api.html);
+      payload = JSON.parse(api2.html);
     } catch {
       return { list: [detailFromEntries(raw, title, pic, [])], message: "资源接口返回非 JSON" };
     }
@@ -17492,7 +17818,7 @@ function stripKnownSiteSuffix(input, sites) {
 }
 async function fetchText(ctx, pathOrUrl, opt = {}) {
   const timeoutMs = opt.timeoutMs ?? ctx.site.limits?.timeoutMs ?? 12e3;
-  const headers = {
+  const headers2 = {
     "User-Agent": UA5,
     "Accept-Language": "zh-CN,zh;q=0.9",
     Accept: opt.accept ?? "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
@@ -17506,7 +17832,7 @@ async function fetchText(ctx, pathOrUrl, opt = {}) {
     maxHosts: 1,
     timeoutMs,
     perHostMs: timeoutMs,
-    headers,
+    headers: headers2,
     ...opt.method ? { method: opt.method } : {},
     ...opt.body !== void 0 ? { body: opt.body } : {}
   });
@@ -18703,7 +19029,7 @@ async function fetchAikanLines(ctx, id) {
   const mtype = /\bid=["']mtype["'][^>]*\bvalue=["'](\d+)["']/i.exec(html)?.[1] ?? "1";
   if (!eToken) return { ok: false, code: "EPISODE_UNAVAILABLE", message: "爱看机器人未找到播放签名，影片可能已下架" };
   const token = computeToken(videoId, eToken);
-  const api = await tryFetchText(
+  const api2 = await tryFetchText(
     ctx,
     `/api/getResN?videoId=${encodeURIComponent(videoId)}&mtype=${encodeURIComponent(mtype)}&token=${encodeURIComponent(token)}`,
     {
@@ -18713,10 +19039,10 @@ async function fetchAikanLines(ctx, id) {
       timeoutMs: 15e3
     }
   );
-  const env = api ? parseJson8(api.html) : null;
+  const env = api2 ? parseJson8(api2.html) : null;
   const data = asRecord(env?.data);
   const rawLines = Array.isArray(data?.list) ? data.list : null;
-  if (!api || !env || !data || !rawLines) {
+  if (!api2 || !env || !data || !rawLines) {
     return { ok: false, code: "SITE_UNAVAILABLE", message: "爱看机器人播放接口不可用或返回错误体" };
   }
   const lines = [];
@@ -20060,8 +20386,8 @@ async function waitApiSlot() {
     release();
   }
 }
-function retryAfterMs2(headers) {
-  const raw = String(headers?.["retry-after"] ?? "").trim();
+function retryAfterMs2(headers2) {
+  const raw = String(headers2?.["retry-after"] ?? "").trim();
   if (!raw) return 0;
   const seconds = Number(raw);
   if (Number.isFinite(seconds)) return Math.min(8e3, Math.max(0, Math.round(seconds * 1e3)));
@@ -21073,7 +21399,7 @@ var lxyyModule = {
     const raw = String(tok ?? "").trim();
     if (!raw) return errorPlay("洛雪TV 播放令牌为空");
     let url = /^https?:\/\//i.test(raw) ? raw : "";
-    let api = "";
+    let api2 = "";
     let grant = "";
     let platform = "";
     let srcId = "";
@@ -21082,7 +21408,7 @@ var lxyyModule = {
       if (!t) return errorPlay("洛雪TV 播放令牌无效", "EPISODE_UNAVAILABLE");
       if (t.u) {
         url = text(t.u);
-        api = text(t.a);
+        api2 = text(t.a);
         grant = text(t.g);
         platform = text(t.p);
         srcId = text(t.s);
@@ -21101,7 +21427,7 @@ var lxyyModule = {
         const ep = (Number.isInteger(epIndex) && epIndex >= 0 ? group?.eps.find((e, i) => i === epIndex && (!wantedName || e.name === wantedName)) : void 0) ?? group?.eps.find((e) => wantedName && e.name === wantedName) ?? (Number.isInteger(epIndex) ? group?.eps[epIndex] : void 0);
         if (!group || !ep) return errorPlay("洛雪TV 剧集已失效，请重新获取详情", "EPISODE_UNAVAILABLE");
         url = ep.url;
-        api = text(d.player_api);
+        api2 = text(d.player_api);
         grant = ep.grant;
         platform = group.code;
         srcId = source;
@@ -21125,9 +21451,9 @@ var lxyyModule = {
         return { parse: 1, url: target, header: navHeaders(target, referer, origin) };
       }
     }
-    if (api) {
-      const sep = api.endsWith("=") || api.endsWith("/") || api.endsWith("?") ? "" : api.includes("?") ? "&url=" : "?url=";
-      const pageUrl = `${api}${sep}${encodeURIComponent(url)}`;
+    if (api2) {
+      const sep = api2.endsWith("=") || api2.endsWith("/") || api2.endsWith("?") ? "" : api2.includes("?") ? "&url=" : "?url=";
+      const pageUrl = `${api2}${sep}${encodeURIComponent(url)}`;
       return { parse: 1, url: pageUrl, header: navHeaders(pageUrl, referer, origin) };
     }
     return { parse: 1, url, header: navHeaders(url, referer, origin) };
@@ -23747,10 +24073,10 @@ init_log();
 // src/engine/sites/online/sseaCaptcha.ts
 init_log();
 var sessions7 = /* @__PURE__ */ new Map();
-function headerIgnoreCase2(headers, name) {
-  if (!headers) return "";
+function headerIgnoreCase2(headers2, name) {
+  if (!headers2) return "";
   const want = name.toLowerCase();
-  for (const [k, v] of Object.entries(headers)) {
+  for (const [k, v] of Object.entries(headers2)) {
     if (k.toLowerCase() === want) return v;
   }
   return "";
@@ -23812,17 +24138,17 @@ async function withLock2(session, task) {
   }
 }
 function headersFor(ctx, jar, extra) {
-  const headers = {
+  const headers2 = {
     "User-Agent": UA5,
     "Accept-Language": "zh-CN,zh;q=0.9",
     Accept: "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8"
   };
   for (const [k, v] of Object.entries(ctx.site.headers ?? {})) {
-    if (k.toLowerCase() !== "cookie") headers[k] = v;
+    if (k.toLowerCase() !== "cookie") headers2[k] = v;
   }
-  for (const [k, v] of Object.entries(extra ?? {})) headers[k] = v;
-  if (jar) headers.Cookie = jar;
-  return headers;
+  for (const [k, v] of Object.entries(extra ?? {})) headers2[k] = v;
+  if (jar) headers2.Cookie = jar;
+  return headers2;
 }
 async function requestWithSession(ctx, session, url, opt = {}) {
   const extra = { ...opt.headers ?? {} };
@@ -25713,14 +26039,14 @@ async function curl(req) {
       body = req.headers && Object.keys(req.headers).some((k) => k.toLowerCase() === "accept-encoding") ? Buffer.from(bodyLatin, "latin1").toString("utf8") : Buffer.from(bodyLatin, "latin1").toString("utf8");
     }
     let setCookies = [];
-    const headers = {};
+    const headers2 = {};
     try {
       const rawHeaders = fs.readFileSync(headerFile, "latin1");
       const lines = rawHeaders.split(/\r?\n/);
       let lastName = "";
       for (const ln of lines) {
         if (/^\s/.test(ln) && lastName) {
-          headers[lastName] = (headers[lastName] ?? "") + " " + ln.trim();
+          headers2[lastName] = (headers2[lastName] ?? "") + " " + ln.trim();
           continue;
         }
         const m = /^([A-Za-z0-9-]+):\s*(.*)$/.exec(ln);
@@ -25733,7 +26059,7 @@ async function curl(req) {
         if (name === "set-cookie") {
           if (value2) setCookies.push(value2);
         } else {
-          headers[name] = value2;
+          headers2[name] = value2;
         }
         lastName = name;
       }
@@ -25744,7 +26070,7 @@ async function curl(req) {
       fs.rmSync(headerFile, { force: true });
     } catch {
     }
-    return { status, body, setCookies, headers };
+    return { status, body, setCookies, headers: headers2 };
   } catch (e) {
     try {
       fs.rmSync(headerFile, { force: true });
@@ -25777,11 +26103,11 @@ function setupHost() {
   bindHost({
     http: async (req) => {
       const r = req;
-      const { status, body, setCookies, headers } = await curl(r);
+      const { status, body, setCookies, headers: headers2 } = await curl(r);
       return {
         status,
         url: r.url,
-        headers: headers ?? {},
+        headers: headers2 ?? {},
         setCookies: setCookies ?? [],
         body,
         truncated: false
