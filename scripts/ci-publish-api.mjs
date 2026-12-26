@@ -101,10 +101,13 @@ export function resolveApiTimeoutMs(env = process.env) {
 }
 
 function makeApi({ apiBaseUrl, token, fetchImpl, timeoutMs }) {
+  const maxAttempts = 3;
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   return async function api(method, urlPath, body) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
+    let lastError = null;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       const headers = {
         Authorization: `Bearer ${token}`,
         Accept: "application/vnd.github+json",
@@ -112,13 +115,29 @@ function makeApi({ apiBaseUrl, token, fetchImpl, timeoutMs }) {
         "User-Agent": "irisoptic-ci-publish",
       };
       if (body !== undefined) headers["Content-Type"] = "application/json";
-      const res = await fetchImpl(`${apiBaseUrl}${urlPath}`, {
-        method,
-        headers,
-        body: body !== undefined ? JSON.stringify(body) : undefined,
-        signal: controller.signal,
-      });
-      const text = await res.text();
+      let res;
+      let text = "";
+      try {
+        res = await fetchImpl(`${apiBaseUrl}${urlPath}`, {
+          method,
+          headers,
+          body: body !== undefined ? JSON.stringify(body) : undefined,
+          signal: controller.signal,
+        });
+        text = await res.text();
+      } catch (err) {
+        lastError = err;
+      } finally {
+        clearTimeout(timer);
+      }
+      if (!res) {
+        // 网络错误/超时 abort：轻量重试（单次 GitHub API 调用的瞬时断连）
+        if (attempt + 1 < maxAttempts) {
+          await sleep(300 * (attempt + 1));
+          continue;
+        }
+        throw lastError instanceof Error ? lastError : new Error(String(lastError ?? "GitHub API 网络错误"));
+      }
       let json = null;
       try {
         json = text ? JSON.parse(text) : null;
@@ -127,12 +146,18 @@ function makeApi({ apiBaseUrl, token, fetchImpl, timeoutMs }) {
       }
       if (!res.ok) {
         const detail = String(json?.message ?? json?.documentation_url ?? text ?? "").slice(0, 300);
-        throw new Error(`GitHub API ${method} ${urlPath} 失败 HTTP ${res.status}: ${detail}`);
+        const err = new Error(`GitHub API ${method} ${urlPath} 失败 HTTP ${res.status}: ${detail}`);
+        const retryable = res.status === 408 || res.status === 429 || res.status >= 500;
+        if (retryable && attempt + 1 < maxAttempts) {
+          lastError = err;
+          await sleep(300 * (attempt + 1));
+          continue;
+        }
+        throw err;
       }
       return json;
-    } finally {
-      clearTimeout(timer);
     }
+    throw lastError instanceof Error ? lastError : new Error("GitHub API 请求失败");
   };
 }
 

@@ -143,14 +143,14 @@ jobs:
           curl --version | head -1
           uname -a
 
-      - name: Probe all sites (cloud preview; no publish)
-        run: |
-          node dist/tools/health-probe.mjs --dist dist --apply --concurrency 6
+        - name: Probe all sites (cloud preview; no publish)
+          run: |
+            node dist/tools/health-probe.mjs --dist dist --concurrency 6
 
       - name: Print cloud preview summary
         if: always()
         shell: bash
         run: |
           echo "::group::cloud preview health summary"
-          node -e "try{const h=require('./dist/health.json'); console.log('CLOUD_PREVIEW', JSON.stringify(h.summary)); for(const t of [1,2,3,4]){const a=h.items.filter(x=>x.tier===t&&x.state==='ok'); const d=h.items.filter(x=>x.tier===t&&x.state!=='ok'); console.log('T'+t+' ok '+a.length+'/'+(a.length+d.length)+': '+a.map(x=>x.key).join(',')); console.log('T'+t+' down: '+d.map(x=>x.key+'['+x.stage+':'+String(x.reason||'').slice(0,60)+']').join(' | '));}}catch(e){console.log('health.json unreadable', e.message)}"
+          node -e "try{const h=require('./dist/health.json'); const f=h.items.filter(x=>x.state==='ok'&&!x.stale); const s=h.items.filter(x=>x.state==='ok'&&x.stale); const d=h.items.filter(x=>x.state!=='ok'); console.log('CLOUD_PREVIEW fresh-ok='+f.length+' stale='+s.length+' down='+d.length+' total='+h.items.length); for(const t of [1,2,3,4]){const a=h.items.filter(x=>x.tier===t&&x.state==='ok'&&!x.stale); const st=h.items.filter(x=>x.tier===t&&x.state==='ok'&&x.stale); const dn=h.items.filter(x=>x.tier===t&&x.state!=='ok'); console.log('T'+t+' fresh-ok='+a.length+' stale='+st.length+' down='+dn.length+': fresh='+a.map(x=>x.key).join(',')); console.log('T'+t+' down: '+dn.map(x=>x.key+'['+x.stage+':'+String(x.reason||'').slice(0,60)+']').join(' | '));}}catch(e){console.log('health.json unreadable', e.message)}"
           echo "::endgroup::"

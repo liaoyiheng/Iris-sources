@@ -1,66 +1,66 @@
 {
   "schemaVersion": 1,
   "packId": "irisoptic-sources-official",
-  "version": "2026.12.26",
-  "sitesVersion": "2026.12.26.2",
-  "publishedAt": "2026-12-26T05:38:19.466Z",
-  "releaseNotes": "sites=103 enabled=103 tiers={\"1\":11,\"2\":28,\"3\":51,\"4\":13}",
+  "version": "2026.12.26.2",
+  "sitesVersion": "2026.12.26.2.2",
+  "publishedAt": "2026-12-26T06:25:39.252Z",
+  "releaseNotes": "sites=84 enabled=84 tiers={\"1\":7,\"2\":28,\"3\":38,\"4\":11}",
   "files": [
     {
-      "name": "2026.12.26/bundle.js",
-      "size": 703135,
-      "md5": "30476558a61e38edca15f45fcef0710d",
-      "sha256": "9472164a190785f34c2d4dd1a1daf2edaad46789d0c2f3eeac13e8f3042f1dab"
+      "name": "2026.12.26.2/bundle.js",
+      "size": 712881,
+      "md5": "58d0f17010b227b0d606e0496e142f2d",
+      "sha256": "7d304bc67d56460a029c84d73157aca2df2cf4c2403096fbca9f24f0b489611c"
     },
     {
-      "name": "2026.12.26/sites.json",
-      "size": 79922,
-      "md5": "a79cfc42fe1699db11f554d77f8fc99d",
-      "sha256": "92e353cb04bf4e6fcdf54a3bdc175bf2b394d06841c525c6f4c50d9adc55b910"
+      "name": "2026.12.26.2/sites.json",
+      "size": 65858,
+      "md5": "9c3caaf23ff6c6bb8fac195d96181a21",
+      "sha256": "c40a4699e2c8a2d869d46bc60fbc14c8442c8f36463d2634ed663c1da6a9ca79"
     },
     {
-      "name": "2026.12.26/pools.json",
-      "size": 25431,
-      "md5": "fcabd73f25224448c7345e4f161bef95",
-      "sha256": "ce743c3405d8d7584196077a11ab230406e087d88cfea8bfdcba38f495039f17"
+      "name": "2026.12.26.2/pools.json",
+      "size": 21765,
+      "md5": "7e1986fa07bd469359acab42a63a1f4a",
+      "sha256": "e070b377b57f7ae7193b4196036e16c071922e48961605499fdddda719c4894e"
     },
     {
       "name": "manifest.json",
-      "size": 1426,
-      "md5": "109436322877fdd3e12f5a672308295f",
-      "sha256": "5b7fea38044c836c9dafa7049cb6a21e2bf85cd1c1b31658acec682fd9229f47"
+      "size": 1433,
+      "md5": "8cc762a8f18b5bdc1727efdc637aadc7",
+      "sha256": "9e912ae0b9e7286402dd925bd6f415372e7dbdf364f94a80a42f24565caf11c3"
     },
     {
       "name": "health.json",
-      "size": 60203,
-      "md5": "2e65b5fc3d15a5da25f0da511977d310",
-      "sha256": "806b92cb213bea691ed6ed9c7bc9637f8a1db03d6eb28570abeecbf40c504d37"
+      "size": 52408,
+      "md5": "8e4657fabd3e1eff0b6e6c158917dfbd",
+      "sha256": "8c641ae0a885b126caa3525269471b3c2beeb391a346e1436492fbc42c9528d4"
     }
   ],
-  "bundleMd5": "30476558a61e38edca15f45fcef0710d",
-  "sitesMd5": "a79cfc42fe1699db11f554d77f8fc99d",
-  "healthMd5": "2e65b5fc3d15a5da25f0da511977d310",
+  "bundleMd5": "58d0f17010b227b0d606e0496e142f2d",
+  "sitesMd5": "9c3caaf23ff6c6bb8fac195d96181a21",
+  "healthMd5": "8e4657fabd3e1eff0b6e6c158917dfbd",
   "health": {
-    "generatedAt": "2026-12-26T05:42:28.114Z",
-    "version": "2026.12.26",
-    "total": 118,
-    "ok": 103,
-    "down": 15,
+    "generatedAt": "2026-12-26T06:29:03.236Z",
+    "version": "2026.12.26.2",
+    "total": 102,
+    "ok": 84,
+    "down": 18,
     "byTier": {
       "1": {
-        "ok": 11,
-        "total": 16
+        "ok": 7,
+        "total": 13
       },
       "2": {
         "ok": 28,
         "total": 36
       },
       "3": {
-        "ok": 51,
-        "total": 52
+        "ok": 38,
+        "total": 39
       },
       "4": {
-        "ok": 13,
+        "ok": 11,
         "total": 14
       }
     }

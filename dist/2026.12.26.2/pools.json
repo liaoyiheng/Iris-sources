@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T05:38:19.466Z",
+ "at": "2026-12-26T06:25:39.252Z",
  "pools": {
   "wogg": {
    "key": "wogg",
@@ -78,40 +78,6 @@
    ],
    "sites": [
     "huban"
-   ]
-  },
-  "leijing": {
-   "key": "leijing",
-   "source": "remote:config_site",
-   "module": "leijing",
-   "hosts": [
-    "https://leijing1.com"
-   ],
-   "sites": [
-    "leijing"
-   ]
-  },
-  "123pan": {
-   "key": "123pan",
-   "source": "remote:config_site",
-   "module": "123pan",
-   "hosts": [
-    "https://123panfx.com",
-    "https://pan1.me"
-   ],
-   "sites": [
-    "123pan"
-   ]
-  },
-  "shayang": {
-   "key": "shayang",
-   "source": "remote:config_site",
-   "module": "shayang",
-   "hosts": [
-    "http://xsayang.fun:12512"
-   ],
-   "sites": [
-    "shayang"
    ]
   },
   "jutou": {
@@ -771,17 +737,6 @@
     "cms-155api-com"
    ]
   },
-  "cms-360zy-com": {
-   "key": "cms-360zy-com",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://360zy.com/api.php/provide/vod"
-   ],
-   "sites": [
-    "cms-360zy-com"
-   ]
-  },
   "cms-360zyzz-com": {
    "key": "cms-360zyzz-com",
    "source": "remote:config_site",
@@ -824,17 +779,6 @@
    ],
    "sites": [
     "cms-api-douapi-cc"
-   ]
-  },
-  "cms-api-ffzyapi-com": {
-   "key": "cms-api-ffzyapi-com",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://api.ffzyapi.com/api.php/provide/vod"
-   ],
-   "sites": [
-    "cms-api-ffzyapi-com"
    ]
   },
   "cms-api-guangsuapi-com": {
@@ -925,17 +869,6 @@
     "cms-apilj-com"
    ]
   },
-  "cms-apilsbzy1-com": {
-   "key": "cms-apilsbzy1-com",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://apilsbzy1.com/api.php/provide/vod"
-   ],
-   "sites": [
-    "cms-apilsbzy1-com"
-   ]
-  },
   "cms-apiyutu-com": {
    "key": "cms-apiyutu-com",
    "source": "remote:config_site",
@@ -945,28 +878,6 @@
    ],
    "sites": [
     "cms-apiyutu-com"
-   ]
-  },
-  "cms-beiyong-slapibf-com": {
-   "key": "cms-beiyong-slapibf-com",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://beiyong.slapibf.com/api.php/provide/vod"
-   ],
-   "sites": [
-    "cms-beiyong-slapibf-com"
-   ]
-  },
-  "cms-caiji-moduapi-cc": {
-   "key": "cms-caiji-moduapi-cc",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://caiji.moduapi.cc/api.php/provide/vod"
-   ],
-   "sites": [
-    "cms-caiji-moduapi-cc"
    ]
   },
   "cms-cdn-dzzyapi-com": {
@@ -1002,28 +913,6 @@
     "cms-dadiapi-com"
    ]
   },
-  "cms-dadiapi-com-2": {
-   "key": "cms-dadiapi-com-2",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://dadiapi.com/feifei"
-   ],
-   "sites": [
-    "cms-dadiapi-com-2"
-   ]
-  },
-  "cms-hhzyapi-com": {
-   "key": "cms-hhzyapi-com",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://hhzyapi.com/api.php/provide/vod"
-   ],
-   "sites": [
-    "cms-hhzyapi-com"
-   ]
-  },
   "cms-hhzyapi-com-2": {
    "key": "cms-hhzyapi-com-2",
    "source": "remote:config_site",
@@ -1057,17 +946,6 @@
     "cms-hsckzy888-com"
    ]
   },
-  "cms-jinyingzy-com": {
-   "key": "cms-jinyingzy-com",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://jinyingzy.com/api.php/provide/vod"
-   ],
-   "sites": [
-    "cms-jinyingzy-com"
-   ]
-  },
   "cms-jkunzyapi-com": {
    "key": "cms-jkunzyapi-com",
    "source": "remote:config_site",
@@ -1077,28 +955,6 @@
    ],
    "sites": [
     "cms-jkunzyapi-com"
-   ]
-  },
-  "cms-jyzyapi-com": {
-   "key": "cms-jyzyapi-com",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://jyzyapi.com/api.php/provide/vod"
-   ],
-   "sites": [
-    "cms-jyzyapi-com"
-   ]
-  },
-  "cms-jyzyapi-com-2": {
-   "key": "cms-jyzyapi-com-2",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://jyzyapi.com/provide/vod"
-   ],
-   "sites": [
-    "cms-jyzyapi-com-2"
    ]
   },
   "cms-jyzyapi-com-3": {
@@ -1112,17 +968,6 @@
     "cms-jyzyapi-com-3"
    ]
   },
-  "cms-jyzyapi-com-4": {
-   "key": "cms-jyzyapi-com-4",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json"
-   ],
-   "sites": [
-    "cms-jyzyapi-com-4"
-   ]
-  },
   "cms-lovedan-net": {
    "key": "cms-lovedan-net",
    "source": "remote:config_site",
@@ -1132,28 +977,6 @@
    ],
    "sites": [
     "cms-lovedan-net"
-   ]
-  },
-  "cms-pz-v88-qzz-io": {
-   "key": "cms-pz-v88-qzz-io",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod"
-   ],
-   "sites": [
-    "cms-pz-v88-qzz-io"
-   ]
-  },
-  "cms-pz-v88-qzz-io-2": {
-   "key": "cms-pz-v88-qzz-io-2",
-   "source": "remote:config_site",
-   "module": "cms-maccms",
-   "hosts": [
-    "https://pz.v88.qzz.io/?url=https://lovedan.net/api.php/provide/vod"
-   ],
-   "sites": [
-    "cms-pz-v88-qzz-io-2"
    ]
   },
   "cms-slapibf-com": {

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "version": "2026.12.26",
- "generatedAt": "2026-12-26T05:38:19.466Z",
+ "version": "2026.12.26.2",
+ "generatedAt": "2026-12-26T06:25:39.252Z",
  "sites": [
   {
    "key": "wogg",
@@ -13,7 +13,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "https://www.wogg.net",
@@ -42,7 +53,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "https://www.hjzhencai.top",
@@ -70,7 +92,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "http://333.333291.xyz",
@@ -99,7 +132,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "https://www.xn--rhqp87dfoiv9a830g.com",
@@ -131,7 +175,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "https://tv.yydsys.top",
@@ -160,89 +215,21 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "http://103.40.14.172:16968"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "leijing",
-   "tier": 1,
-   "name": "leijing",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "leijing",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "4k-pan",
-   "hosts": [
-    "https://leijing1.com"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "123pan",
-   "tier": 1,
-   "name": "123pan",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "123pan",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "4k-pan",
-   "hosts": [
-    "https://123panfx.com",
-    "https://pan1.me"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "shayang",
-   "tier": 1,
-   "name": "shayang",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "shayang",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "4k-pan",
-   "hosts": [
-    "http://xsayang.fun:12512"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -265,7 +252,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "https://1.star2.cn"
@@ -291,7 +289,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "https://www.qwmp4.com",
@@ -330,7 +339,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "https://www.libvio.pw",
@@ -361,7 +381,17 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder"
+   ],
    "group": "4k-pan",
    "hosts": [
     "https://4k.pianku.online",
@@ -393,7 +423,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "http://38.76.197.172:12521"
@@ -419,7 +460,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "https://www.mmpanpan.site"
@@ -445,7 +497,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "4k-pan",
    "hosts": [
     "http://shandian.blog"
@@ -817,7 +880,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "online",
    "hosts": [
     "https://www.ymck.pro"
@@ -1211,7 +1285,18 @@
    "searchable": true,
    "quickSearch": true,
    "filterable": false,
-   "requiredPans": [],
+   "requiredPans": [
+    "quark",
+    "uc",
+    "baidu",
+    "p189",
+    "p115",
+    "p123",
+    "p139",
+    "guangya",
+    "thunder",
+    "aliyun"
+   ],
    "group": "online",
    "hosts": [
     "https://www.aipan.me"
@@ -1830,32 +1915,6 @@
    }
   },
   {
-   "key": "cms-360zy-com",
-   "tier": 3,
-   "name": "🎬360资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://360zy.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
    "key": "cms-360zyzz-com",
    "tier": 3,
    "name": "🎬360 资源",
@@ -1947,32 +2006,6 @@
    "group": "cms",
    "hosts": [
     "https://api.douapi.cc/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-api-ffzyapi-com",
-   "tier": 3,
-   "name": "🎬非凡资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://api.ffzyapi.com/api.php/provide/vod"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -2194,32 +2227,6 @@
    }
   },
   {
-   "key": "cms-apilsbzy1-com",
-   "tier": 3,
-   "name": "🔞-老色逼-",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://apilsbzy1.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
    "key": "cms-apiyutu-com",
    "tier": 3,
    "name": "🔞玉兔资源",
@@ -2233,58 +2240,6 @@
    "group": "cms",
    "hosts": [
     "https://apiyutu.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-beiyong-slapibf-com",
-   "tier": 3,
-   "name": "🔞森林资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://beiyong.slapibf.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-caiji-moduapi-cc",
-   "tier": 3,
-   "name": "🎬魔都动漫",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://caiji.moduapi.cc/api.php/provide/vod"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -2376,61 +2331,9 @@
    }
   },
   {
-   "key": "cms-dadiapi-com-2",
-   "tier": 3,
-   "name": "🔞大地资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://dadiapi.com/feifei"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-hhzyapi-com",
-   "tier": 3,
-   "name": "🎬豪华资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://hhzyapi.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
    "key": "cms-hhzyapi-com-2",
    "tier": 3,
-   "name": "🔞豪华资源",
+   "name": "🎬豪华资源",
    "enabled": true,
    "dialect": "ported",
    "module": "cms-maccms",
@@ -2482,7 +2385,7 @@
   {
    "key": "cms-hsckzy888-com",
    "tier": 3,
-   "name": "🎬黄色资源啊啊",
+   "name": "🔞黄色资源啊啊",
    "enabled": true,
    "dialect": "ported",
    "module": "cms-maccms",
@@ -2493,32 +2396,6 @@
    "group": "cms",
    "hosts": [
     "https://hsckzy888.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-jinyingzy-com",
-   "tier": 3,
-   "name": "🎬金鹰点播",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://jinyingzy.com/api.php/provide/vod"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -2558,61 +2435,9 @@
    }
   },
   {
-   "key": "cms-jyzyapi-com",
-   "tier": 3,
-   "name": "🎬金鹰资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://jyzyapi.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-jyzyapi-com-2",
-   "tier": 3,
-   "name": "🎬金鹰资源采集网",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://jyzyapi.com/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
    "key": "cms-jyzyapi-com-3",
    "tier": 3,
-   "name": "🔞金鹰资源3",
+   "name": "🎬金鹰资源3",
    "enabled": true,
    "dialect": "ported",
    "module": "cms-maccms",
@@ -2623,32 +2448,6 @@
    "group": "cms",
    "hosts": [
     "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-jyzyapi-com-4",
-   "tier": 3,
-   "name": "🎬金鹰点播",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -2675,58 +2474,6 @@
    "group": "cms",
    "hosts": [
     "https://lovedan.net/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-pz-v88-qzz-io",
-   "tier": 3,
-   "name": "🎬百度云zy",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-pz-v88-qzz-io-2",
-   "tier": 3,
-   "name": "🎬艾旦影视",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://pz.v88.qzz.io/?url=https://lovedan.net/api.php/provide/vod"
    ],
    "limits": {
     "timeoutMs": 15000,
