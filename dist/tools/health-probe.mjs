@@ -23,18 +23,18 @@ function getHost() {
   }
   return host;
 }
-function decodePercentAscii(text2) {
-  return text2.replace(
+function decodePercentAscii(text3) {
+  return text3.replace(
     /%([0-7][0-9a-f])/gi,
     (_m, hex) => String.fromCharCode(Number.parseInt(hex, 16))
   );
 }
-function redactPairs(text2, re, valueEnd) {
+function redactPairs(text3, re, valueEnd) {
   let out = "";
   let copied = 0;
   re.lastIndex = 0;
   let m;
-  while ((m = re.exec(text2)) !== null) {
+  while ((m = re.exec(text3)) !== null) {
     const prefix = m[1] ?? "";
     const key = m[2] ?? "";
     const sep = m[3] ?? "";
@@ -42,15 +42,15 @@ function redactPairs(text2, re, valueEnd) {
       re.lastIndex = m.index + prefix.length + key.length;
       continue;
     }
-    const end = valueEnd(text2, re.lastIndex);
-    out += text2.slice(copied, m.index) + prefix + key + sep + "***";
+    const end = valueEnd(text3, re.lastIndex);
+    out += text3.slice(copied, m.index) + prefix + key + sep + "***";
     copied = end;
     re.lastIndex = end;
   }
-  return out + text2.slice(copied);
+  return out + text3.slice(copied);
 }
-function redactPlain(text2) {
-  let out = text2;
+function redactPlain(text3) {
+  let out = text3;
   out = out.replace(/\b(Bearer|Basic)\s+[A-Za-z0-9._~+\/=-]+/gi, (_m, scheme) => `${scheme} ***`);
   const escapedQuoted = /\\"([A-Za-z_][A-Za-z0-9_.-]*)\\"(\s*:\s*)\\"((?:[^"\\]|\\.)*)\\"/g;
   out = out.replace(
@@ -74,16 +74,16 @@ function redactPlain(text2) {
   });
   return out;
 }
-function redactEncodedPairs(text2) {
+function redactEncodedPairs(text3) {
   const re = /(^|%[0-7][0-9A-Fa-f]|[^A-Za-z0-9_.%-])((?:[A-Za-z_]|%[0-7][0-9A-Fa-f])(?:[A-Za-z0-9_.-]|%[0-7][0-9A-Fa-f])*)(\s*%3[dD]\s*)/g;
-  return redactPairs(text2, re, (s, from) => {
+  return redactPairs(text3, re, (s, from) => {
     let i = from;
     while (i < s.length && !/[&#\s"'<>]/.test(s[i])) i += 1;
     return i;
   });
 }
-function redact(text2) {
-  let out = redactEncodedPairs(redactPlain(String(text2 ?? "")));
+function redact(text3) {
+  let out = redactEncodedPairs(redactPlain(String(text3 ?? "")));
   for (let round = 0; round < 4; round += 1) {
     const decoded = decodePercentAscii(out);
     if (decoded === out) break;
@@ -579,8 +579,8 @@ function authRequired(pan) {
 function authExpired(pan) {
   return new PanError("PAN_AUTH_EXPIRED", `${PAN_MSG["PAN_AUTH_EXPIRED"]}（${pan}）`, pan);
 }
-function siteUnavailable(detail23) {
-  return new PanError("SITE_UNAVAILABLE", detail23 || PAN_MSG["SITE_UNAVAILABLE"]);
+function siteUnavailable(detail29) {
+  return new PanError("SITE_UNAVAILABLE", detail29 || PAN_MSG["SITE_UNAVAILABLE"]);
 }
 var PanError, PAN_MSG;
 var init_errors = __esm({
@@ -1884,13 +1884,13 @@ init_hosts();
 
 // src/engine/sites/_bases/pan/contract.ts
 var PanError2 = class _PanError extends Error {
-  constructor(code, provider, stage, message, detail23 = "") {
+  constructor(code, provider, stage, message, detail29 = "") {
     super(_PanError.resolveMessage(code, message));
     this.name = "PanError";
     this.code = code === 0 ? 1 : code;
     this.provider = provider ?? "";
     this.stage = stage;
-    this.detail = detail23 ?? "";
+    this.detail = detail29 ?? "";
   }
   static resolveMessage(code, message) {
     if (message && message.length > 0) return message;
@@ -2019,21 +2019,21 @@ function maskUserInfo(prefix) {
   );
 }
 function redactUrlInternal(raw) {
-  let text2 = raw;
-  const hashAt = text2.indexOf("#");
+  let text3 = raw;
+  const hashAt = text3.indexOf("#");
   let hash = "";
   if (hashAt >= 0) {
-    hash = text2.slice(hashAt);
-    text2 = text2.slice(0, hashAt);
+    hash = text3.slice(hashAt);
+    text3 = text3.slice(0, hashAt);
   }
-  const qAt = text2.indexOf("?");
-  let head = text2;
+  const qAt = text3.indexOf("?");
+  let head = text3;
   let query = "";
   if (qAt >= 0) {
-    head = text2.slice(0, qAt);
-    query = text2.slice(qAt + 1);
-  } else if (/^[^/?#]+=[^&]+(?:[&;][^/?#]+=[^&]+)*$/.test(text2)) {
-    query = text2;
+    head = text3.slice(0, qAt);
+    query = text3.slice(qAt + 1);
+  } else if (/^[^/?#]+=[^&]+(?:[&;][^/?#]+=[^&]+)*$/.test(text3)) {
+    query = text3;
     head = "";
   }
   head = maskUserInfo(head);
@@ -2108,8 +2108,8 @@ function resolveFailed(result) {
   }
   return true;
 }
-function panError(code, provider, stage, message, detail23 = "") {
-  return new PanError2(code, provider, stage, redactText(message), redactText(detail23));
+function panError(code, provider, stage, message, detail29 = "") {
+  return new PanError2(code, provider, stage, redactText(message), redactText(detail29));
 }
 
 // src/engine/sites/_bases/pan/mediaFormat.ts
@@ -2320,8 +2320,8 @@ function panIdFromProvider(raw) {
   };
   return map[v];
 }
-function panIdFromText(text2) {
-  const s = String(text2 ?? "");
+function panIdFromText(text3) {
+  const s = String(text3 ?? "");
   if (/夸克|quark/i.test(s)) return "quark";
   if (/\bUC\b|ucpan|drive\.uc/i.test(s)) return "uc";
   if (/百度|baidu/i.test(s)) return "baidu";
@@ -2570,16 +2570,16 @@ async function resolvePlay(registry2, token) {
   const key = token.a ?? "";
   const driver = registry2.get(key);
   if (driver === void 0) throw new PanError2(1, key, "play", UNSUPPORTED_PROVIDER, "");
-  const play23 = await driver.parse(token);
-  if (!play23 || typeof play23.url !== "string" || !/^https?:\/\//i.test(play23.url)) {
+  const play29 = await driver.parse(token);
+  if (!play29 || typeof play29.url !== "string" || !/^https?:\/\//i.test(play29.url)) {
     throw new PanError2(11, key, "play", "网盘未返回可播放地址", "");
   }
-  const rawType = typeof play23.type === "string" ? play23.type : "";
-  if (/^(?:text\/html|application\/json)\b/i.test(rawType) || /\.html?(?:[?#]|$)/i.test(play23.url)) {
+  const rawType = typeof play29.type === "string" ? play29.type : "";
+  if (/^(?:text\/html|application\/json)\b/i.test(rawType) || /\.html?(?:[?#]|$)/i.test(play29.url)) {
     throw new PanError2(11, key, "play", "网盘接口返回的是错误/验证页面，未取得媒体地址", "");
   }
-  const format = normalizeMediaFormat(rawType) ?? inferMediaFormat(play23.url, [token.d ?? ""]) ?? rawType;
-  return { url: play23.url, type: format, headers: play23.headers ?? {} };
+  const format = normalizeMediaFormat(rawType) ?? inferMediaFormat(play29.url, [token.d ?? ""]) ?? rawType;
+  return { url: play29.url, type: format, headers: play29.headers ?? {} };
 }
 function escapeUrl(input) {
   if (input === null || input === void 0 || input.length === 0) return "";
@@ -2907,6 +2907,14 @@ function credsHost() {
   const h = globalThis.irisHost;
   return h ?? null;
 }
+function readPanCreds(panId) {
+  try {
+    const v = credsHost()?.getPanCreds?.(panId);
+    if (v && typeof v === "object" && Object.keys(v).length > 0) return v;
+  } catch {
+  }
+  return null;
+}
 function persistPanCreds(panId, fields) {
   const api2 = credsHost();
   if (!api2?.savePanCreds) return false;
@@ -2992,10 +3000,10 @@ var RESOLUTION_ORDER = ["4k", "2k", "super", "high", "normal", "low"];
 function isEmpty(value2) {
   return value2 === null || value2 === void 0 || value2.length === 0;
 }
-function parseJson(text2) {
-  if (text2 === null || text2 === void 0 || text2.length === 0) return null;
+function parseJson(text3) {
+  if (text3 === null || text3 === void 0 || text3.length === 0) return null;
   try {
-    const value2 = JSON.parse(text2);
+    const value2 = JSON.parse(text3);
     return value2 !== null && typeof value2 === "object" && !Array.isArray(value2) ? value2 : null;
   } catch {
     return null;
@@ -3061,11 +3069,11 @@ function apiMessage(o) {
   const message = jstr(o, "message", "");
   return message.length > 0 ? message : jstr(o, "msg", "");
 }
-function safeDecode3(text2) {
+function safeDecode3(text3) {
   try {
-    return decodeURIComponent(text2);
+    return decodeURIComponent(text3);
   } catch {
-    return text2;
+    return text3;
   }
 }
 function extractSharePassword(url) {
@@ -3074,8 +3082,8 @@ function extractSharePassword(url) {
   if (query !== null && query[1] !== void 0) {
     return safeDecode3(query[1]).replace(/[^A-Za-z0-9]/g, "");
   }
-  const text2 = /(?:提取码|访问码|密码)\s*[:：]?\s*([A-Za-z0-9]{4,8})/i.exec(decoded);
-  return text2 !== null && text2[1] !== void 0 ? text2[1] : "";
+  const text3 = /(?:提取码|访问码|密码)\s*[:：]?\s*([A-Za-z0-9]{4,8})/i.exec(decoded);
+  return text3 !== null && text3[1] !== void 0 ? text3[1] : "";
 }
 function toSizePrefix(size) {
   if (size <= 0) return "";
@@ -3148,14 +3156,14 @@ function isMediaEntry(entry) {
 function isSubtitleEntry(entry) {
   return hasSuffix(entry.fileName, SUBTITLE_SUFFIXES);
 }
-function hasNextPage(detail23, list, page) {
+function hasNextPage(detail29, list, page) {
   if (list.length < LIST_PAGE_SIZE) return false;
-  const rawTotal = detail23["total"];
-  const total = rawTotal === void 0 || rawTotal === null ? -1 : jint(detail23, "total", -1);
+  const rawTotal = detail29["total"];
+  const total = rawTotal === void 0 || rawTotal === null ? -1 : jint(detail29, "total", -1);
   return total <= 0 || page * LIST_PAGE_SIZE < total;
 }
-function decodePlayPayload(text2) {
-  const o = parseJson(text2);
+function decodePlayPayload(text3) {
+  const o = parseJson(text3);
   if (o === null) return null;
   return {
     fid: jstr(o, "fid", ""),
@@ -3297,43 +3305,43 @@ function createQuarkDriver(getCookie) {
     });
     return checkResponse(res, stage);
   }
-  function requireData(text2, stage) {
-    const json = parseJson(text2);
+  function requireData(text3, stage) {
+    const json = parseJson(text3);
     const data = json === null ? null : jobj(json, "data");
-    if (data === null) throw panError(15, "quark", stage, "夸克接口返回异常", text2);
+    if (data === null) throw panError(15, "quark", stage, "夸克接口返回异常", text3);
     return data;
   }
   async function fetchShareToken(pwdId, passcode) {
-    const text2 = await postJson4(
+    const text3 = await postJson4(
       SHARE_API + "/share/sharepage/token?" + PC_QUERY,
       JSON.stringify({ pwd_id: pwdId, passcode }),
       "shareToken"
     );
-    const json = parseJson(text2);
+    const json = parseJson(text3);
     const data = json === null ? null : jobj(json, "data");
     const stoken = data === null ? "" : jstr(data, "stoken", "");
     if (stoken.length > 0) return stoken;
     const message = apiMessage(json);
     const lower = message.toLowerCase();
     if (message.includes("提取码") || lower.includes("passcode")) {
-      throw panError(4, "quark", "shareToken", "夸克分享链接需要提取码", text2);
+      throw panError(4, "quark", "shareToken", "夸克分享链接需要提取码", text3);
     }
     if (message.includes("分享") || message.includes("失效") || message.includes("不存在") || message.includes("取消") || message.includes("过期")) {
-      throw panError(3, "quark", "shareToken", "夸克分享链接失效或已取消", text2);
+      throw panError(3, "quark", "shareToken", "夸克分享链接失效或已取消", text3);
     }
     if (message.length > 0) {
-      throw panError(15, "quark", "shareToken", "夸克接口异常：" + message, text2);
+      throw panError(15, "quark", "shareToken", "夸克接口异常：" + message, text3);
     }
-    throw panError(15, "quark", "shareToken", "夸克接口返回异常", text2);
+    throw panError(15, "quark", "shareToken", "夸克接口返回异常", text3);
   }
   async function fetchShareDetail(page, pwdId, stoken, pdirFid) {
     const url = SHARE_API + "/share/sharepage/detail?" + PC_QUERY + "&pwd_id=" + encodeURIComponent(pwdId) + "&stoken=" + encodeURIComponent(stoken) + "&pdir_fid=" + encodeURIComponent(pdirFid) + "&force=0&_page=" + page + "&_size=" + LIST_PAGE_SIZE + "&_fetch_banner=1&_fetch_share=1&_fetch_total=1&_sort=file_type:asc,file_name:asc";
-    const text2 = await getText(url, "shareDetail");
-    const json = parseJson(text2);
-    if (json === null) throw panError(15, "quark", "shareDetail", "夸克接口返回不是 JSON", text2);
+    const text3 = await getText(url, "shareDetail");
+    const json = parseJson(text3);
+    if (json === null) throw panError(15, "quark", "shareDetail", "夸克接口返回不是 JSON", text3);
     const data = jobj(json, "data");
     if (data === null || data["list"] === void 0) {
-      throw classifyApiError2("shareDetail", json, text2);
+      throw classifyApiError2("shareDetail", json, text3);
     }
     return data;
   }
@@ -3344,12 +3352,12 @@ function createQuarkDriver(getCookie) {
     visited.add(pdirFid);
     let firstFid = "";
     for (let page = 1; page <= MAX_PAGES; page += 1) {
-      const detail23 = await fetchShareDetail(page, pwdId, stoken, pdirFid);
+      const detail29 = await fetchShareDetail(page, pwdId, stoken, pdirFid);
       if (depth === 0 && page === 1) {
-        const share2 = jobj(detail23, "share");
+        const share2 = jobj(detail29, "share");
         firstFid = share2 === null ? "" : jstr(share2, "first_fid", "");
       }
-      const list = jarr(detail23, "list");
+      const list = jarr(detail29, "list");
       if (list === null || list.length === 0) break;
       for (let i = 0; i < list.length; i += 1) {
         const item = at(list, i);
@@ -3362,7 +3370,7 @@ function createQuarkDriver(getCookie) {
           files.push(entry);
         }
       }
-      if (!hasNextPage(detail23, list, page)) break;
+      if (!hasNextPage(detail29, list, page)) break;
     }
     if (files.length > 0 || depth >= MAX_DEPTH) return files;
     if (dirs.length === 0 && depth === 0 && firstFid.length > 0 && firstFid !== "0") {
@@ -3406,8 +3414,8 @@ function createQuarkDriver(getCookie) {
   }
   async function listOwnDir(dirFid, page) {
     const url = API + "/file/sort?" + PC_QUERY + "&uc_param_str=&pdir_fid=" + encodeURIComponent(dirFid) + "&_page=" + page + "&_size=" + LIST_PAGE_SIZE + "&_fetch_total=1&_fetch_sub_dirs=0&_sort=file_type:asc,updated_at:desc";
-    const text2 = await getText(url, "saveDir");
-    return requireData(text2, "saveDir");
+    const text3 = await getText(url, "saveDir");
+    return requireData(text3, "saveDir");
   }
   async function findTempDir() {
     for (let page = 1; page <= MAX_PAGES; page += 1) {
@@ -3429,7 +3437,7 @@ function createQuarkDriver(getCookie) {
     if (saveDirFid.length > 0 && saveDirOwner === owner) return saveDirFid;
     let fid = await findTempDir();
     if (fid.length === 0) {
-      const text2 = await postJson4(
+      const text3 = await postJson4(
         API + "/file?" + PC_QUERY + "&uc_param_str=",
         JSON.stringify({
           pdir_fid: "0",
@@ -3439,9 +3447,9 @@ function createQuarkDriver(getCookie) {
         }),
         "saveDir"
       );
-      fid = jstr(requireData(text2, "api"), "fid", "");
+      fid = jstr(requireData(text3, "api"), "fid", "");
       if (fid.length === 0) {
-        throw panError(8, "quark", "saveDir", "夸克临时目录创建失败", text2);
+        throw panError(8, "quark", "saveDir", "夸克临时目录创建失败", text3);
       }
     }
     saveDirFid = fid;
@@ -3502,11 +3510,11 @@ function createQuarkDriver(getCookie) {
     const owner = accountFingerprint(cookie());
     if (memberType.length > 0 && memberTypeOwner === owner) return memberType;
     try {
-      const text2 = await getText(
+      const text3 = await getText(
         API + "/member?" + PC_QUERY + "&sys=win32&fetch_subscribe=true&fetch_identity=true&_ch=home&ve=3.8.1",
         "member"
       );
-      const type = jstr(requireData(text2, "api"), "member_type", "");
+      const type = jstr(requireData(text3, "api"), "member_type", "");
       if (type.length > 0 && accountFingerprint(cookie()) === owner) {
         memberType = type;
         memberTypeOwner = owner;
@@ -3518,7 +3526,7 @@ function createQuarkDriver(getCookie) {
   async function fetchDownloadToken(fid) {
     try {
       const now = Date.now();
-      const text2 = await postJson4(
+      const text3 = await postJson4(
         SOCIAL_API + "/chat/conv/file/acquire_dl_token?pr=ucpro&fr=pc&sys=darwin&ve=3.19",
         JSON.stringify({
           conversation_id: "300000" + now,
@@ -3527,7 +3535,7 @@ function createQuarkDriver(getCookie) {
         }),
         "socialDownload"
       );
-      const token = jstr(requireData(text2, "api"), "token", "");
+      const token = jstr(requireData(text3, "api"), "token", "");
       if (token.length > 0) return token;
     } catch {
     }
@@ -3604,12 +3612,12 @@ function createQuarkDriver(getCookie) {
     }
     if (token.length > 0) {
       try {
-        const text3 = await postJson4(
+        const text4 = await postJson4(
           API + "/file/download?" + PC_QUERY + "&sys=win32&ve=3.19.0",
           JSON.stringify({ fids: [fid], speedup_session: "", token }),
           "socialDownload"
         );
-        const json2 = parseJson(text3);
+        const json2 = parseJson(text4);
         const data2 = json2 === null ? null : jarr(json2, "data");
         const url2 = data2 === null ? "" : jstr(at(data2, 0), "download_url", "");
         if (url2.length > 0) return url2;
@@ -3619,21 +3627,21 @@ function createQuarkDriver(getCookie) {
         }
       }
     }
-    const text2 = await postJson4(
+    const text3 = await postJson4(
       API + "/file/download?" + PC_QUERY,
       JSON.stringify({ fids: [fid] }),
       "download"
     );
-    const json = parseJson(text2);
+    const json = parseJson(text3);
     const data = json === null ? null : jarr(json, "data");
-    if (data === null) throw panError(15, "quark", "api", "夸克接口返回异常", text2);
-    if (data.length === 0) throw panError(12, "quark", "download", "夸克下载地址为空", text2);
+    if (data === null) throw panError(15, "quark", "api", "夸克接口返回异常", text3);
+    if (data.length === 0) throw panError(12, "quark", "download", "夸克下载地址为空", text3);
     const url = jstr(at(data, 0), "download_url", "");
-    if (url.length === 0) throw panError(12, "quark", "download", "夸克下载地址为空", text2);
+    if (url.length === 0) throw panError(12, "quark", "download", "夸克下载地址为空", text3);
     return url;
   }
   async function fetchPlayUrl2(fid) {
-    const text2 = await postJson4(
+    const text3 = await postJson4(
       API + "/file/v2/play?" + PC_QUERY,
       JSON.stringify({
         fid,
@@ -3642,8 +3650,8 @@ function createQuarkDriver(getCookie) {
       }),
       "play"
     );
-    if (text2.includes("not video")) return "";
-    const data = requireData(text2, "api");
+    if (text3.includes("not video")) return "";
+    const data = requireData(text3, "api");
     const list = jarr(data, "video_list");
     if (list === null) return "";
     for (const want of RESOLUTION_ORDER) {
@@ -3697,11 +3705,11 @@ function createQuarkDriver(getCookie) {
   }
   async function waitSaveTask(taskId) {
     for (let i = 0; i < TASK_POLL_LIMIT; i += 1) {
-      const text2 = await getText(
+      const text3 = await getText(
         API + "/task?pr=ucpro&retry_index=" + i + "&task_id=" + encodeURIComponent(taskId) + "&fr=pc",
         "task"
       );
-      const data = requireData(text2, "api");
+      const data = requireData(text3, "api");
       const saveAs = jobj(data, "save_as");
       const fids = saveAs === null ? null : jarr(saveAs, "save_as_top_fids");
       if (fids !== null && fids.length > 0) {
@@ -3985,26 +3993,26 @@ async function ucFetch(url, options, stage) {
     throw panError(15, PROVIDER, stage, "UC接口请求失败：" + messageOf4(error));
   }
 }
-function mapApiError(obj, stage, detail23) {
+function mapApiError(obj, stage, detail29) {
   const code = numberOf(obj.code) ?? numberOf(obj.status) ?? 0;
   const message = textOf(obj.message) || textOf(obj.msg);
   const lower = message.toLowerCase();
   if (/提取码|passcode/i.test(message)) {
-    return panError(4, PROVIDER, stage, "UC分享链接需要提取码", detail23);
+    return panError(4, PROVIDER, stage, "UC分享链接需要提取码", detail29);
   }
   if (message.includes("空间") || message.includes("容量") || lower.includes("quota")) {
-    return panError(7, PROVIDER, stage, "UC网盘空间不足，请清理空间后重试", detail23);
+    return panError(7, PROVIDER, stage, "UC网盘空间不足，请清理空间后重试", detail29);
   }
   if (message.includes("分享") && /失效|不存在|取消|过期/.test(message)) {
-    return panError(3, PROVIDER, stage, "UC分享链接失效或已取消", detail23);
+    return panError(3, PROVIDER, stage, "UC分享链接失效或已取消", detail29);
   }
   if (code === 401 || code === 403 || lower.includes("cookie") || message.includes("登录") || message.includes("失效")) {
-    return panError(6, PROVIDER, stage, "UC Cookie 已失效，请重新登录", detail23);
+    return panError(6, PROVIDER, stage, "UC Cookie 已失效，请重新登录", detail29);
   }
   if (message.length > 0) {
-    return panError(15, PROVIDER, stage, "UC接口异常：" + message, detail23);
+    return panError(15, PROVIDER, stage, "UC接口异常：" + message, detail29);
   }
-  return panError(15, PROVIDER, stage, "UC接口返回异常", detail23);
+  return panError(15, PROVIDER, stage, "UC接口返回异常", detail29);
 }
 function apiObject(res, stage, shareStage) {
   if (res.status === 0) {
@@ -4078,16 +4086,16 @@ function shareIdOf(url) {
   return id.length > 0 ? id : null;
 }
 function passcodeOf(url) {
-  const text2 = decodeUrl(url);
-  const fromQuery = /[?&#](?:pwd|passcode|password|code)=([A-Za-z0-9]{1,8})/i.exec(text2);
+  const text3 = decodeUrl(url);
+  const fromQuery = /[?&#](?:pwd|passcode|password|code)=([A-Za-z0-9]{1,8})/i.exec(text3);
   if (fromQuery?.[1]) return fromQuery[1];
-  const fromText = /(?:提取码|访问码|密码)\s*[:：=]?\s*([A-Za-z0-9]{4,8})/i.exec(text2);
+  const fromText = /(?:提取码|访问码|密码)\s*[:：=]?\s*([A-Za-z0-9]{4,8})/i.exec(text3);
   return fromText?.[1] ?? "";
 }
-function parsePayload(text2) {
-  if (!text2) return null;
+function parsePayload(text3) {
+  if (!text3) return null;
   try {
-    const value2 = JSON.parse(text2);
+    const value2 = JSON.parse(text3);
     if (!isRecord(value2)) return null;
     return {
       fid: textOf(value2.fid),
@@ -4426,8 +4434,8 @@ async function registerStream(url, headers2) {
 function isDeletedFileError(error) {
   if (error === null || error === void 0) return false;
   const message = error instanceof Error ? error.message : String(error);
-  const detail23 = error.detail ?? "";
-  return /file not found|文件已删除|已经删除|not exist/i.test(message + " " + detail23);
+  const detail29 = error.detail ?? "";
+  return /file not found|文件已删除|已经删除|not exist/i.test(message + " " + detail29);
 }
 async function resolveUnlimited(payload, cookie) {
   if (cookie.length === 0) {
@@ -4675,12 +4683,12 @@ function createUcDriver(getCookie) {
         resolved = await selectSavedStream(sources, mode);
       }
       const name = (payload.fileName.length > 0 ? payload.fileName : token.d ?? "").toLowerCase();
-      const play23 = {
+      const play29 = {
         url: resolved.url,
         type: name.includes(".iso") ? "video/x-iso" : "",
         headers: { ...resolved.headers }
       };
-      return play23;
+      return play29;
     },
     credential() {
       return null;
@@ -4802,14 +4810,14 @@ function isEmpty2(value2) {
 function errMsg(error) {
   return error instanceof Error ? error.message : String(error);
 }
-function snippet2(text2) {
-  const flat = (text2 ?? "").replace(/\r?\n/g, " ");
+function snippet2(text3) {
+  const flat = (text3 ?? "").replace(/\r?\n/g, " ");
   return flat.length > 300 ? flat.slice(0, 300) : flat;
 }
-function parseJson2(text2) {
-  if (text2 === null || text2 === void 0 || text2.length === 0) return null;
+function parseJson2(text3) {
+  if (text3 === null || text3 === void 0 || text3.length === 0) return null;
   try {
-    const value2 = JSON.parse(text2);
+    const value2 = JSON.parse(text3);
     return value2 !== null && typeof value2 === "object" && !Array.isArray(value2) ? value2 : null;
   } catch {
     return null;
@@ -4857,18 +4865,18 @@ function at2(list, index) {
   const v = list[index];
   return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
 }
-function safeDecode4(text2) {
+function safeDecode4(text3) {
   try {
-    return decodeURIComponent(text2);
+    return decodeURIComponent(text3);
   } catch {
-    return text2;
+    return text3;
   }
 }
-function encodeValue(text2) {
+function encodeValue(text3) {
   try {
-    return encodeURIComponent(text2);
+    return encodeURIComponent(text3);
   } catch {
-    return text2;
+    return text3;
   }
 }
 function formBody(form) {
@@ -4879,9 +4887,9 @@ function formBody(form) {
   }
   return parts.join("&");
 }
-function queryParam(text2, key) {
-  if (isEmpty2(text2)) return "";
-  const m = new RegExp("[?&]" + key + `=([^&#\\s"'<>]+)`).exec(text2 ?? "");
+function queryParam(text3, key) {
+  if (isEmpty2(text3)) return "";
+  const m = new RegExp("[?&]" + key + `=([^&#\\s"'<>]+)`).exec(text3 ?? "");
   return m === null || m[1] === void 0 ? "" : safeDecode4(m[1]);
 }
 function extractPwd(url) {
@@ -4890,15 +4898,15 @@ function extractPwd(url) {
   if (query !== null && query[1] !== void 0) {
     return safeDecode4(query[1]).replace(/[^A-Za-z0-9_-]/g, "");
   }
-  const text2 = /(?:提取码|访问码|密码|验证码)\s*[:：=]?\s*([A-Za-z0-9_-]{4,12})/i.exec(decoded);
-  return text2 !== null && text2[1] !== void 0 ? text2[1] : "";
+  const text3 = /(?:提取码|访问码|密码|验证码)\s*[:：=]?\s*([A-Za-z0-9_-]{4,12})/i.exec(decoded);
+  return text3 !== null && text3[1] !== void 0 ? text3[1] : "";
 }
 function normalizeSurl(id) {
   const found = SHARE_PATH_RE.exec(id);
   if (found !== null && found[1] !== void 0) return found[1];
-  const text2 = id.trim();
-  if (text2.length > 1 && text2.startsWith("1")) return text2.slice(1);
-  return text2;
+  const text3 = id.trim();
+  if (text3.length > 1 && text3.startsWith("1")) return text3.slice(1);
+  return text3;
 }
 function cookieValueOf(cookie, key) {
   if (isEmpty2(cookie) || isEmpty2(key)) return "";
@@ -4926,8 +4934,8 @@ function withBdclnd(cookie, sekey) {
 function stripBdclnd(cookie) {
   return cookie.replace(/BDCLND=[^;]*;?/g, "");
 }
-function normalizePath(text2) {
-  let out = (text2 ?? "").trim();
+function normalizePath(text3) {
+  let out = (text3 ?? "").trim();
   while (out.startsWith("/")) out = out.slice(1);
   while (out.endsWith("/")) out = out.slice(0, -1);
   return out.toLowerCase();
@@ -5018,8 +5026,8 @@ function errnoOf(json) {
   return jint2(json, "errno", jint2(json, "error_code", 0));
 }
 function apiError(stage, body) {
-  const detail23 = snippet2(body);
-  return panError(15, PROVIDER2, stage, "百度接口返回异常：" + detail23, detail23);
+  const detail29 = snippet2(body);
+  return panError(15, PROVIDER2, stage, "百度接口返回异常：" + detail29, detail29);
 }
 function classifyShareError(json, body, stage) {
   const errno = errnoOf(json);
@@ -5053,8 +5061,8 @@ function toDir(json) {
   }
   return { uk: jstr2(json, "uk", ""), shareId: jstr2(json, "share_id", ""), entries };
 }
-function decodePlayPayload2(text2) {
-  const o = parseJson2(text2);
+function decodePlayPayload2(text3) {
+  const o = parseJson2(text3);
   if (o === null) return null;
   return {
     fsId: jstr2(o, "fsId", ""),
@@ -5640,10 +5648,10 @@ var DEVICE_MODELS = [
 function isRecord2(value2) {
   return typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
 }
-function parseJson3(text2) {
-  if (text2 === null || text2 === void 0 || text2.length === 0) return null;
+function parseJson3(text3) {
+  if (text3 === null || text3 === void 0 || text3.length === 0) return null;
   try {
-    const value2 = JSON.parse(text2);
+    const value2 = JSON.parse(text3);
     return isRecord2(value2) ? value2 : null;
   } catch {
     return null;
@@ -5674,11 +5682,11 @@ function firstText(json, keys) {
   }
   return "";
 }
-function decodeUrlSafe(text2) {
+function decodeUrlSafe(text3) {
   try {
-    return decodeURIComponent(text2);
+    return decodeURIComponent(text3);
   } catch {
-    return text2;
+    return text3;
   }
 }
 function joinPath(base2, name) {
@@ -5700,8 +5708,8 @@ function formatSize(size) {
     value2 /= 1024;
     index += 1;
   }
-  const text2 = value2 >= 100 ? value2.toFixed(0) : value2.toFixed(1).replace(/\.0$/, "");
-  return text2 + " " + (units[index] ?? "B");
+  const text3 = value2 >= 100 ? value2.toFixed(0) : value2.toFixed(1).replace(/\.0$/, "");
+  return text3 + " " + (units[index] ?? "B");
 }
 function randomHex2(length) {
   let out = "";
@@ -5719,10 +5727,10 @@ function shareIdOf2(url) {
   return id.length > 0 ? id : null;
 }
 function passcodeOf2(url) {
-  const text2 = decodeUrlSafe(url);
-  const fromQuery = /[?&#](?:pwd|passcode)=([A-Za-z0-9]+)/i.exec(text2);
+  const text3 = decodeUrlSafe(url);
+  const fromQuery = /[?&#](?:pwd|passcode)=([A-Za-z0-9]+)/i.exec(text3);
   if (fromQuery !== null && fromQuery[1] !== void 0) return fromQuery[1];
-  const fromText = /(?:提取码|访问码)\s*[:：=]?\s*([A-Za-z0-9]{4,8})/i.exec(text2);
+  const fromText = /(?:提取码|访问码)\s*[:：=]?\s*([A-Za-z0-9]{4,8})/i.exec(text3);
   return fromText?.[1] ?? "";
 }
 function normalizeToken(raw) {
@@ -5796,9 +5804,9 @@ function toShareEntry2(raw) {
 function encodePlayPayload(payload) {
   return JSON.stringify(payload);
 }
-function decodePlayPayload3(text2) {
-  if (typeof text2 !== "string" || text2.length === 0) return null;
-  const json = parseJson3(text2);
+function decodePlayPayload3(text3) {
+  if (typeof text3 !== "string" || text3.length === 0) return null;
+  const json = parseJson3(text3);
   if (json === null) return null;
   return {
     shareKey: textOf2(json.shareKey),
@@ -6544,10 +6552,10 @@ var META = { key: "pan115", name: "115" };
 function isEmpty3(v) {
   return v === null || v === void 0 || v.length === 0;
 }
-function parseJson4(text2) {
-  if (!text2) return null;
+function parseJson4(text3) {
+  if (!text3) return null;
   try {
-    const v = JSON.parse(text2);
+    const v = JSON.parse(text3);
     return v !== null && typeof v === "object" && !Array.isArray(v) ? v : null;
   } catch {
     return null;
@@ -6602,11 +6610,11 @@ function displayName(size, name) {
 }
 function extractPlayUrl(value2) {
   if (typeof value2 === "string") {
-    const text2 = value2.trim();
-    if (/^https?:\/\//i.test(text2)) return text2;
-    if (text2.startsWith("{") || text2.startsWith("[")) {
+    const text3 = value2.trim();
+    if (/^https?:\/\//i.test(text3)) return text3;
+    if (text3.startsWith("{") || text3.startsWith("[")) {
       try {
-        return extractPlayUrl(JSON.parse(text2));
+        return extractPlayUrl(JSON.parse(text3));
       } catch {
         return "";
       }
@@ -6670,14 +6678,14 @@ function createPan115Driver(getCookie) {
     return typeof url === "string" && LINK_RE.test(url);
   }
   function share(url) {
-    const text2 = typeof url === "string" ? url.trim() : "";
-    const code = CODE_RE.exec(text2);
-    if (!LINK_RE.test(text2) || code === null) {
+    const text3 = typeof url === "string" ? url.trim() : "";
+    const code = CODE_RE.exec(text3);
+    if (!LINK_RE.test(text3) || code === null) {
       throw panError(2, "pan115", "parse", "115分享链接格式不正确");
     }
-    const pwd = PWD_QUERY_RE.exec(text2) ?? PWD_TEXT_RE.exec(text2);
+    const pwd = PWD_QUERY_RE.exec(text3) ?? PWD_TEXT_RE.exec(text3);
     const pass = pwd !== null ? pwd[1] ?? "" : "";
-    return makeShare("pan115", text2, code[1] ?? "", pass);
+    return makeShare("pan115", text3, code[1] ?? "", pass);
   }
   async function listShare(req) {
     const shareCode = req.c;
@@ -6897,10 +6905,10 @@ var DEVICE_MODELS2 = [
 function isEmpty4(value2) {
   return value2 === null || value2 === void 0 || value2.length === 0;
 }
-function parseJson5(text2) {
-  if (text2 === null || text2 === void 0 || text2.length === 0) return null;
+function parseJson5(text3) {
+  if (text3 === null || text3 === void 0 || text3.length === 0) return null;
   try {
-    const value2 = JSON.parse(text2);
+    const value2 = JSON.parse(text3);
     return value2 !== null && typeof value2 === "object" && !Array.isArray(value2) ? value2 : null;
   } catch {
     return null;
@@ -6950,9 +6958,9 @@ function at3(list, index) {
 }
 function cleanValue(o, key) {
   if (o === null || o[key] === void 0 || o[key] === null) return "";
-  const text2 = String(o[key]).trim();
-  const lower = text2.toLowerCase();
-  return lower === "null" || lower === "undefined" ? "" : text2;
+  const text3 = String(o[key]).trim();
+  const lower = text3.toLowerCase();
+  return lower === "null" || lower === "undefined" ? "" : text3;
 }
 function firstNonEmpty(o, keys) {
   for (const key of keys) {
@@ -6965,16 +6973,16 @@ function errorText(err) {
   if (err instanceof Error) return isEmpty4(err.message) ? err.name : err.message;
   return String(err);
 }
-function base64EncodeText(text2) {
+function base64EncodeText(text3) {
   try {
-    return getHost().crypto.base64Encode(text2);
+    return getHost().crypto.base64Encode(text3);
   } catch {
     return "";
   }
 }
-function decodeBase64Url(text2) {
+function decodeBase64Url(text3) {
   try {
-    const normalized = text2.replace(/-/g, "+").replace(/_/g, "/");
+    const normalized = text3.replace(/-/g, "+").replace(/_/g, "/");
     const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
     return getHost().crypto.base64Decode(padded);
   } catch {
@@ -7031,9 +7039,9 @@ function randomHex3(count, upper) {
   }
   return out;
 }
-function parseDevice(text2) {
-  if (isEmpty4(text2)) return null;
-  const o = parseJson5(text2);
+function parseDevice(text3) {
+  if (isEmpty4(text3)) return null;
+  const o = parseJson5(text3);
   if (o === null) return null;
   return {
     brand: jstr4(o, "brand"),
@@ -7060,9 +7068,9 @@ function generateDevice() {
   const userAgent = "android|" + model + "|" + os2 + "|mCloud13.1.0-000";
   return { brand, model, os: os2, screen, deviceId, deviceInfo, userAgent, createdAt: Date.now() };
 }
-function parseSession(text2) {
-  if (isEmpty4(text2)) return null;
-  const o = parseJson5(text2);
+function parseSession(text3) {
+  if (isEmpty4(text3)) return null;
+  const o = parseJson5(text3);
   if (o === null) return null;
   return {
     account: jstr4(o, "account"),
@@ -7172,13 +7180,13 @@ function withSession(headers2, session) {
     Authorization: session.authorization
   };
 }
-function pan139Error(code, stage, message, detail23 = "") {
+function pan139Error(code, stage, message, detail29 = "") {
   return panError(
     code,
     PROVIDER4,
     stage,
     message,
-    detail23.length > 300 ? detail23.slice(0, 300) : detail23
+    detail29.length > 300 ? detail29.slice(0, 300) : detail29
   );
 }
 function ensureBusinessOk(code, stage, json) {
@@ -7291,7 +7299,7 @@ function createPan139Driver(getCreds) {
       authorization: session.authorization
     });
   }
-  async function ensureSession4() {
+  async function ensureSession5() {
     const session = currentSession();
     if (!isUsableSession(session)) {
       throw pan139Error(5, "auth", "移动云盘未配置登录会话，请先登录移动云盘");
@@ -7488,16 +7496,16 @@ function createPan139Driver(getCreds) {
   }
   async function resolveOriginal(payload) {
     try {
-      const session = await ensureSession4();
-      const inner3 = {
+      const session = await ensureSession5();
+      const inner4 = {
         linkID: payload.shareCode,
         account: session.account,
         coIDLst: { item: [payload.path] }
       };
-      if (!isEmpty4(payload.passCode)) inner3["passwd"] = payload.passCode;
+      if (!isEmpty4(payload.passCode)) inner4["passwd"] = payload.passCode;
       const json = await postJson4(
         ORIGINAL_URL,
-        JSON.stringify({ dlFromOutLinkReqV3: inner3 }),
+        JSON.stringify({ dlFromOutLinkReqV3: inner4 }),
         withSession(deviceHeaders(device()), session),
         "移动原画"
       );
@@ -7509,9 +7517,9 @@ function createPan139Driver(getCreds) {
       }
       return url;
     } catch (err) {
-      const text2 = errorText(err);
-      const code = err instanceof PanError2 ? err.code : text2.includes("登录") || text2.includes("配置中心") ? 6 : 12;
-      throw pan139Error(code, "original", text2, "");
+      const text3 = errorText(err);
+      const code = err instanceof PanError2 ? err.code : text3.includes("登录") || text3.includes("配置中心") ? 6 : 12;
+      throw pan139Error(code, "original", text3, "");
     }
   }
   async function parseToken6(token) {
@@ -7553,13 +7561,13 @@ function createPan139Driver(getCreds) {
     return typeof url === "string" && (SHARE_LINK_RE4.test(url) || ENCRYPTED_SHARE_RE.test(url));
   }
   function share(url) {
-    let text2 = typeof url === "string" ? url : "";
-    const encrypted = ENCRYPTED_SHARE_RE.exec(text2);
+    let text3 = typeof url === "string" ? url : "";
+    const encrypted = ENCRYPTED_SHARE_RE.exec(text3);
     if (encrypted !== null) {
       try {
         const decoded = loadNiMaDecode("xxxx" + (encrypted[1] ?? ""));
         if (isEmpty4(decoded)) throw new Error("empty result");
-        text2 = decoded.trim();
+        text3 = decoded.trim();
       } catch (err) {
         throw panError(
           2,
@@ -7570,14 +7578,14 @@ function createPan139Driver(getCreds) {
         );
       }
     }
-    const found = SHARE_LINK_RE4.exec(text2);
+    const found = SHARE_LINK_RE4.exec(text3);
     if (found === null) {
       throw panError(2, PROVIDER4, "parseShare", "不支持的移动云盘分享链接");
     }
     const first = found[1];
     const code = first === void 0 || first === null || first.length === 0 ? found[2] ?? "" : first;
-    const password = PASSWORD_RE.exec(text2);
-    return makeShare(PROVIDER4, text2, code, password !== null ? password[1] ?? "" : "");
+    const password = PASSWORD_RE.exec(text3);
+    return makeShare(PROVIDER4, text3, code, password !== null ? password[1] ?? "" : "");
   }
   function credential() {
     return null;
@@ -7643,10 +7651,10 @@ function isEmpty5(value2) {
 function asJson(value2) {
   return value2 !== null && typeof value2 === "object" && !Array.isArray(value2) ? value2 : null;
 }
-function parseJson6(text2) {
-  if (typeof text2 !== "string" || text2.length === 0) return null;
+function parseJson6(text3) {
+  if (typeof text3 !== "string" || text3.length === 0) return null;
   try {
-    return asJson(JSON.parse(text2));
+    return asJson(JSON.parse(text3));
   } catch {
     return null;
   }
@@ -7698,23 +7706,23 @@ function messageOf5(err) {
   if (err instanceof Error) return err.message.length > 0 ? err.message : "未知错误";
   return err === null || err === void 0 ? "未知错误" : String(err);
 }
-function safeDecode5(text2) {
+function safeDecode5(text3) {
   try {
-    return decodeURIComponent(text2);
+    return decodeURIComponent(text3);
   } catch {
-    return text2;
+    return text3;
   }
 }
-function encodeValue2(text2) {
-  return encodeURIComponent(text2);
+function encodeValue2(text3) {
+  return encodeURIComponent(text3);
 }
 function randomHexId() {
   let out = "";
   for (let i = 0; i < 32; i += 1) out += Math.floor(Math.random() * 16).toString(16);
   return out;
 }
-function md5Hex(text2) {
-  return getHost().crypto.md5(text2).toLowerCase();
+function md5Hex(text3) {
+  return getHost().crypto.md5(text3).toLowerCase();
 }
 function buildDeviceSign(deviceId) {
   const sha1Hex2 = getHost().crypto.sha1(deviceId + DEVICE_SIGN_SALT).toLowerCase();
@@ -7744,8 +7752,8 @@ function extractSharePassword2(url) {
   const candidates = [url];
   const decoded = safeDecode5(url);
   if (decoded !== url) candidates.push(decoded);
-  for (const text2 of candidates) {
-    const found = SHARE_PASSWORD_RE.exec(text2);
+  for (const text3 of candidates) {
+    const found = SHARE_PASSWORD_RE.exec(text3);
     if (found === null) continue;
     const raw = found[1] ?? found[2] ?? "";
     if (raw.length > 0) return safeDecode5(raw);
@@ -7797,11 +7805,11 @@ function apiErrorMessage(json) {
       if (message.length > 0) return message;
     }
   }
-  let text2 = jstr5(json, "error_description");
-  if (text2.length === 0) text2 = jstr5(json, "errorDesc");
-  if (text2.length === 0) text2 = jstr5(json, "message");
-  if (text2.length === 0) text2 = jstr5(json, "error");
-  return text2.length === 0 ? "未知错误" : text2;
+  let text3 = jstr5(json, "error_description");
+  if (text3.length === 0) text3 = jstr5(json, "errorDesc");
+  if (text3.length === 0) text3 = jstr5(json, "message");
+  if (text3.length === 0) text3 = jstr5(json, "error");
+  return text3.length === 0 ? "未知错误" : text3;
 }
 function httpFailure(stage, res) {
   if (res.status === 0) {
@@ -7846,8 +7854,8 @@ async function postApiJson(url, body, headers2, stage) {
   if (json["error"] !== void 0) throw classifyApiError(stage, res.body);
   return json;
 }
-function decodePlayPayload4(text2) {
-  const node = parseJson6(text2);
+function decodePlayPayload4(text3) {
+  const node = parseJson6(text3);
   if (node === null) return null;
   return {
     shareId: jstr5(node, "shareId"),
@@ -7873,28 +7881,28 @@ function parentIdOf(node) {
 function checkShareStatus(node, stage) {
   const status = jstr5(node, "share_status");
   if (status.length === 0 || status.toUpperCase() === "OK") return;
-  const text2 = jstr5(node, "share_status_text");
+  const text3 = jstr5(node, "share_status_text");
   throw panError(
     3,
     PROVIDER5,
     stage,
-    text2.length > 0 ? text2 : "迅雷分享链接已失效或已取消",
+    text3.length > 0 ? text3 : "迅雷分享链接已失效或已取消",
     JSON.stringify(node)
   );
 }
 function extractFileId(value2) {
   if (value2 === null || value2 === void 0) return "";
   if (typeof value2 === "string") {
-    const text2 = value2.trim();
-    if (text2.length === 0) return "";
-    if (text2.startsWith("{") || text2.startsWith("[")) {
+    const text3 = value2.trim();
+    if (text3.length === 0) return "";
+    if (text3.startsWith("{") || text3.startsWith("[")) {
       try {
-        return extractFileId(JSON.parse(text2));
+        return extractFileId(JSON.parse(text3));
       } catch {
         return "";
       }
     }
-    return text2;
+    return text3;
   }
   if (Array.isArray(value2)) {
     for (const item of value2) {
@@ -7909,16 +7917,16 @@ function extractFileId(value2) {
 function extractMappedFileId(value2, originalFileId) {
   if (value2 === null || value2 === void 0) return "";
   if (typeof value2 === "string") {
-    const text2 = value2.trim();
-    if (text2.length === 0) return "";
-    if (text2.startsWith("{") || text2.startsWith("[")) {
+    const text3 = value2.trim();
+    if (text3.length === 0) return "";
+    if (text3.startsWith("{") || text3.startsWith("[")) {
       try {
-        return extractMappedFileId(JSON.parse(text2), originalFileId);
+        return extractMappedFileId(JSON.parse(text3), originalFileId);
       } catch {
         return "";
       }
     }
-    return text2;
+    return text3;
   }
   if (Array.isArray(value2)) {
     return value2.length > 0 ? extractFileId(value2[0]) : "";
@@ -8151,11 +8159,11 @@ function createThunderDriver(getCreds) {
       const json = parseJson6(res.body);
       if (res.status < 200 || res.status >= 300 || json === null || json["error"] !== void 0) {
         staleAuth = true;
-        let detail23;
-        if (json !== null) detail23 = apiErrorMessage(json);
-        else if (res.status === 0) detail23 = res.errorType ?? "network";
-        else detail23 = "HTTP " + res.status;
-        throw panError(6, PROVIDER5, "auth", "迅雷登录已失效，请重新进行短信登录", detail23);
+        let detail29;
+        if (json !== null) detail29 = apiErrorMessage(json);
+        else if (res.status === 0) detail29 = res.errorType ?? "network";
+        else detail29 = "HTTP " + res.status;
+        throw panError(6, PROVIDER5, "auth", "迅雷登录已失效，请重新进行短信登录", detail29);
       }
       const accessToken = jstr5(json, "access_token");
       if (accessToken.length === 0) {
@@ -8743,10 +8751,10 @@ function hasKey(o, key) {
 function asObject(value2) {
   return value2 !== null && typeof value2 === "object" && !Array.isArray(value2) ? value2 : null;
 }
-function parseJson7(text2) {
-  if (text2 === null || text2 === void 0 || text2.length === 0) return null;
+function parseJson7(text3) {
+  if (text3 === null || text3 === void 0 || text3.length === 0) return null;
   try {
-    return asObject(JSON.parse(text2));
+    return asObject(JSON.parse(text3));
   } catch {
     return null;
   }
@@ -8789,19 +8797,19 @@ function messageOf6(err) {
   if (err instanceof Error) return err.message.length > 0 ? err.message : "unknown error";
   return String(err);
 }
-function snippet3(text2) {
-  const flat = text2.replace(/[\r\n]+/g, " ");
+function snippet3(text3) {
+  const flat = text3.replace(/[\r\n]+/g, " ");
   return flat.length > 200 ? flat.slice(0, 200) : flat;
 }
-function safeDecode6(text2) {
+function safeDecode6(text3) {
   try {
-    return decodeURIComponent(text2.replace(/\+/g, " "));
+    return decodeURIComponent(text3.replace(/\+/g, " "));
   } catch {
-    return text2;
+    return text3;
   }
 }
-function urlEncode2(text2) {
-  return encodeURIComponent(text2).replace(/%20/g, "+");
+function urlEncode2(text3) {
+  return encodeURIComponent(text3).replace(/%20/g, "+");
 }
 function randomUuid() {
   const hex = "0123456789abcdef";
@@ -8814,18 +8822,18 @@ function randomUuid() {
   }
   return out;
 }
-function md5Hex2(text2) {
+function md5Hex2(text3) {
   try {
-    return getHost().crypto.md5(text2).toLowerCase();
+    return getHost().crypto.md5(text3).toLowerCase();
   } catch {
     return "";
   }
 }
 function extractShareCode(url) {
   if (typeof url !== "string" || url.length === 0) return null;
-  const text2 = safeDecode6(url);
+  const text3 = safeDecode6(url);
   for (const re of [SHARE_SHORT_RE, SHARE_WEB_RE, SHARE_H5_RE, SHARE_QUERY_RE]) {
-    const found = re.exec(text2);
+    const found = re.exec(text3);
     if (found !== null && found[1] !== void 0) return found[1];
   }
   return null;
@@ -8930,8 +8938,8 @@ function apiErrorFromBody(stage, body) {
   const success = message === "成功" || lower === "success" || lower === "ok";
   const codeBad = code.length > 0 && code !== "0" && code !== "200";
   if (codeBad || message.length > 0 && !success) {
-    const text2 = message.length > 0 ? "天翼接口异常: " + message : "天翼接口异常: " + code;
-    return panError(15, PROVIDER6, stage, text2, body);
+    const text3 = message.length > 0 ? "天翼接口异常: " + message : "天翼接口异常: " + code;
+    return panError(15, PROVIDER6, stage, text3, body);
   }
   return panError(15, PROVIDER6, stage, "天翼接口返回异常", body);
 }
@@ -9216,10 +9224,10 @@ function createTianyiDriver(getCreds) {
     headers2["Content-Type"] = "application/x-www-form-urlencoded";
     const body = "clientId=" + PC_APP_ID + "&refreshToken=" + urlEncode2(refreshToken) + "&grantType=refresh_token&format=json";
     const res = await request(REFRESH_TOKEN_API, { method: "POST", headers: headers2, body });
-    const text2 = res.body ?? "";
-    const root = parseJson7(text2);
+    const text3 = res.body ?? "";
+    const root = parseJson7(text3);
     const token = optString(root, "accessToken", "");
-    if (isEmpty6(token)) throw apiErrorFromBody("refreshToken", text2);
+    if (isEmpty6(token)) throw apiErrorFromBody("refreshToken", text3);
     const fields = credsFieldsFromSession(root ?? {});
     fields.access_token = token;
     remember(fields, expectedOwner);
@@ -9353,8 +9361,8 @@ function createTianyiDriver(getCreds) {
       throw panError(3, PROVIDER6, "shareInfo", "天翼分享信息获取失败: " + messageOf6(err), "");
     }
   }
-  function decodePlayPayload6(text2) {
-    const o = parseJson7(text2);
+  function decodePlayPayload6(text3) {
+    const o = parseJson7(text3);
     if (o === null) return null;
     return {
       a: optString(o, "a", ""),
@@ -9569,17 +9577,17 @@ function messageOf7(error) {
 function isObject(value2) {
   return typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
 }
-function parseJsonObject(text2) {
-  if (isEmpty7(text2)) return null;
+function parseJsonObject(text3) {
+  if (isEmpty7(text3)) return null;
   try {
-    const value2 = JSON.parse(text2 ?? "");
+    const value2 = JSON.parse(text3 ?? "");
     return isObject(value2) ? value2 : null;
   } catch {
     return null;
   }
 }
-function readJsonObject(text2) {
-  const value2 = JSON.parse(text2);
+function readJsonObject(text3) {
+  const value2 = JSON.parse(text3);
   if (!isObject(value2)) throw new Error("接口返回不是 JSON 对象");
   return value2;
 }
@@ -9605,30 +9613,30 @@ function objField(o, key) {
   const v = o[key];
   return isObject(v) ? v : null;
 }
-function gyError(code, stage, message, detail23 = "") {
-  return panError(code, PROVIDER7, stage, message, detail23);
+function gyError(code, stage, message, detail29 = "") {
+  return panError(code, PROVIDER7, stage, message, detail29);
 }
-function gyErrorFromBody(stage, text2) {
-  if (isEmpty7(text2)) return gyError(15, stage, "光鸭接口返回为空", text2);
+function gyErrorFromBody(stage, text3) {
+  if (isEmpty7(text3)) return gyError(15, stage, "光鸭接口返回为空", text3);
   let message = "";
   let lower = "";
   let code = 0;
-  const json = parseJsonObject(text2);
+  const json = parseJsonObject(text3);
   if (json !== null) {
     message = jstr6(json, "msg", jstr6(json, "message", ""));
     lower = message.toLowerCase();
     code = jint3(json, "code", jint3(json, "status", 0));
   }
   const shareGone = (stage === "shareToken" || stage === "shareList") && (code === 404 || code === 410 || message.includes("分享") && (message.includes("失效") || message.includes("不存在") || message.includes("取消") || message.includes("过期")));
-  if (shareGone) return gyError(3, stage, "光鸭分享链接失效或已取消", text2);
+  if (shareGone) return gyError(3, stage, "光鸭分享链接失效或已取消", text3);
   if (code === 401 || code === 403 || lower.includes("token") || message.includes("登录")) {
-    return gyError(6, stage, "光鸭 Token 已失效，请重新登录", text2);
+    return gyError(6, stage, "光鸭 Token 已失效，请重新登录", text3);
   }
   if (message.includes("提取码") || lower.includes("code")) {
-    return gyError(4, stage, "光鸭分享链接需要或检查提取码", text2);
+    return gyError(4, stage, "光鸭分享链接需要或检查提取码", text3);
   }
-  if (!isEmpty7(message)) return gyError(15, stage, "光鸭接口异常: " + message, text2);
-  return gyError(15, stage, "光鸭接口返回异常", text2);
+  if (!isEmpty7(message)) return gyError(15, stage, "光鸭接口异常: " + message, text3);
+  return gyError(15, stage, "光鸭接口返回异常", text3);
 }
 function extOf3(name) {
   const dot = name.lastIndexOf(".");
@@ -9779,8 +9787,8 @@ function parseFileList(raw) {
   }
   return out;
 }
-function decodePlayPayload5(text2) {
-  const o = parseJsonObject(text2);
+function decodePlayPayload5(text3) {
+  const o = parseJsonObject(text3);
   if (o === null) return null;
   return {
     fileId: jstr6(o, "fileId", jstr6(o, "a", "")),
@@ -9897,10 +9905,10 @@ function createGuangyaDriver(getCreds) {
         timeoutMs: REQUEST_TIMEOUT_MS,
         retries: 0
       });
-      const text2 = typeof res.body === "string" ? res.body : "";
-      const json = readJsonObject(text2);
+      const text3 = typeof res.body === "string" ? res.body : "";
+      const json = readJsonObject(text3);
       const access = jstr6(json, "access_token");
-      if (access.length === 0) throw gyErrorFromBody("refreshToken", text2);
+      if (access.length === 0) throw gyErrorFromBody("refreshToken", text3);
       const tokenType = jstr6(json, "token_type");
       const refresh = jstr6(json, "refresh_token");
       const sub = jstr6(json, "sub");
@@ -9919,7 +9927,7 @@ function createGuangyaDriver(getCreds) {
     for (let page = 0; page < MAX_PAGES7; page += 1) {
       let list;
       try {
-        const text2 = await apiPost(
+        const text3 = await apiPost(
           "/get_share_page_files_list",
           JSON.stringify({
             page,
@@ -9930,7 +9938,7 @@ function createGuangyaDriver(getCreds) {
             sortType: 0
           })
         );
-        const data = objField(readJsonObject(text2), "data");
+        const data = objField(readJsonObject(text3), "data");
         const raw = data === null ? null : data["list"];
         list = raw === null || raw === void 0 ? [] : parseFileList(raw);
         if (list.length === 0) return;
@@ -9959,10 +9967,10 @@ function createGuangyaDriver(getCreds) {
     const codeMatched = SHARE_CODE_RE.exec(url);
     const code = codeMatched === null ? "" : codeMatched[1] ?? "";
     const body = code.length === 0 ? JSON.stringify({ shareId }) : JSON.stringify({ code, shareId });
-    const text2 = await apiPost("/get_share_access_token", body);
-    const data = objField(readJsonObject(text2), "data");
+    const text3 = await apiPost("/get_share_access_token", body);
+    const data = objField(readJsonObject(text3), "data");
     const accessToken = data === null ? "" : jstr6(data, "accessToken");
-    if (accessToken.length === 0) throw gyErrorFromBody("shareToken", text2);
+    if (accessToken.length === 0) throw gyErrorFromBody("shareToken", text3);
     return accessToken;
   }
   async function listSharedFiles(shareUrl) {
@@ -9978,11 +9986,11 @@ function createGuangyaDriver(getCreds) {
   }
   async function listOwnFiles(parentId) {
     try {
-      const text2 = await apiPost(
+      const text3 = await apiPost(
         "/file/get_file_list",
         JSON.stringify({ parentId, pageSize: PAGE_SIZE5, orderBy: 3, sortType: 1, fileTypes: [] })
       );
-      const data = objField(readJsonObject(text2), "data");
+      const data = objField(readJsonObject(text3), "data");
       const raw = data === null ? null : data["list"];
       return raw === null || raw === void 0 ? [] : parseFileList(raw);
     } catch (error) {
@@ -10001,13 +10009,13 @@ function createGuangyaDriver(getCreds) {
       }
     }
     try {
-      const text2 = await apiPost(
+      const text3 = await apiPost(
         "/file/create_dir",
         JSON.stringify({ parentId: "", dirName: TEMP_DIR_NAME3 })
       );
-      const data = objField(readJsonObject(text2), "data");
+      const data = objField(readJsonObject(text3), "data");
       const fileId = data === null ? "" : jstr6(data, "fileId");
-      if (fileId.length === 0) throw gyErrorFromBody("saveDir", text2);
+      if (fileId.length === 0) throw gyErrorFromBody("saveDir", text3);
       token.kaiser_folder = fileId;
       persistToken(token);
       return fileId;
@@ -10031,8 +10039,8 @@ function createGuangyaDriver(getCreds) {
   async function waitTask(taskId) {
     for (let i = 0; i < TASK_POLL_LIMIT3; i += 1) {
       try {
-        const text2 = await apiPost("/get_task_status", JSON.stringify({ taskId }));
-        const data = objField(parseJsonObject(text2), "data");
+        const text3 = await apiPost("/get_task_status", JSON.stringify({ taskId }));
+        const data = objField(parseJsonObject(text3), "data");
         if (data !== null && jint3(data, "status", 0) === 2) return true;
       } catch {
       }
@@ -10043,8 +10051,8 @@ function createGuangyaDriver(getCreds) {
   async function deleteTempFiles(fileIds) {
     const ids = [...new Set(fileIds.filter((id) => id.length > 0))];
     if (ids.length === 0) return true;
-    const text2 = await apiPost("/file/delete_file", JSON.stringify({ fileIds: ids }));
-    const data = objField(parseJsonObject(text2), "data");
+    const text3 = await apiPost("/file/delete_file", JSON.stringify({ fileIds: ids }));
+    const data = objField(parseJsonObject(text3), "data");
     const taskId = data === null ? "" : jstr6(data, "taskId");
     if (taskId.length === 0) return false;
     return waitTask(taskId);
@@ -10076,7 +10084,7 @@ function createGuangyaDriver(getCreds) {
   async function restoreShare(payload) {
     try {
       const parentId = await ensureTempFolder();
-      const text2 = await apiPost(
+      const text3 = await apiPost(
         "/restore_share",
         JSON.stringify({
           accessToken: payload.accessToken,
@@ -10084,7 +10092,7 @@ function createGuangyaDriver(getCreds) {
           parentId
         })
       );
-      const data = objField(readJsonObject(text2), "data");
+      const data = objField(readJsonObject(text3), "data");
       const taskId = data === null ? "" : jstr6(data, "taskId");
       if (taskId.length === 0) return false;
       return await waitTask(taskId);
@@ -10094,10 +10102,10 @@ function createGuangyaDriver(getCreds) {
   }
   async function requestSignedUrl(path3, body, stage) {
     try {
-      const text2 = await apiPost(path3, body);
-      const data = objField(readJsonObject(text2), "data");
+      const text3 = await apiPost(path3, body);
+      const data = objField(readJsonObject(text3), "data");
       const signed = data === null ? "" : jstr6(data, "signedURL");
-      if (signed.length === 0) throw gyErrorFromBody(stage, text2);
+      if (signed.length === 0) throw gyErrorFromBody(stage, text3);
       return signed;
     } catch (error) {
       if (error instanceof PanError2) throw error;
@@ -10113,8 +10121,8 @@ function createGuangyaDriver(getCreds) {
   }
   async function fetchSpeedUrl(fileId) {
     try {
-      const text2 = await apiPost("/file/get_file_detail", JSON.stringify({ fileId }));
-      const data = objField(parseJsonObject(text2), "data");
+      const text3 = await apiPost("/file/get_file_detail", JSON.stringify({ fileId }));
+      const data = objField(parseJsonObject(text3), "data");
       const raw = data === null ? null : data["videoResource"];
       if (Array.isArray(raw)) {
         const resources = raw.filter((item) => isObject(item));
@@ -10571,13 +10579,13 @@ var aliyunDriver = {
       }
     ];
     try {
-      const play23 = await api(
+      const play29 = await api(
         `${OPEN_API}/adrive/v1.0/openFile/getVideoPreviewPlayInfo`,
         creds2,
         "POST",
         { drive_id: DRIVE_ID, file_id: file.fid, category: "live_transcoding" }
       );
-      for (const t of play23.video_preview_play_info?.live_transcoding_task_list ?? []) {
+      for (const t of play29.video_preview_play_info?.live_transcoding_task_list ?? []) {
         if (!t.url) continue;
         out.push({ quality: qualityOf(t.template_id ?? ""), label: t.template_id ?? "auto", url: t.url, needsProxy: true });
       }
@@ -10649,18 +10657,18 @@ function createAliyunDriver(getCreds = () => ({})) {
     return typeof url === "string" && SHARE_RE2.test(url);
   }
   function share(url) {
-    const text2 = typeof url === "string" ? url.trim() : "";
-    const m = SHARE_RE2.exec(text2);
+    const text3 = typeof url === "string" ? url.trim() : "";
+    const m = SHARE_RE2.exec(text3);
     if (m === null || m[1] === void 0) {
       throw panError(2, PROVIDER8, "parse", "不是有效的阿里云盘分享链接", "");
     }
-    const pm = PWD_RE.exec(text2);
+    const pm = PWD_RE.exec(text3);
     let pwd = pm?.[1] ?? "";
     try {
       pwd = decodeURIComponent(pwd);
     } catch {
     }
-    return makeShare(PROVIDER8, text2, m[1], pwd);
+    return makeShare(PROVIDER8, text3, m[1], pwd);
   }
   async function requestShare(req) {
     const ref = { pan: "aliyun", url: req.b, shareId: req.c, pwd: req.d };
@@ -10900,8 +10908,8 @@ function unescapeUrl(raw) {
   return String(raw ?? "").replace(/\\\//g, "/").replace(/\\u002[fF]/g, "/").replace(/&#x2F;/gi, "/").replace(/&#47;/g, "/").replace(/&quot;/gi, '"').replace(/&nbsp;/gi, " ").replace(/&#160;/g, " ").replace(/&amp;/gi, "&").trim();
 }
 function panOfUrl(url) {
-  const text2 = unescapeUrl(String(url ?? "").trim());
-  const m = /^https?:\/\/([^/?#]+)([^\s]*)/i.exec(text2);
+  const text3 = unescapeUrl(String(url ?? "").trim());
+  const m = /^https?:\/\/([^/?#]+)([^\s]*)/i.exec(text3);
   if (!m) return null;
   const host2 = (m[1] ?? "").toLowerCase().replace(/:\d+$/, "");
   const rest = m[2] ?? "";
@@ -10912,8 +10920,8 @@ function panOfUrl(url) {
   }
   return null;
 }
-function isYdypToken(text2) {
-  return /^ydyp_[a-f0-9]+$/i.test(String(text2 ?? "").trim());
+function isYdypToken(text3) {
+  return /^ydyp_[a-f0-9]+$/i.test(String(text3 ?? "").trim());
 }
 function linkRank(link) {
   if (isYdypToken(link)) {
@@ -10941,25 +10949,25 @@ function extractShareLinks(html) {
   const decodedSource = unescapeUrl(source);
   const seen = /* @__PURE__ */ new Set();
   const push = (raw) => {
-    let text2 = unescapeUrl(raw);
-    text2 = text2.replace(/[\u200b-\u200d\ufeff]/g, "");
-    text2 = text2.replace(LEADING_JUNK_RE, "").replace(TRAILING_JUNK_RE, "");
-    if (!text2) return;
-    if (isYdypToken(text2)) {
-      seen.add(text2);
+    let text3 = unescapeUrl(raw);
+    text3 = text3.replace(/[\u200b-\u200d\ufeff]/g, "");
+    text3 = text3.replace(LEADING_JUNK_RE, "").replace(TRAILING_JUNK_RE, "");
+    if (!text3) return;
+    if (isYdypToken(text3)) {
+      seen.add(text3);
       return;
     }
-    if (!/^https?:\/\//i.test(text2)) return;
-    const rule = panOfUrl(text2);
+    if (!/^https?:\/\//i.test(text3)) return;
+    const rule = panOfUrl(text3);
     if (!rule) return;
-    if (rule.pan === "pan123" && /(^|\.)123yun\.[a-z.]+$/i.test(hostOf2(text2))) {
-      const m = /^https?:\/\/[^/?#]+(\/[^\s]*)?$/i.exec(text2);
-      text2 = "https://www.123pan.com" + (m?.[1] ?? "/");
+    if (rule.pan === "pan123" && /(^|\.)123yun\.[a-z.]+$/i.test(hostOf2(text3))) {
+      const m = /^https?:\/\/[^/?#]+(\/[^\s]*)?$/i.exec(text3);
+      text3 = "https://www.123pan.com" + (m?.[1] ?? "/");
     }
-    seen.add(text2);
+    seen.add(text3);
   };
-  const scan = (text2) => {
-    for (const m of text2.matchAll(/https?:\/\/[^\s"'<>\\]+/gi)) {
+  const scan = (text3) => {
+    for (const m of text3.matchAll(/https?:\/\/[^\s"'<>\\]+/gi)) {
       push(m[0]);
     }
   };
@@ -10997,18 +11005,368 @@ function parseToken(tok) {
     return null;
   }
 }
-function parseSuggestPayload(text2) {
-  const trimmed = text2.trim();
+function positiveInt(value2) {
+  const n = Number(value2);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+}
+function parseSuggestPayloadMeta(text3) {
+  const trimmed = text3.trim();
   if (!(trimmed.startsWith("{") || trimmed.startsWith("["))) return null;
   try {
     const data = JSON.parse(trimmed);
     const rawList = Array.isArray(data) ? data : data && typeof data === "object" ? data.list : void 0;
     if (!Array.isArray(rawList) || rawList.length === 0) return null;
     const items = rawList.filter((x) => !!x && typeof x === "object");
-    return items.length > 0 ? items : null;
+    if (items.length === 0) return null;
+    const obj = !Array.isArray(data) && data && typeof data === "object" ? data : {};
+    return {
+      items,
+      page: positiveInt(obj.page) || 1,
+      pagecount: positiveInt(obj.pagecount) || 1,
+      limit: positiveInt(obj.limit) || items.length,
+      total: positiveInt(obj.total) || items.length
+    };
   } catch {
     return null;
   }
+}
+function decodePanHtml(raw) {
+  return String(raw ?? "").replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi, (entity, body) => {
+    if (body.startsWith("#")) {
+      const hex = body[1]?.toLowerCase() === "x";
+      const point = Number.parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
+      return Number.isInteger(point) && point >= 0 && point <= 1114111 ? String.fromCodePoint(point) : entity;
+    }
+    switch (body.toLowerCase()) {
+      case "nbsp":
+        return " ";
+      case "amp":
+        return "&";
+      case "quot":
+        return '"';
+      case "apos":
+        return "'";
+      case "lt":
+        return "<";
+      case "gt":
+        return ">";
+      default:
+        return entity;
+    }
+  });
+}
+function cleanPanMeta(raw) {
+  return decodePanHtml(textOf3(String(raw ?? ""))).replace(/\[(?:展开全部|展开部分|收起全部|收起部分|展开|收起)\]/g, "").replace(/\u3000+/g, " ").replace(/\s+/g, " ").trim();
+}
+function cleanPanPeople(raw) {
+  return cleanPanMeta(raw).split("/").map((part) => part.trim()).filter(Boolean).join(" / ");
+}
+function htmlAttr(tag, name) {
+  const safeName = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(?:^|\\s)${safeName}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"'=<>]+))`, "i");
+  const m = re.exec(tag);
+  return decodePanHtml((m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim()).trim();
+}
+function pickImageUrl(scope, requireExt = false) {
+  for (const m of String(scope ?? "").matchAll(/<img\b[^>]*>/gi)) {
+    const tag = m[0] ?? "";
+    for (const attr3 of ["data-original", "data-src", "data-lazy-src", "src"]) {
+      const candidate = htmlAttr(tag, attr3);
+      if (!candidate || /^data:/i.test(candidate)) continue;
+      if (requireExt && attr3 === "src" && !/\.(?:jpe?g|png|webp)(?:[?#]|$)/i.test(candidate)) continue;
+      return candidate;
+    }
+  }
+  return "";
+}
+function firstTagAttr(scope, tagName, attr3) {
+  const tag = new RegExp(`<${tagName}\\b[^>]*>`, "i").exec(String(scope ?? ""))?.[0] ?? "";
+  return tag ? htmlAttr(tag, attr3) : "";
+}
+function classElementInner(source, classNames) {
+  if (!source) return "";
+  for (const m of source.matchAll(/<([a-z][a-z0-9:-]*)\b[^>]*>/gi)) {
+    const tag = m[0] ?? "";
+    const tokens2 = htmlAttr(tag, "class").split(/\s+/).filter(Boolean);
+    if (!tokens2.some((token) => classNames.includes(token))) continue;
+    if (/\/>\s*$/.test(tag)) return "";
+    const tagName = /^<([a-z][a-z0-9:-]*)/i.exec(tag)?.[1] ?? "";
+    if (!tagName) continue;
+    const start = (m.index ?? 0) + tag.length;
+    const tagRe = new RegExp(`<\\/?${tagName}\\b[^>]*>`, "gi");
+    tagRe.lastIndex = start;
+    let depth = 1;
+    for (let n = tagRe.exec(source); n; n = tagRe.exec(source)) {
+      const t = n[0] ?? "";
+      if (t.startsWith("</")) {
+        depth -= 1;
+        if (depth === 0) return source.slice(start, n.index);
+      } else if (!/\/>\s*$/.test(t)) {
+        depth += 1;
+      }
+    }
+    return source.slice(start, start + 4500);
+  }
+  return "";
+}
+function balancedDivInner(source, innerStart) {
+  let depth = 1;
+  const tagRe = /<\/?div\b[^>]*>/gi;
+  tagRe.lastIndex = innerStart;
+  for (let n = tagRe.exec(source); n; n = tagRe.exec(source)) {
+    const t = n[0] ?? "";
+    if (t.startsWith("</")) {
+      depth -= 1;
+      if (depth === 0) return source.slice(innerStart, n.index);
+    } else if (!/\/>\s*$/.test(t)) {
+      depth += 1;
+    }
+  }
+  return null;
+}
+var INFO_LABEL_CLASSES = /* @__PURE__ */ new Set([
+  "video-info-itemtitle",
+  "video-info-item-title",
+  "module-info-item-title",
+  "module-info-itemtitle",
+  "module-item-title",
+  "detail-info-title",
+  "info-itemtitle",
+  "itemtitle"
+]);
+function parseInfoItems(html) {
+  const out = {};
+  const source = stripNoise(String(html ?? ""));
+  for (const m of source.matchAll(/<(span|div|li)\b[^>]*>/gi)) {
+    const tag = m[0] ?? "";
+    const tokens2 = htmlAttr(tag, "class").split(/\s+/).filter(Boolean);
+    if (!tokens2.some((token) => INFO_LABEL_CLASSES.has(token))) continue;
+    const tagName = (m[1] ?? "").toLowerCase();
+    const labelStart = (m.index ?? 0) + tag.length;
+    const labelMatch = new RegExp(`^([\\s\\S]*?)<\\/${tagName}\\s*>`, "i").exec(source.slice(labelStart));
+    if (!labelMatch) continue;
+    const key = cleanPanMeta(labelMatch[1] ?? "").replace(/[：:]$/g, "").trim();
+    if (!key) continue;
+    const afterLabel = labelStart + labelMatch[0].length;
+    const divOpen = /^\s*<div\b[^>]*>/i.exec(source.slice(afterLabel));
+    if (!divOpen) continue;
+    const valueRaw = balancedDivInner(source, afterLabel + divOpen[0].length);
+    if (valueRaw === null) continue;
+    let value2;
+    if (/^(?:导演|主演|演员)$/.test(key)) {
+      value2 = cleanPanPeople(valueRaw);
+    } else if (/^(?:剧情|简介|介绍)$/.test(key)) {
+      const full = /<p\b[^>]*class=["'][^"']*\bsqjj_a\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i.exec(valueRaw)?.[1];
+      const short = /<p\b[^>]*class=["'][^"']*\bzkjj_a\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i.exec(valueRaw)?.[1];
+      value2 = cleanPanMeta(full || short || valueRaw);
+    } else {
+      value2 = cleanPanMeta(valueRaw);
+    }
+    if (value2 && !out[key]) out[key] = value2;
+  }
+  return out;
+}
+function panIntroduction(html) {
+  const source = stripNoise(String(html ?? ""));
+  const content = classElementInner(source, ["module-info-introduction-content"]) || classElementInner(source, ["module-info-introduction"]);
+  return cleanPanMeta(content);
+}
+function hrefSegment(href, key) {
+  const m = new RegExp(`/${key}/([^/?#]+)`, "i").exec(href);
+  if (!m?.[1]) return "";
+  let value2 = m[1];
+  try {
+    value2 = decodeURIComponent(value2);
+  } catch {
+  }
+  return value2.replace(/\.html?$/i, "");
+}
+function parseAuxTags(html) {
+  const empty = { category: "", year: "", area: "" };
+  const source = stripNoise(String(html ?? ""));
+  let block = "";
+  for (const cls of ["video-info-aux", "module-info-tag"]) {
+    block = classElementInner(source, [cls]);
+    if (block) break;
+  }
+  if (!block) return empty;
+  const anchors = [];
+  for (const m of block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const text3 = cleanPanMeta(m[2] ?? "");
+    if (text3) anchors.push({ text: text3, href: htmlAttr("<a" + (m[1] ?? "") + ">", "href") });
+  }
+  if (anchors.length === 0) return empty;
+  let category = "";
+  let year = "";
+  let area = "";
+  for (const anchor of anchors) {
+    const y = hrefSegment(anchor.href, "year");
+    if (!year && /^(?:19|20)\d{2}$/.test(y)) year = y;
+    const a = hrefSegment(anchor.href, "area");
+    if (!area && a) area = a;
+    const c = hrefSegment(anchor.href, "class");
+    if (!category && c) category = c;
+  }
+  if (!year) year = anchors.find((a) => /^(?:19|20)\d{2}$/.test(a.text))?.text ?? "";
+  if (!area) {
+    for (let i = anchors.length - 1; i >= 0; i -= 1) {
+      const text3 = anchors[i]?.text ?? "";
+      if (!text3 || text3 === category || text3 === year || /^(?:19|20)\d{2}$/.test(text3)) continue;
+      area = text3;
+      break;
+    }
+  }
+  if (!category) {
+    category = anchors.find((a) => a.text && a.text !== year && a.text !== area && !/^(?:19|20)\d{2}$/.test(a.text))?.text ?? anchors[0]?.text ?? "";
+  }
+  return { category, year, area };
+}
+function absUrl(baseUrl, path3) {
+  const value2 = String(path3 ?? "").trim();
+  if (!value2) return "";
+  if (/^https?:\/\//i.test(value2)) return value2;
+  if (value2.startsWith("//")) return "https:" + value2;
+  const base2 = String(baseUrl ?? "").replace(/\/+$/, "");
+  return value2.startsWith("/") ? base2 + value2 : base2 + "/" + value2;
+}
+function pageTitle(html) {
+  const clean = stripNoise(String(html ?? ""));
+  const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(clean);
+  if (h1) return cleanPanMeta(h1[1] ?? "");
+  const t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(clean);
+  return t ? cleanPanMeta(t[1] ?? "") : "";
+}
+function pagePoster(html) {
+  const source = stripNoise(String(html ?? ""));
+  const og = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(source) ?? /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i.exec(source);
+  if (og?.[1]) return decodePanHtml(og[1]).trim();
+  for (const cls of ["video-cover", "module-info-poster", "module-item-pic", "module-item-cover"]) {
+    const image = pickImageUrl(classElementInner(source, [cls]));
+    if (image) return image;
+  }
+  const main2 = /<main\b[^>]*>([\s\S]*?)<\/main>/i.exec(source)?.[1] ?? "";
+  return pickImageUrl(main2, true) || pickImageUrl(source, true);
+}
+function fillSearchBlockMeta(item, block, base2) {
+  if (!block) return;
+  let serial = "";
+  for (const re of [
+    /class=["'][^"']*\bvideo-serial\b[^"']*["'][^>]*>([\s\S]*?)<\/a>/i,
+    /class=["'][^"']*\bmodule-item-text\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i,
+    /class=["'][^"']*\bmodule-item-note\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i
+  ]) {
+    serial = cleanPanMeta(re.exec(block)?.[1] ?? "");
+    if (serial) break;
+  }
+  if (serial && !item.vod_remarks) item.vod_remarks = serial.slice(0, 60);
+  if (!item.vod_pic) {
+    const scope = classElementInner(block, ["module-item-cover", "module-item-pic", "video-cover"]) || block;
+    const image = pickImageUrl(scope);
+    if (image) item.vod_pic = absUrl(base2, image);
+  }
+}
+var DEFAULT_DETAIL_HREF_RE = /(?:voddetail\/|\/vod\/detail\/(?:id\/)?|\/detail\/)(\d+)(?:\.html)?/i;
+function parsePanListHtml(html, base2) {
+  const clean = stripNoise(String(html ?? ""));
+  const byId = /* @__PURE__ */ new Map();
+  for (const m of clean.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = m[1] ?? "";
+    const openTag = "<a" + attrs + ">";
+    const href = htmlAttr(openTag, "href");
+    const idm = DEFAULT_DETAIL_HREF_RE.exec(href);
+    if (!idm) continue;
+    const id = idm[1] ?? "";
+    if (!id) continue;
+    const innerHtml = m[2] ?? "";
+    const cls = htmlAttr(openTag, "class");
+    const lowPriority = /poster|cover|pic|play|btn|button|download|note|tag/i.test(cls);
+    const titleAttr = htmlAttr(openTag, "title");
+    const innerTitle = cleanPanMeta(innerHtml);
+    const imgAlt = firstTagAttr(innerHtml, "img", "alt");
+    const title = lowPriority ? imgAlt || titleAttr || innerTitle : titleAttr || innerTitle || imgAlt;
+    const score = (lowPriority ? 0 : 1e3) + Math.min(title.length, 300);
+    const anchor = m.index ?? 0;
+    const existing = byId.get(id);
+    if (existing) {
+      if (title && score > existing.score) {
+        existing.item.vod_name = title;
+        existing.score = score;
+      }
+      if (!existing.item.vod_pic) {
+        const imgAround = pickImageUrl(
+          clean.slice(Math.max(0, anchor - 500), anchor + innerHtml.length + 250),
+          true
+        );
+        if (imgAround) existing.item.vod_pic = absUrl(base2, imgAround);
+      }
+      continue;
+    }
+    const imgInAnchor = pickImageUrl(innerHtml, true);
+    const imgBefore = imgInAnchor ? "" : pickImageUrl(clean.slice(Math.max(0, anchor - 500), anchor), true);
+    const pic = imgInAnchor || imgBefore;
+    byId.set(id, {
+      item: {
+        vod_id: id,
+        vod_name: title,
+        ...pic ? { vod_pic: absUrl(base2, pic) } : {}
+      },
+      score,
+      anchor
+    });
+  }
+  const cardClasses = /* @__PURE__ */ new Set(["module-search-item", "module-item", "module-poster-item", "module-card-item", "stui-vodlist__box", "vod-item"]);
+  const starts = [];
+  for (const m of clean.matchAll(/<(?:div|li|article)\b[^>]*class=["']([^"']+)["'][^>]*>/gi)) {
+    const tokens2 = (m[1] ?? "").split(/\s+/);
+    if (tokens2.some((t) => cardClasses.has(t))) starts.push(m.index ?? 0);
+  }
+  for (const entry of byId.values()) {
+    if (starts.length === 0) continue;
+    let lo = 0;
+    let hi = starts.length - 1;
+    let best = -1;
+    while (lo <= hi) {
+      const mid = lo + hi >> 1;
+      if ((starts[mid] ?? 0) <= entry.anchor) {
+        best = mid;
+        lo = mid + 1;
+      } else {
+        hi = mid - 1;
+      }
+    }
+    if (best >= 0) {
+      const from = starts[best] ?? 0;
+      const to = best + 1 < starts.length ? starts[best + 1] ?? clean.length : Math.min(clean.length, from + 12e3);
+      fillSearchBlockMeta(entry.item, clean.slice(from, Math.min(to, from + 9e3)), base2);
+    }
+  }
+  return [...byId.values()].map((x) => x.item);
+}
+function parsePanDetailHtml(html, base2, rawId2 = "", fallbackName = "") {
+  const source = String(html ?? "");
+  const info = parseInfoItems(source);
+  const aux = parseAuxTags(source);
+  const year = [info["年代"], info["年份"], info["上映时间"], info["上映"], aux.year].map((v) => /(?:19|20)\d{2}/.exec(v ?? "")?.[0] ?? "").find(Boolean) ?? "";
+  const area = (info["地区"] || info["国家"] || info["产地"] || aux.area || "").trim();
+  const actor = (info["主演"] || info["演员"] || "").trim();
+  const director = (info["导演"] || "").trim();
+  const content = (info["剧情"] || info["简介"] || info["介绍"] || panIntroduction(source)).trim();
+  const remarks = (info["集数"] || info["状态"] || info["备注"] || info["更新"] || "").trim();
+  const vod = {
+    vod_id: rawId2,
+    vod_name: pageTitle(source).replace(/详情介绍.*$/, "").trim() || fallbackName,
+    ...year ? { vod_year: year } : {},
+    ...area ? { vod_area: area.slice(0, 40) } : {},
+    ...actor ? { vod_actor: actor.slice(0, 600) } : {},
+    ...director ? { vod_director: director.slice(0, 200) } : {},
+    ...content ? { vod_content: content.slice(0, 4e3) } : {},
+    ...remarks ? { vod_remarks: remarks.slice(0, 60) } : {},
+    vod_play_from: "",
+    vod_play_url: ""
+  };
+  const poster = pagePoster(source);
+  if (poster) vod.vod_pic = absUrl(base2, poster);
+  return { vod, links: extractShareLinks(source) };
 }
 function createPanCmsSite(cfg) {
   const suggestPath = cfg.suggestPath ?? "/index.php/ajax/suggest";
@@ -11018,8 +11376,9 @@ function createPanCmsSite(cfg) {
   const addSearchPath = (p) => {
     if (p && !htmlSearchPaths.includes(p)) htmlSearchPaths.push(p);
   };
-  if (cfg.key === "duoduo") {
+  if (cfg.key === "duoduo" || cfg.key === "huban" || cfg.key === "kuaiying") {
     addSearchPath("/index.php/vod/search.html?wd={kw}");
+    addSearchPath("/index.php/vod/search/page/{pg}/wd/{kw}.html");
     addSearchPath(searchPath);
   } else {
     addSearchPath(searchPath);
@@ -11098,73 +11457,6 @@ function createPanCmsSite(cfg) {
     }
     return null;
   }
-  function absUrl4(baseUrl, path3) {
-    if (!path3) return "";
-    if (/^https?:\/\//i.test(path3)) return path3;
-    return path3.startsWith("/") ? baseUrl + path3 : baseUrl + "/" + path3;
-  }
-  function pageTitle(html) {
-    const clean = stripNoise(html);
-    const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(clean);
-    if (h1) return textOf3(h1[1] ?? "");
-    const t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(clean);
-    return t ? textOf3(t[1] ?? "") : "";
-  }
-  function pagePoster(html) {
-    const og = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(html) ?? /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i.exec(html);
-    if (og) return og[1] ?? "";
-    const img = /<img[^>]+(?:data-original|data-src|src)=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i.exec(html);
-    return img ? img[1] ?? "" : "";
-  }
-  const DEFAULT_DETAIL_HREF_RE = /(?:voddetail\/|\/vod\/detail\/(?:id\/)?|\/detail\/)(\d+)(?:\.html)?/i;
-  function parseListHtml2(html, base2) {
-    const clean = stripNoise(html);
-    const byId = /* @__PURE__ */ new Map();
-    for (const m of clean.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
-      const attrs = m[1] ?? "";
-      const href = /\bhref\s*=\s*["']([^"']+)["']/i.exec(attrs)?.[1] ?? "";
-      const idm = DEFAULT_DETAIL_HREF_RE.exec(href);
-      if (!idm) continue;
-      const id = idm[1] ?? "";
-      if (!id) continue;
-      const innerHtml = m[2] ?? "";
-      const cls = /\bclass\s*=\s*["']([^"']*)["']/i.exec(attrs)?.[1] ?? "";
-      const lowPriority = /poster|cover|pic|play|btn|button|download|note|tag/i.test(cls);
-      const titleAttr = /\btitle\s*=\s*["']([^"']*)["']/i.exec(attrs)?.[1] ?? "";
-      const innerTitle = textOf3(innerHtml);
-      const imgAlt = /\balt\s*=\s*["']([^"']*)["']/i.exec(innerHtml)?.[1] ?? "";
-      const title = lowPriority ? textOf3(imgAlt) || textOf3(titleAttr) || innerTitle : textOf3(titleAttr) || innerTitle || textOf3(imgAlt);
-      const score = (lowPriority ? 0 : 1e3) + Math.min(title.length, 300);
-      const existing = byId.get(id);
-      if (existing) {
-        if (title && score > existing.score) {
-          existing.item.vod_name = title;
-          existing.score = score;
-        }
-        if (!existing.item.vod_pic) {
-          const imgAround = /(?:data-original|data-src|src)=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i.exec(
-            clean.slice(Math.max(0, (m.index ?? 0) - 500), (m.index ?? 0) + innerHtml.length + 250)
-          );
-          if (imgAround) existing.item.vod_pic = absUrl4(base2, imgAround[1] ?? "");
-        }
-        continue;
-      }
-      const imgInAnchor = /(?:data-original|data-src|src)=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i.exec(innerHtml);
-      const imgBefore = imgInAnchor ? null : /(?:data-original|data-src|src)=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i.exec(
-        clean.slice(Math.max(0, (m.index ?? 0) - 500), m.index ?? 0)
-      );
-      const pic = imgInAnchor?.[1] ?? imgBefore?.[1] ?? "";
-      byId.set(id, {
-        item: {
-          vod_id: id,
-          vod_name: title,
-          ...pic ? { vod_pic: absUrl4(base2, pic) } : {}
-        },
-        score
-      });
-    }
-    return [...byId.values()].map((x) => x.item);
-  }
   function inferPageCount6(html, itemCount, pg) {
     let max = pg;
     for (const m of html.matchAll(/[?&]page=(\d+)/gi)) {
@@ -11185,44 +11477,55 @@ function createPanCmsSite(cfg) {
     if (m?.[1]) return m[1];
     return raw.replace(/\D/g, "");
   }
-  async function search23(ctx, wd, pg) {
+  async function search29(ctx, wd, pg) {
     const pageNo = Math.max(1, Number(pg) || 1);
+    const pagedPaths = htmlSearchPaths.filter((tpl) => tpl.includes("{pg}"));
+    let suggestFallback = null;
     if (cfg.useSuggest !== false) {
       const sep = suggestPath.includes("?") ? "&" : "?";
       const suggestUrl = `${suggestPath}${sep}mid=1&wd=${encodeURIComponent(wd)}&limit=50`;
       const hit = await fetchPath(ctx, suggestUrl);
       if (hit) {
-        const items = parseSuggestPayload(hit.text);
-        if (items) {
+        const meta = parseSuggestPayloadMeta(hit.text);
+        if (meta) {
+          const items = meta.items;
           const needle = wd.trim().toLowerCase();
           const filtered = filterSuggest ? items.filter((it) => String(it.name ?? "").toLowerCase().includes(needle)) : items;
           const list = filtered.filter((it) => it && (it.id !== void 0 || it.name)).map((it) => ({
             vod_id: String(it.id ?? ""),
-            vod_name: String(it.name ?? ""),
-            vod_pic: absUrl4(hit.base, String(it.pic ?? "")),
-            ...it.remark ? { vod_remarks: String(it.remark) } : {}
+            // huban 的 suggest 原始 pic 含 HTML 实体 &amp;（JSON 字符串本身如此）；解码后再拼 URL。
+            vod_name: decodePanHtml(String(it.name ?? "")),
+            vod_pic: absUrl(hit.base, decodePanHtml(String(it.pic ?? ""))),
+            ...it.remark ? { vod_remarks: decodePanHtml(String(it.remark)) } : {}
           })).filter((v) => v.vod_id !== "");
-          if (list.length > 0) return { page: 1, pagecount: 1, list };
+          if (list.length > 0) {
+            const suggestHasMore = meta.total > items.length || meta.pagecount > 1;
+            const preferHtml = pagedPaths.length > 0 && (suggestHasMore || pageNo > 1);
+            if (!preferHtml) return { page: 1, pagecount: 1, list };
+            if (pageNo === 1) suggestFallback = list;
+          }
         }
       }
     }
+    const pagePaths = pageNo > 1 && pagedPaths.length > 0 ? pagedPaths : htmlSearchPaths;
     let emptyPage = null;
-    for (const tpl of htmlSearchPaths) {
+    for (const tpl of pagePaths) {
       const searchUrl = tpl.replace("{kw}", encodeURIComponent(wd)).replace("{pg}", String(pageNo));
       const page = await fetchPath(ctx, searchUrl);
       if (!page) continue;
-      const list = parseListHtml2(page.text, page.base);
+      const list = parsePanListHtml(page.text, page.base);
       if (list.length > 0) {
         return { page: pageNo, pagecount: inferPageCount6(page.text, list.length, pageNo), list };
       }
       if (!emptyPage) emptyPage = page;
     }
+    if (suggestFallback) return { page: 1, pagecount: 1, list: suggestFallback };
     if (emptyPage) {
       return { page: pageNo, pagecount: inferPageCount6(emptyPage.text, 0, pageNo), list: [] };
     }
     return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "站点没有可用域名" };
   }
-  async function detail23(ctx, id) {
+  async function detail29(ctx, id) {
     const raw = String(id ?? "").trim();
     if (!raw) return { list: [], error_code: "SITE_UNAVAILABLE", message: "影片 ID 无效" };
     if (panOfUrl(raw)) {
@@ -11233,15 +11536,7 @@ function createPanCmsSite(cfg) {
     if (!digits) return { list: [], error_code: "SITE_UNAVAILABLE", message: "影片 ID 无效" };
     const hit = await fetchPath(ctx, detailPath.replace("{id}", digits));
     if (!hit) return { list: [], error_code: "SITE_UNAVAILABLE", message: "详情页获取失败（站点不可用或已更换域名）" };
-    const vod = {
-      vod_id: raw,
-      vod_name: pageTitle(hit.text).replace(/详情介绍.*$/, "").trim() || (cfg.fallbackName ?? ""),
-      vod_play_from: "",
-      vod_play_url: ""
-    };
-    const poster = pagePoster(hit.text);
-    if (poster) vod.vod_pic = absUrl4(hit.base, poster);
-    const links = extractShareLinks(hit.text);
+    const { vod, links } = parsePanDetailHtml(hit.text, hit.base, raw, cfg.fallbackName ?? "");
     if (links.length === 0) {
       return {
         list: [vod],
@@ -11270,7 +11565,7 @@ function createPanCmsSite(cfg) {
       };
     }
   }
-  async function play23(ctx, tok, _flag) {
+  async function play29(ctx, tok, _flag) {
     setActiveCreds(ctx.creds);
     const t = parseToken(String(tok ?? ""));
     if (!t) {
@@ -11302,7 +11597,7 @@ function createPanCmsSite(cfg) {
       return panPlayFailure(e);
     }
   }
-  return { search: search23, detail: detail23, play: play23 };
+  return { search: search29, detail: detail29, play: play29 };
 }
 
 // src/engine/sites/pan4k/panku.ts
@@ -11319,10 +11614,17 @@ var DEFAULT_POW_BITS = 14;
 var POW_MAX_ATTEMPTS = 5e6;
 var POW_BUDGET_MS = 1e4;
 var SEARCH_FULL_PAGE = 20;
-var OPEN_PER_PROVIDER = 3;
-var OPEN_POOL_SIZE = 3;
+var OPEN_PER_PROVIDER = 2;
+var MAX_OPEN_CANDIDATES = 8;
+var OPEN_POOL_SIZE = 4;
+var OPEN_PHASE_BUDGET_MS = 12e3;
+var EXPAND_PHASE_BUDGET_MS = 8e3;
+var EXPAND_PRIMARY_LINKS = 4;
+var EXPAND_SECONDARY_GRACE_MS = 5e3;
 var TRANSIENT_RETRY_DELAY_MS = 350;
 var MAX_REPORTED_OPEN_ERRORS = 5;
+var OPEN_TIMEOUT_NOTE = "盘库资源打开超出时间预算";
+var EXPAND_TIMEOUT_NOTE = "部分网盘分享展开超出时间预算";
 var PROVIDER_ORDER = [
   "quark",
   "uc",
@@ -11359,9 +11661,9 @@ function strValue(value2) {
   if (typeof value2 === "boolean") return value2 ? "true" : "false";
   return "";
 }
-function parseJsonRecord(text2) {
+function parseJsonRecord(text3) {
   try {
-    const value2 = JSON.parse(text2);
+    const value2 = JSON.parse(text3);
     return isRecord3(value2) ? value2 : null;
   } catch {
     return null;
@@ -11369,8 +11671,8 @@ function parseJsonRecord(text2) {
 }
 function errorMessage(error, fallback) {
   if (error instanceof Error && error.message.trim().length > 0) return error.message;
-  const text2 = strValue(error).trim();
-  return text2.length > 0 ? text2 : fallback;
+  const text3 = strValue(error).trim();
+  return text3.length > 0 ? text3 : fallback;
 }
 function pause(ms) {
   return new Promise((resolve) => {
@@ -11379,8 +11681,8 @@ function pause(ms) {
     else resolve();
   });
 }
-function decodeEntities(text2) {
-  return text2.replace(/&(#x[0-9a-f]+|#\d+|nbsp|amp|quot|apos|lt|gt);/gi, (whole, entity) => {
+function decodeEntities(text3) {
+  return text3.replace(/&(#x[0-9a-f]+|#\d+|nbsp|amp|quot|apos|lt|gt);/gi, (whole, entity) => {
     const lower = entity.toLowerCase();
     if (lower === "nbsp") return " ";
     if (lower === "amp") return "&";
@@ -11406,7 +11708,7 @@ function attrOf(tag, name) {
   if (!m) return "";
   return decodeEntities(m[1] ?? m[2] ?? m[3] ?? "").trim();
 }
-function absUrl(base2, raw) {
+function absUrl2(base2, raw) {
   const value2 = raw.trim();
   if (!value2 || /^(?:data|javascript):/i.test(value2)) return "";
   if (/^https?:\/\//i.test(value2)) return value2;
@@ -11421,9 +11723,9 @@ function absoluteOrigin(url) {
   return m ? (m[1] ?? "").toLowerCase() : "";
 }
 function normalizeBase(raw) {
-  const text2 = String(raw ?? "").trim().replace(/\/+$/, "");
-  if (!/^https?:\/\/[^/?#]+/i.test(text2)) return "";
-  return text2;
+  const text3 = String(raw ?? "").trim().replace(/\/+$/, "");
+  if (!/^https?:\/\/[^/?#]+/i.test(text3)) return "";
+  return text3;
 }
 function resolveSameOriginUrl(base2, raw) {
   const value2 = raw.trim();
@@ -11610,8 +11912,8 @@ async function requestSite(ctx, base2, session, pathOrUrl, options = {}) {
 }
 function responseFailure(label, res) {
   const type = res.errorType ? " type=" + res.errorType : "";
-  const detail23 = res.errorMessage ? " " + res.errorMessage : "";
-  return label + "失败（status=" + String(res.status) + type + detail23 + "）";
+  const detail29 = res.errorMessage ? " " + res.errorMessage : "";
+  return label + "失败（status=" + String(res.status) + type + detail29 + "）";
 }
 function isSuccessStatus(status) {
   return status >= 200 && status < 300;
@@ -11652,20 +11954,20 @@ function parseSearchHtml(html, base2, pg) {
     const anchor = /<a\b([^>]*)>([\s\S]*?)<\/a>/i.exec(chunk);
     if (!anchor) continue;
     const attrs = anchor[1] ?? "";
-    const inner3 = anchor[2] ?? "";
+    const inner4 = anchor[2] ?? "";
     const href = attrOf(attrs, "href");
     const idMatch = /\/voddetail\/(\d+)(?:\.html)?/i.exec(href);
     const id = idMatch?.[1] ?? "";
     if (!id || seen.has(id)) continue;
     seen.add(id);
-    const titleBlock = /<h[1-6]\b[^>]*\bclass=["'][^"']*\btitle\b[^"']*["'][^>]*>([\s\S]*?)<\/h[1-6]>/i.exec(inner3)?.[1] ?? "";
+    const titleBlock = /<h[1-6]\b[^>]*\bclass=["'][^"']*\btitle\b[^"']*["'][^>]*>([\s\S]*?)<\/h[1-6]>/i.exec(inner4)?.[1] ?? "";
     const title = textOf3(titleBlock) || attrOf(attrs, "title") || "盘库 " + id;
-    const imgTag = /<img\b[^>]*>/i.exec(inner3)?.[0] ?? "";
+    const imgTag = /<img\b[^>]*>/i.exec(inner4)?.[0] ?? "";
     const rawPic = attrOf(imgTag, "data-original") || attrOf(imgTag, "data-src") || attrOf(imgTag, "src");
     const remarks = /<(?:span|p|div)\b[^>]*\bclass=["'][^"']*\bremarks\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:span|p|div)>/i.exec(
-      inner3
+      inner4
     )?.[1] ?? "";
-    const pic = absUrl(base2, rawPic);
+    const pic = absUrl2(base2, rawPic);
     const item = { vod_id: id, vod_name: title };
     if (pic) item.vod_pic = pic;
     const remark = textOf3(remarks);
@@ -11718,6 +12020,30 @@ function extractVodId(rawId2) {
   if (/^\d+$/.test(raw)) return raw;
   return /(\d+)\s*$/.exec(raw)?.[1] ?? "";
 }
+function cleanDetailText(raw) {
+  return textOf3(String(raw ?? "")).replace(/\u3000+/g, " ").replace(/\s+/g, " ").trim();
+}
+function normalizeDetailPeople(raw) {
+  return cleanDetailText(raw).split(/[,，、/]+/).map((part) => part.trim()).filter((part) => part && !/^(?:未知|暂无|无|不详|n\/a|-|—)$/i.test(part)).join(" / ");
+}
+function parseDetailMetaPairs(html) {
+  const pairs = /* @__PURE__ */ new Map();
+  const labels = ["分类", "地区", "区域", "年份", "年代", "语言", "导演", "導演", "主演", "演员", "演員"];
+  const labelGroup = labels.join("|");
+  for (const block of html.matchAll(
+    /<div\b[^>]*\bclass=["'][^"']*\bdetail-meta\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi
+  )) {
+    const flat = cleanDetailText(block[1] ?? "");
+    if (!flat) continue;
+    const re = new RegExp(`(?:^|\\s)(${labelGroup})\\s*[：:]\\s*(.*?)(?=\\s+(?:${labelGroup})\\s*[：:]|$)`, "g");
+    for (const m of flat.matchAll(re)) {
+      const key = (m[1] ?? "").trim();
+      const value2 = (m[2] ?? "").trim();
+      if (key && value2 && !pairs.has(key)) pairs.set(key, value2);
+    }
+  }
+  return pairs;
+}
 function parseDetailHtml(html, base2, id) {
   const titleBlock = /<h1\b[^>]*\bclass=["'][^"']*\bdetail-title\b[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? "";
   if (!titleBlock && !html.includes(DETAIL_PATH + id + ".html")) return null;
@@ -11741,7 +12067,7 @@ function parseDetailHtml(html, base2, id) {
   const posterImg = /<img\b[^>]*>/i.exec(posterBlock)?.[0] ?? "";
   const ogImage = /<meta\b[^>]*\bproperty=["']og:image["'][^>]*>/i.exec(html)?.[0] ?? /<meta\b[^>]*\bcontent=["'][^"']+["'][^>]*\bproperty=["']og:image["'][^>]*>/i.exec(html)?.[0] ?? "";
   const rawPic = attrOf(posterImg, "data-original") || attrOf(posterImg, "data-src") || attrOf(posterImg, "src") || attrOf(ogImage, "content");
-  const pic = absUrl(base2, rawPic);
+  const pic = absUrl2(base2, rawPic);
   const vod = {
     vod_id: id,
     vod_name: title,
@@ -11756,6 +12082,22 @@ function parseDetailHtml(html, base2, id) {
   if (year) vod.vod_year = year;
   const area = /地区[：:]\s*([^\s]+)/.exec(pageText)?.[1];
   if (area) vod.vod_area = area;
+  const metaPairs = parseDetailMetaPairs(html);
+  const pickMeta = (labels) => {
+    for (const label of labels) {
+      const value2 = metaPairs.get(label);
+      if (value2) return value2;
+    }
+    for (const label of labels) {
+      const m = new RegExp(`${label}\\s*[：:]\\s*([^\\s]+)`).exec(pageText);
+      if (m?.[1]) return m[1];
+    }
+    return "";
+  };
+  const director = normalizeDetailPeople(pickMeta(["导演", "導演"]));
+  if (director) vod.vod_director = director.slice(0, 200);
+  const actor = normalizeDetailPeople(pickMeta(["主演", "演员", "演員"]));
+  if (actor) vod.vod_actor = actor.slice(0, 600);
   const descBlock = /<div\b[^>]*\bclass=["'][^"']*\bdetail-desc\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? "";
   const descP = /<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(descBlock)?.[1] ?? "";
   const content = textOf3(descP);
@@ -11975,20 +12317,20 @@ async function collectResources(ctx, base2, id, session) {
   return { items: stream.items, warning: stream.warning ?? "" };
 }
 function providerOfPlatform(name) {
-  const text2 = String(name ?? "").toLowerCase().replace(/\s+/g, "");
-  if (!text2) return null;
-  if (text2.includes("磁力") || text2.includes("magnet") || text2.includes("pikpak") || text2.includes("阿里") || text2.includes("aliyun") || text2.includes("alipan")) {
+  const text3 = String(name ?? "").toLowerCase().replace(/\s+/g, "");
+  if (!text3) return null;
+  if (text3.includes("磁力") || text3.includes("magnet") || text3.includes("pikpak") || text3.includes("阿里") || text3.includes("aliyun") || text3.includes("alipan")) {
     return null;
   }
-  if (text2.includes("夸克") || text2 === "quark") return "quark";
-  if (text2.includes("百度") || text2 === "baidu") return "baidu";
-  if (text2.includes("uc")) return "uc";
-  if (text2.includes("115")) return "pan115";
-  if (text2.includes("123")) return "pan123";
-  if (text2.includes("天翼") || text2.includes("189") || text2 === "pan189") return "pan189";
-  if (text2.includes("移动") || text2.includes("139") || text2 === "pan139") return "pan139";
-  if (text2.includes("光鸭") || text2.includes("guangya")) return "guangya";
-  if (text2.includes("迅雷") || text2.includes("thunder") || text2.includes("xunlei")) return "thunder";
+  if (text3.includes("夸克") || text3 === "quark") return "quark";
+  if (text3.includes("百度") || text3 === "baidu") return "baidu";
+  if (text3.includes("uc")) return "uc";
+  if (text3.includes("115")) return "pan115";
+  if (text3.includes("123")) return "pan123";
+  if (text3.includes("天翼") || text3.includes("189") || text3 === "pan189") return "pan189";
+  if (text3.includes("移动") || text3.includes("139") || text3 === "pan139") return "pan139";
+  if (text3.includes("光鸭") || text3.includes("guangya")) return "guangya";
+  if (text3.includes("迅雷") || text3.includes("thunder") || text3.includes("xunlei")) return "thunder";
   return null;
 }
 function providerRank(provider) {
@@ -11998,7 +12340,24 @@ function providerRank(provider) {
 function isNeutralPlatformLabel(name) {
   return name === "" || /^(?:other|unknown|none|null|undefined)$/i.test(name.trim());
 }
-function selectCandidates(items) {
+var LISTING_CREDENTIAL_REQUIREMENTS = {
+  pan115: { panId: "p115", field: "cookie" },
+  pan123: { panId: "p123", field: "cookie" }
+};
+function hasNonEmptyCredential(record, field) {
+  if (!isRecord3(record)) return false;
+  const value2 = record[field];
+  return typeof value2 === "string" && value2.trim().length > 0;
+}
+function providerCanList(ctx, provider) {
+  const required = LISTING_CREDENTIAL_REQUIREMENTS[provider];
+  if (!required) return true;
+  const localMap = isRecord3(ctx.creds) ? ctx.creds[required.panId] : void 0;
+  const local = isRecord3(localMap) && Object.keys(localMap).length > 0 ? localMap : null;
+  if (local) return hasNonEmptyCredential(local, required.field);
+  return hasNonEmptyCredential(readPanCreds(required.panId), required.field);
+}
+function selectCandidates(items, canOpenProvider = () => true) {
   const buckets = /* @__PURE__ */ new Map();
   const seen = /* @__PURE__ */ new Set();
   for (const item of items) {
@@ -12006,6 +12365,7 @@ function selectCandidates(items) {
     if (!item.link.includes(OPEN_PATH)) continue;
     const provider = providerOfPlatform(item.platform);
     if (!provider) continue;
+    if (!canOpenProvider(provider)) continue;
     const dedupeKey = item.id || item.link;
     if (seen.has(dedupeKey)) continue;
     seen.add(dedupeKey);
@@ -12016,8 +12376,65 @@ function selectCandidates(items) {
   }
   const ordered = [];
   const providers = [...buckets.keys()].sort((a, b) => providerRank(a) - providerRank(b));
-  for (const provider of providers) ordered.push(...buckets.get(provider) ?? []);
+  for (const provider of providers) {
+    for (const item of buckets.get(provider) ?? []) {
+      if (ordered.length >= MAX_OPEN_CANDIDATES) return ordered;
+      ordered.push(item);
+    }
+  }
   return ordered;
+}
+function decodeQueryComponent(text3) {
+  const raw = text3.replace(/\+/g, " ");
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+function isPasswordQueryKey(key, provider) {
+  const lower = key.toLowerCase();
+  if (provider === "guangya" && lower === "code") return true;
+  if (/^(?:pwd|password|passwd|passcode|receive_code|accesscode|access_code)$/.test(lower)) {
+    return true;
+  }
+  return /提取码|访问码|密码|口令/.test(key);
+}
+function canonicalShareKey(provider, rawUrl) {
+  const trimmed = String(rawUrl ?? "").trim();
+  if (!trimmed) return provider + "||";
+  let main2 = trimmed;
+  let fragment = "";
+  const hashAt = trimmed.indexOf("#");
+  if (hashAt >= 0) {
+    main2 = trimmed.slice(0, hashAt);
+    fragment = trimmed.slice(hashAt);
+  }
+  let query = "";
+  const queryAt = main2.indexOf("?");
+  if (queryAt >= 0) {
+    query = main2.slice(queryAt + 1);
+    main2 = main2.slice(0, queryAt);
+  }
+  let normalizedBase = main2.replace(/\/+$/, "");
+  const originMatch = /^(https?:\/\/[^/]+)(\/.*)?$/i.exec(main2);
+  if (originMatch) {
+    const origin = (originMatch[1] ?? "").toLowerCase();
+    const path3 = (originMatch[2] ?? "").replace(/\/+$/, "");
+    normalizedBase = origin + path3;
+  }
+  const params = [];
+  for (const part of query.split("&")) {
+    if (!part) continue;
+    const eq = part.indexOf("=");
+    const key = decodeQueryComponent(eq >= 0 ? part.slice(0, eq) : part);
+    if (isPasswordQueryKey(key, provider)) continue;
+    const value2 = decodeQueryComponent(eq >= 0 ? part.slice(eq + 1) : "");
+    params.push(encodeURIComponent(key) + "=" + encodeURIComponent(value2));
+  }
+  params.sort();
+  const suffix = params.length > 0 ? "?" + params.join("&") : "";
+  return provider + "|" + normalizedBase + suffix + fragment;
 }
 function passwordParamPresent(url, provider) {
   if (provider === "guangya") return /[?&#]code=[^&#\s]+/i.test(url);
@@ -12027,15 +12444,17 @@ function addPassword(url, password, provider) {
   if (!password || passwordParamPresent(url, provider)) return url;
   return appendQueryParam(url, provider === "guangya" ? "code" : "pwd", password);
 }
-async function openResource(ctx, base2, session, item) {
+async function openResource(ctx, base2, session, item, deadline) {
   const selectedProvider = providerOfPlatform(item.platform);
   if (!selectedProvider) throw new PankuSiteError("已过滤的网盘平台：" + item.platform);
   const full = resolveSameOriginUrl(base2, item.link);
   if (!full || full.indexOf(OPEN_PATH) < 0) {
     throw new PankuSiteError("资源链接不是盘库同域 open.php");
   }
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) throw new PankuSiteError(OPEN_TIMEOUT_NOTE);
   const res = await requestSite(ctx, base2, session, withJsonFlag(full), {
-    timeoutMs: requestTimeout(ctx, 15e3)
+    timeoutMs: Math.min(requestTimeout(ctx, 15e3), remaining)
   });
   const data = parseJsonRecord(res.body ?? "");
   if (isSuccessStatus(res.status) && data && data.success === true) {
@@ -12046,7 +12465,7 @@ async function openResource(ctx, base2, session, item) {
   const retryableMessage = /稍后再试|暂未取得|暂时|正在|处理中|超时|timeout|繁忙|稍后/i.test(msg);
   const canFallbackProgress = res.status === 503 || res.status === 200 && data !== null && data.success !== true && retryableMessage;
   if (canFallbackProgress) {
-    return await openResourceViaProgress(ctx, base2, session, full, item, selectedProvider);
+    return await openResourceViaProgress(ctx, base2, session, full, item, selectedProvider, deadline);
   }
   if (!isSuccessStatus(res.status)) throw new PankuSiteError(responseFailure("盘库资源打开", res));
   if (!data) throw new PankuSiteError("盘库资源打开响应不是 JSON");
@@ -12099,13 +12518,15 @@ function parseProgressResult(body) {
   if (final) return final;
   throw new PankuSiteError(lastMessage || "progress=1 没有返回 result 事件");
 }
-async function openResourceViaProgress(ctx, base2, session, fullLink, item, selectedProvider) {
+async function openResourceViaProgress(ctx, base2, session, fullLink, item, selectedProvider, deadline) {
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) throw new PankuSiteError(OPEN_TIMEOUT_NOTE);
   const res = await requestSite(ctx, base2, session, withProgressFlag(fullLink), {
     headers: {
       Accept: "text/event-stream",
       "Cache-Control": "no-store"
     },
-    timeoutMs: requestTimeout(ctx, 3e4)
+    timeoutMs: Math.min(requestTimeout(ctx, 3e4), remaining)
   });
   if (!isSuccessStatus(res.status)) throw new PankuSiteError(responseFailure("盘库流式换链", res));
   const data = parseProgressResult(res.body ?? "");
@@ -12116,7 +12537,26 @@ async function openResourceViaProgress(ctx, base2, session, fullLink, item, sele
   }
   return openedShareFromPayload(data, item, selectedProvider);
 }
-async function openCandidates(ctx, base2, session, candidates) {
+async function settleWithin(task, timeoutMs) {
+  if (timeoutMs <= 0) {
+    task.catch(() => void 0);
+    return { kind: "timeout" };
+  }
+  let timer;
+  try {
+    const settled = task.then(
+      (value2) => ({ kind: "value", value: value2 }),
+      (error) => ({ kind: "error", error })
+    );
+    const timeout = new Promise((resolve) => {
+      timer = setTimeout(() => resolve({ kind: "timeout" }), timeoutMs);
+    });
+    return await Promise.race([settled, timeout]);
+  } finally {
+    if (timer !== void 0) clearTimeout(timer);
+  }
+}
+async function openCandidates(ctx, base2, session, candidates, deadline = Date.now() + OPEN_PHASE_BUDGET_MS) {
   const outcomes = new Array(candidates.length);
   let next = 0;
   async function worker() {
@@ -12126,16 +12566,25 @@ async function openCandidates(ctx, base2, session, candidates) {
       if (index >= candidates.length) return;
       const item = candidates[index];
       if (!item) continue;
-      try {
-        outcomes[index] = { ok: true, value: await openResource(ctx, base2, session, item) };
-      } catch (error) {
-        const message = errorMessage(error, "打开失败");
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) return;
+      const settled = await settleWithin(
+        openResource(ctx, base2, session, item, deadline),
+        remaining
+      );
+      if (settled.kind === "value") {
+        outcomes[index] = { ok: true, value: settled.value };
+      } else if (settled.kind === "timeout") {
+        outcomes[index] = { ok: false, error: OPEN_TIMEOUT_NOTE, gate: false };
+      } else {
+        const message = errorMessage(settled.error, "打开失败");
         outcomes[index] = {
           ok: false,
           error: message,
-          gate: error instanceof PankuGateError || isGateMessage(message)
+          gate: settled.error instanceof PankuGateError || isGateMessage(message)
         };
       }
+      if (Date.now() >= deadline) return;
     }
   }
   const width = Math.max(1, Math.min(OPEN_POOL_SIZE, candidates.length));
@@ -12145,13 +12594,29 @@ async function openCandidates(ctx, base2, session, candidates) {
   const opened = [];
   const errors = [];
   let gateMessage = "";
+  let timedOut = 0;
   for (const outcome of outcomes) {
     if (!outcome) continue;
     if (outcome.ok) opened.push(outcome.value);
     else {
+      if (outcome.error === OPEN_TIMEOUT_NOTE) {
+        timedOut += 1;
+        if (outcome.gate && !gateMessage) gateMessage = outcome.error;
+        continue;
+      }
       errors.push(outcome.error);
       if (outcome.gate && !gateMessage) gateMessage = outcome.error;
     }
+  }
+  let skipped = 0;
+  for (const outcome of outcomes) {
+    if (outcome === void 0) skipped += 1;
+  }
+  const unfinished = timedOut + skipped;
+  if (unfinished > 0) {
+    errors.push(
+      OPEN_TIMEOUT_NOTE + "（" + String(unfinished) + " 个未完成" + (skipped > 0 ? "，其中跳过 " + String(skipped) + " 个候选" : "") + "）"
+    );
   }
   return { opened, errors, gateMessage };
 }
@@ -12164,6 +12629,76 @@ function summarizeOpenErrors(errors) {
   const suffix = errors.length > picked.length ? "；另有 " + String(errors.length - picked.length) + " 个错误" : "";
   return picked.join("；") + suffix;
 }
+function emptyExpandGroup(timedOut = false) {
+  return { nodes: [], errors: [], timedOut };
+}
+function normalizeExpandResult(value2) {
+  const obj = asObject2(value2) ?? {};
+  const rawNodes = Array.isArray(obj.nodes) ? obj.nodes : [];
+  const nodes2 = rawNodes.filter((node) => {
+    const record = asObject2(node);
+    return record !== null && Array.isArray(record.files) && record.files.length > 0;
+  });
+  const errors = Array.isArray(obj.errors) ? obj.errors.filter((message) => typeof message === "string" && message.length > 0) : [];
+  return { nodes: nodes2, errors, timedOut: false };
+}
+async function resolveGroupWithin(hub, links, deadline) {
+  if (links.length === 0) return emptyExpandGroup();
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) return emptyExpandGroup(true);
+  let timer;
+  try {
+    const resolved = hub.resolveShare([...links]).then(
+      (value2) => ({ kind: "done", value: value2 }),
+      (error) => ({ kind: "error", error })
+    );
+    const timeout = new Promise((resolve) => {
+      timer = setTimeout(() => resolve({ kind: "timeout" }), remaining);
+    });
+    const raced = await Promise.race([resolved, timeout]);
+    if (raced.kind === "timeout") return emptyExpandGroup(true);
+    if (raced.kind === "error") {
+      return {
+        nodes: [],
+        errors: [errorMessage(raced.error, "网盘解析失败")],
+        timedOut: false
+      };
+    }
+    return normalizeExpandResult(raced.value);
+  } catch (error) {
+    return {
+      nodes: [],
+      errors: [errorMessage(error, "网盘解析失败")],
+      timedOut: false
+    };
+  } finally {
+    if (timer !== void 0) clearTimeout(timer);
+  }
+}
+async function waitForExpandGroup(group, timeoutMs) {
+  if (timeoutMs <= 0) {
+    group.catch(() => void 0);
+    return emptyExpandGroup(true);
+  }
+  let timer;
+  try {
+    const settled = group.then(
+      (result) => ({ kind: "done", result }),
+      () => ({
+        kind: "done",
+        result: emptyExpandGroup(true)
+      })
+    );
+    const timeout = new Promise((resolve) => {
+      timer = setTimeout(() => resolve({ kind: "timeout" }), timeoutMs);
+    });
+    const raced = await Promise.race([settled, timeout]);
+    if (raced.kind === "timeout") return emptyExpandGroup(true);
+    return raced.result;
+  } finally {
+    if (timer !== void 0) clearTimeout(timer);
+  }
+}
 async function expandShareLinks(vod, links, ctx) {
   if (links.length === 0) {
     return { list: [vod], message: "没有可交给网盘中枢的分享链接", error_code: "SITE_UNAVAILABLE" };
@@ -12171,9 +12706,21 @@ async function expandShareLinks(vod, links, ctx) {
   setActiveCreds(ctx.creds);
   try {
     const hub = getPanHub();
-    const result = await hub.resolveShare([...links]);
-    const nodes2 = Array.isArray(result.nodes) ? result.nodes.filter((node) => Array.isArray(node.files) && node.files.length > 0) : [];
-    const errors = Array.isArray(result.errors) ? result.errors.filter((message) => typeof message === "string" && message.length > 0) : [];
+    const deadline = Date.now() + EXPAND_PHASE_BUDGET_MS;
+    const primaryCount = Math.min(links.length, EXPAND_PRIMARY_LINKS);
+    const primaryPromise = resolveGroupWithin(hub, links.slice(0, primaryCount), deadline);
+    const hasSecondary = primaryCount < links.length;
+    const secondaryPromise = hasSecondary ? resolveGroupWithin(hub, links.slice(primaryCount), deadline) : Promise.resolve(emptyExpandGroup());
+    const primary = await primaryPromise;
+    let secondary = emptyExpandGroup();
+    if (hasSecondary) {
+      const remaining = deadline - Date.now();
+      const waitMs = primary.nodes.length > 0 ? Math.min(remaining, EXPAND_SECONDARY_GRACE_MS) : remaining;
+      secondary = await waitForExpandGroup(secondaryPromise, waitMs);
+    }
+    const nodes2 = [...primary.nodes, ...secondary.nodes];
+    const errors = [...primary.errors, ...secondary.errors];
+    if (primary.timedOut || secondary.timedOut) errors.push(EXPAND_TIMEOUT_NOTE);
     if (nodes2.length === 0) {
       const message = errors.length > 0 ? errors.join("；") : "没有找到可播放的网盘资源";
       const info = panErrorInfo(message);
@@ -12230,11 +12777,17 @@ async function detail(ctx, rawId2) {
       error_code: "SITE_UNAVAILABLE"
     };
   }
-  const candidates = selectCandidates(resources.items);
+  const candidates = selectCandidates(resources.items, (provider) => providerCanList(ctx, provider));
   if (candidates.length === 0) {
     return { list: [vod], message: "盘库资源列表中没有可用的网盘资源" };
   }
-  const batch = await openCandidates(ctx, base2, session, candidates);
+  const batch = await openCandidates(
+    ctx,
+    base2,
+    session,
+    candidates,
+    Date.now() + OPEN_PHASE_BUDGET_MS
+  );
   if (batch.opened.length === 0) {
     const message = batch.errors.length > 0 ? summarizeOpenErrors(batch.errors) : "没有可用分享链接";
     if (batch.gateMessage) {
@@ -12245,8 +12798,9 @@ async function detail(ctx, rawId2) {
   const links = [];
   const seenLinks = /* @__PURE__ */ new Set();
   for (const opened of batch.opened) {
-    if (seenLinks.has(opened.url)) continue;
-    seenLinks.add(opened.url);
+    const key = canonicalShareKey(opened.provider, opened.url);
+    if (seenLinks.has(key)) continue;
+    seenLinks.add(key);
     links.push(opened.url);
   }
   const expanded = await expandShareLinks(vod, links, ctx);
@@ -12304,6 +12858,237 @@ async function play(ctx, tok, _flag) {
   }
 }
 var pankuModule = { search, detail, play };
+function parseRawResourceStream(body) {
+  const payloads = extractSseDataLines(body);
+  if (payloads.length === 0) {
+    return { kind: "error", message: "盘库资源接口返回了无法解析的内容" };
+  }
+  const items = [];
+  const errors = [];
+  const gateMessages = [];
+  let parsedCount = 0;
+  for (const payload of payloads) {
+    if (payload.trim() === "[DONE]") continue;
+    const event = parseJsonRecord(payload);
+    if (!event) continue;
+    parsedCount += 1;
+    const type = strValue(event.type).toLowerCase();
+    if (type === "item") {
+      const obj = asObject2(event.item);
+      if (!obj) continue;
+      items.push({
+        id: strValue(obj.id),
+        kind: strValue(obj.kind),
+        platform: strValue(obj.platform),
+        title: strValue(obj.title),
+        password: strValue(obj.password),
+        link: strValue(obj.link),
+        directoryLink: strValue(obj.directory_link),
+        raw: obj
+      });
+      continue;
+    }
+    if (type === "error") {
+      const message = strValue(event.message).trim() || "盘库资源接口返回错误事件";
+      errors.push(message);
+      if (isGateMessage(message)) gateMessages.push(message);
+    }
+  }
+  if (parsedCount === 0) {
+    return { kind: "error", message: "盘库资源接口没有可解析的 SSE 事件" };
+  }
+  if (items.length > 0) {
+    const warning = errors.length > 0 ? errors.join("；") : void 0;
+    return { kind: "ok", items, ...warning ? { warning } : {} };
+  }
+  if (gateMessages.length > 0) return { kind: "gate", message: gateMessages[0] ?? "请先完成人机验证" };
+  if (errors.length > 0) return { kind: "error", message: errors.join("；") };
+  return { kind: "ok", items: [] };
+}
+async function fetchRawResourceStream(ctx, base2, id, session) {
+  const res = await requestSite(
+    ctx,
+    base2,
+    session,
+    FETCH_PATH + "?vod_id=" + encodeURIComponent(id),
+    { timeoutMs: requestTimeout(ctx, 2e4) }
+  );
+  if (res.status !== 200) {
+    return { kind: "error", message: responseFailure("盘库资源接口", res) };
+  }
+  const stream = parseRawResourceStream(res.body ?? "");
+  if (stream.kind === "ok" && res.truncated && !stream.warning) {
+    return { ...stream, warning: "盘库资源流超过宿主 4MB 上限，列表可能不完整" };
+  }
+  return stream;
+}
+async function fetchRawResourceStreamWithRetry(ctx, base2, id, session) {
+  let stream = await fetchRawResourceStream(ctx, base2, id, session);
+  if (stream.kind === "error") {
+    await pause(TRANSIENT_RETRY_DELAY_MS);
+    stream = await fetchRawResourceStream(ctx, base2, id, session);
+  }
+  return stream;
+}
+async function collectRawResources(ctx, base2, id, session) {
+  let stream = await fetchRawResourceStreamWithRetry(ctx, base2, id, session);
+  if (stream.kind === "gate") {
+    await passGate(ctx, base2, session, false);
+    stream = await fetchRawResourceStreamWithRetry(ctx, base2, id, session);
+  }
+  if (stream.kind === "gate") {
+    await passGate(ctx, base2, session, true);
+    stream = await fetchRawResourceStreamWithRetry(ctx, base2, id, session);
+  }
+  if (stream.kind === "gate") {
+    throw new PankuGateError("盘库人机验证通过后资源接口仍要求验证");
+  }
+  if (stream.kind === "error") throw new PankuSiteError(stream.message);
+  return { items: stream.items, warning: stream.warning ?? "" };
+}
+async function fetchPankuRawResources(ctx, rawId2) {
+  const id = extractVodId(String(rawId2 ?? ""));
+  if (!id) throw new PankuSiteError("盘库影片 ID 无效");
+  const bases = orderedBases(ctx);
+  if (bases.length === 0) throw new PankuSiteError("站点没有可用域名");
+  let vod = null;
+  let base2 = "";
+  let lastError = "";
+  for (const candidate of bases) {
+    try {
+      vod = await fetchDetailPage2(ctx, candidate, id);
+      base2 = candidate;
+      preferredBase = candidate;
+      break;
+    } catch (error) {
+      lastError = errorMessage(error, "详情页失败");
+      if (looksCancelled(lastError)) break;
+    }
+  }
+  if (!vod || !base2) throw new PankuSiteError("盘库详情失败：" + lastError);
+  const session = getSession(ctx, base2);
+  const resources = await withSessionLock(session, () => collectRawResources(ctx, base2, id, session));
+  return {
+    vod,
+    base: base2,
+    items: resources.items,
+    ...resources.warning ? { warning: resources.warning } : {}
+  };
+}
+var PANKU_MAGNET_OPEN_CONCURRENCY = 6;
+var PANKU_MAGNET_OPEN_BUDGET_MS = 24e3;
+function isMagnetResourceItem(item) {
+  return item.kind.toLowerCase() === "magnet" || /磁力|magnet/i.test(item.platform);
+}
+function magnetFromOpenPayload(data) {
+  for (const key of ["magnet", "url", "link"]) {
+    const value2 = strValue(data[key]).trim();
+    if (/^magnet:\?/i.test(value2)) return value2;
+  }
+  const hash = strValue(data.hash ?? data.info_hash ?? data.infohash).trim();
+  if (/^[0-9a-f]{40}$/i.test(hash)) return "magnet:?xt=urn:btih:" + hash;
+  if (/^[A-Z2-7]{32}$/i.test(hash)) return "magnet:?xt=urn:btih:" + hash;
+  return "";
+}
+async function openMagnetResource(ctx, base2, session, item, deadline) {
+  const full = resolveSameOriginUrl(base2, item.link);
+  if (!full || full.indexOf(OPEN_PATH) < 0) {
+    throw new PankuSiteError("资源链接不是盘库同域 open.php");
+  }
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) throw new PankuSiteError(OPEN_TIMEOUT_NOTE);
+  const res = await requestSite(ctx, base2, session, withJsonFlag(full), {
+    timeoutMs: Math.min(requestTimeout(ctx, 15e3), remaining)
+  });
+  const data = parseJsonRecord(res.body ?? "");
+  if (isSuccessStatus(res.status) && data && data.success === true) {
+    const magnet = magnetFromOpenPayload(data);
+    if (magnet) return magnet;
+    throw new PankuSiteError("open.php 未返回有效磁力链接");
+  }
+  const msg = data ? strValue(data.message).trim() : "";
+  if (msg && isGateMessage(msg)) throw new PankuGateError(msg);
+  const retryableMessage = /稍后再试|暂未取得|暂时|正在|处理中|超时|timeout|繁忙|稍后/i.test(msg);
+  const canFallbackProgress = res.status === 503 || res.status === 200 && data !== null && data.success !== true && retryableMessage;
+  if (canFallbackProgress) {
+    const left = deadline - Date.now();
+    if (left <= 0) throw new PankuSiteError(OPEN_TIMEOUT_NOTE);
+    const progress = await requestSite(ctx, base2, session, withProgressFlag(full), {
+      headers: { Accept: "text/event-stream", "Cache-Control": "no-store" },
+      timeoutMs: Math.min(requestTimeout(ctx, 3e4), left)
+    });
+    if (!isSuccessStatus(progress.status)) throw new PankuSiteError(responseFailure("盘库磁力流式换链", progress));
+    const final = parseProgressResult(progress.body ?? "");
+    if (final.success !== true) {
+      const finalMsg = strValue(final.message).trim() || "progress=1 result 未返回 success=true";
+      if (isGateMessage(finalMsg)) throw new PankuGateError(finalMsg);
+      throw new PankuSiteError(finalMsg);
+    }
+    const magnet = magnetFromOpenPayload(final);
+    if (!magnet) throw new PankuSiteError("progress=1 未返回有效磁力链接");
+    return magnet;
+  }
+  if (!isSuccessStatus(res.status)) throw new PankuSiteError(responseFailure("盘库磁力打开", res));
+  if (!data) throw new PankuSiteError("盘库磁力打开响应不是 JSON");
+  throw new PankuSiteError(msg || "open.php 未返回 success=true");
+}
+async function fetchPankuMagnetResources(ctx, rawId2) {
+  const raw = await fetchPankuRawResources(ctx, rawId2);
+  const magnetItems = raw.items.filter(isMagnetResourceItem);
+  const session = getSession(ctx, raw.base);
+  const deadline = Date.now() + PANKU_MAGNET_OPEN_BUDGET_MS;
+  const results = new Array(
+    magnetItems.length
+  );
+  let cursor = 0;
+  const worker = async () => {
+    for (; ; ) {
+      const index = cursor;
+      cursor += 1;
+      if (index >= magnetItems.length) return;
+      const item = magnetItems[index];
+      if (!item) continue;
+      try {
+        const magnet = await openMagnetResource(ctx, raw.base, session, item, deadline);
+        results[index] = { item, magnet };
+      } catch (error) {
+        results[index] = { item, error: errorMessage(error, "磁力打开失败") };
+      }
+    }
+  };
+  const workers = [];
+  for (let i = 0; i < Math.min(PANKU_MAGNET_OPEN_CONCURRENCY, magnetItems.length); i += 1) {
+    workers.push(worker());
+  }
+  await Promise.all(workers);
+  const magnets = [];
+  const failed = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const entry of results) {
+    if (!entry) continue;
+    const { item } = entry;
+    if (entry.magnet) {
+      const key = entry.magnet.trim().toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      magnets.push({
+        id: item.id,
+        title: item.title || "磁力资源 " + String(magnets.length + 1),
+        magnet: entry.magnet,
+        platform: item.platform || "磁力"
+      });
+    } else {
+      failed.push({ id: item.id, title: item.title, message: entry.error ?? "磁力打开失败" });
+    }
+  }
+  return {
+    vod: raw.vod,
+    base: raw.base,
+    magnets,
+    failed,
+    ...raw.warning ? { warning: raw.warning } : {}
+  };
+}
 
 // src/engine/sites/pan4k/guanying.ts
 init_log();
@@ -12446,13 +13231,13 @@ async function refreshAppAuth(ctx, session) {
   session.appAuthAt = Date.now();
   return true;
 }
-function balancedJsonSlice(text2, start) {
-  if (text2[start] !== "{") return null;
+function balancedJsonSlice(text3, start) {
+  if (text3[start] !== "{") return null;
   let depth = 0;
   let inString = false;
   let escaped = false;
-  for (let i = start; i < text2.length; i += 1) {
-    const ch = text2[i] ?? "";
+  for (let i = start; i < text3.length; i += 1) {
+    const ch = text3[i] ?? "";
     if (inString) {
       if (escaped) {
         escaped = false;
@@ -12469,7 +13254,7 @@ function balancedJsonSlice(text2, start) {
       depth += 1;
     } else if (ch === "}") {
       depth -= 1;
-      if (depth === 0) return text2.slice(start, i + 1);
+      if (depth === 0) return text3.slice(start, i + 1);
     }
   }
   return null;
@@ -12956,6 +13741,7 @@ function collectPanLinks(panlist) {
     let url = candidate.url;
     const isBaidu = /pan\.baidu\.com\/s\//i.test(url);
     const isGuangya = /(?:^|\.)guangyapan\.com$/i.test(hostOfUrl(url));
+    const isAliyun = /(?:^|\.)(?:aliyundrive|alipan)\.com$/i.test(hostOfUrl(url));
     if (isBaidu) {
       url = url.replace(/([?&]pwd=)([A-Za-z0-9]{4}).*$/i, "$1$2").replace(/\s*提取码[:：]\s*[A-Za-z0-9]+.*$/, "").trim();
     }
@@ -12965,6 +13751,8 @@ function collectPanLinks(panlist) {
         url += (url.includes("?") ? "&" : "?") + "pwd=" + code;
       } else if (isGuangya) {
         url += (url.includes("?") ? "&" : "?") + "code=" + code;
+      } else if (isAliyun) {
+        url += (url.includes("?") ? "&" : "?") + "pwd=" + code;
       } else {
         url += `（访问码：${code}）`;
       }
@@ -13000,7 +13788,7 @@ async function detail2(ctx, id) {
       }
       const d = parsed;
       const title = strOf(d.title).trim() || ref.id;
-      const pic = strOf(d.pic).trim() || `${POSTER_BASE}/${encodeURIComponent(ref.cate)}/${encodeURIComponent(ref.id)}/256.webp`;
+      const pic = strOf(d.pic).trim() || `${POSTER_BASE}/${encodeURIComponent(ref.cate)}/${encodeURIComponent(ref.id)}/384.webp`;
       const vod = {
         vod_id: `${ref.id}|${ref.cate}`,
         vod_name: title,
@@ -13099,6 +13887,182 @@ async function play2(ctx, tok, _flag) {
   }
 }
 var guanyingModule = { search: search2, detail: detail2, play: play2 };
+async function fetchGuanyingDetailRaw(ctx, id) {
+  const raw = strOf(id).trim();
+  if (!raw) throw new SiteRequestError("transport", "观影参数无效");
+  const ref = parseDetailId(raw);
+  if (!ref) throw new SiteRequestError("transport", "观影参数无效");
+  return withSession2(ctx, async (session) => {
+    const detailPath = `/${encodeURIComponent(ref.cate)}/${encodeURIComponent(ref.id)}`;
+    const detailUrl = session.origin + detailPath;
+    const detailRes = await sessionFetch(ctx, session, detailPath);
+    ensurePageOk(detailRes);
+    const parsed = extractAssignedJson(strOf(detailRes.body), "_obj.d");
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new SiteRequestError("transport", "详情页未找到 _obj.d");
+    }
+    const d = parsed;
+    const title = strOf(d.title).trim() || ref.id;
+    const pic = strOf(d.pic).trim() || `${POSTER_BASE}/${encodeURIComponent(ref.cate)}/${encodeURIComponent(ref.id)}/384.webp`;
+    const vod = {
+      vod_id: `${ref.id}|${ref.cate}`,
+      vod_name: title,
+      vod_pic: pic,
+      vod_play_from: "",
+      vod_play_url: ""
+    };
+    const year = strOf(d.year).trim();
+    if (year) vod.vod_year = year;
+    const contentRaw = strOf(d.introduce) || strOf(d.summary) || strOf(d.content);
+    if (contentRaw.trim()) vod.vod_content = textOf3(contentRaw);
+    const actor = joinArray(d.zhuyan);
+    if (actor) vod.vod_actor = actor;
+    const director = joinArray(d.daoyan);
+    if (director) vod.vod_director = director;
+    const area = joinArray(d.diqu);
+    if (area) vod.vod_area = area;
+    const status = textOf3(strOf(d.status));
+    if (status) vod.vod_remarks = status;
+    const downPath = `/res/downurl/${encodeURIComponent(ref.cate)}/${encodeURIComponent(ref.id)}`;
+    const downRes = await sessionFetch(ctx, session, downPath, { referer: detailUrl });
+    ensurePageOk(downRes);
+    let payload;
+    try {
+      const parsedDown = JSON.parse(strOf(downRes.body).trim());
+      if (!parsedDown || typeof parsedDown !== "object" || Array.isArray(parsedDown)) {
+        throw new Error("not object");
+      }
+      payload = parsedDown;
+    } catch {
+      throw new SiteRequestError("transport", "网盘列表返回非 JSON");
+    }
+    const code = strOf(payload.code).trim();
+    if (code && code !== "200") {
+      const msg = strOf(payload.msg) || strOf(payload.message) || `code ${code}`;
+      throw new SiteRequestError("transport", `网盘列表失败：${msg}`);
+    }
+    return { vod, downurl: payload, origin: session.origin, detailUrl };
+  });
+}
+async function fetchGuanyingPageRaw(ctx, pathOrUrl, opts) {
+  return withSession2(ctx, async (session) => {
+    const res = await sessionFetch(ctx, session, pathOrUrl, opts?.referer ? { referer: opts.referer } : {});
+    ensurePageOk(res);
+    return {
+      origin: session.origin,
+      finalUrl: res.url || pathOrUrl,
+      html: strOf(res.body)
+    };
+  });
+}
+function magnetFromGuanyingPayload(data) {
+  const rawMagnet = strOf(data.magnet).trim();
+  if (/^magnet:\?/i.test(rawMagnet)) {
+    const hash2 = /[?&]xt=urn:btih:([a-z0-9]+)/i.exec(rawMagnet)?.[1] ?? "";
+    return { magnet: rawMagnet, hash: hash2 };
+  }
+  const hash = strOf(data.hash ?? data.infohash ?? data.info_hash).trim();
+  if (/^[0-9a-f]{40}$/i.test(hash)) {
+    return { magnet: `magnet:?xt=urn:btih:${hash}`, hash };
+  }
+  if (/^[a-z2-7]{32}$/i.test(hash)) {
+    return { magnet: `magnet:?xt=urn:btih:${hash}`, hash };
+  }
+  return { magnet: "", hash: "" };
+}
+async function resolveGuanyingMagnetTokens(ctx, tokens2, referer) {
+  const unique = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of tokens2) {
+    const token = strOf(raw).trim();
+    if (!token || seen.has(token)) continue;
+    seen.add(token);
+    unique.push(token);
+  }
+  if (unique.length === 0) return {};
+  return withSession2(ctx, async (session) => {
+    const out = {};
+    const wait = (ms) => new Promise((resolve) => {
+      const g = globalThis;
+      if (typeof g.setTimeout === "function") g.setTimeout(() => resolve(), ms);
+      else resolve();
+    });
+    for (let index = 0; index < unique.length; index += 1) {
+      const token = unique[index] ?? "";
+      if (!token) continue;
+      if (index > 0) await wait(1100);
+      try {
+        let result = null;
+        for (let attempt = 0; attempt < 4; attempt += 1) {
+          if (attempt > 0) await wait(1250);
+          const res = await sessionFetch(ctx, session, `/res/magnet/${encodeURIComponent(token)}`, {
+            ...referer ? { referer } : {},
+            headers: { Accept: "application/json, text/plain, */*" }
+          });
+          ensurePageOk(res);
+          let data = null;
+          try {
+            const parsed = JSON.parse(strOf(res.body).trim());
+            if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+              data = parsed;
+            }
+          } catch {
+            data = null;
+          }
+          if (!data) {
+            result = { magnet: "", hash: "", error: "磁力接口返回非 JSON" };
+            break;
+          }
+          const code = strOf(data.code).trim();
+          if (code && code !== "200") {
+            const msg = strOf(data.msg) || strOf(data.message) || `code ${code}`;
+            if (/频繁|稍后再试|秒后再试|too many|rate limit/i.test(msg) && attempt < 3) continue;
+            result = { magnet: "", hash: "", error: msg };
+            break;
+          }
+          const found = magnetFromGuanyingPayload(data);
+          if (found.magnet) {
+            result = found;
+            break;
+          }
+          const list = data.list && typeof data.list === "object" ? data.list : null;
+          if (list) {
+            const values = Object.values(list).map((v) => strOf(v).trim()).filter(Boolean);
+            const entry = Array.isArray(list) ? values.length === 1 ? values[0] ?? "" : "" : strOf(list[token]).trim() || (values.length === 1 ? values[0] ?? "" : "");
+            if (/^magnet:\?/i.test(entry)) {
+              result = { magnet: entry, hash: /[?&]xt=urn:btih:([a-z0-9]+)/i.exec(entry)?.[1] ?? "" };
+              break;
+            }
+            if (/^(?:[0-9a-f]{40}|[a-z2-7]{32})$/i.test(entry)) {
+              result = { magnet: `magnet:?xt=urn:btih:${entry}`, hash: entry };
+              break;
+            }
+            if (values.length > 0 && values.every((v) => /^(?:[0-9a-f]{40}|[a-z2-7]{32})$/i.test(v))) {
+              result = {
+                magnet: "",
+                hash: "",
+                hashes: values,
+                error: `磁力接口返回多 hash 列表（${values.length} 条）`
+              };
+              break;
+            }
+            if (values.length > 0 && attempt < 2) continue;
+          }
+          result = {
+            magnet: "",
+            hash: "",
+            error: `磁力接口未返回 magnet/hash：${JSON.stringify(data).slice(0, 200)}`
+          };
+          break;
+        }
+        out[token] = result ?? { magnet: "", hash: "", error: "磁力接口未返回结果" };
+      } catch (e) {
+        out[token] = { magnet: "", hash: "", error: errorMessage2(e) };
+      }
+    }
+    return out;
+  });
+}
 
 // src/engine/sites/pan4k/jutou.ts
 init_log();
@@ -13140,19 +14104,34 @@ async function warmSession(ctx, origin) {
   const host2 = getHost();
   const base2 = origin.replace(/\/+$/, "");
   if (!base2) return null;
+  const timeoutMs = ctx.site.limits?.timeoutMs ?? 15e3;
   try {
-    const res = await host2.http({
+    const first = await host2.http({
       url: base2 + "/",
       method: "GET",
       headers: baseHeaders2(ctx),
-      timeoutMs: ctx.site.limits?.timeoutMs ?? 15e3,
+      timeoutMs,
       followRedirect: true,
       responseType: "text",
       charset: "utf-8",
       cancelToken: ctx.cancelToken
     });
+    let res = first;
+    let jar = mergeCookies2("", first.setCookies);
+    if (first.status === 403 && jar) {
+      res = await host2.http({
+        url: base2 + "/",
+        method: "GET",
+        headers: baseHeaders2(ctx, { Cookie: jar }),
+        timeoutMs,
+        followRedirect: true,
+        responseType: "text",
+        charset: "utf-8",
+        cancelToken: ctx.cancelToken
+      });
+      jar = mergeCookies2(jar, res.setCookies);
+    }
     if (res.status < 200 || res.status >= 400 || !res.body?.trim()) return null;
-    const jar = mergeCookies2("", res.setCookies);
     const finalOrigin = (originOf2(res.url || base2) || base2).replace(/\/+$/, "");
     return { base: finalOrigin, jar, expiresAt: Date.now() + SESSION_TTL_MS };
   } catch {
@@ -13192,20 +14171,26 @@ async function ensureSession(ctx, force = false) {
 async function jutouGet(ctx, target, session, referer) {
   const host2 = getHost();
   try {
-    const res = await host2.http({
+    const timeoutMs = ctx.site.limits?.timeoutMs ?? 15e3;
+    const request2 = () => host2.http({
       url: target,
       method: "GET",
       headers: baseHeaders2(ctx, {
         Referer: referer,
         ...session.jar ? { Cookie: session.jar } : {}
       }),
-      timeoutMs: ctx.site.limits?.timeoutMs ?? 15e3,
+      timeoutMs,
       followRedirect: true,
       responseType: "text",
       charset: "utf-8",
       cancelToken: ctx.cancelToken
     });
+    let res = await request2();
     session.jar = mergeCookies2(session.jar, res.setCookies);
+    if (res.status === 403 && session.jar) {
+      res = await request2();
+      session.jar = mergeCookies2(session.jar, res.setCookies);
+    }
     const finalUrl = res.url || target;
     const finalOrigin = originOf2(finalUrl);
     if (finalOrigin) {
@@ -13224,9 +14209,24 @@ async function jutouGet(ctx, target, session, referer) {
 function stripScripts(html) {
   return html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<noscript[\s\S]*?<\/noscript>/gi, " ");
 }
+function decodeEntities2(raw) {
+  return String(raw ?? "").replace(/&#x([0-9a-f]+);/gi, (m, h) => {
+    const code = Number.parseInt(h, 16);
+    return Number.isFinite(code) && code > 0 && code <= 1114111 ? String.fromCodePoint(code) : m;
+  }).replace(/&#(\d+);/g, (m, d) => {
+    const code = Number(d);
+    return Number.isFinite(code) && code > 0 && code <= 1114111 ? String.fromCodePoint(code) : m;
+  }).replace(/&nbsp;/gi, " ").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&amp;/gi, "&");
+}
+function cleanMeta(raw) {
+  return decodeEntities2(textOf3(String(raw ?? ""))).replace(/\[(?:展开全部|收起全部|展开|收起)\]/g, "").replace(/\u3000+/g, " ").replace(/\s+/g, " ").trim();
+}
+function stripProxySuffix(raw) {
+  return String(raw ?? "").replace(/@Referer=[\s\S]*$/i, "").replace(/@User-Agent=[\s\S]*$/i, "").trim();
+}
 function attrOf2(attrs, name) {
   const re = new RegExp(`\\b${name}\\s*=\\s*(["'])([\\s\\S]*?)\\1`, "i");
-  return (re.exec(attrs)?.[2] ?? "").replace(/&amp;/gi, "&").trim();
+  return decodeEntities2((re.exec(attrs)?.[2] ?? "").trim());
 }
 function detailPathOf(href) {
   let path3 = String(href ?? "").trim();
@@ -13239,58 +14239,116 @@ function detailPathOf(href) {
   if (["search", "fl", "user", "login", "about", "vodsearch", "index.php"].includes(section)) return null;
   return path3;
 }
-function parseSearchHtml2(html) {
-  const clean = stripScripts(html);
+function bestImageSrcFromTag(tag) {
+  return (attrOf2(tag, "data-original") || attrOf2(tag, "data-src") || attrOf2(tag, "data-lazy-src") || attrOf2(tag, "src")).trim();
+}
+function isUiImage(raw) {
+  const value2 = stripProxySuffix(String(raw ?? "").trim()).toLowerCase();
+  if (!value2 || /^(?:data|javascript|blob):/.test(value2)) return true;
+  const path3 = value2.split(/[?#]/)[0] ?? "";
+  if (/\.(?:svg|ico)$/.test(path3)) return true;
+  if (/(?:^|\/)skin\/(?:images?|icons?|img|css|js)\//.test(path3)) return true;
+  if (/(?:^|\/)(?:logo|site-logo|weblogo)(?:[-_.][^/]*)?\.(?:png|jpe?g|webp|gif)$/.test(path3)) return true;
+  const file = path3.split("/").pop() ?? "";
+  if (/^(?:tv|kk|uc|bd|xl|ali|ty|p115|p123|p139|p189|icon|avatar|loading|placeholder|default|spacer|qrcode|wechat|weixin|btn|play|arrow|search|close|gotop|top)\.(?:png|jpe?g|webp|gif)$/.test(
+    file
+  )) {
+    return true;
+  }
+  return false;
+}
+function firstUsableImage(block) {
+  for (const m of String(block ?? "").matchAll(/<img\b[^>]*>/gi)) {
+    const src = stripProxySuffix(bestImageSrcFromTag(m[0] ?? ""));
+    if (src && !isUiImage(src)) return src;
+  }
+  return "";
+}
+function listRemarksOf(block) {
+  const tags = /<span\b[^>]*class=["'][^"']*\btags\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(block)?.[1] ?? "";
+  const tagText2 = cleanMeta(tags);
+  if (tagText2) return tagText2;
+  const timeHtml = /<span\b[^>]*class=["'][^"']*\btime\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(block)?.[1] ?? /<div\b[^>]*class=["'][^"']*\bi\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(block)?.[1] ?? "";
+  return cleanMeta(timeHtml);
+}
+function anchorsOf(block) {
+  const out = [];
+  for (const m of String(block ?? "").matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = m[1] ?? "";
+    const inner4 = m[2] ?? "";
+    const href = detailPathOf(attrOf2(attrs, "href"));
+    if (!href) continue;
+    const alt = /<img\b[^>]*\balt\s*=\s*(["'])([\s\S]*?)\1/i.exec(inner4)?.[2] ?? "";
+    const title = cleanMeta(inner4) || attrOf2(attrs, "title") || decodeEntities2(alt);
+    const imgTag = /<img\b[^>]*>/i.exec(inner4)?.[0] ?? "";
+    const rawPic = imgTag ? bestImageSrcFromTag(imgTag) : "";
+    const pic = rawPic && !isUiImage(rawPic) ? stripProxySuffix(rawPic) : "";
+    out.push({ href, title, pic });
+  }
+  return out;
+}
+function parseSearchHtml2(html, baseUrl = "") {
+  const clean = stripScripts(String(html ?? ""));
   const out = [];
   const seen = /* @__PURE__ */ new Set();
-  const collect = (block) => {
-    const anchors = [...block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map((m) => {
-      const attrs = m[1] ?? "";
-      return {
-        href: attrOf2(attrs, "href"),
-        cls: attrOf2(attrs, "class"),
-        titleAttr: attrOf2(attrs, "title"),
-        text: textOf3(m[2] ?? "")
-      };
-    }).filter((a) => detailPathOf(a.href) !== null);
+  const addFrom = (anchorBlock, remarkSource) => {
+    const anchors = anchorsOf(anchorBlock);
+    if (anchors.length === 0) return;
+    const remarks = listRemarksOf(remarkSource);
     for (const a of anchors) {
-      const href = detailPathOf(a.href);
-      if (!href) continue;
-      const key = href;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push({
-        vod_id: href,
-        vod_name: a.text || a.titleAttr || ""
-      });
+      if (seen.has(a.href)) continue;
+      seen.add(a.href);
+      const item = { vod_id: a.href, vod_name: a.title };
+      if (remarks) item.vod_remarks = remarks.slice(0, 60);
+      if (a.pic) {
+        const pic = absUrl3(baseUrl, a.pic);
+        if (pic) item.vod_pic = pic;
+      }
+      out.push(item);
     }
   };
-  const lists = [...clean.matchAll(/<ul\b[^>]*class=["'][^"']*\berx-list\b[^"']*["'][^>]*>([\s\S]*?)<\/ul>/gi)];
-  for (const ul of lists) {
-    const inner3 = ul[1] ?? "";
-    for (const li of inner3.matchAll(/<li\b[^>]*class=["'][^"']*\bitem\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
-      const block = li[1] ?? "";
-      const main2 = /<div\b[^>]*class=["'][^"']*\ba\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(block);
-      collect(main2 ? main2[1] ?? "" : block);
+  const listBlocks = [];
+  for (const ul of clean.matchAll(/<ul\b[^>]*class=["'][^"']*\berx-list\b[^"']*["'][^>]*>([\s\S]*?)<\/ul>/gi)) {
+    for (const li of (ul[1] ?? "").matchAll(/<li\b[^>]*class=["'][^"']*\bitem\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
+      listBlocks.push(li[1] ?? "");
     }
+  }
+  for (const block of listBlocks) {
+    const main2 = /<div\b[^>]*class=["'][^"']*\ba\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(block)?.[1];
+    const mainAnchors = main2 ? anchorsOf(main2) : [];
+    if (main2 && mainAnchors.length > 0) addFrom(main2, block);
+    else addFrom(block, block);
   }
   if (out.length === 0) {
     for (const li of clean.matchAll(/<li\b[^>]*class=["'][^"']*\bitem\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
-      collect(li[1] ?? "");
+      const block = li[1] ?? "";
+      const main2 = /<div\b[^>]*class=["'][^"']*\ba\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(block)?.[1];
+      if (main2) addFrom(main2, block);
+      else addFrom(block, block);
     }
   }
-  if (out.length === 0) collect(clean);
+  if (out.length === 0) addFrom(clean, clean);
   return out;
 }
 function inferPageCount2(html, itemCount, pg) {
   let max = pg;
+  let hasExplicit = false;
   const total = /当前页\/总页数[^>]*>\s*\d+\s*\/\s*(\d+)/i.exec(html);
-  if (total) max = Math.max(max, Number(total[1] ?? 0) || 0);
+  if (total) {
+    const n = Number(total[1] ?? 0) || 0;
+    if (n > 0) {
+      max = Math.max(max, n);
+      hasExplicit = true;
+    }
+  }
   for (const m of html.matchAll(/[?&]page=(\d+)/gi)) {
     const n = Number(m[1] ?? 0);
-    if (n > max && n < 1e4) max = n;
+    if (n > max && n < 1e4) {
+      max = n;
+      hasExplicit = true;
+    }
   }
-  if (itemCount >= JUTOU_PAGE_SIZE) max = Math.max(max, pg + 1);
+  if (!hasExplicit && itemCount >= JUTOU_PAGE_SIZE) max = Math.max(max, pg + 1);
   return max;
 }
 function looksLikeResultPage(html) {
@@ -13306,27 +14364,55 @@ function normalizeDetailPath(raw) {
   return `/${s}`;
 }
 function detailTitle(html) {
-  const clean = stripScripts(html);
+  const clean = stripScripts(String(html ?? ""));
   const inArticle = /<article\b[\s\S]*?<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(clean)?.[1];
-  if (inArticle) return textOf3(inArticle);
+  if (inArticle) return cleanMeta(inArticle);
   const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(clean)?.[1];
-  if (h1) return textOf3(h1);
+  if (h1) return cleanMeta(h1);
   const t = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(clean)?.[1] ?? "";
-  return textOf3(t).replace(/\s*[-_|－].*$/, "").trim();
+  return cleanMeta(t).replace(/\s*[-_|－].*$/, "").trim();
 }
 function detailPoster(html) {
-  const og = /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i.exec(html) ?? /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i.exec(html);
-  if (og) return og[1] ?? "";
-  const img = /<img[^>]+(?:data-original|data-src|src)=["']([^"']+\.(?:jpg|jpeg|png|webp)[^"']*)["']/i.exec(html);
-  return img ? img[1] ?? "" : "";
+  const clean = stripScripts(String(html ?? ""));
+  const og = /<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)["'][^>]*>/i.exec(clean) ?? /<meta\b[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["'][^>]*>/i.exec(clean);
+  if (og?.[1]) {
+    const raw = stripProxySuffix(decodeEntities2(og[1]));
+    if (raw && !isUiImage(raw)) return raw;
+  }
+  const article = /<article\b[^>]*>([\s\S]*?)<\/article>/i.exec(clean)?.[1] ?? "";
+  const scope = article || clean;
+  const coverOpenRe = /<(?:div|figure|section|li|a)\b[^>]*class=["'][^"']*\b(?:video-cover|video-info-pic|module-item-pic|module-item-cover|erx-article-pic|article-cover|article-poster|vod-pic|poster-pic|poster)\b[^"']*["'][^>]*>/gi;
+  for (const m of scope.matchAll(coverOpenRe)) {
+    const start = m.index ?? 0;
+    const src = firstUsableImage(scope.slice(start, start + 1600));
+    if (src) return src;
+  }
+  if (article) {
+    const content = article.replace(/<(?:header|footer|nav)\b[\s\S]*?<\/(?:header|footer|nav)>/gi, " ");
+    for (const m of content.matchAll(/<img\b[^>]*>/gi)) {
+      const index = m.index ?? 0;
+      const before = content.slice(Math.max(0, index - 200), index);
+      if (/dlipp-(?:cont-bd|dl-btn)|yk_WeChatFans|\blogo\b/i.test(before)) continue;
+      const src = stripProxySuffix(bestImageSrcFromTag(m[0] ?? ""));
+      if (src && !isUiImage(src)) return src;
+    }
+  }
+  return "";
 }
-function absUrl2(baseUrl, path3) {
-  if (!path3) return "";
+function absUrl3(baseUrl, raw) {
+  const path3 = stripProxySuffix(decodeEntities2(String(raw ?? "").trim()));
+  if (!path3 || /^(?:data|javascript|blob):/i.test(path3)) return "";
   if (/^https?:\/\//i.test(path3)) return path3;
-  return path3.startsWith("/") ? baseUrl + path3 : baseUrl + "/" + path3;
+  const base2 = String(baseUrl ?? "").replace(/\/+$/, "");
+  if (path3.startsWith("//")) {
+    const scheme = /^(https?:)/i.exec(base2)?.[1] ?? "https:";
+    return scheme + path3;
+  }
+  if (!base2) return path3;
+  return path3.startsWith("/") ? base2 + path3 : base2 + "/" + path3.replace(/^\.\//, "");
 }
 function extractDetailLinks(html) {
-  const clean = stripScripts(html);
+  const clean = stripScripts(String(html ?? ""));
   const parts = [];
   for (const m of clean.matchAll(/<div\b[^>]*class=["'][^"']*\bdlipp-cont-bd\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi)) {
     parts.push(m[1] ?? "");
@@ -13334,11 +14420,89 @@ function extractDetailLinks(html) {
   for (const m of clean.matchAll(/<a\b[^>]*class=["'][^"']*\bdlipp-dl-btn\b[^"']*["'][^>]*>[\s\S]*?<\/a>/gi)) {
     parts.push(m[0]);
   }
-  if (parts.length > 0) {
-    const links = extractShareLinks(parts.join("\n"));
-    if (links.length > 0) return links;
+  parts.push(clean);
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of extractShareLinks(parts.join("\n"))) {
+    const link = stripProxySuffix(raw);
+    if (!link || seen.has(link)) continue;
+    seen.add(link);
+    out.push(link);
   }
-  return extractShareLinks(clean);
+  return out;
+}
+var META_LABEL_GROUP = "(?:导演|主演|演员|地区|国家|产地|年代|年份|上映时间|上映|剧情|简介|介绍|集数|状态|备注|更新)";
+function parseDetailMeta(html) {
+  const clean = stripScripts(String(html ?? ""));
+  const article = /<article\b[^>]*>([\s\S]*?)<\/article>/i.exec(clean)?.[1] ?? "";
+  const scope = article || clean;
+  const pairs = /* @__PURE__ */ new Map();
+  const add = (rawKey, rawValue) => {
+    const key = cleanMeta(rawKey).replace(/[：:]\s*$/, "");
+    const value2 = cleanMeta(rawValue);
+    if (!key || !value2 || pairs.has(key)) return;
+    pairs.set(key, value2);
+  };
+  const pairRe = /<(span|div|li|dt|strong)\b[^>]*class=["'][^"']*(?:itemtitle|info-itemtitle|detail-info-title|video-info-itemtitle|tag-title)[^"']*["'][^>]*>([\s\S]*?)<\/\1>\s*<div\b[^>]*>([\s\S]*?)<\/div>/gi;
+  for (const m of scope.matchAll(pairRe)) {
+    const key = cleanMeta(m[2] ?? "").replace(/[：:]\s*$/, "");
+    if (!key) continue;
+    let valueHtml = m[3] ?? "";
+    if (/^(?:剧情|简介|介绍)$/.test(key)) {
+      const full = /<p\b[^>]*class=["'][^"']*\bsqjj_a\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i.exec(valueHtml)?.[1];
+      const short = /<p\b[^>]*class=["'][^"']*\bzkjj_a\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i.exec(valueHtml)?.[1];
+      valueHtml = full ?? short ?? valueHtml;
+    }
+    add(key, valueHtml);
+  }
+  const plain = cleanMeta(scope);
+  const plainRe = new RegExp(
+    `(${META_LABEL_GROUP})\\s*[：:]\\s*([\\s\\S]*?)(?=\\s+${META_LABEL_GROUP}\\s*[：:]|$)`,
+    "g"
+  );
+  for (const m of plain.matchAll(plainRe)) {
+    add(m[1] ?? "", m[2] ?? "");
+  }
+  let auxYear = "";
+  let auxArea = "";
+  const auxMatch = /<[a-z]+\b[^>]*class=["'][^"']*\bvideo-info-aux\b[^"']*["'][^>]*>([\s\S]{0,2500})/i.exec(scope);
+  if (auxMatch?.[1]) {
+    const block = auxMatch[1].split(/video-info-main|module-row|module-list|<\/section>/i)[0] ?? "";
+    const texts = [...block.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => cleanMeta(m[1] ?? "")).filter(Boolean);
+    if (texts.length > 0) {
+      const category = texts[0] ?? "";
+      auxYear = texts.find((t) => /^(?:19|20)\d{2}$/.test(t)) ?? "";
+      for (let i = texts.length - 1; i >= 1; i -= 1) {
+        const t = texts[i] ?? "";
+        if (!t || t === auxYear || t === category || /^(?:19|20)\d{2}$/.test(t)) continue;
+        auxArea = t;
+        break;
+      }
+    }
+  }
+  const pick = (...keys) => {
+    for (const k of keys) {
+      const v = pairs.get(k) ?? "";
+      if (v) return v;
+    }
+    return "";
+  };
+  const yearRaw = pick("年代", "年份", "上映时间", "上映") || auxYear;
+  const year = /(?:19|20)\d{2}/.exec(yearRaw)?.[0] ?? "";
+  const area = pick("地区", "国家", "产地") || auxArea;
+  const actor = pick("主演", "演员");
+  const director = pick("导演");
+  const content = pick("剧情", "简介", "介绍");
+  const timeHtml = /<(?:span|div|i|em|p)\b[^>]*class=["'][^"']*\btime\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:span|div|i|em|p)>/i.exec(scope)?.[1] ?? "";
+  const remarks = pick("集数", "状态", "备注", "更新") || cleanMeta(timeHtml);
+  return {
+    ...year ? { year } : {},
+    ...area ? { area: area.slice(0, 40) } : {},
+    ...actor ? { actor: actor.slice(0, 600) } : {},
+    ...director ? { director: director.slice(0, 200) } : {},
+    ...content ? { content: content.slice(0, 4e3) } : {},
+    ...remarks ? { remarks: remarks.slice(0, 60) } : {}
+  };
 }
 function parseToken4(tok) {
   try {
@@ -13378,7 +14542,7 @@ async function search3(ctx, wd, pg) {
       const target = `${session.base}/search/?keyword=${encodeURIComponent(wd)}&page=${pageNo}`;
       const r = await jutouGet(ctx, target, session, session.base);
       if (!r || r.status < 200 || r.status >= 400 || !r.body.trim()) continue;
-      const items = parseSearchHtml2(r.body);
+      const items = parseSearchHtml2(r.body, session.base);
       if (items.length === 0 && !looksLikeResultPage(r.body)) continue;
       return { page: pageNo, pagecount: inferPageCount2(r.body, items.length, pageNo), list: items };
     } catch {
@@ -13426,14 +14590,21 @@ async function detail3(ctx, id) {
       message: "剧透详情获取失败（站点不可用或仅返回验真页）"
     };
   }
+  const meta = parseDetailMeta(html);
   const vod = {
     vod_id: raw,
     vod_name: detailTitle(html) || "剧透 4K",
+    ...meta.year ? { vod_year: meta.year } : {},
+    ...meta.area ? { vod_area: meta.area } : {},
+    ...meta.actor ? { vod_actor: meta.actor } : {},
+    ...meta.director ? { vod_director: meta.director } : {},
+    ...meta.content ? { vod_content: meta.content } : {},
+    ...meta.remarks ? { vod_remarks: meta.remarks } : {},
     vod_play_from: "",
     vod_play_url: ""
   };
   const poster = detailPoster(html);
-  if (poster) vod.vod_pic = absUrl2(sessionBase, poster);
+  if (poster) vod.vod_pic = absUrl3(sessionBase, poster);
   const links = extractDetailLinks(html);
   if (links.length === 0) {
     return {
@@ -14114,6 +15285,18 @@ function isNoticeTitle(title) {
   return /停用|停止|停运|关闭|迁移|公告|通知|失效|跑路|维护/.test(title);
 }
 var DETAIL_HREF_RE = /(?:https?:\/\/[^/"'\s]+)?\/detail\/([A-Za-z0-9_-]+)\.html/i;
+function cleanMetaText(raw) {
+  return textOf3(String(raw ?? "")).replace(/\u3000+/g, " ").replace(/\s+/g, " ").trim();
+}
+function picTextRemarks(html) {
+  for (const m of String(html ?? "").matchAll(/<span\b([^>]*)>([\s\S]*?)<\/span>/gi)) {
+    const tokens2 = attrOf3("<span" + (m[1] ?? "") + ">", "class").split(/\s+/).filter(Boolean);
+    if (!tokens2.includes("pic-text")) continue;
+    const text3 = cleanMetaText(m[2] ?? "");
+    if (text3) return text3.slice(0, 60);
+  }
+  return "";
+}
 function parseListHtml(html, base2) {
   const clean = stripNoise2(html);
   const byId = /* @__PURE__ */ new Map();
@@ -14134,6 +15317,7 @@ function parseListHtml(html, base2) {
     const imgAlt = /\balt\s*=\s*(["'])([\s\S]*?)\1/i.exec(innerHtml)?.[2] ?? "";
     const title = lowPriority ? textOf3(imgAlt) || titleAttr || innerTitle : innerTitle || titleAttr || textOf3(imgAlt);
     const score = (lowPriority ? 0 : 1e3) + Math.min(title.length, 300);
+    const remarks = picTextRemarks(innerHtml);
     const imgFromAttrs = attrOf3(attrs, "data-original") || attrOf3(attrs, "data-src") || attrOf3(attrs, "data-lazy-src") || attrOf3(attrs, "data-bg");
     let pic = imgFromAttrs && !/^data:image\//i.test(imgFromAttrs) ? imgFromAttrs : "";
     if (!pic) {
@@ -14159,12 +15343,14 @@ function parseListHtml(html, base2) {
         existing.score = score;
       }
       if (!existing.item.vod_pic && pic) existing.item.vod_pic = absoluteUrl(base2, pic);
+      if (!existing.item.vod_remarks && remarks) existing.item.vod_remarks = remarks;
       continue;
     }
     const item = {
       vod_id: id,
       vod_name: title,
-      ...pic ? { vod_pic: absoluteUrl(base2, pic) } : {}
+      ...pic ? { vod_pic: absoluteUrl(base2, pic) } : {},
+      ...remarks ? { vod_remarks: remarks } : {}
     };
     byId.set(id, { item, score });
   }
@@ -14216,6 +15402,95 @@ function extractCtaLinks(html) {
   }
   return out;
 }
+function normalizePeople(raw) {
+  return cleanMetaText(raw).split(/[,，、/]+/).map((part) => part.trim()).filter(Boolean).join(" / ");
+}
+function legacyDetailMeta(clean) {
+  const empty = { year: "", area: "", actor: "", director: "", remarks: "" };
+  const open = /<div\b[^>]*class=["'][^"']*\bstui-content__detail\b[^"']*["'][^>]*>/i.exec(clean);
+  if (!open || open.index === void 0) return empty;
+  const tail = clean.slice(open.index, open.index + 12e3);
+  const stop = /<div\b[^>]*class=["'][^"']*\b(?:stui-content__playlist|stui-pannel|recommend|footer|stui-foot)\b/i.exec(
+    tail.slice(open[0].length)
+  );
+  const block = stop?.index !== void 0 ? tail.slice(0, open[0].length + stop.index) : tail;
+  const flat = textOf3(block.replace(/<p\b[^>]*class=["'][^"']*\bdesc\b[^"']*["'][^>]*>[\s\S]*?<\/p>/gi, " "));
+  const grab = (labels) => {
+    for (const label of labels) {
+      const re = new RegExp(
+        `(?:^|\\s)${label}\\s*[:：]\\s*(.*?)(?=\\s+(?:类型|地区|区域|国家|年份|年代|主演|演员|导演|更新|状态|集数|备注|简介|语言|上映)\\s*[:：]|$)`
+      );
+      const m = re.exec(flat);
+      const value2 = (m?.[1] ?? "").trim();
+      if (value2) return value2;
+    }
+    return "";
+  };
+  return {
+    year: /(?:19|20)\d{2}/.exec(grab(["年份", "年代", "上映"]))?.[0] ?? "",
+    area: grab(["地区", "区域", "国家"]),
+    actor: normalizePeople(grab(["主演", "演员"])),
+    director: normalizePeople(grab(["导演"])),
+    remarks: grab(["状态", "集数", "备注", "更新"]).slice(0, 60)
+  };
+}
+function parseDetailMeta2(html, clean) {
+  const legacy = legacyDetailMeta(clean);
+  const card = /<section\b[^>]*class=["'][^"']*\bvod-detail-card\b[^"']*["'][^>]*>([\s\S]*?)<\/section>/i.exec(clean)?.[1] ?? "";
+  const scope = card || clean;
+  const eyebrow = /<div\b[^>]*class=["'][^"']*\bvod-eyebrow\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(scope)?.[1] ?? "";
+  const items = [];
+  for (const m of eyebrow.matchAll(
+    /<(?:span|a)\b[^>]*class=["'][^"']*\bvod-eyebrow__item\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:span|a)>/gi
+  )) {
+    const value2 = cleanMetaText(m[1] ?? "");
+    if (value2) items.push(value2);
+  }
+  const isYear = (s) => /^(?:19|20)\d{2}$/.test(s);
+  const isStatus = (s) => /(?:共\s*\d+\s*集|全\s*\d+\s*集|\d+\s*集全|更新(?:至|到)?|已完结|完结|第\s*\d+\s*[集期]|连载|全集)/.test(s);
+  const isLanguage = (s) => /(?:语|话)(?:[,，、]|$)/.test(s);
+  let year = items.find(isYear) ?? "";
+  const statusItem = items.find(isStatus) ?? "";
+  let area = "";
+  const yearIndex = items.findIndex(isYear);
+  const areaCandidates = yearIndex >= 0 ? items.slice(yearIndex + 1) : items;
+  for (const item of [...areaCandidates, ...items]) {
+    if (isYear(item) || isStatus(item) || isLanguage(item)) continue;
+    area = item;
+    break;
+  }
+  const specs = /* @__PURE__ */ new Map();
+  const specsBlock = /<dl\b[^>]*class=["'][^"']*\bvod-specs\b[^"']*["'][^>]*>([\s\S]*?)<\/dl>/i.exec(scope)?.[1] ?? "";
+  for (const m of specsBlock.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/gi)) {
+    const key = cleanMetaText(m[1] ?? "").replace(/[:：]\s*$/, "").trim();
+    const value2 = cleanMetaText(m[2] ?? "");
+    if (key && value2 && !specs.has(key)) specs.set(key, value2);
+  }
+  const director = normalizePeople(specs.get("导演") ?? "");
+  const actor = normalizePeople(specs.get("主演") ?? specs.get("演员") ?? "");
+  if (!year) {
+    const updateText = [...specs.values()].join(" ");
+    year = /上映[^\d]{0,6}((?:19|20)\d{2})/.exec(updateText)?.[1] ?? "";
+  }
+  if (!year) {
+    const metaDate = metaContent(html, "video:release_date") || metaContent(html, "og:video:release_date") || metaContent(html, "datePublished");
+    year = /((?:19|20)\d{2})/.exec(metaDate)?.[1] ?? "";
+  }
+  let rating = "";
+  if (card) {
+    const scoreHtml = /<(?:span|div|a)\b[^>]*class=["'][^"']*\bscore\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:span|div|a)>/i.exec(card)?.[1] ?? "";
+    const scoreText = cleanMetaText(scoreHtml);
+    const scoreNumber = Number.parseFloat(scoreText);
+    if (scoreText && Number.isFinite(scoreNumber) && scoreNumber > 0) rating = scoreText;
+  }
+  return {
+    year: year || legacy.year,
+    area: area || legacy.area,
+    actor: actor || legacy.actor,
+    director: director || legacy.director,
+    remarks: statusItem || rating || legacy.remarks
+  };
+}
 function parseDetailHtml2(html, base2, rawId2) {
   const title = htmlTitle(html);
   const poster = metaContent(html, "og:image") || (() => {
@@ -14244,12 +15519,18 @@ function parseDetailHtml2(html, base2, rawId2) {
     seen.add(l);
     links.push(l);
   }
+  const meta = parseDetailMeta2(html, stripNoise2(html));
   const vod = {
     vod_id: rawId2,
     vod_name: title || rawId2,
     vod_play_from: "",
     vod_play_url: "",
     ...poster ? { vod_pic: absoluteUrl(base2, poster) } : {},
+    ...meta.remarks ? { vod_remarks: meta.remarks.slice(0, 60) } : {},
+    ...meta.year ? { vod_year: meta.year } : {},
+    ...meta.area ? { vod_area: meta.area.slice(0, 40) } : {},
+    ...meta.actor ? { vod_actor: meta.actor.slice(0, 600) } : {},
+    ...meta.director ? { vod_director: meta.director.slice(0, 200) } : {},
     ...desc ? { vod_content: desc } : {}
   };
   return { vod, links, ctaLinks };
@@ -14283,9 +15564,9 @@ function parseToken5(tok) {
   }
 }
 function detailIdFrom(raw) {
-  const text2 = String(raw ?? "").trim();
-  const m = /\/detail\/([A-Za-z0-9_-]+)\.html/i.exec(text2) ?? /^([A-Za-z0-9_-]+)\.html(?:[?#].*)?$/i.exec(text2) ?? /^([A-Za-z0-9_-]+)(?:[?#].*)?$/.exec(text2);
-  return m?.[1] ?? text2.replace(/^.*\/detail\//i, "").replace(/\.html.*$/i, "").trim();
+  const text3 = String(raw ?? "").trim();
+  const m = /\/detail\/([A-Za-z0-9_-]+)\.html/i.exec(text3) ?? /^([A-Za-z0-9_-]+)\.html(?:[?#].*)?$/i.exec(text3) ?? /^([A-Za-z0-9_-]+)(?:[?#].*)?$/.exec(text3);
+  return m?.[1] ?? text3.replace(/^.*\/detail\//i, "").replace(/\.html.*$/i, "").trim();
 }
 function searchPathFor(wd, pg) {
   const encoded = encodeURIComponent(wd);
@@ -14430,15 +15711,17 @@ function errorMessage3(e) {
   return String(e ?? "未知错误");
 }
 function preferredKey(ctx) {
-  return String(ctx.site.key || "qiwei");
+  const key = String(ctx.site.key || "qiwei");
+  if (key === "qiwei-online" || key === "qiwei-magnet") return "qiwei";
+  return key;
 }
-function decodeEntities2(raw) {
+function decodeEntities3(raw) {
   return String(raw ?? "").replace(/&#x([0-9a-f]+);/gi, (_m, hex) => String.fromCharCode(Number.parseInt(hex, 16))).replace(/&#(\d+);/g, (_m, dec) => String.fromCharCode(Number(dec))).replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&");
 }
 function attrOf4(tag, name) {
   const re = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
   const m = re.exec(tag);
-  return decodeEntities2(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
+  return decodeEntities3(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
 }
 function stripNoise3(html) {
   return String(html ?? "").replace(/<!--[\s\S]*?-->/g, " ").replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<noscript\b[\s\S]*?<\/noscript>/gi, " ");
@@ -14606,6 +15889,9 @@ function describeResponse(res) {
   if (res.errorMessage) parts.push(res.errorMessage);
   return parts.join(" ");
 }
+function isGlobalOcrFailure(text3) {
+  return /OCR\s*中继未配置|未配置\s*OCR\s*中继/.test(text3) || /OCR\s*中继请求失败[^；]*\bstatus=401\b/.test(text3);
+}
 function isCaptchaPage2(html) {
   const s = String(html ?? "");
   if (!s) return false;
@@ -14614,7 +15900,7 @@ function isCaptchaPage2(html) {
   return /系统安全验证/.test(s) && /verify_check|verify\/index\.html/i.test(s);
 }
 function resolveUrl2(pageUrl, refRaw) {
-  const ref = decodeEntities2(String(refRaw ?? "")).trim();
+  const ref = decodeEntities3(String(refRaw ?? "")).trim();
   if (!ref) return pageUrl;
   if (/^https?:\/\//i.test(ref)) return ref;
   const origin = originOf2(pageUrl);
@@ -14642,7 +15928,7 @@ function freshImageUrl(url) {
 }
 function verifyBaseUrl(html, origin) {
   const m = /(['"])([^'"]*verify_check[^'"]*)\1/i.exec(html);
-  let raw = decodeEntities2(m?.[2] ?? "/index.php/ajax/verify_check");
+  let raw = decodeEntities3(m?.[2] ?? "/index.php/ajax/verify_check");
   raw = raw.replace(/[?#].*$/, "");
   if (!/^https?:\/\//i.test(raw)) {
     if (!raw.startsWith("/")) raw = "/" + raw;
@@ -14835,9 +16121,9 @@ function parseSearchResults(html, baseUrl) {
         const attrs = a[1] ?? "";
         const href = attrOf4(attrs, "href");
         if (!/\/mv\/\d+\.html/i.test(href)) continue;
-        const text2 = textOf3(a[2] ?? "");
-        if (text2) {
-          title = text2;
+        const text3 = textOf3(a[2] ?? "");
+        if (text3) {
+          title = text3;
           break;
         }
         const titleAttr = attrOf4(attrs, "title");
@@ -14860,9 +16146,9 @@ function parseSearchResults(html, baseUrl) {
       const href = attrOf4(attrs, "href");
       const idm = /\/mv\/(\d+)\.html/i.exec(href);
       if (!idm?.[1]) continue;
-      const text2 = textOf3(m[2] ?? "");
+      const text3 = textOf3(m[2] ?? "");
       const titleAttr = attrOf4(attrs, "title");
-      addItem(idm[1], text2 || titleAttr, "", "");
+      addItem(idm[1], text3 || titleAttr, "", "");
     }
   }
   return out;
@@ -14894,7 +16180,7 @@ function labelValue(html, label) {
   const m = re.exec(html);
   return m?.[1] ? textOf3(m[1]).trim() : "";
 }
-function parseDetailMeta(html, pageUrl) {
+function parseDetailMeta3(html, pageUrl) {
   const clean = stripNoise3(html);
   const urlSection = /<div\b[^>]*\bid=["']url["']/i.exec(clean);
   const main2 = urlSection?.index !== void 0 ? clean.slice(0, urlSection.index) : clean;
@@ -14939,7 +16225,7 @@ function parseDetailMeta(html, pageUrl) {
   ).replace(/\[(?:展开全部|收起部分)\]/g, "").trim();
   if (!content) {
     const desc = /<meta[^>]+name=["']description["'][^>]+content=["']([^"']*)["']/i.exec(html)?.[1] ?? /<meta[^>]+content=["']([^"']*)["'][^>]+name=["']description["']/i.exec(html)?.[1] ?? "";
-    content = decodeEntities2(desc).trim();
+    content = decodeEntities3(desc).trim();
   }
   const remarkHtml = /<div\b[^>]*class=["'][^"']*\botherbox\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(main2)?.[1] ?? "";
   const remark = /<em[^>]*>([\s\S]*?)<\/em>/i.exec(remarkHtml)?.[1] ?? "";
@@ -15034,7 +16320,7 @@ async function search5(ctx, wd, pg) {
       if (!outcome.res || outcome.failed) {
         const why = outcome.failed || "无响应";
         lastError = `${origin}: ${why}${outcome.lastDetail && !why.includes(outcome.lastDetail) ? `；${outcome.lastDetail}` : ""}`;
-        if (/OCR 中继未配置|status=401|status=403/.test(`${why} ${outcome.lastDetail}`)) break;
+        if (isGlobalOcrFailure(`${why} ${outcome.lastDetail}`)) break;
         continue;
       }
       const html = String(outcome.res.body ?? "");
@@ -15094,7 +16380,7 @@ async function detail5(ctx, id) {
       if (!outcome.res || outcome.failed) {
         const why = outcome.failed || "无响应";
         lastError = `${origin}: ${why}${outcome.lastDetail && !why.includes(outcome.lastDetail) ? `；${outcome.lastDetail}` : ""}`;
-        if (/OCR 中继未配置|status=401|status=403/.test(`${why} ${outcome.lastDetail}`)) break;
+        if (isGlobalOcrFailure(`${why} ${outcome.lastDetail}`)) break;
         continue;
       }
       const html = String(outcome.res.body ?? "");
@@ -15117,7 +16403,7 @@ async function detail5(ctx, id) {
     };
   }
   const pageUrl = `${hit.origin}/mv/${detailId}.html`;
-  const meta = parseDetailMeta(hit.html, pageUrl);
+  const meta = parseDetailMeta3(hit.html, pageUrl);
   const vod = {
     vod_id: raw,
     vod_name: meta.title || "七味 4K",
@@ -15174,6 +16460,46 @@ async function play5(ctx, tok, _flag) {
   }
 }
 var qiweiModule = { search: search5, detail: detail5, play: play5 };
+async function fetchQiweiDetailRaw(ctx, idOrUrl) {
+  const raw = String(idOrUrl ?? "").trim();
+  if (!raw) throw new Error("影片 ID 无效");
+  const detailId = extractDetailId(raw);
+  if (!detailId) throw new Error("影片 ID 无效");
+  const origins = candidateOrigins(ctx);
+  const deadline = Date.now() + PAGE_BUDGET_MS;
+  let lastError = "";
+  for (const origin of origins) {
+    if (Date.now() >= deadline - 1e3) {
+      lastError ||= "详情页请求超时";
+      break;
+    }
+    const session = getSession4(ctx, origin);
+    try {
+      const target = `${origin}/mv/${detailId}.html`;
+      const outcome = await withLock(
+        session,
+        () => fetchWithCaptcha(ctx, session, target, `${origin}/`, deadline)
+      );
+      if (!outcome.res || outcome.failed) {
+        const why = outcome.failed || "无响应";
+        lastError = `${origin}: ${why}${outcome.lastDetail && !why.includes(outcome.lastDetail) ? `；${outcome.lastDetail}` : ""}`;
+        if (isGlobalOcrFailure(`${why} ${outcome.lastDetail}`)) break;
+        continue;
+      }
+      const html = String(outcome.res.body ?? "");
+      if (isCaptchaPage2(html) || !/<h1\b/i.test(html)) {
+        lastError = `${origin}: 详情页结构异常`;
+        continue;
+      }
+      preferredOrigins.set(preferredKey(ctx), origin);
+      const pageUrl = `${origin}/mv/${detailId}.html`;
+      return { origin, pageUrl, html, meta: parseDetailMeta3(html, pageUrl) };
+    } catch (e) {
+      lastError = `${origin}: ${errorMessage3(e)}`;
+    }
+  }
+  throw new Error(lastError ? `七味详情获取失败：${lastError}` : "七味详情页获取失败");
+}
 
 // src/engine/sites/pan4k/sites.ts
 var pan4kSites = {
@@ -15185,13 +16511,16 @@ var pan4kSites = {
     detailPath: "/voddetail/{id}.html"
   }),
   huajuan: createPanCmsSite({ key: "huajuan", name: "花卷 4K" }),
-  muou: createPanCmsSite({ key: "muou", name: "木偶 4K" }),
+  // 木偶的 suggest JSON 只有 id/name/en/pic，没有卡片上的“全46集/WEBRip高码”等备注；
+  // 直接走站内 search.html（实时返回 200）可拿到与页面一致的顺序、封面和 vod_remarks。
+  muou: createPanCmsSite({ key: "muou", name: "木偶 4K", useSuggest: false }),
   guanying: guanyingModule,
   duoduo: createPanCmsSite({
     key: "duoduo",
     name: "多多 4K",
     useSuggest: false,
-    searchPath: "/index.php/vod/search.html?wd={kw}",
+    // 实测分页器 a.page-number：/index.php/vod/search/page/{pg}/wd/{kw}.html
+    searchPath: "/index.php/vod/search/page/{pg}/wd/{kw}.html",
     detailPath: "/index.php/vod/detail/id/{id}.html"
   }),
   huban: createPanCmsSite({ key: "huban", name: "虎斑 4K" }),
@@ -15312,7 +16641,7 @@ function cardTitleSuffixSource() {
 
 // src/engine/sites/online/helpers.ts
 var UA5 = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
-function decodeEntities3(input) {
+function decodeEntities4(input) {
   return String(input ?? "").replace(/&(#x[0-9a-f]+|#\d+|amp|lt|gt|quot|apos|nbsp);/gi, (all, code) => {
     const c = code.toLowerCase();
     if (c === "amp") return "&";
@@ -15336,7 +16665,7 @@ function validEntityCodePoint(n) {
   return Number.isInteger(n) && n > 0 && n <= 1114111 && (n < 55296 || n > 57343);
 }
 function stripTags(input) {
-  return decodeEntities3(
+  return decodeEntities4(
     String(input ?? "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ")
   ).replace(/\s+/g, " ").trim();
 }
@@ -15347,8 +16676,8 @@ function originOf3(url) {
   const m = /^(https?:\/\/[^/?#]+)/i.exec(String(url ?? "").trim());
   return m?.[1] ?? "";
 }
-function absUrl3(baseUrl, href) {
-  const h = decodeEntities3(String(href ?? "")).trim();
+function absUrl4(baseUrl, href) {
+  const h = decodeEntities4(String(href ?? "")).trim();
   if (!h) return "";
   if (/^https?:\/\//i.test(h)) return h;
   const base2 = String(baseUrl ?? "").trim();
@@ -15430,8 +16759,8 @@ async function tryFetchText(ctx, pathOrUrl, opt = {}) {
     return null;
   }
 }
-function parseJson8(text2) {
-  let s = String(text2 ?? "").replace(/^\uFEFF/, "").trim();
+function parseJson8(text3) {
+  let s = String(text3 ?? "").replace(/^\uFEFF/, "").trim();
   if (!s) return null;
   try {
     return JSON.parse(s);
@@ -15460,9 +16789,9 @@ function text(v) {
 function metaContent2(html, key) {
   const k = escapeRe(key);
   const a = new RegExp(`<meta[^>]+(?:property|name|itemprop)=["']${k}["'][^>]*content=["']([^"']*)["']`, "i").exec(html);
-  if (a?.[1]) return decodeEntities3(a[1]).trim();
+  if (a?.[1]) return decodeEntities4(a[1]).trim();
   const b = new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]*(?:property|name|itemprop)=["']${k}["']`, "i").exec(html);
-  return b?.[1] ? decodeEntities3(b[1]).trim() : "";
+  return b?.[1] ? decodeEntities4(b[1]).trim() : "";
 }
 function firstImgSrc(html) {
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
@@ -15471,7 +16800,7 @@ function firstImgSrc(html) {
       const re = new RegExp(`\\b${attr3}=["']([^"']+)["']`, "i");
       const src = re.exec(tag)?.[1] ?? "";
       if (!src || /^data:image\//i.test(src) || /loading\.(?:gif|png|svg)/i.test(src)) continue;
-      return decodeEntities3(src).trim();
+      return decodeEntities4(src).trim();
     }
   }
   return "";
@@ -15536,7 +16865,7 @@ function extractRemarks(html) {
   return "";
 }
 function cleanCardText(raw) {
-  return decodeEntities3(stripTags(raw)).replace(/\[object Object\]/gi, " ").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
+  return decodeEntities4(stripTags(raw)).replace(/\[object Object\]/gi, " ").replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim();
 }
 function normalizeCardTitle(raw) {
   let s = cleanCardText(raw);
@@ -15578,7 +16907,7 @@ function extractCardRemarks(card) {
     if (v && !list.includes(v)) list.push(v);
   };
   for (const m of visible.matchAll(
-    /<([a-z][a-z0-9]*)\b[^>]*class=["'][^"']*(?:pic-text|remarks|module-item-note|slide-info-remarks)[^"']*["'][^>]*>([\s\S]*?)<\/\1>/gi
+    /<([a-z][a-z0-9]*)\b[^>]*class=["'][^"']*(?:pic-text|remarks|module-item-note|slide-info-remarks|ayf-srow-badge|hp-card-badge-left)[^"']*["'][^>]*>([\s\S]*?)<\/\1>/gi
   )) {
     add(primary, m[2] ?? "");
   }
@@ -15657,9 +16986,9 @@ function enclosingCard(html, visible, pos, fallback) {
 }
 function attrValue(raw, name) {
   const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(raw);
-  return decodeEntities3(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
+  return decodeEntities4(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
 }
-function extractCardTitle(card, inner3, attrs, preferAlt) {
+function extractCardTitle(card, inner4, attrs, preferAlt) {
   const imgAlt = () => {
     for (const m of card.matchAll(/<img\b[^>]*>/gi)) {
       for (const attr3 of ["alt", "title"]) {
@@ -15688,7 +17017,7 @@ function extractCardTitle(card, inner3, attrs, preferAlt) {
   if (meaningfulTitle(titleAttr)) return titleAttr;
   const alt = imgAlt();
   if (alt) return alt;
-  for (const raw of [inner3, card]) {
+  for (const raw of [inner4, card]) {
     const v = normalizeCardTitle(raw);
     if (meaningfulTitle(v)) return v;
   }
@@ -15966,15 +17295,15 @@ function parseLinkCards(html, pageUrl, idOf, opts = {}) {
   const anchorRe = /<a\b([^>]*)href=["']([^"']+)["']([^>]*)>([\s\S]*?)<\/a>/gi;
   for (const m of html.matchAll(anchorRe)) {
     const attrs = `${m[1] ?? ""}${m[3] ?? ""}`;
-    const href = decodeEntities3(m[2] ?? "");
+    const href = decodeEntities4(m[2] ?? "");
     const id = idOf(href);
     if (!id) continue;
-    const inner3 = m[4] ?? "";
-    const card = enclosingCard(html, visible, m.index ?? 0, inner3);
-    const title = extractCardTitle(card, inner3, attrs, Boolean(opts.preferAlt));
-    const pic = firstImgSrc(card) || firstImgSrc(inner3);
+    const inner4 = m[4] ?? "";
+    const card = enclosingCard(html, visible, m.index ?? 0, inner4);
+    const title = extractCardTitle(card, inner4, attrs, Boolean(opts.preferAlt));
+    const pic = firstImgSrc(card) || firstImgSrc(inner4);
     if (!title && !pic) continue;
-    const remarks = extractCardRemarks(card || inner3);
+    const remarks = extractCardRemarks(card || inner4);
     const old = map.get(id);
     if (!old) {
       map.set(id, { id, title, pic, remarks });
@@ -15985,33 +17314,36 @@ function parseLinkCards(html, pageUrl, idOf, opts = {}) {
     }
   }
   const cards = [...map.values()].filter((c) => c.title && meaningfulTitle(c.title));
-  const titleGroups = /* @__PURE__ */ new Map();
+  const titleRemarkGroups = /* @__PURE__ */ new Map();
   for (const c of cards) {
-    const k = c.title.replace(/\s+/g, "").toLowerCase();
-    titleGroups.set(k, (titleGroups.get(k) ?? 0) + 1);
+    const titleKey = c.title.replace(/\s+/g, "").toLowerCase();
+    const remarkKey = cleanCardRemark(c.remarks);
+    const k = `${titleKey}\0${remarkKey}`;
+    titleRemarkGroups.set(k, (titleRemarkGroups.get(k) ?? 0) + 1);
   }
   return cards.map((c) => {
     let remark = cleanCardRemark(c.remarks);
-    const k = c.title.replace(/\s+/g, "").toLowerCase();
-    if ((titleGroups.get(k) ?? 0) > 1 && !remark.includes(`#${c.id}`)) {
+    const titleKey = c.title.replace(/\s+/g, "").toLowerCase();
+    const k = `${titleKey}\0${remark}`;
+    if ((titleRemarkGroups.get(k) ?? 0) > 1 && !remark.includes(`#${c.id}`)) {
       remark = remark ? `${remark} · #${c.id}` : `#${c.id}`;
     }
     return {
       vod_id: c.id,
       vod_name: c.title,
-      ...c.pic ? { vod_pic: absUrl3(pageUrl, c.pic) } : {},
+      ...c.pic ? { vod_pic: absUrl4(pageUrl, c.pic) } : {},
       ...remark ? { vod_remarks: remark } : {}
     };
   });
 }
 
 // src/engine/sites/cms/legacyRss.ts
-function looksLikeLegacyRss(text2) {
-  const head = text2.replace(/^\uFEFF/, "").trimStart().slice(0, 1200);
+function looksLikeLegacyRss(text3) {
+  const head = text3.replace(/^\uFEFF/, "").trimStart().slice(0, 1200);
   return /^(?:<\?xml\b[^>]*>\s*)?<rss\b/i.test(head) && /<list\b/i.test(head);
 }
-function decodeXml(text2) {
-  return text2.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (_m, hex) => {
+function decodeXml(text3) {
+  return text3.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (_m, hex) => {
     const n = parseInt(hex, 16);
     return Number.isFinite(n) && n >= 0 && n <= 1114111 ? String.fromCodePoint(n) : "";
   }).replace(/&#(\d+);/g, (_m, dec) => {
@@ -16019,16 +17351,16 @@ function decodeXml(text2) {
     return Number.isFinite(n) && n >= 0 && n <= 1114111 ? String.fromCodePoint(n) : "";
   }).replace(/&amp;/g, "&");
 }
-function unwrapXml(text2) {
-  let out = text2.trim();
+function unwrapXml(text3) {
+  let out = text3.trim();
   if (out.includes("<![CDATA[")) {
     out = out.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<!\[CDATA\[/g, "").replace(/\]\]>/g, "");
   }
   return decodeXml(out).trim();
 }
-function attrsOf(text2) {
+function attrsOf(text3) {
   const out = {};
-  for (const m of text2.matchAll(/([A-Za-z_][\w:.-]*)\s*=\s*(["'])([\s\S]*?)\2/g)) {
+  for (const m of text3.matchAll(/([A-Za-z_][\w:.-]*)\s*=\s*(["'])([\s\S]*?)\2/g)) {
     const key = (m[1] ?? "").toLowerCase();
     out[key] = decodeXml(m[3] ?? "").trim();
   }
@@ -16067,8 +17399,8 @@ function parsePlayLists(block) {
   }
   return { from: froms.join("$$$"), url: groups.join("$$$") };
 }
-function parseLegacyRss(text2) {
-  const xml = text2.replace(/^\uFEFF/, "").trim();
+function parseLegacyRss(text3) {
+  const xml = text3.replace(/^\uFEFF/, "").trim();
   const listOpen = /<list\b([^>]*)>/i.exec(xml);
   if (!listOpen || !/<rss\b/i.test(xml)) return null;
   const listAttrs = attrsOf(listOpen[1] ?? "");
@@ -16140,7 +17472,7 @@ function numberOf3(...values) {
   }
   return void 0;
 }
-function positiveInt(v, fallback) {
+function positiveInt2(v, fallback) {
   const n = numberOf3(v);
   return n !== void 0 && n >= 1 ? Math.floor(n) : fallback;
 }
@@ -16219,8 +17551,8 @@ async function fetchBody(ctx, url) {
   if (!page.html || !page.html.trim()) throw siteUnavailable(`${ctx.site.key} 返回空响应`);
   return page.html;
 }
-function snippet4(text2, max = 90) {
-  return text2.replace(/\s+/g, " ").trim().slice(0, max);
+function snippet4(text3, max = 90) {
+  return text3.replace(/\s+/g, " ").trim().slice(0, max);
 }
 function parseJsonText(s) {
   try {
@@ -16343,8 +17675,8 @@ function isRelevantTitle(name, keyword) {
   return n.includes(q.slice(0, 2)) && n.length <= q.length + 14;
 }
 function resultFromEnvelope(env, requestedPage, list) {
-  const page = positiveInt(env.page, requestedPage);
-  const limit = positiveInt(env.limit, 0);
+  const page = positiveInt2(env.page, requestedPage);
+  const limit = positiveInt2(env.limit, 0);
   const total = nonNegativeInt(env.total);
   let pagecount = nonNegativeInt(env.pagecount);
   if (pagecount === void 0 || pagecount === 0 && list.length > 0) {
@@ -16572,7 +17904,7 @@ var NAMED_ENTITIES = {
   times: "×",
   copy: "©"
 };
-function decodeEntities4(s) {
+function decodeEntities5(s) {
   return String(s ?? "").replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]+);/gi, (whole, body) => {
     if (body[0] === "#") {
       const hex = body[1] === "x" || body[1] === "X";
@@ -16589,7 +17921,7 @@ function decodeEntities4(s) {
 }
 function cleanText(html) {
   const raw = String(html ?? "").replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<\/?(?:em|mark|strong|b|i)\b[^>]*>/gi, "").replace(/<[^>]*>/g, " ");
-  return decodeEntities4(raw).replace(/[\u200b-\u200d\ufeff]/g, "").replace(/\s+/g, " ").trim();
+  return decodeEntities5(raw).replace(/[\u200b-\u200d\ufeff]/g, "").replace(/\s+/g, " ").trim();
 }
 function stripScripts2(html) {
   return String(html ?? "").replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ");
@@ -16642,11 +17974,11 @@ function inferPageCount5(html, pageNo, opts = {}) {
   for (const m of clean.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
     const attrs = tagAttrs(`<a ${m[1] ?? ""}>`);
     const href = attrs.href ?? "";
-    const text2 = cleanText(m[2] ?? "");
+    const text3 = cleanText(m[2] ?? "");
     const rel = (attrs.rel ?? "").toLowerCase();
     const cls = (attrs.class ?? "").toLowerCase();
     const aria = (attrs["aria-label"] ?? attrs.title ?? "").toLowerCase();
-    const nextMarker = /\bnext\b/.test(rel) || /\bnext\b/.test(cls) || /下一页|下页|下一頁/.test(text2) || /\bnext\b|下一页|下页|下一頁/i.test(aria) || text2 === ">" || text2 === "›" || text2 === "»";
+    const nextMarker = /\bnext\b/.test(rel) || /\bnext\b/.test(cls) || /下一页|下页|下一頁/.test(text3) || /\bnext\b|下一页|下页|下一頁/i.test(aria) || text3 === ">" || text3 === "›" || text3 === "»";
     if (!nextMarker) continue;
     hasNext = true;
     for (const hm of href.matchAll(/(?:[?&]|&amp;)(?:page|paged|p|pg|pageno|page_no)=(\d+)/gi)) take(hm[1]);
@@ -16673,20 +18005,20 @@ function tagAttrs(tag) {
   while (m = re.exec(body)) {
     const key = (m[1] ?? "").toLowerCase();
     if (!key) continue;
-    out[key] = decodeEntities4(m[2] ?? m[3] ?? m[4] ?? "");
+    out[key] = decodeEntities5(m[2] ?? m[3] ?? m[4] ?? "");
   }
   return out;
 }
-function firstMatch(re, text2) {
-  const m = re.exec(text2);
+function firstMatch(re, text3) {
+  const m = re.exec(text3);
   return m?.[1] ?? "";
 }
 function metaContent3(html, key) {
   const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const a = new RegExp(`<meta\\b[^>]*(?:property|name)=["']${escaped}["'][^>]*content=["']([^"']*)["'][^>]*>`, "i").exec(html);
-  if (a?.[1]) return decodeEntities4(a[1]);
+  if (a?.[1]) return decodeEntities5(a[1]);
   const b = new RegExp(`<meta\\b[^>]*content=["']([^"']*)["'][^>]*(?:property|name)=["']${escaped}["'][^>]*>`, "i").exec(html);
-  return b?.[1] ? decodeEntities4(b[1]) : "";
+  return b?.[1] ? decodeEntities5(b[1]) : "";
 }
 function decodeDn(url) {
   const m = /[?&]dn=([^&#]+)/i.exec(url);
@@ -16698,17 +18030,17 @@ function decodeDn(url) {
   }
 }
 function normalizeMagnet(raw) {
-  return decodeEntities4(String(raw ?? "")).replace(/\\\//g, "/").replace(/\\u0026/gi, "&").replace(/[\u200b-\u200d\ufeff]/g, "").trim().replace(/[),;]+$/, "");
+  return decodeEntities5(String(raw ?? "")).replace(/\\\//g, "/").replace(/\\u0026/gi, "&").replace(/[\u200b-\u200d\ufeff]/g, "").trim().replace(/[),;]+$/, "");
 }
 function magnetKey(url) {
   const m = /[?&]xt=urn:btih:([a-z0-9]+)/i.exec(url);
   return m?.[1] ? `btih:${m[1].toLowerCase()}` : "";
 }
 function extractMagnets(html) {
-  const text2 = decodeEntities4(String(html ?? "")).replace(/\\\//g, "/").replace(/\\u0026/gi, "&");
+  const text3 = decodeEntities5(String(html ?? "")).replace(/\\\//g, "/").replace(/\\u0026/gi, "&");
   const out = [];
   const seen = /* @__PURE__ */ new Set();
-  for (const m of text2.matchAll(/magnet:\?[^\s"'<>\\]+/gi)) {
+  for (const m of text3.matchAll(/magnet:\?[^\s"'<>\\]+/gi)) {
     const url = normalizeMagnet(m[0]);
     if (!/^magnet:\?/i.test(url) || !magnetKey(url)) continue;
     const key = magnetKey(url);
@@ -17473,13 +18805,13 @@ async function resolveDownload(ctx, detailUrl, html) {
     `t=${Math.random()}`
   ].join("&");
   const res = await postText(ctx, `${origin}/ajax.php`, body, detailUrl, { "X-Requested-With": "XMLHttpRequest" }, 16e3);
-  const text2 = res.html.trim();
-  const sep = text2.indexOf("|");
-  const status = sep >= 0 ? text2.slice(0, sep).trim().toLowerCase() : "";
+  const text3 = res.html.trim();
+  const sep = text3.indexOf("|");
+  const status = sep >= 0 ? text3.slice(0, sep).trim().toLowerCase() : "";
   if (sep < 0 || !["true", "1", "ok"].includes(status)) {
-    return { magnet: "", message: `下载接口返回异常：${text2.slice(0, 60)}` };
+    return { magnet: "", message: `下载接口返回异常：${text3.slice(0, 60)}` };
   }
-  const rest = text2.slice(sep + 1).trim();
+  const rest = text3.slice(sep + 1).trim();
   let dlUrl = rest.split(/\s+/)[0] ?? "";
   dlUrl = dlUrl.replace(/^["']|["']$/g, "");
   if (!dlUrl) return { magnet: "", message: "下载接口未返回种子地址" };
@@ -17533,11 +18865,11 @@ function parseSearchCards2(html, base2) {
     if (!/^\/(?:movie|drama)\/\d+\.html$/i.test(href)) continue;
     const id = absoluteUrl2(base2, href);
     if (seen.has(id)) continue;
-    const inner3 = m[2] ?? "";
-    const title = cleanText(firstMatch(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i, inner3)) || cleanText(attrs.title ?? "");
+    const inner4 = m[2] ?? "";
+    const title = cleanText(firstMatch(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i, inner4)) || cleanText(attrs.title ?? "");
     if (!title) continue;
-    const bg = firstMatch(/background-image\s*:\s*url\(\s*['"]?([^'")]+)/i, inner3) || firstMatch(/background-image\s*:\s*url\(\s*['"]?([^'")]+)/i, m[1] ?? "");
-    const rank = cleanText(firstMatch(/<span\b[^>]*class=["'][^"']*\brank\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i, inner3));
+    const bg = firstMatch(/background-image\s*:\s*url\(\s*['"]?([^'")]+)/i, inner4) || firstMatch(/background-image\s*:\s*url\(\s*['"]?([^'")]+)/i, m[1] ?? "");
+    const rank = cleanText(firstMatch(/<span\b[^>]*class=["'][^"']*\brank\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i, inner4));
     seen.add(id);
     out.push({
       vod_id: id,
@@ -18147,7 +19479,7 @@ function decodeGbk(bytes) {
   }
   return out;
 }
-function encodeGbk(text2) {
+function encodeGbk(text3) {
   if (!reverse) {
     const t = ensureTable();
     reverse = /* @__PURE__ */ new Map();
@@ -18157,8 +19489,8 @@ function encodeGbk(text2) {
     }
   }
   const out = [];
-  for (let i = 0; i < text2.length; i += 1) {
-    const code = text2.charCodeAt(i);
+  for (let i = 0; i < text3.length; i += 1) {
+    const code = text3.charCodeAt(i);
     if (code < 128) {
       out.push(code);
       continue;
@@ -18175,8 +19507,8 @@ function encodeGbk(text2) {
   }
   return Uint8Array.from(out);
 }
-function encodeGbkUri(text2) {
-  return [...encodeGbk(text2)].map((b) => `%${b.toString(16).toUpperCase().padStart(2, "0")}`).join("");
+function encodeGbkUri(text3) {
+  return [...encodeGbk(text3)].map((b) => `%${b.toString(16).toUpperCase().padStart(2, "0")}`).join("");
 }
 
 // src/engine/sites/magnet/ainunu.ts
@@ -18340,9 +19672,9 @@ function parseSearch6(html, base2) {
     if (!hit?.[1]) continue;
     const id = absoluteUrl2(base2, href);
     if (seen.has(id)) continue;
-    const inner3 = m[2] ?? "";
-    let title = cleanText(firstMatch(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i, inner3));
-    const imgTag = firstMatch(/(<img\b[^>]*>)/i, inner3);
+    const inner4 = m[2] ?? "";
+    let title = cleanText(firstMatch(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i, inner4));
+    const imgTag = firstMatch(/(<img\b[^>]*>)/i, inner4);
     const imgAttrs = imgTag ? tagAttrs(imgTag) : {};
     if (!title) title = cleanText(imgAttrs.alt ?? "");
     if (!title) continue;
@@ -18516,13 +19848,13 @@ function parseSearch8(html, base2) {
     if (!/\/hash\/[a-f0-9]{40}\.html/i.test(href)) continue;
     const id = absoluteUrl2(base2, href);
     if (seen.has(id)) continue;
-    let inner3 = a[2] ?? "";
-    const marker = inner3.indexOf("wd-category-label");
+    let inner4 = a[2] ?? "";
+    const marker = inner4.indexOf("wd-category-label");
     if (marker >= 0) {
-      const end = inner3.indexOf("</span></span>", marker);
-      if (end >= 0) inner3 = inner3.slice(end + "</span></span>".length);
+      const end = inner4.indexOf("</span></span>", marker);
+      if (end >= 0) inner4 = inner4.slice(end + "</span></span>".length);
     }
-    let title = cleanText(inner3).replace(/^(影视|音乐|图像|文档书籍|压缩文件|安装包|其他)\s+/, "").trim();
+    let title = cleanText(inner4).replace(/^(影视|音乐|图像|文档书籍|压缩文件|安装包|其他)\s+/, "").trim();
     if (!title) title = cleanText(a[2] ?? "");
     if (!title) continue;
     seen.add(id);
@@ -18705,6 +20037,481 @@ async function play20(_ctx, tok) {
 }
 var mp4ba = { search: search20, detail: detail20, play: play20 };
 
+// src/engine/sites/magnet/qiwei.ts
+var QIWEI_EXTRA_HOSTS = [
+  "https://www.qmp4.com",
+  "https://www.gmp4.com",
+  "https://www.xn--7gqrnv16j.com",
+  "https://www.75avi.com",
+  "https://www.75mkv.com",
+  "https://www.75dvd.com",
+  "https://www.75film.com",
+  "https://www.75dyw.com"
+];
+function withQiweiHosts(ctx) {
+  const hosts = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of [...ctx.site.hosts ?? [], ...QIWEI_EXTRA_HOSTS]) {
+    const host2 = String(raw ?? "").trim().replace(/\/+$/, "");
+    if (!host2) continue;
+    const key = host2.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    hosts.push(host2);
+  }
+  return { ...ctx, site: { ...ctx.site, hosts } };
+}
+function splitUrlContentSections(html) {
+  const starts = [];
+  for (const m of html.matchAll(/<div\b[^>]*\bclass=["'][^"']*\burl-content\b[^"']*["'][^>]*>/gi)) {
+    if (m.index === void 0) continue;
+    const attrs = tagAttrs(m[0]);
+    starts.push({ index: m.index, id: attrs.id ?? "" });
+  }
+  const out = [];
+  for (let i = 0; i < starts.length; i += 1) {
+    const start = starts[i];
+    if (!start) continue;
+    const next = starts[i + 1];
+    const end = next ? next.index : html.length;
+    out.push({ id: start.id, html: html.slice(start.index, end) });
+  }
+  return out;
+}
+function parseGroupTabs(sectionHtml) {
+  const ul = /<ul\b[^>]*\bclass=["'][^"']*\btab-title\b[^"']*["'][^>]*>([\s\S]*?)<\/ul>/i.exec(sectionHtml)?.[1] ?? "";
+  const tabs = [];
+  for (const m of ul.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/gi)) {
+    const attrs = tagAttrs(`<li ${m[1] ?? ""}>`);
+    if (!/\btitle\b/.test(attrs.class ?? "")) continue;
+    const text3 = cleanText(m[2] ?? "");
+    const countMatch = /(\d+)\s*$/.exec(text3);
+    const count = countMatch ? Number(countMatch[1]) : 0;
+    const name = cleanText(text3.replace(/\s*\d+\s*$/, "")) || `磁力资源 ${tabs.length + 1}`;
+    tabs.push({ name, count: Number.isFinite(count) ? count : 0 });
+  }
+  return tabs;
+}
+function parseMagnetListBlock(block) {
+  let url = "";
+  let name = "";
+  for (const m of block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = tagAttrs(`<a ${m[1] ?? ""}>`);
+    const href = normalizeMagnet(attrs.href ?? "");
+    const clipboard = normalizeMagnet(attrs["data-clipboard-text"] ?? "");
+    const isFolder = /\bfolder\b/.test(attrs.class ?? "");
+    const candidate = /^magnet:\?/i.test(href) ? href : /^magnet:\?/i.test(clipboard) ? clipboard : "";
+    if (!candidate || !magnetKey(candidate)) continue;
+    if (isFolder || !url) {
+      const titleAttr = cleanText(decodeEntities5(attrs.title ?? ""));
+      const text3 = cleanText(m[2] ?? "");
+      const label = titleAttr || (/^磁力下载$/i.test(text3) ? "" : text3);
+      if (!url || isFolder && label) {
+        url = candidate;
+        name = label || name;
+      }
+      if (isFolder) break;
+    }
+  }
+  if (!url) return null;
+  return { name: name || decodeDn(url) || "磁力资源", url };
+}
+function parseGroupsFromSection(sectionHtml) {
+  const tabs = parseGroupTabs(sectionHtml);
+  const ulBodies = [];
+  for (const m of sectionHtml.matchAll(
+    /<ul\b[^>]*\bclass=["'][^"']*\bgdt\b[^"']*\bcontent\b[^"']*["'][^>]*>([\s\S]*?)<\/ul>/gi
+  )) {
+    ulBodies.push(m[1] ?? "");
+  }
+  if (ulBodies.length === 0) return [];
+  const groups = [];
+  for (let i = 0; i < ulBodies.length; i += 1) {
+    const body = ulBodies[i] ?? "";
+    const entries = [];
+    for (const m of body.matchAll(/<li\b[^>]*\bclass=["'][^"']*\bdown-list2\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
+      const entry = parseMagnetListBlock(m[1] ?? "");
+      if (entry) entries.push(entry);
+    }
+    if (entries.length === 0) {
+      entries.push(...extractMagnetEntries(body));
+    }
+    const tab = tabs[i];
+    groups.push({
+      name: tab?.name ?? `磁力资源 ${i + 1}`,
+      count: tab?.count || entries.length,
+      entries
+    });
+  }
+  return groups;
+}
+function parseQiweiMagnetGroups(html) {
+  const source = String(html ?? "");
+  const sections = splitUrlContentSections(source);
+  const groups = [];
+  for (const section of sections) {
+    if (!/magnet:\?/i.test(section.html)) continue;
+    const parsed = parseGroupsFromSection(section.html);
+    if (parsed.length > 0 && parsed.some((g) => g.entries.length > 0)) {
+      groups.push(...parsed);
+      break;
+    }
+  }
+  if (groups.length > 0) return groups;
+  const loose = [];
+  for (const m of source.matchAll(/<li\b[^>]*\bclass=["'][^"']*\bdown-list2\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
+    const entry = parseMagnetListBlock(m[1] ?? "");
+    if (entry) loose.push(entry);
+  }
+  if (loose.length > 0) return [{ name: "磁力资源", count: loose.length, entries: loose }];
+  const fallback = extractMagnetEntries(source);
+  if (fallback.length > 0) return [{ name: "磁力资源", count: fallback.length, entries: fallback }];
+  const urls = extractMagnets(source);
+  if (urls.length > 0) {
+    return [{ name: "磁力资源", count: urls.length, entries: urls.map((url) => ({ name: decodeDn(url) || url, url })) }];
+  }
+  return [];
+}
+function parseQiweiMagnetResources(html) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const group of parseQiweiMagnetGroups(html)) {
+    for (const entry of group.entries) {
+      const url = normalizeMagnet(entry.url);
+      const key = magnetKey(url);
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      out.push({ name: entry.name || decodeDn(url) || "磁力资源", url });
+    }
+  }
+  return out;
+}
+async function search21(ctx, wd, pg) {
+  return qiweiModule.search(withQiweiHosts(ctx), wd, pg);
+}
+async function detail21(ctx, id) {
+  const raw = String(id ?? "").trim();
+  if (!raw) return { list: [], error_code: "SITE_UNAVAILABLE", message: "影片 ID 无效" };
+  try {
+    const fetched = await fetchQiweiDetailRaw(withQiweiHosts(ctx), raw);
+    const meta = fetched.meta;
+    const baseTitle = meta.title || "七味磁力";
+    const displayTitle = meta.year && !baseTitle.includes(`(${meta.year})`) && !baseTitle.includes(`（${meta.year}）`) ? `${baseTitle}(${meta.year})` : baseTitle;
+    const entries = parseQiweiMagnetResources(fetched.html);
+    const vod = detailFromEntries(raw, displayTitle, meta.pic, entries, "磁力");
+    if (meta.year) vod.vod_year = meta.year;
+    if (meta.area) vod.vod_area = meta.area;
+    if (meta.actor) vod.vod_actor = meta.actor;
+    if (meta.director) vod.vod_director = meta.director;
+    if (meta.content) vod.vod_content = meta.content;
+    if (meta.remarks) vod.vod_remarks = meta.remarks;
+    if (entries.length === 0) return { list: [vod], message: "七味详情页未找到磁力资源" };
+    return { list: [vod] };
+  } catch (e) {
+    return { list: [], error_code: "SITE_UNAVAILABLE", message: errorText2(e) };
+  }
+}
+async function play21(_ctx, tok) {
+  return directPlay(tok) ?? playMissing("磁力令牌无效");
+}
+var qiweiMagnet = { search: search21, detail: detail21, play: play21 };
+
+// src/engine/sites/magnet/guanying.ts
+var GUANYING_EXTRA_HOSTS = [
+  "https://www.xn--wcv59z.com",
+  "https://www.xn--kivn76b41nnhi.com",
+  "https://www.xn--10vr61a3xc5x3b.com",
+  "https://www.xn--vcsx1ip8b8w4i.com",
+  "https://www.xn--74qz10cqsltibh40akss.com",
+  "https://www.hgeme.com",
+  "https://www.hgeme.net",
+  "https://www.hgeme.org"
+];
+function withGuanyingHosts(ctx) {
+  const hosts = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of [...ctx.site.hosts ?? [], ...GUANYING_EXTRA_HOSTS]) {
+    const host2 = String(raw ?? "").trim().replace(/\/+$/, "");
+    if (!host2) continue;
+    const key = host2.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    hosts.push(host2);
+  }
+  return { ...ctx, site: { ...ctx.site, hosts } };
+}
+function strArray(value2) {
+  return Array.isArray(value2) ? value2.map((v) => v === void 0 || v === null ? "" : String(v)) : [];
+}
+function numberOrNull(value2) {
+  const n = Number(value2);
+  return Number.isFinite(n) ? n : null;
+}
+function directMagnetOf(raw) {
+  const value2 = raw.trim();
+  if (/^magnet:\?/i.test(value2)) return value2;
+  if (/^[0-9a-f]{40}$/i.test(value2) || /^[a-z2-7]{32}$/i.test(value2)) return `magnet:?xt=urn:btih:${value2}`;
+  return "";
+}
+function parseGuanyingDownlist(payload) {
+  const root = payload && typeof payload === "object" && !Array.isArray(payload) ? payload : {};
+  const down = root.downlist && typeof root.downlist === "object" && !Array.isArray(root.downlist) ? root.downlist : {};
+  const type = down.type && typeof down.type === "object" && !Array.isArray(down.type) ? down.type : {};
+  const groupNames = strArray(type.a);
+  const groupKeys = strArray(type.b);
+  const keyToName = /* @__PURE__ */ new Map();
+  for (let i = 0; i < groupKeys.length; i += 1) {
+    const key = groupKeys[i] ?? "";
+    if (key) keyToName.set(key, groupNames[i] ?? key);
+  }
+  const list = down.list && typeof down.list === "object" && !Array.isArray(down.list) ? down.list : {};
+  const titles = strArray(list.t);
+  const tokens2 = strArray(list.u);
+  const sizes = strArray(list.s);
+  const groupKeysPerRow = strArray(list.p);
+  const direct = strArray(list.m);
+  const seeds = Array.isArray(list.e) ? list.e : [];
+  const peers = Array.isArray(list.d) ? list.d : [];
+  const completed = Array.isArray(list.c) ? list.c : [];
+  const times = strArray(list.n);
+  const total = Math.max(titles.length, tokens2.length, sizes.length);
+  const rows = [];
+  for (let i = 0; i < total; i += 1) {
+    const title = cleanText(titles[i] ?? "");
+    const token = (tokens2[i] ?? "").trim();
+    if (!title && !token) continue;
+    const groupKey = (groupKeysPerRow[i] ?? "").trim();
+    rows.push({
+      index: i,
+      token,
+      title: title || `磁力资源 ${i + 1}`,
+      size: (sizes[i] ?? "").trim(),
+      group: keyToName.get(groupKey) ?? groupKey,
+      seeds: numberOrNull(seeds[i]),
+      peers: numberOrNull(peers[i]),
+      completed: numberOrNull(completed[i]),
+      time: (times[i] ?? "").trim(),
+      directMagnet: directMagnetOf(direct[i] ?? "")
+    });
+  }
+  return { rows, groups: groupNames.filter(Boolean) };
+}
+function balancedJsonAt(text3, start) {
+  if (text3[start] !== "{") return null;
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+  for (let i = start; i < text3.length; i += 1) {
+    const ch = text3[i] ?? "";
+    if (inString) {
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (ch === '"') inString = true;
+    else if (ch === "{") depth += 1;
+    else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) return text3.slice(start, i + 1);
+    }
+  }
+  return null;
+}
+function parseGuanyingBtCollection(html) {
+  const source = String(html ?? "");
+  const marker = /_obj\.d\s*=\s*/.exec(source);
+  if (!marker || marker.index === void 0) return { title: "", files: [] };
+  let start = marker.index + marker[0].length;
+  while (start < source.length && /\s/.test(source[start] ?? "")) start += 1;
+  if (source[start] === "(") {
+    start += 1;
+    while (start < source.length && /\s/.test(source[start] ?? "")) start += 1;
+  }
+  const slice = balancedJsonAt(source, start);
+  if (!slice) return { title: "", files: [] };
+  let obj;
+  try {
+    const parsed = JSON.parse(slice);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return { title: "", files: [] };
+    obj = parsed;
+  } catch {
+    return { title: "", files: [] };
+  }
+  const list = obj.list && typeof obj.list === "object" && !Array.isArray(obj.list) ? obj.list : {};
+  const names = strArray(obj.filename ?? list.filename);
+  const sizes = strArray(obj.size ?? list.size);
+  const magnets = strArray(obj.magnet ?? list.magnet);
+  const total = Math.max(names.length, sizes.length, magnets.length);
+  const files = [];
+  for (let i = 0; i < total; i += 1) {
+    const magnet = directMagnetOf(magnets[i] ?? "");
+    const name = cleanText(names[i] ?? "");
+    if (!name && !magnet) continue;
+    files.push({ name, size: (sizes[i] ?? "").trim(), magnet });
+  }
+  return { title: cleanText(String(obj.title ?? "")), files };
+}
+function buildGuanyingMagnetEntries(rows, resolved, collections = {}) {
+  const entries = [];
+  const failed = [];
+  const seen = /* @__PURE__ */ new Set();
+  let singles = 0;
+  let collectionsCount = 0;
+  let expanded = 0;
+  const add = (name, rawUrl) => {
+    const url = normalizeMagnet(rawUrl);
+    const key = magnetKey(url);
+    if (!/^magnet:\?/i.test(url) || !key || seen.has(key)) return false;
+    seen.add(key);
+    entries.push({ name: name || "磁力资源", url });
+    return true;
+  };
+  for (const row of rows) {
+    if (row.directMagnet) {
+      if (add(row.title, row.directMagnet)) singles += 1;
+      continue;
+    }
+    const result = row.token ? resolved[row.token] : void 0;
+    if (result?.magnet) {
+      if (add(row.title, result.magnet)) singles += 1;
+      continue;
+    }
+    const hashes = result?.hashes ?? [];
+    if (hashes.length > 0) {
+      collectionsCount += 1;
+      const files = collections[row.token]?.files ?? [];
+      let added = 0;
+      for (let i = 0; i < hashes.length; i += 1) {
+        const hash = (hashes[i] ?? "").trim();
+        if (!hash) continue;
+        const file = files[i];
+        const subName = file?.name ? `${row.title} · ${file.name}` : `${row.title} #${i + 1}`;
+        const url = file?.magnet || `magnet:?xt=urn:btih:${hash}`;
+        if (add(subName, url)) added += 1;
+      }
+      expanded += added;
+      continue;
+    }
+    failed.push({
+      token: row.token,
+      title: row.title,
+      message: result?.error ?? (row.token ? "磁力接口未返回结果" : "磁力 token 为空")
+    });
+  }
+  return { entries, failed, singles, collections: collectionsCount, expanded };
+}
+async function search22(ctx, wd, pg) {
+  return guanyingModule.search(withGuanyingHosts(ctx), wd, pg);
+}
+async function detail22(ctx, id) {
+  const rawId2 = String(id ?? "").trim();
+  if (!rawId2) return { list: [], error_code: "SITE_UNAVAILABLE", message: "观影参数无效" };
+  try {
+    const workCtx = withGuanyingHosts(ctx);
+    const raw = await fetchGuanyingDetailRaw(workCtx, rawId2);
+    const parsed = parseGuanyingDownlist(raw.downurl);
+    const tokens2 = parsed.rows.map((row) => row.token).filter(Boolean);
+    const resolved = tokens2.length > 0 ? await resolveGuanyingMagnetTokens(workCtx, tokens2, raw.detailUrl) : {};
+    const collections = {};
+    for (const row of parsed.rows) {
+      const result = resolved[row.token];
+      if (!result?.hashes?.length) continue;
+      try {
+        const page = await fetchGuanyingPageRaw(workCtx, `/bt/${encodeURIComponent(row.token)}`, {
+          referer: raw.detailUrl
+        });
+        collections[row.token] = parseGuanyingBtCollection(page.html);
+      } catch {
+      }
+    }
+    const built = buildGuanyingMagnetEntries(parsed.rows, resolved, collections);
+    const vod = detailFromEntries(rawId2, raw.vod.vod_name, raw.vod.vod_pic ?? "", built.entries, "磁力");
+    if (raw.vod.vod_year) vod.vod_year = raw.vod.vod_year;
+    if (raw.vod.vod_area) vod.vod_area = raw.vod.vod_area;
+    if (raw.vod.vod_actor) vod.vod_actor = raw.vod.vod_actor;
+    if (raw.vod.vod_director) vod.vod_director = raw.vod.vod_director;
+    if (raw.vod.vod_content) vod.vod_content = raw.vod.vod_content;
+    if (raw.vod.vod_remarks) vod.vod_remarks = raw.vod.vod_remarks;
+    if (built.entries.length === 0) {
+      const reason = built.failed.length > 0 ? `：${built.failed.slice(0, 4).map((f) => `${f.title}（${f.message}）`).join("；")}` : "";
+      return { list: [vod], message: `观影详情未找到磁力资源${reason}` };
+    }
+    if (built.failed.length > 0) {
+      return {
+        list: [vod],
+        message: `部分磁力获取失败：${built.failed.slice(0, 4).map((f) => `${f.title}（${f.message}）`).join("；")}`
+      };
+    }
+    return { list: [vod] };
+  } catch (e) {
+    return { list: [], error_code: "SITE_UNAVAILABLE", message: errorText2(e) };
+  }
+}
+async function play22(_ctx, tok) {
+  return directPlay(tok) ?? playMissing("磁力令牌无效");
+}
+var guanyingMagnet = { search: search22, detail: detail22, play: play22 };
+
+// src/engine/sites/magnet/panku.ts
+var PANKU_EXTRA_HOSTS = [
+  "https://4k01.pianku.online",
+  "https://4k02.pianku.online",
+  "https://4k03.pianku.online",
+  "https://nullbr111.pianku.online",
+  "https://nullbr222.pianku.online",
+  "https://nullbr333.pianku.online"
+];
+function withPankuHosts(ctx) {
+  const hosts = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of [...ctx.site.hosts ?? [], ...PANKU_EXTRA_HOSTS]) {
+    const host2 = String(raw ?? "").trim().replace(/\/+$/, "");
+    if (!host2) continue;
+    const key = host2.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    hosts.push(host2);
+  }
+  return { ...ctx, site: { ...ctx.site, hosts } };
+}
+async function search23(ctx, wd, pg) {
+  return pankuModule.search(withPankuHosts(ctx), wd, pg);
+}
+async function detail23(ctx, id) {
+  const raw = String(id ?? "").trim();
+  if (!raw) return { list: [], error_code: "SITE_UNAVAILABLE", message: "盘库影片 ID 无效" };
+  try {
+    const result = await fetchPankuMagnetResources(withPankuHosts(ctx), raw);
+    const entries = result.magnets.map((item) => ({ name: item.title, url: item.magnet }));
+    const vod = detailFromEntries(raw, result.vod.vod_name, result.vod.vod_pic ?? "", entries, "磁力");
+    if (result.vod.vod_year) vod.vod_year = result.vod.vod_year;
+    if (result.vod.vod_area) vod.vod_area = result.vod.vod_area;
+    if (result.vod.vod_actor) vod.vod_actor = result.vod.vod_actor;
+    if (result.vod.vod_director) vod.vod_director = result.vod.vod_director;
+    if (result.vod.vod_content) vod.vod_content = result.vod.vod_content;
+    if (result.vod.vod_remarks) vod.vod_remarks = result.vod.vod_remarks;
+    const messages = [];
+    if (result.warning) messages.push(result.warning);
+    if (result.failed.length > 0) {
+      messages.push(`部分磁力打开失败：${result.failed.map((item) => `${item.title || item.id}（${item.message}）`).join("；")}`);
+    }
+    if (entries.length === 0) {
+      return {
+        list: [vod],
+        message: messages.length > 0 ? messages.join("；") : "盘库详情未找到磁力资源"
+      };
+    }
+    return { list: [vod], ...messages.length > 0 ? { message: messages.join("；") } : {} };
+  } catch (e) {
+    return { list: [], error_code: "SITE_UNAVAILABLE", message: errorText2(e) };
+  }
+}
+async function play23(_ctx, tok) {
+  return directPlay(tok) ?? playMissing("磁力令牌无效");
+}
+var pankuMagnet = { search: search23, detail: detail23, play: play23 };
+
 // src/engine/sites/magnet/index.ts
 var magnetSites = {
   gy4k,
@@ -18720,7 +20527,10 @@ var magnetSites = {
   "4k-yuanpan": pomo,
   gaoqingzu: hdzu,
   cilidi,
-  "gaoqing-mp4": mp4ba
+  "gaoqing-mp4": mp4ba,
+  "qiwei-magnet": qiweiMagnet,
+  "guanying-magnet": guanyingMagnet,
+  "panku-magnet": pankuMagnet
 };
 
 // src/engine/sites/online/aimovie.ts
@@ -18965,7 +20775,29 @@ async function dhGet(ctx, rawUrl, referer) {
   throw new Error("dhvideo 挑战重试次数耗尽");
 }
 function unescapeJsString(input) {
-  return input.replace(/\\u([0-9a-fA-F]{4})/g, (_m, h) => String.fromCharCode(Number.parseInt(h, 16))).replace(/\\x([0-9a-fA-F]{2})/g, (_m, h) => String.fromCharCode(Number.parseInt(h, 16))).replace(/\\n/g, "\n").replace(/\\r/g, "\r").replace(/\\t/g, "	").replace(/\\\//g, "/").replace(/\\'/g, "'").replace(/\\"/g, '"').replace(/\\\\/g, "\\");
+  return input.replace(/\\(u[0-9a-fA-F]{4}|x[0-9a-fA-F]{2}|[nrtbfv0'"\\/]|.)/g, (_m, esc) => {
+    switch (esc[0]) {
+      case "u":
+      case "x":
+        return String.fromCharCode(Number.parseInt(esc.slice(1), 16));
+      case "n":
+        return "\n";
+      case "r":
+        return "\r";
+      case "t":
+        return "	";
+      case "b":
+        return "\b";
+      case "f":
+        return "\f";
+      case "v":
+        return "\v";
+      case "0":
+        return "\0";
+      default:
+        return esc;
+    }
+  });
 }
 var dhvideoModule = {
   async search(ctx, wd, pg) {
@@ -19031,12 +20863,12 @@ var dhvideoModule = {
     const byOrigin = /* @__PURE__ */ new Map();
     for (const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
       const attrs = m[1] ?? "";
-      const inner3 = m[2] ?? "";
+      const inner4 = m[2] ?? "";
       const originKey = /\bdata-origin=["']([^"']+)["']/i.exec(attrs)?.[1] ?? "";
-      const href = decodeEntities3(/\bhref=["']([^"']+)["']/i.exec(attrs)?.[1] ?? "");
+      const href = decodeEntities4(/\bhref=["']([^"']+)["']/i.exec(attrs)?.[1] ?? "");
       if (!originKey || !/\/[^/]+\/[^/]+\/\d+\.html/i.test(href)) continue;
-      const epName = stripTags(inner3) || "正片";
-      const abs = absUrl3(res.finalUrl || pageUrl, href);
+      const epName = stripTags(inner4) || "正片";
+      const abs = absUrl4(res.finalUrl || pageUrl, href);
       if (!/^https?:\/\//i.test(abs)) continue;
       const clean = stripAttackKey(abs).split(/[?#]/, 1)[0] ?? "";
       const arr = byOrigin.get(originKey) ?? [];
@@ -19057,22 +20889,31 @@ var dhvideoModule = {
     }
     const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? "";
     const og = /<meta[^>]+(?:property|name)=["']og:title["'][^>]*content=["']([^"']*)["']/i.exec(html)?.[1] ?? "";
-    const pageTitle = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "";
-    let title = stripTags(h1 || og) || pageTitle.split("_")[0] || "";
+    const pageTitle2 = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "";
+    let title = stripTags(h1 || og) || pageTitle2.split("_")[0] || "";
     title = title.replace(/^观看《(.+?)》.*$/, "$1").replace(/\s+/g, " ").trim();
-    const pic = decodeEntities3(
-      /<meta[^>]+(?:property|name)=["']og:image["'][^>]*content=["']([^"']*)["']/i.exec(html)?.[1] ?? /<img\b[^>]*\bdata-src=["']([^"']+)["']/i.exec(html)?.[1] ?? /<img\b[^>]*\balt=["']([^"']*)["'][^>]*\bdata-src=["']([^"']+)["']/i.exec(html)?.[2] ?? ""
+    const pic = decodeEntities4(
+      /<meta[^>]+(?:property|name)=["']og:image["'][^>]*content=["']([^"']*)["']/i.exec(html)?.[1] ?? // 详情页没有 og:image；主海报是 <img src="/img/id/<vod>.jpg">，后面的相关推荐才用 data-src 懒加载。
+      /<img\b[^>]*\bsrc=["']([^"']*\/img\/id\/[^"']+)["']/i.exec(html)?.[1] ?? /<img\b[^>]*\bdata-src=["']([^"']+)["']/i.exec(html)?.[1] ?? /<img\b[^>]*\balt=["']([^"']*)["'][^>]*\bdata-src=["']([^"']+)["']/i.exec(html)?.[2] ?? ""
     );
-    const desc = decodeEntities3(
+    const desc = decodeEntities4(
       /<meta[^>]+(?:property|name)=["'](?:og:description|description)["'][^>]*content=["']([^"']*)["']/i.exec(html)?.[1] ?? ""
     );
-    const actor = stripTags(/<span[^>]*>主演[：:]?<\/span>\s*([\s\S]{1,200}?)<\/div>/i.exec(html)?.[1] ?? "");
+    const year = /<h1\b[^>]*>[\s\S]*?<\/h1>\s*<span\b[^>]*>\s*\(\s*((?:19|20)\d{2})\s*\)\s*<\/span>/i.exec(html)?.[1] ?? "";
+    const area = stripTags(/<a\b[^>]*href=["'][^"']*[?&]area=[^"']*["'][^>]*>([\s\S]*?)<\/a>/i.exec(html)?.[1] ?? "");
+    const remarks = stripTags(/<div\b[^>]*class=["'][^"']*\bvk-badge\b[^"']*\btruncate\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? "");
+    const actor = stripTags(
+      /<span\b[^>]*>\s*主演\s*<\/span>\s*<span\b[^>]*>([\s\S]*?)<\/span>/i.exec(html)?.[1] ?? ""
+    ).replace(/\s+,/g, ",");
     const vod = {
       vod_id: rawId2,
       vod_name: title.slice(0, 120) || `dhvideo ${rawId2}`,
-      ...pic ? { vod_pic: absUrl3(res.finalUrl || pageUrl, pic) } : {},
+      ...pic ? { vod_pic: absUrl4(res.finalUrl || pageUrl, pic) } : {},
+      ...remarks ? { vod_remarks: remarks } : {},
+      ...year ? { vod_year: year } : {},
+      ...area ? { vod_area: area } : {},
       ...desc ? { vod_content: desc } : {},
-      ...actor ? { vod_actor: actor.slice(0, 120) } : {},
+      ...actor ? { vod_actor: actor } : {},
       vod_play_from: outFrom.join("$$$"),
       vod_play_url: outUrl.join("$$$")
     };
@@ -19086,7 +20927,7 @@ var dhvideoModule = {
     if (!url) {
       const t = readToken(raw);
       const u = text(t?.u);
-      if (u) url = absUrl3(`${origin}/`, u);
+      if (u) url = absUrl4(`${origin}/`, u);
     }
     if (!/^https?:\/\//i.test(url)) return errorPlay("豆花电影网播放地址无效");
     try {
@@ -19108,7 +20949,7 @@ var dhvideoModule = {
           const parsed = JSON.parse(unescapeJsString(m[1]));
           const rawMediaUrl = text(parsed.url);
           if (rawMediaUrl) {
-            const mediaAbs = absUrl3(`${origin}/`, rawMediaUrl);
+            const mediaAbs = absUrl4(`${origin}/`, rawMediaUrl);
             if (/^https?:\/\//i.test(mediaAbs)) {
               if (mediaFormat(mediaAbs)) return resultForUrl(mediaAbs, url, `${origin}/`);
               if (/\/api\/m3u8(?:\?|$)/i.test(mediaAbs)) return { parse: 0, url: mediaAbs, format: "hls", header: { Referer: `${origin}/`, "User-Agent": UA7 } };
@@ -19120,7 +20961,7 @@ var dhvideoModule = {
       }
       const m2 = /\baa\s*:\s*\{\s*["']?origin["']?\s*:\s*["']([^"']+)["']\s*,\s*["']?url["']?\s*:\s*["']([^"']+)["']/i.exec(res.html);
       if (m2?.[2]) {
-        const m2Abs = absUrl3(`${origin}/`, m2[2]);
+        const m2Abs = absUrl4(`${origin}/`, m2[2]);
         if (/^https?:\/\//i.test(m2Abs)) {
           if (/\/api\/m3u8(?:\?|$)/i.test(m2Abs)) return { parse: 0, url: m2Abs, format: "hls", header: { Referer: `${origin}/`, "User-Agent": UA7 } };
           return finishWeb(m2Abs);
@@ -19136,6 +20977,26 @@ var dhvideoModule = {
 // src/engine/sites/online/fourkvm.ts
 function cleanTitle(raw) {
   return raw.replace(/\s*[-_|–—]\s*4k影视.*$/i, "").replace(/\s*[-_|–—]\s*第\s*\d+\s*集\s*$/i, "").replace(/\s+/g, " ").trim();
+}
+function detailGridFields(html) {
+  const fields = /* @__PURE__ */ new Map();
+  for (const m of html.matchAll(
+    /<div\b[^>]*class=["'][^"']*\bcol-span-1\b[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<div\b[^>]*class=["'][^"']*\bcol-span-2\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi
+  )) {
+    const key = stripTags(m[1] ?? "");
+    const value2 = stripTags(m[2] ?? "");
+    if (key && value2 && !fields.has(key)) fields.set(key, value2);
+  }
+  return fields;
+}
+function detailPlot(html) {
+  const heading = /<h[1-6]\b[^>]*>[\s\S]{0,600}?剧情简介[\s\S]{0,100}?<\/h[1-6]>\s*<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(html)?.[1] ?? "";
+  if (heading) return stripTags(heading).replace(/\[object Object\]/gi, "").trim();
+  const at4 = html.indexOf("剧情简介");
+  if (at4 < 0) return "";
+  const tail = html.slice(at4, at4 + 8e3);
+  const p = /<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(tail)?.[1] ?? "";
+  return stripTags(p).replace(/\[object Object\]/gi, "").trim();
 }
 var fourKvmModule = {
   async search(ctx, wd, pg) {
@@ -19165,7 +21026,7 @@ var fourKvmModule = {
     const html = res.html;
     const lineNames = [];
     for (const m of html.matchAll(/lineName:\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) {
-      const name = decodeEntities3((m[1] ?? m[2] ?? "").replace(/\\'/g, "'").replace(/\\"/g, '"')).trim();
+      const name = decodeEntities4((m[1] ?? m[2] ?? "").replace(/\\'/g, "'").replace(/\\"/g, '"')).trim();
       if (name) lineNames.push(name);
     }
     const byLine = /* @__PURE__ */ new Map();
@@ -19173,7 +21034,7 @@ var fourKvmModule = {
       const attrs = m[1] ?? "";
       const lineRaw = /\bdata-line=["'](\d+)["']/i.exec(attrs)?.[1];
       const epRaw = /\bdata-episode=["'](\d+)["']/i.exec(attrs)?.[1];
-      const href = decodeEntities3(/\bhref=["']([^"']+)["']/i.exec(attrs)?.[1] ?? "");
+      const href = decodeEntities4(/\bhref=["']([^"']+)["']/i.exec(attrs)?.[1] ?? "");
       if (!lineRaw || !epRaw || !/\/play\/[A-Za-z0-9_-]+/.test(href)) continue;
       const line = Number(lineRaw);
       const ep = Number(epRaw);
@@ -19187,7 +21048,7 @@ var fourKvmModule = {
     for (const line of [...byLine.keys()].sort((a, b) => a - b)) {
       const eps = (byLine.get(line) ?? []).sort((a, b) => a.ep - b.ep);
       const rows = eps.map((x) => {
-        const abs = absUrl3(res.finalUrl || pageUrl, x.href);
+        const abs = absUrl4(res.finalUrl || pageUrl, x.href);
         if (!/^https?:\/\//i.test(abs)) return "";
         const path3 = /^https?:\/\/[^/]+(\/.*)$/i.exec(abs)?.[1] ?? "";
         if (!path3) return "";
@@ -19199,15 +21060,30 @@ var fourKvmModule = {
     }
     const og = /<meta[^>]+(?:property|name)=["']og:title["'][^>]*content=["']([^"']*)["']/i.exec(html)?.[1] ?? "";
     const h = /<h[12][^>]*>([\s\S]*?)<\/h[12]>/i.exec(html)?.[1] ?? "";
-    const pageTitle = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "";
-    const title = cleanTitle(decodeEntities3(stripTags(og || h || pageTitle))).replace(/^观看《(.+?)》.*$/, "$1") || `4k影视 ${token}`;
-    const pic = decodeEntities3(
+    const pageTitle2 = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "";
+    const title = cleanTitle(decodeEntities4(stripTags(og || h || pageTitle2))).replace(/^观看《(.+?)》.*$/, "$1") || `4k影视 ${token}`;
+    const pic = decodeEntities4(
       /<meta[^>]+(?:property|name)=["']og:image["'][^>]*content=["']([^"']*)["']/i.exec(html)?.[1] ?? /\bdata-poster=["']([^"']+)["']/i.exec(html)?.[1] ?? ""
     );
+    const grid = detailGridFields(html);
+    const yearRaw = grid.get("上映") || grid.get("年份") || "";
+    const year = /(?:19|20)\d{2}/.exec(yearRaw)?.[0] ?? "";
+    const area = grid.get("地区") || grid.get("区域") || "";
+    const director = grid.get("导演") || "";
+    const actor = grid.get("主演") || grid.get("演员") || "";
+    const content = detailPlot(html);
+    const pageFlat = stripTags(html);
+    const remarks = /共\s*\d+\s*集/.exec(pageFlat)?.[0] ?? /全\s*\d+\s*集/.exec(pageFlat)?.[0] ?? "";
     const vod = {
       vod_id: rawId2,
       vod_name: title,
-      ...pic ? { vod_pic: absUrl3(res.finalUrl || pageUrl, pic) } : {},
+      ...pic ? { vod_pic: absUrl4(res.finalUrl || pageUrl, pic) } : {},
+      ...remarks ? { vod_remarks: remarks.slice(0, 60) } : {},
+      ...year ? { vod_year: year } : {},
+      ...area ? { vod_area: area.slice(0, 60) } : {},
+      ...actor ? { vod_actor: actor.slice(0, 600) } : {},
+      ...director ? { vod_director: director.slice(0, 200) } : {},
+      ...content ? { vod_content: content } : {},
       vod_play_from: outFrom.join("$$$"),
       vod_play_url: outUrl.join("$$$")
     };
@@ -19221,7 +21097,7 @@ var fourKvmModule = {
     if (!url) {
       const t = readToken(raw);
       const path3 = String(t?.p ?? t?.u ?? "").trim();
-      if (path3) url = absUrl3(`${origin}/`, path3);
+      if (path3) url = absUrl4(`${origin}/`, path3);
     }
     if (!/^https?:\/\//i.test(url)) return errorPlay("4k影视播放地址无效");
     return resultForUrl(url, url, `${origin}/`);
@@ -19335,6 +21211,22 @@ function parseResList(raw) {
   }
   return out;
 }
+function parseAikanMeta(html, videoId) {
+  const safeId = videoId.replace(/[^0-9A-Za-z_-]/g, "");
+  const block = safeId ? new RegExp(
+    `<img\\b[^>]*\\bid=["']${safeId}["'][^>]*>[\\s\\S]{0,2000}?<div\\b[^>]*class=["'][^"']*\\bdetail\\b[^"']*["'][^>]*>([\\s\\S]*?)<\\/div>`,
+    "i"
+  ).exec(html)?.[1] ?? "" : "";
+  if (!block) return { year: "", area: "", director: "", actor: "" };
+  const metas = [...block.matchAll(/<h3\b[^>]*class=["'][^"']*\bmeta\b[^"']*["'][^>]*>([\s\S]*?)<\/h3>/gi)].map((m) => stripTags(m[1] ?? "")).filter(Boolean);
+  const year = /\b(?:19|20)\d{2}\b/.exec(metas[1] ?? "")?.[0] ?? "";
+  const area = metas[2] ?? "";
+  const castRaw = metas[3] ?? "";
+  const slash = castRaw.indexOf("/");
+  const director = slash > 0 ? castRaw.slice(0, slash).trim() : "";
+  const actor = slash > 0 ? castRaw.slice(slash + 1).trim() : castRaw;
+  return { year, area, director, actor };
+}
 async function fetchAikanLines(ctx, id) {
   const pagePath = `/play/${encodeURIComponent(id)}`;
   const res = await tryFetchText(ctx, pagePath);
@@ -19353,7 +21245,7 @@ async function fetchAikanLines(ctx, id) {
     ctx,
     `/api/getResN?videoId=${encodeURIComponent(videoId)}&mtype=${encodeURIComponent(mtype)}&token=${encodeURIComponent(token)}`,
     {
-      referer: res.finalUrl || absUrl3(base(ctx), pagePath),
+      referer: res.finalUrl || absUrl4(base(ctx), pagePath),
       accept: "application/json, text/plain, */*",
       headers: { "X-Requested-With": "XMLHttpRequest" },
       timeoutMs: 15e3
@@ -19379,7 +21271,7 @@ async function fetchAikanLines(ctx, id) {
       lines.push({ flag, eps, dead: DEAD_FLAGS.has(flag.toLowerCase()), occurrence });
     }
   }
-  return { ok: true, html, pageUrl: res.finalUrl || absUrl3(base(ctx), pagePath), videoId, lines };
+  return { ok: true, html, pageUrl: res.finalUrl || absUrl4(base(ctx), pagePath), videoId, lines };
 }
 var aikanbotModule = {
   async search(ctx, wd, pg) {
@@ -19441,13 +21333,18 @@ var aikanbotModule = {
     const title = stripTags(titleRaw) || `爱看机器人-${rawId2}`;
     const picRaw = metaContent2(html, "og:image");
     const content = metaContent2(html, "description") || metaContent2(html, "og:description");
+    const meta = parseAikanMeta(html, rawId2);
     return {
       list: [
         {
           vod_id: rawId2,
           vod_name: title,
-          ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+          ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
           ...content ? { vod_content: stripTags(content) } : {},
+          ...meta.year ? { vod_year: meta.year } : {},
+          ...meta.area ? { vod_area: meta.area.slice(0, 40) } : {},
+          ...meta.director ? { vod_director: meta.director.slice(0, 80) } : {},
+          ...meta.actor ? { vod_actor: meta.actor.slice(0, 200) } : {},
           vod_play_from: froms.join("$$$"),
           vod_play_url: groups.join("$$$")
         }
@@ -19503,7 +21400,7 @@ function maskNonContent(html) {
 }
 function attrValue2(attrs, name) {
   const m = new RegExp(`\\b${escapeRe(name)}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(attrs);
-  return decodeEntities3(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
+  return decodeEntities4(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
 }
 function cleanLineName(raw) {
   return cleanPlaySeparators(
@@ -19526,7 +21423,7 @@ function collectAnchorGroups(html, playRe) {
   for (const m of maskNonContent(html).matchAll(
     /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi
   )) {
-    const href = decodeEntities3(m[1] ?? "");
+    const href = decodeEntities4(m[1] ?? "");
     const mm = playRe.exec(href);
     if (!mm) continue;
     const sid = mm[1] ?? "";
@@ -19545,7 +21442,7 @@ function parseEpisodesFromArea(area, playRe) {
   let sid = "";
   const eps = /* @__PURE__ */ new Map();
   for (const m of area.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    const href = decodeEntities3(m[1] ?? "");
+    const href = decodeEntities4(m[1] ?? "");
     const mm = playRe.exec(href);
     if (!mm) continue;
     const gotSid = mm[1] ?? "";
@@ -19602,7 +21499,7 @@ function lazyCoverFromAnchor(attrs) {
   }
   const style = attrValue2(attrs, "style");
   const m = /background(?:-image)?\s*:[^;]*url\(\s*["']?([^"')]+)["']?\s*\)/i.exec(style);
-  const fromStyle = decodeEntities3(m?.[1] ?? "").trim();
+  const fromStyle = decodeEntities4(m?.[1] ?? "").trim();
   if (fromStyle && !isPlaceholderCover(fromStyle) && /^(?:https?:)?\/\/|^\//i.test(fromStyle)) return fromStyle;
   return "";
 }
@@ -19620,7 +21517,7 @@ function fillCoversFromLazyAnchors(html, pageUrl, items, linkRe) {
     const id = linkRe.exec(href)?.[1] ?? "";
     if (!id || !missing.has(id) || covers.has(id)) continue;
     const raw = lazyCoverFromAnchor(attrs);
-    if (raw) covers.set(id, absUrl3(pageUrl, raw));
+    if (raw) covers.set(id, absUrl4(pageUrl, raw));
   }
   if (covers.size === 0) return items;
   return items.map((it) => {
@@ -19645,8 +21542,30 @@ function parseSuggest(html, pageUrl) {
     out.push({
       vod_id: id,
       vod_name: name,
-      ...pic ? { vod_pic: absUrl3(pageUrl, pic) } : {},
+      ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
       ...remark ? { vod_remarks: remark } : {}
+    });
+  }
+  return out;
+}
+function parseHaopianSearch(html, pageUrl) {
+  const j = parseJson8(html);
+  const rec = asRecord(j);
+  if (!rec || !Array.isArray(rec.list)) return null;
+  const out = [];
+  for (const raw of rec.list) {
+    const it = asRecord(raw);
+    if (!it) continue;
+    const id = text(it.id ?? it.vod_id);
+    const name = text(it.name ?? it.vod_name).replace(/\[object Object\]/gi, "").trim();
+    if (!id || !name) continue;
+    const pic = text(it.pic ?? it.vod_pic);
+    const remarks = text(it.remarks ?? it.vod_remarks).replace(/\[object Object\]/gi, "").trim();
+    out.push({
+      vod_id: id,
+      vod_name: name,
+      ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
+      ...remarks ? { vod_remarks: remarks } : {}
     });
   }
   return out;
@@ -19688,8 +21607,8 @@ function parseAnthologyTemplate(html, playRe) {
   if (!tabSeg) return [];
   const tabs = [];
   for (const m of tabSeg.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)) {
-    const inner3 = (m[1] ?? "").replace(/<span\b[^>]*\bbadge\b[^>]*>[\s\S]*?<\/span>/gi, " ");
-    const name = cleanLineName(inner3);
+    const inner4 = (m[1] ?? "").replace(/<span\b[^>]*\bbadge\b[^>]*>[\s\S]*?<\/span>/gi, " ");
+    const name = cleanLineName(inner4);
     if (name) tabs.push(name);
   }
   if (tabs.length === 0) return [];
@@ -19714,9 +21633,9 @@ function parseHpTemplate(html, playRe) {
   for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
     const attrs = m[1] ?? "";
     if (!/\bhp-source-tab\b/i.test(attrs)) continue;
-    const inner3 = m[2] ?? "";
-    const visible = /<span\b[^>]*\bdata-line-name\b[^>]*>([\s\S]*?)<\/span>/i.exec(inner3)?.[1] ?? inner3.replace(/<span\b[^>]*\bhp-source-count\b[^>]*>[\s\S]*?<\/span>/gi, " ");
-    const name = cleanLineName(visible) || attrValue2(attrs, "data-line-raw-name");
+    const inner4 = m[2] ?? "";
+    const visible = /<span\b[^>]*\bdata-line-name\b[^>]*>([\s\S]*?)<\/span>/i.exec(inner4)?.[1] ?? inner4.replace(/<span\b[^>]*\bhp-source-count\b[^>]*>[\s\S]*?<\/span>/gi, " ");
+    const name = attrValue2(attrs, "data-line-raw-name") || cleanLineName(visible);
     if (name) buttons.push(name);
   }
   if (buttons.length === 0) return [];
@@ -19732,7 +21651,7 @@ function parseHpTemplate(html, playRe) {
     const seg = html.slice(start, end);
     const eps = /* @__PURE__ */ new Map();
     for (const m of seg.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-      const href = decodeEntities3(m[1] ?? "");
+      const href = decodeEntities4(m[1] ?? "");
       const mm = playRe.exec(href);
       if (!mm || mm[1] !== sid) continue;
       const nid = mm[2] ?? "";
@@ -19816,9 +21735,18 @@ function moduleTabNames(html) {
     /<([a-z][a-z0-9]*)\b([^>]*\bclass=["'][^"']*\bmodule-tab-item\b[^"']*["'][^>]*)>([\s\S]*?)<\/\1>/gi
   )) {
     const attrs = m[2] ?? "";
-    const inner3 = (m[3] ?? "").replace(/<small\b[^>]*>[\s\S]*?<\/small>/gi, " ");
-    const name = attrValue2(attrs, "data-dropdown-value") || cleanLineName(inner3);
+    const inner4 = (m[3] ?? "").replace(/<small\b[^>]*>[\s\S]*?<\/small>/gi, " ");
+    const name = attrValue2(attrs, "data-dropdown-value") || cleanLineName(inner4);
     if (name) names.push(name);
+  }
+  if (names.length === 0) {
+    for (const m of visible.matchAll(
+      /<li\b([^>]*\bclass=["'][^"']*\btab-play\b[^"']*["'][^>]*)>([\s\S]*?)<\/li>/gi
+    )) {
+      const attrs = m[1] ?? "";
+      const name = attrValue2(attrs, "title") || cleanLineName(m[2] ?? "");
+      if (name) names.push(name);
+    }
   }
   return names;
 }
@@ -19885,7 +21813,7 @@ function buildDetail2(html, cfg, id, pageUrl) {
   return {
     vod_id: id,
     vod_name: title,
-    ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+    ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
     ...remarks ? { vod_remarks: remarks } : {},
     ...year ? { vod_year: year } : {},
     ...area ? { vod_area: area } : {},
@@ -19952,12 +21880,278 @@ async function tryFetchHtml(ctx, pathOrUrl, opt) {
   const html = htmlDocumentOf(res.html);
   return html ? { ...res, html } : null;
 }
+function classStartIndex(html, token) {
+  for (const m of html.matchAll(/<[a-z][a-z0-9:-]*\b[^>]*>/gi)) {
+    const cm = /\bclass\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(m[0]);
+    const cls = cm?.[1] ?? cm?.[2] ?? cm?.[3] ?? "";
+    if (cls.split(/\s+/).includes(token)) return m.index ?? -1;
+  }
+  return -1;
+}
+function moduleInfoPoster(html) {
+  const start = classStartIndex(html, "module-info-poster");
+  if (start < 0) return "";
+  return firstImgSrc(html.slice(start, start + 1600));
+}
+function myuiPoster(html) {
+  const start = classStartIndex(html, "myui-content__thumb");
+  if (start < 0) return "";
+  return firstImgSrc(html.slice(start, start + 1200));
+}
+function looksLikeSiteLogo(url) {
+  return /(?:^|[\/_-])logo(?:[_-][^/?#]*)?\.(?:png|jpe?g|webp|svg|gif)(?:[?#]|$)/i.test(url) || /\/static\/img\/logo/i.test(url);
+}
+function moduleInfoTagTexts(html) {
+  const start = classStartIndex(html, "module-info-tag");
+  if (start < 0) return [];
+  const scope = html.slice(start, start + 5e3);
+  const out = [];
+  for (const m of scope.matchAll(
+    /<div\b[^>]*\bclass\s*=\s*["'][^"']*\bmodule-info-tag-link\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi
+  )) {
+    const value2 = stripTags(m[1] ?? "");
+    if (value2) out.push(value2);
+  }
+  return out;
+}
+function moduleInfoFields(html) {
+  const fields = /* @__PURE__ */ new Map();
+  for (const m of html.matchAll(
+    /<span\b[^>]*class=["'][^"']*\bmodule-info-item-title\b[^"']*["'][^>]*>([\s\S]*?)<\/span>\s*<(div|p)\b[^>]*class=["'][^"']*\bmodule-info-item-content\b[^"']*["'][^>]*>([\s\S]*?)<\/\2>/gi
+  )) {
+    const key = stripTags(m[1] ?? "").replace(/[:：]\s*$/, "").trim();
+    const value2 = stripTags(m[3] ?? "").trim();
+    if (key && value2 && !fields.has(key)) fields.set(key, value2);
+  }
+  return fields;
+}
+function moduleInfoIntroduction(html) {
+  const start = classStartIndex(html, "module-info-introduction-content");
+  if (start < 0) return "";
+  const openEnd = html.indexOf(">", start);
+  if (openEnd < 0) return "";
+  const tail = html.slice(openEnd + 1, openEnd + 1 + 8e3);
+  const close = tail.search(/<\/div>/i);
+  const inner4 = close >= 0 ? tail.slice(0, close) : tail;
+  return stripTags(inner4).replace(/\[object Object\]/gi, "").trim();
+}
+function myuiIntroduction(html) {
+  const start = classStartIndex(html, "sketch");
+  if (start < 0) return "";
+  const scope = html.slice(start, start + 3e3);
+  for (const m of scope.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const value2 = stripTags(m[1] ?? "").replace(/\[object Object\]/gi, "").trim();
+    if (value2.length >= 20 && !/^(?:详情|展开|收起|查看更多)$/.test(value2)) return value2;
+  }
+  return "";
+}
+function myuiDetailFields(html) {
+  const empty = { year: "", area: "", actor: "", director: "" };
+  const start = classStartIndex(html, "myui-content__detail");
+  if (start < 0) return empty;
+  const tail = html.slice(start, start + 8e3);
+  const stop = /class=["'][^"']*\b(?:myui-content__operate|myui-panel)\b/i.exec(tail.slice(100));
+  const block = stop?.index !== void 0 ? tail.slice(0, 100 + stop.index) : tail;
+  const labels = ["分类", "地区", "区域", "国家", "年份", "年代", "更新", "主演", "演员", "导演", "導演", "简介", "剧情"];
+  const labelGroup = labels.join("|");
+  const pairs = /* @__PURE__ */ new Map();
+  for (const m of block.matchAll(
+    /<p\b[^>]*class=["'][^"']*\bdata\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/gi
+  )) {
+    const flat = stripTags(m[1] ?? "");
+    const re = new RegExp(`(?:^|\\s)(${labelGroup})\\s*[：:]\\s*(.*?)(?=\\s+(?:${labelGroup})\\s*[：:]|$)`, "g");
+    for (const pm of flat.matchAll(re)) {
+      const key = (pm[1] ?? "").trim();
+      const value2 = (pm[2] ?? "").trim();
+      if (key && value2 && !pairs.has(key)) pairs.set(key, value2);
+    }
+  }
+  const pick = (keys) => keys.map((k) => pairs.get(k) ?? "").find(Boolean) ?? "";
+  return {
+    year: pick(["年份", "年代"]),
+    area: pick(["地区", "区域", "国家"]),
+    actor: pick(["主演", "演员"]),
+    director: pick(["导演", "導演"])
+  };
+}
+function normalizePeopleValue(raw) {
+  return stripTags(raw).split(/[,，、/]+/).map((part) => part.trim()).filter((part) => part && !/^(?:未知|暂无|无|不详|n\/a|-|—)$/i.test(part)).join(" / ");
+}
+function classSlice(html, token, length = 6e3) {
+  const start = classStartIndex(html, token);
+  return start < 0 ? "" : html.slice(start, start + length);
+}
+function detailMainPoster(html) {
+  for (const token of ["detail-pic", "stui-content__thumb", "detail-poster", "myui-content__thumb", "module-info-poster"]) {
+    const seg = classSlice(html, token, 1600);
+    if (!seg) continue;
+    const src = firstImgSrc(seg);
+    if (src) return src;
+  }
+  return "";
+}
+function jsonLdImage(html) {
+  for (const m of html.matchAll(/<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    const rec = asRecord(parseJson8(m[1] ?? ""));
+    const image = rec?.image;
+    if (typeof image === "string" && image) return image;
+    if (Array.isArray(image) && typeof image[0] === "string") return image[0];
+  }
+  return "";
+}
+function hpDetailFields(html) {
+  const out = {};
+  const tagsSeg = classSlice(html, "hp-detail-tags", 3e3);
+  if (tagsSeg) {
+    const tags = [];
+    for (const m of tagsSeg.matchAll(
+      /<(?:span|a)\b[^>]*class=["'][^"']*\bhp-detail-tag\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:span|a)>/gi
+    )) {
+      const v = stripTags(m[1] ?? "").trim();
+      if (v && !tags.includes(v)) tags.push(v);
+    }
+    const year = tags.find((t) => /^(?:19|20)\d{2}$/.test(t));
+    if (year) out.year = year;
+    const remark = tags.find((t) => /已完结|完结|更新|全集|集|HD|正片|连载|预告|TC|TS/.test(t));
+    if (remark) out.remarks = remark;
+    const area = tags.find(
+      (t) => t !== year && t !== remark && t.length <= 12 && !/(?:剧|片|影|动漫|综艺|纪录|短剧)$/.test(t)
+    );
+    if (area) out.area = area;
+  }
+  const summary = classSlice(html, "hp-summary-text", 6e3);
+  if (summary) {
+    const close = summary.indexOf("</p>");
+    const content = stripTags(summary.slice(0, close >= 0 ? close : 6e3)).replace(/\s+/g, " ").trim();
+    if (content.length >= 20) out.content = content;
+  }
+  return out;
+}
+function ayfDetailFields(html) {
+  const out = {};
+  const meta = classSlice(html, "ayf-p-meta", 1600);
+  if (meta) {
+    const year = /\/vod\/search\/year\/(\d{4})\.html/i.exec(meta)?.[1] ?? "";
+    if (year) out.year = year;
+    const area = /\/vod\/search\/area\/[^"']+["'][^>]*>([^<]+)</i.exec(meta)?.[1] ?? "";
+    if (area) out.area = stripTags(area).trim();
+  }
+  const contentSeg = classSlice(html, "ayf-p-content", 14e3);
+  if (contentSeg) {
+    for (const m of contentSeg.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+      const txt = stripTags(m[1] ?? "").replace(/\s+/g, " ").trim();
+      if (!txt) continue;
+      if (/^导演\s*[：:]/.test(txt)) out.director = txt.replace(/^导演\s*[：:]\s*/, "");
+      else if (/^主演\s*[：:]/.test(txt)) out.actor = txt.replace(/^主演\s*[：:]\s*/, "");
+      else if (txt.length >= 20 && !out.content) out.content = txt;
+    }
+  }
+  return out;
+}
+function piankuPlot(html) {
+  const seg = classSlice(html, "detail-desc", 1e4);
+  if (!seg) return "";
+  const p = /<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(seg)?.[1] ?? "";
+  return stripTags(p).replace(/\s+/g, " ").trim();
+}
+function stuiDetailFields(html) {
+  const out = {};
+  const seg = classSlice(html, "stui-content__detail", 12e3);
+  if (seg) {
+    const labels = ["类型", "地区", "区域", "国家", "年份", "年代", "状态", "备注", "主演", "演员", "导演", "更新", "语言", "简介"];
+    const labelGroup = labels.join("|");
+    const pairs = /* @__PURE__ */ new Map();
+    for (const m of seg.matchAll(/<p\b[^>]*class=["'][^"']*\bdata\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/gi)) {
+      const flat = stripTags(m[1] ?? "").replace(/\s+/g, " ").trim();
+      const re = new RegExp(`(?:^|\\s)(${labelGroup})\\s*[：:]\\s*(.*?)(?=\\s+(?:${labelGroup})\\s*[：:]|$)`, "g");
+      for (const pm of flat.matchAll(re)) {
+        const key = (pm[1] ?? "").trim();
+        const value2 = (pm[2] ?? "").trim();
+        if (key && value2 && !pairs.has(key)) pairs.set(key, value2);
+      }
+    }
+    const pick = (keys) => keys.map((k) => pairs.get(k) ?? "").find(Boolean) ?? "";
+    const year = pick(["年份", "年代"]);
+    const area = pick(["地区", "区域", "国家"]);
+    const remarks = pick(["状态", "备注"]);
+    const actor = pick(["主演", "演员"]);
+    const director = pick(["导演"]);
+    if (year) out.year = year;
+    if (area) out.area = area;
+    if (remarks) out.remarks = remarks;
+    if (actor) out.actor = actor;
+    if (director) out.director = director;
+  }
+  const descSeg = classSlice(html, "stui-content__desc", 12e3);
+  if (descSeg) {
+    const openEnd = descSeg.indexOf(">");
+    const inner4 = openEnd >= 0 ? descSeg.slice(openEnd + 1) : "";
+    const close = inner4.search(/<\/div>/i);
+    const content = stripTags(close >= 0 ? inner4.slice(0, close) : inner4).replace(/\s+/g, " ").trim();
+    if (content.length >= 20) out.content = content;
+  }
+  return out;
+}
+function enrichMaccmsDetail(vod, html, pageUrl) {
+  const out = { ...vod };
+  const mainPoster = moduleInfoPoster(html) || myuiPoster(html) || detailMainPoster(html) || jsonLdImage(html);
+  if (mainPoster && (!metaContent2(html, "og:image") || looksLikeSiteLogo(out.vod_pic ?? ""))) {
+    out.vod_pic = absUrl4(pageUrl, mainPoster);
+  }
+  const tags = moduleInfoTagTexts(html);
+  const yearIndex = tags.findIndex((t) => /^(?:19|20)\d{2}$/.test(t));
+  if (!out.vod_year && yearIndex >= 0) out.vod_year = tags[yearIndex];
+  if (!out.vod_area && yearIndex >= 0) {
+    const next = tags[yearIndex + 1] ?? "";
+    if (next && next.length <= 12 && !/[\/,，、]/.test(next) && !/^(?:19|20)\d{2}$/.test(next)) {
+      out.vod_area = next;
+    }
+  }
+  const fields = moduleInfoFields(html);
+  const remark = fields.get("备注") ?? fields.get("状态") ?? "";
+  if (remark) out.vod_remarks = remark.slice(0, 60);
+  const director = normalizePeopleValue(fields.get("导演") ?? "");
+  if (director) out.vod_director = director.slice(0, 200);
+  const actor = normalizePeopleValue(fields.get("主演") ?? fields.get("演员") ?? "");
+  if (actor) out.vod_actor = actor.slice(0, 600);
+  const myui = myuiDetailFields(html);
+  if (myui.year) out.vod_year = myui.year.slice(0, 20);
+  if (myui.area) out.vod_area = myui.area.slice(0, 40);
+  if (myui.director) out.vod_director = myui.director.replace(/^[\s,，、/]+|[\s,，、/]+$/g, "").slice(0, 200);
+  if (myui.actor) out.vod_actor = myui.actor.replace(/^[\s,，、/]+|[\s,，、/]+$/g, "").slice(0, 600);
+  const templateFields = [hpDetailFields(html), ayfDetailFields(html), stuiDetailFields(html)];
+  for (const f of templateFields) {
+    if (f.year) out.vod_year = f.year.slice(0, 20);
+    if (f.area) out.vod_area = f.area.slice(0, 40);
+    if (f.remarks) out.vod_remarks = f.remarks.slice(0, 60);
+    if (f.director) out.vod_director = f.director.slice(0, 200);
+    if (f.actor) out.vod_actor = f.actor.slice(0, 600);
+  }
+  const templateContent = templateFields.map((f) => f.content ?? "").find(Boolean) || piankuPlot(html);
+  const intro = moduleInfoIntroduction(html) || myuiIntroduction(html);
+  if (templateContent) {
+    out.vod_content = templateContent;
+  } else if (intro) {
+    out.vod_content = intro;
+  } else if (out.vod_content) {
+    const cleaned = out.vod_content.replace(/^[^。！？\n]{1,60}?\s*剧情\s*[:：]\s*/, "").trim();
+    if (cleaned) out.vod_content = cleaned;
+  }
+  if (out.vod_actor) {
+    const cleanedActor = normalizePeopleValue(out.vod_actor);
+    if (cleanedActor) out.vod_actor = cleanedActor.slice(0, 600);
+  }
+  if (out.vod_director) {
+    out.vod_director = out.vod_director.replace(/^[\s,，、/]+|[\s,，、/]+$/g, "").slice(0, 200);
+  }
+  return out;
+}
 function createMacCmsHtmlSite(cfg) {
   const detailPath = cfg.detailPath;
   const playPath = cfg.playPath;
   const suggestTpl = cfg.suggestPath ?? "/index.php/ajax/suggest?mid=1&wd={kw}&limit=10";
   const htmlSearchTpl = cfg.searchPath ?? (cfg.suggestPath ? "/vodsearch/-------------.html?wd={kw}&page={pg}" : "");
-  async function search23(ctx, wd, pg) {
+  async function search29(ctx, wd, pg) {
     const kw = String(wd ?? "").trim();
     const pageNo = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
     if (!kw) return { page: 1, pagecount: 1, list: [] };
@@ -19973,7 +22167,14 @@ function createMacCmsHtmlSite(cfg) {
     let pageCount = 1;
     const htmlUsable = !htmlSearchTpl || Boolean(res && !isBlockedSearch(res.html));
     if (res && htmlUsable) {
-      const scanHtml = cfg.searchAreaRe ? cfg.searchAreaRe.exec(res.html)?.[0] ?? "" : res.html;
+      let scanHtml = cfg.searchAreaRe ? cfg.searchAreaRe.exec(res.html)?.[0] ?? "" : res.html;
+      if (!cfg.searchAreaRe) {
+        const ayfStart = classStartIndex(res.html, "ayf-s-list");
+        if (ayfStart >= 0) {
+          const aside = res.html.indexOf("<aside", ayfStart);
+          scanHtml = res.html.slice(ayfStart, aside > ayfStart ? aside : ayfStart + 3e4);
+        }
+      }
       if (scanHtml) {
         const linkRe = cfg.searchLinkRe ?? /(?:\/voddetail\/|\/detail\/)(\d+)\.html/i;
         htmlItems = parseLinkCards(scanHtml, res.finalUrl, (href) => {
@@ -19983,6 +22184,17 @@ function createMacCmsHtmlSite(cfg) {
         htmlItems = fillCoversFromLazyAnchors(scanHtml, res.finalUrl, htmlItems, linkRe);
       }
       pageCount = detectPageCount(res.html, pageNo);
+    }
+    if (res && htmlUsable && pageNo === 1 && /id=["']hp-search-grid["']/i.test(res.html)) {
+      const hpApi = await tryFetchText(
+        ctx,
+        `/api_hp.php?action=search_fetch&wd=${encodeURIComponent(kw)}`,
+        { accept: "application/json, text/plain, */*", referer: res.finalUrl }
+      );
+      if (hpApi) {
+        const hpItems = parseHaopianSearch(hpApi.html, hpApi.finalUrl);
+        if (hpItems && hpItems.length > 0) htmlItems = hpItems;
+      }
     }
     let suggestItems = null;
     let suggestUsable = false;
@@ -20009,7 +22221,7 @@ function createMacCmsHtmlSite(cfg) {
       list
     };
   }
-  async function detail23(ctx, id) {
+  async function detail29(ctx, id) {
     const rawId2 = String(id ?? "").trim();
     if (!rawId2) return { list: [] };
     const path3 = detailPath.replace("{id}", encodeURIComponent(rawId2));
@@ -20025,9 +22237,9 @@ function createMacCmsHtmlSite(cfg) {
     if (pageError) {
       return errorDetail(pageError, pageError === "SHARE_INVALID" ? `${cfg.name} 该影片已失效或不存在` : `${cfg.name} 详情页被验证或不可用`);
     }
-    return { list: [buildDetail2(res.html, cfg, rawId2, res.finalUrl)] };
+    return { list: [enrichMaccmsDetail(buildDetail2(res.html, cfg, rawId2, res.finalUrl), res.html, res.finalUrl)] };
   }
-  async function play23(ctx, tok, _flag) {
+  async function play29(ctx, tok, _flag) {
     const raw = String(tok ?? "").trim();
     if (!raw) return errorPlay("缺少播放令牌");
     if (/^https?:\/\//i.test(raw)) return resultForUrl(raw, raw, originOf3(raw) + "/");
@@ -20037,7 +22249,7 @@ function createMacCmsHtmlSite(cfg) {
     const nid = String(t?.n ?? "").trim();
     if (!id || !sid || !nid) return errorPlay("播放令牌无效");
     const path3 = fill(playPath, { id, sid, nid });
-    const pageUrl = absUrl3(base(ctx), path3);
+    const pageUrl = absUrl4(base(ctx), path3);
     const rawRes = await tryFetchText(ctx, path3, { referer: originOf3(pageUrl) + "/" });
     if (!rawRes) return errorPlay(`${cfg.name} 播放页获取失败`, "SITE_UNAVAILABLE");
     const documentHtml = htmlDocumentOf(rawRes.html);
@@ -20072,7 +22284,7 @@ function createMacCmsHtmlSite(cfg) {
         };
       }
       if (cfg.key === "kankanya" && rawUrl) {
-        const target = absUrl3(finalPage, `/kkyplayer/index.php?vid=${encodeURIComponent(rawUrl)}`);
+        const target = absUrl4(finalPage, `/kkyplayer/index.php?vid=${encodeURIComponent(rawUrl)}`);
         return {
           parse: 1,
           url: target,
@@ -20086,7 +22298,7 @@ function createMacCmsHtmlSite(cfg) {
     if (!/HP_PLAYER_CONFIG/.test(playerHtml)) {
       const iframeSrc = /<iframe\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/i.exec(res.html)?.[1] ?? "";
       if (iframeSrc && /\/Player\/ec\b|hp-player-iframe/i.test(iframeSrc + res.html)) {
-        const target = absUrl3(finalPage, decodeEntities3(iframeSrc));
+        const target = absUrl4(finalPage, decodeEntities4(iframeSrc));
         const sub = await tryFetchHtml(ctx, target, { referer: finalPage });
         if (sub) {
           playerHtml = sub.html;
@@ -20102,7 +22314,7 @@ function createMacCmsHtmlSite(cfg) {
         for (const u of hpCfg.backupUrls) if (typeof u === "string" && u) candidates.push(u);
       }
       const direct = candidates.filter((u) => /^https?:\/\//i.test(u));
-      const proxied = candidates.filter((u) => !/^https?:\/\//i.test(u)).map((u) => absUrl3(playerUrl, u)).filter((u) => /^https?:\/\//i.test(u));
+      const proxied = candidates.filter((u) => !/^https?:\/\//i.test(u)).map((u) => absUrl4(playerUrl, u)).filter((u) => /^https?:\/\//i.test(u));
       const chosen = direct.find((u) => Boolean(mediaFormat(u, hpCfg.format ?? hpCfg.type))) || proxied.find((u) => Boolean(mediaFormat(u, hpCfg.format ?? hpCfg.type))) || direct[0] || "";
       if (chosen) {
         const hint = [hpCfg.format, hpCfg.type, hpCfg.mime, hpCfg.contentType].map(text).filter(Boolean).join(" ");
@@ -20119,10 +22331,24 @@ function createMacCmsHtmlSite(cfg) {
       message: pd ? `${cfg.name} 播放页（${text(pd.from) || "未知源"} 自定义令牌，交客户端 WebView/站点解析器）` : `${cfg.name} 播放页（交客户端 WebView 解析）`
     };
   }
-  return { search: search23, detail: detail23, play: play23 };
+  return { search: search29, detail: detail29, play: play29 };
 }
 
 // src/engine/sites/online/ddmf.ts
+var DDMF_LINE_NAMES = {
+  jinyingm3u8: "江南云线路J",
+  wjm3u8: "江南云线路W",
+  lzm3u8: "江南云线路L",
+  ffm3u8: "江南云线路FF",
+  "1080zyk": "江南云线路1080",
+  kcm3u8: "江南云线路KC",
+  okm3u8: "江南云线路O",
+  sdm3u8: "江南云线路S"
+};
+function displayLineName(flag, index) {
+  const key = flag.trim().toLowerCase();
+  return DDMF_LINE_NAMES[key] ?? (flag.trim() || `线路${index + 1}`);
+}
 function rawPlayGroups(fromRaw, urlRaw) {
   const froms = text(fromRaw).split("$$$").map((x) => x.trim());
   const groups = text(urlRaw).split("$$$");
@@ -20135,7 +22361,7 @@ function rawPlayGroups(fromRaw, urlRaw) {
       if (!/^https?:\/\//i.test(url)) continue;
       eps.push({ name: seg.slice(0, at4).trim() || `第${eps.length + 1}集`, url });
     }
-    return { from: froms[gi] || `线路${gi + 1}`, eps };
+    return { from: displayLineName(froms[gi] ?? "", gi), eps };
   });
 }
 function encodeDdmfPlaylist(vodId, fromRaw, urlRaw) {
@@ -20151,7 +22377,7 @@ function encodeDdmfPlaylist(vodId, fromRaw, urlRaw) {
   });
   return { from: from.join("$$$"), url: urls.join("$$$") };
 }
-function mapItem(v, pageUrl, detail23 = false) {
+function mapItem(v, pageUrl, detail29 = false) {
   const id = text(v.vod_id ?? v.id);
   const name = text(v.vod_name ?? v.name);
   if (!id || !name) return null;
@@ -20160,10 +22386,10 @@ function mapItem(v, pageUrl, detail23 = false) {
   const base2 = {
     vod_id: id,
     vod_name: name,
-    ...pic ? { vod_pic: absUrl3(pageUrl, pic) } : {},
+    ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
     ...remarks ? { vod_remarks: remarks } : {}
   };
-  if (!detail23) return base2;
+  if (!detail29) return base2;
   const playlist = encodeDdmfPlaylist(id, v.vod_play_from, v.vod_play_url);
   return {
     ...base2,
@@ -20281,7 +22507,8 @@ var ddmfModule = {
 
 // src/engine/sites/online/duoduo.ts
 var API_HEADERS = {
-  "web-sign": "ddtvf65f3a83d6d9ad6f",
+  // 2026-12 真实浏览器请求头（/api.php/web/search/index?wd=…）已由旧值第 13 位 6 更新为 8。
+  "web-sign": "ddtvf65f3a83d8d9ad6f",
   "X-Client": "8f3d2a1c7b6e5d4c9a0b1f2e3d4c5b6a",
   Accept: "application/json, text/plain, */*"
 };
@@ -20311,7 +22538,7 @@ var duoduoModule = {
       list.push({
         vod_id: id,
         vod_name: name,
-        ...pic ? { vod_pic: absUrl3(res?.finalUrl ?? "", pic) } : {},
+        ...pic ? { vod_pic: absUrl4(res?.finalUrl ?? "", pic) } : {},
         ...remarks ? { vod_remarks: remarks } : {}
       });
     }
@@ -20364,7 +22591,7 @@ var duoduoModule = {
         {
           vod_id: vodId,
           vod_name: text(v.vod_name) || `duoduo-${vodId}`,
-          ...pic ? { vod_pic: absUrl3(res?.finalUrl ?? "", pic) } : {},
+          ...pic ? { vod_pic: absUrl4(res?.finalUrl ?? "", pic) } : {},
           ...remarks ? { vod_remarks: remarks } : {},
           ...v.vod_year ? { vod_year: text(v.vod_year) } : {},
           ...v.vod_area ? { vod_area: text(v.vod_area) } : {},
@@ -20383,7 +22610,7 @@ var duoduoModule = {
     const s = String(t?.s ?? "").trim();
     const e = String(t?.e ?? "").trim();
     if (!v || !s || !e) return errorPlay("播放令牌无效");
-    const pageUrl = absUrl3(base(ctx), `/play/${encodeURIComponent(v)}?source=${encodeURIComponent(s)}&ep=${encodeURIComponent(e)}`);
+    const pageUrl = absUrl4(base(ctx), `/play/${encodeURIComponent(v)}?source=${encodeURIComponent(s)}&ep=${encodeURIComponent(e)}`);
     return { parse: 1, url: pageUrl, header: navHeaders(pageUrl, originOf3(pageUrl) + "/") };
   }
 };
@@ -20394,36 +22621,36 @@ function parseCards2(html, pageUrl) {
   const map = /* @__PURE__ */ new Map();
   const anchorRe = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   for (const m of html.matchAll(anchorRe)) {
-    const href = decodeEntities3(m[1] ?? "");
+    const href = decodeEntities4(m[1] ?? "");
     const mm = DETAIL_LINK_RE.exec(href);
     if (!mm) continue;
     const cat = (mm[1] ?? "").toLowerCase();
     const slug = mm[2] ?? "";
     if (!slug) continue;
     const id = `${cat}/${slug}`;
-    const inner3 = m[2] ?? "";
-    const alt = /<img\b[^>]*\balt=["']([^"']+)["']/i.exec(inner3)?.[1] ?? "";
-    const imgTitle = /<div[^>]*class=["'][^"']*(?:title|name)[^"']*["'][^>]*>([\s\S]{1,80}?)<\/div>/i.exec(inner3)?.[1] ?? "";
+    const inner4 = m[2] ?? "";
+    const alt = /<img\b[^>]*\balt=["']([^"']+)["']/i.exec(inner4)?.[1] ?? "";
+    const imgTitle = /<div[^>]*class=["'][^"']*(?:title|name)[^"']*["'][^>]*>([\s\S]{1,80}?)<\/div>/i.exec(inner4)?.[1] ?? "";
     const titleAttr = /\btitle=["']([^"']*)["']/i.exec(m[0])?.[1] ?? "";
     let title = stripTags(alt || imgTitle || titleAttr) || "";
     if (!title) {
-      const txt = stripTags(inner3);
+      const txt = stripTags(inner4);
       if (txt.length > 0 && txt.length <= 60) title = txt;
     }
     if (!title) continue;
-    const picRaw = firstImgSrc(inner3);
-    const rm = /<span[^>]*class=["'][^"']*(?:pic-text|remarks|note)[^"']*["'][^>]*>([\s\S]{1,30}?)<\/span>/i.exec(inner3)?.[1] ?? "";
+    const picRaw = firstImgSrc(inner4);
+    const rm = /<span[^>]*class=["'][^"']*(?:pic-text|remarks|note)[^"']*["'][^>]*>([\s\S]{1,30}?)<\/span>/i.exec(inner4)?.[1] ?? "";
     const remarks = stripTags(rm);
     const old = map.get(id);
     if (!old) {
       map.set(id, {
         vod_id: id,
         vod_name: title.slice(0, 100),
-        ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+        ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
         ...remarks ? { vod_remarks: remarks } : {}
       });
     } else {
-      if (!old.vod_pic && picRaw) old.vod_pic = absUrl3(pageUrl, picRaw);
+      if (!old.vod_pic && picRaw) old.vod_pic = absUrl4(pageUrl, picRaw);
       if (!old.vod_remarks && remarks) old.vod_remarks = remarks;
     }
   }
@@ -20452,7 +22679,7 @@ function parseDetail(html, id, pageUrl) {
   const epRe = new RegExp(`^(?:https?:\\/\\/[^\\/"']+)?${escapeRe("/" + id)}/([^"'?#]+)(?:\\?sid=(\\d+))?`, "i");
   const groups = /* @__PURE__ */ new Map();
   for (const m of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    const href = decodeEntities3(m[1] ?? "");
+    const href = decodeEntities4(m[1] ?? "");
     const mm = epRe.exec(href);
     if (!mm) continue;
     const nid = mm[1] ?? "";
@@ -20480,7 +22707,7 @@ function parseDetail(html, id, pageUrl) {
   return {
     vod_id: id,
     vod_name: title,
-    ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+    ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
     ...year ? { vod_year: year } : {},
     ...area ? { vod_area: area } : {},
     ...actor ? { vod_actor: actor } : {},
@@ -20516,7 +22743,7 @@ var fdzysModule = {
     const n = String(t?.n ?? "").trim();
     if (!d || !n) return errorPlay("播放令牌无效");
     const path3 = `/${d}/${encodeURIComponent(n)}${Number(s) > 1 ? `?sid=${encodeURIComponent(s)}` : ""}`;
-    const pageUrl = absUrl3(base(ctx), path3);
+    const pageUrl = absUrl4(base(ctx), path3);
     const res = await tryFetchText(ctx, path3, { referer: originOf3(pageUrl) + "/", timeoutMs: 3e4 });
     if (!res) return errorPlay("饭搭子播放页获取失败", "SITE_UNAVAILABLE");
     const pd = extractPlayerData(res.html);
@@ -20557,11 +22784,25 @@ function normalizeEpisodeName2(raw, index, seq) {
 function parseDetail2(html, id, pageUrl) {
   const title = detailTitle2(html) || "";
   const picRaw = metaContent2(html, "og:image") || firstImgSrc(html.slice(0, 6e4));
-  const content = metaContent2(html, "description") || metaContent2(html, "og:description");
-  const year = labeledField(html, ["年份", "上映"], ["地区", "类型", "语言", "更新", "集数", "导演", "主演", "简介"]);
-  const area = labeledField(html, ["地区", "国家"], ["类型", "语言", "年份", "更新", "集数", "导演", "主演", "简介"]);
-  const actor = labeledField(html, ["主演", "演员"], ["导演", "年份", "地区", "类型", "语言", "更新", "集数", "简介"]);
-  const director = labeledField(html, ["导演"], ["主演", "演员", "年份", "地区", "类型", "语言", "更新", "集数", "简介"]);
+  const meta = /* @__PURE__ */ new Map();
+  for (const m of html.matchAll(
+    /<div\b[^>]*class=["'][^"']*\bmeta-item\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi
+  )) {
+    const block = m[1] ?? "";
+    const labelRaw = /<span\b[^>]*class=["'][^"']*\bmeta-label\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(block)?.[1] ?? "";
+    const valueRaw = /<span\b[^>]*class=["'][^"']*\bmeta-value\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(block)?.[1] ?? "";
+    const label = stripTags(labelRaw).replace(/[:：]\s*$/, "").trim();
+    const value2 = stripTags(valueRaw).trim();
+    if (label && value2 && !meta.has(label)) meta.set(label, value2);
+  }
+  const pick = (labels) => labels.map((k) => meta.get(k) ?? "").find(Boolean) ?? "";
+  const synopsis = /<div\b[^>]*class=["'][^"']*\bsynopsis-content\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? "";
+  const content = stripTags(synopsis) || metaContent2(html, "description") || metaContent2(html, "og:description");
+  const remarks = pick(["备注", "状态"]);
+  const year = pick(["年份", "上映"]) || labeledField(html, ["年份", "上映"], ["地区", "类型", "语言", "更新", "集数", "导演", "主演", "简介"]);
+  const area = pick(["地区", "国家"]) || labeledField(html, ["地区", "国家"], ["类型", "语言", "年份", "更新", "集数", "导演", "主演", "简介"]);
+  const actor = pick(["主演", "演员"]) || labeledField(html, ["主演", "演员"], ["导演", "年份", "地区", "类型", "语言", "更新", "集数", "简介"]);
+  const director = pick(["导演"]) || labeledField(html, ["导演"], ["主演", "演员", "年份", "地区", "类型", "语言", "更新", "集数", "简介"]);
   const tabNames = /* @__PURE__ */ new Map();
   for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
     const attrs = m[1] ?? "";
@@ -20590,7 +22831,7 @@ function parseDetail2(html, id, pageUrl) {
   const groups = /* @__PURE__ */ new Map();
   const keyOrder = [];
   for (const m of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    const href = decodeEntities3(m[1] ?? "");
+    const href = decodeEntities4(m[1] ?? "");
     const mm = epRe.exec(href);
     if (!mm) continue;
     const key = mm[1] ?? "";
@@ -20619,11 +22860,12 @@ function parseDetail2(html, id, pageUrl) {
   return {
     vod_id: id,
     vod_name: title,
-    ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+    ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
+    ...remarks ? { vod_remarks: remarks.slice(0, 60) } : {},
     ...year ? { vod_year: year } : {},
     ...area ? { vod_area: area } : {},
-    ...actor ? { vod_actor: actor } : {},
-    ...director ? { vod_director: director } : {},
+    ...actor ? { vod_actor: actor.slice(0, 600) } : {},
+    ...director ? { vod_director: director.slice(0, 200) } : {},
     ...content ? { vod_content: stripTags(content) } : {},
     vod_play_from: froms.join("$$$"),
     vod_play_url: urls.join("$$$")
@@ -20768,7 +23010,7 @@ function requestPlayApi(ctx, apiPath, referer) {
 
 // src/engine/sites/online/juchang.ts
 init_log();
-function positiveInt2(value2) {
+function positiveInt3(value2) {
   const s = text(value2);
   if (!/^\d+$/.test(s)) return 0;
   const n = Number(s);
@@ -20835,7 +23077,7 @@ function parseSearchCard(block, pageUrl) {
   const original = /\bdata-original=["']([^"']+)["']/i.exec(block)?.[1] ?? /\bdata-src=["']([^"']+)["']/i.exec(block)?.[1] ?? "";
   const picRaw = original || firstImgSrc(block);
   const item = { vod_id: id, vod_name: title };
-  if (picRaw) item.vod_pic = absUrl3(pageUrl, picRaw);
+  if (picRaw) item.vod_pic = absUrl4(pageUrl, picRaw);
   if (remarks) item.vod_remarks = remarks;
   if (year) item.vod_year = year;
   if (actor) item.vod_actor = actor;
@@ -20861,16 +23103,15 @@ function parseSearchCards3(html, pageUrl) {
   return out;
 }
 function lineActive(line) {
-  if (line.live_demoted === true || /^(?:true|1)$/i.test(text(line.live_demoted))) return false;
   const status = line.line_status;
   if (status !== void 0 && status !== null && status !== "") {
     const active = status === true || status === 1 || status === "1" || /^(?:active|online|ok)$/i.test(text(status));
     if (!active) return false;
   }
-  return positiveInt2(line.line_id) > 0;
+  return positiveInt3(line.line_id) > 0;
 }
 function extractShareM3u8(html, pageUrl) {
-  const textHtml = decodeEntities3(
+  const textHtml = decodeEntities4(
     html.replace(/\\u002f/gi, "/").replace(/\\x2f/gi, "/").replace(/\\\//g, "/")
   );
   const patterns = [
@@ -20884,7 +23125,7 @@ function extractShareM3u8(html, pageUrl) {
     if (!raw) continue;
     if (/^https?:\/\//i.test(raw)) return raw;
     if (raw.startsWith("//")) return `https:${raw}`;
-    const absolute = absUrl3(pageUrl, raw);
+    const absolute = absUrl4(pageUrl, raw);
     if (/^https?:\/\//i.test(absolute)) return absolute;
   }
   return "";
@@ -20893,12 +23134,21 @@ function normalizedEpisodes(line) {
   const eps = Array.isArray(line.episodes) ? line.episodes.map(asRecord).filter((x) => Boolean(x)) : [];
   const byNo = /* @__PURE__ */ new Map();
   for (const ep of eps) {
-    const episodeNo = positiveInt2(ep.episode_no);
-    const urlId = positiveInt2(ep.url_id);
+    const episodeNo = positiveInt3(ep.episode_no);
+    const urlId = positiveInt3(ep.url_id);
     if (!episodeNo || !urlId || byNo.has(episodeNo)) continue;
     byNo.set(episodeNo, { episode_no: episodeNo, url_id: urlId, name: text(ep.episode_name) || `第${episodeNo}集` });
   }
   return [...byNo.values()].sort((a, b) => a.episode_no - b.episode_no);
+}
+function detailMetaValue(html, label) {
+  for (const m of html.matchAll(/<li\b[^>]*class=["'][^"']*\bdetail-meta-item\b[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi)) {
+    const block = m[1] ?? "";
+    const key = stripTags(/<span\b[^>]*class=["'][^"']*\bdetail-meta-label\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(block)?.[1] ?? "").replace(/[：:\s]+$/g, "").trim();
+    if (key !== label) continue;
+    return stripTags(/<span\b[^>]*class=["'][^"']*\bdetail-meta-value\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(block)?.[1] ?? "");
+  }
+  return "";
 }
 function buildDetail3(html, id, pageUrl) {
   const cat = catalogOf(html, "data-detail-play-catalog");
@@ -20908,8 +23158,14 @@ function buildDetail3(html, id, pageUrl) {
   cleanTitle4 = stripKnownSiteSuffix(cleanTitle4, ["剧场TV", "剧场TV网", "juchangtv.cc", "juchangtv"]);
   const picRaw = metaContent2(html, "og:image") || firstImgSrc(html.slice(0, 6e4));
   const content = metaContent2(html, "description") || metaContent2(html, "og:description");
-  const remarks = extractRemarks(html);
-  const vodId = String(positiveInt2(cat?.vod_id) || positiveInt2(id) || id);
+  const yearRaw = detailMetaValue(html, "上映时间") || detailMetaValue(html, "年份") || detailMetaValue(html, "上映");
+  const year = /\d{4}/.exec(yearRaw)?.[0] ?? "";
+  const area = detailMetaValue(html, "地区") || detailMetaValue(html, "国家");
+  const status = detailMetaValue(html, "状态");
+  const director = detailMetaValue(html, "导演");
+  const actor = detailMetaValue(html, "主演") || detailMetaValue(html, "演员");
+  const remarks = status || extractRemarks(html);
+  const vodId = String(positiveInt3(cat?.vod_id) || positiveInt3(id) || id);
   const lines = Array.isArray(cat?.lines) ? cat.lines : [];
   const froms = [];
   const urlGroups = [];
@@ -20918,7 +23174,7 @@ function buildDetail3(html, id, pageUrl) {
   lines.forEach((rawLine, order) => {
     const line = asRecord(rawLine);
     if (!line || !lineActive(line)) return;
-    const lineId = positiveInt2(line.line_id);
+    const lineId = positiveInt3(line.line_id);
     const eps = normalizedEpisodes(line);
     if (!lineId || eps.length === 0) return;
     const score = Number(line.health_score);
@@ -20935,7 +23191,7 @@ function buildDetail3(html, id, pageUrl) {
       lineName = technical && technical !== baseName ? `${baseName} · ${technical}${seen > 2 ? ` #${seen}` : ""}` : `${baseName} #${seen}`;
     }
     lineName = lineName.slice(0, 100);
-    const sourceVod = positiveInt2(line.source_vod_id) || positiveInt2(cat?.vod_id) || positiveInt2(id);
+    const sourceVod = positiveInt3(line.source_vod_id) || positiveInt3(cat?.vod_id) || positiveInt3(id);
     const group = eps.map((ep) => {
       const token = makeToken2({
         v: vodId,
@@ -20952,8 +23208,12 @@ function buildDetail3(html, id, pageUrl) {
   return {
     vod_id: vodId,
     vod_name: cleanTitle4 || `剧场tv-${id}`,
-    ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+    ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
     ...remarks ? { vod_remarks: remarks } : {},
+    ...year ? { vod_year: year } : {},
+    ...area ? { vod_area: area } : {},
+    ...director ? { vod_director: director } : {},
+    ...actor ? { vod_actor: actor } : {},
     ...content ? { vod_content: stripTags(content) } : {},
     vod_play_from: froms.join("$$$"),
     vod_play_url: urlGroups.join("$$$")
@@ -21009,10 +23269,10 @@ var juchangModule = {
   },
   async play(ctx, tok, _flag) {
     const t = readToken(String(tok ?? "").trim());
-    const vod = positiveInt2(t?.v);
-    const lineId = positiveInt2(t?.l);
-    const urlId = positiveInt2(t?.u);
-    const episodeNo = positiveInt2(t?.n);
+    const vod = positiveInt3(t?.v);
+    const lineId = positiveInt3(t?.l);
+    const urlId = positiveInt3(t?.u);
+    const episodeNo = positiveInt3(t?.n);
     if (!vod || !lineId || !urlId || !episodeNo) return errorPlay("播放令牌无效", "EPISODE_UNAVAILABLE");
     const detailPath = `/v/${vod}-v.html`;
     const res = await tryFetchText(ctx, detailPath);
@@ -21021,12 +23281,12 @@ var juchangModule = {
     const origin = originOf3(res.finalUrl) || originOf3(base(ctx));
     if (!cat || !origin) return errorPlay("剧场tv播放目录解析失败", "EPISODE_UNAVAILABLE");
     const lines = Array.isArray(cat.lines) ? cat.lines : [];
-    const line = lines.map(asRecord).find((x) => Boolean(x) && positiveInt2(x.line_id) === lineId);
+    const line = lines.map(asRecord).find((x) => Boolean(x) && positiveInt3(x.line_id) === lineId);
     if (!line) return errorPlay("剧场tv线路已失效，请重新获取详情", "EPISODE_UNAVAILABLE");
     const eps = normalizedEpisodes(line);
     const ep = eps.find((x) => x.url_id === urlId && x.episode_no === episodeNo) ?? eps.find((x) => x.url_id === urlId);
     if (!ep) return errorPlay("剧场tv剧集已失效，请重新获取详情", "EPISODE_UNAVAILABLE");
-    const sourceVod = positiveInt2(line.source_vod_id) || positiveInt2(cat.vod_id) || vod;
+    const sourceVod = positiveInt3(line.source_vod_id) || positiveInt3(cat.vod_id) || vod;
     const playRef = res.finalUrl || `${origin}/v/${vod}-v.html`;
     const ticket = await postJson2(
       ctx,
@@ -21040,7 +23300,7 @@ var juchangModule = {
     const resolved = await postJson2(ctx, origin, "/api/v2/play/resolve", { token: ticketToken }, playRef);
     const data = asRecord(resolved?.data);
     const rawPlayUrl = text(data?.play_url);
-    const playUrl = /^https?:\/\//i.test(rawPlayUrl) ? rawPlayUrl : rawPlayUrl.startsWith("//") ? `https:${rawPlayUrl}` : rawPlayUrl.startsWith("/") ? absUrl3(`${origin}/`, rawPlayUrl) : "";
+    const playUrl = /^https?:\/\//i.test(rawPlayUrl) ? rawPlayUrl : rawPlayUrl.startsWith("//") ? `https:${rawPlayUrl}` : rawPlayUrl.startsWith("/") ? absUrl4(`${origin}/`, rawPlayUrl) : "";
     if (!playUrl) return errorPlay("剧场tv解析播放地址失败，片源可能已失效", "EPISODE_UNAVAILABLE");
     if (mediaFormat(playUrl, [data?.format, data?.type, data?.mime].map(text).join(" "))) {
       return resultForUrl(playUrl, playRef, `${origin}/`, [data?.format, data?.type, data?.mime].map(text).join(" "));
@@ -21072,6 +23332,7 @@ var juchangModule = {
 };
 
 // src/engine/sites/online/juzong.ts
+init_log();
 var inner = createMacCmsHtmlSite({
   key: "juzong",
   name: "剧踪影院",
@@ -21097,15 +23358,80 @@ async function warmSession2(ctx) {
   } catch {
   }
 }
+var CHALLENGE_RE = /renji_[0-9a-f]+_[0-9a-f]+\.js|<title>\s*人机验证\s*<\/title>|剧踪防火墙正在检查/i;
+var JS_REDIRECT_RE = /window\.location\.href\s*=\s*["'][^"']+["']/i;
+async function directHtml(ctx, url, referer) {
+  const { fetchPageDirect: fetchPageDirect2 } = await Promise.resolve().then(() => (init_fetch(), fetch_exports));
+  const timeoutMs = Math.max(ctx.site.limits?.timeoutMs ?? 1e4, 12e3);
+  const page = await fetchPageDirect2(ctx.site, url, {
+    timeoutMs,
+    headers: {
+      "User-Agent": UA5,
+      "Accept-Language": "zh-CN,zh;q=0.9",
+      Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      Referer: referer
+    }
+  });
+  return page.html ?? "";
+}
+async function solveRenji(ctx, origin, challengeHtml, pageUrl) {
+  const scriptSrc = /<script[^>]*\bsrc=["']([^"']*renji_[^"']+)["']/i.exec(challengeHtml)?.[1] ?? "";
+  if (!scriptSrc) return false;
+  const scriptUrl = /^https?:\/\//i.test(scriptSrc) ? scriptSrc : `${origin}${scriptSrc.startsWith("/") ? "" : "/"}${scriptSrc}`;
+  const js = await directHtml(ctx, scriptUrl, pageUrl);
+  if (!js.trim()) return false;
+  const key = /var\s+key\s*=\s*["']([^"']+)["']/i.exec(js)?.[1] ?? "";
+  const value2 = /\bvalue\s*=\s*["']([^"']+)["']/i.exec(js)?.[1] ?? "";
+  const verifyBase = /c\.get\(\s*["']([^"']+)["']/i.exec(js)?.[1] ?? "";
+  if (!key || !value2 || !verifyBase) return false;
+  let decimal = "";
+  for (let i = 0; i < value2.length; i += 1) decimal += String(value2.charCodeAt(i));
+  const md52 = getHost().crypto.md5(decimal);
+  const verifyUrl = verifyBase.endsWith("key=") ? `${origin}${verifyBase}${encodeURIComponent(key)}&value=${md52}` : `${origin}${verifyBase}${verifyBase.includes("?") ? "&" : "?"}key=${encodeURIComponent(key)}&value=${md52}`;
+  const verified = await directHtml(ctx, verifyUrl, scriptUrl);
+  return !CHALLENGE_RE.test(verified);
+}
+async function prepareSearch(ctx, path3) {
+  const origin = originOf3(base(ctx));
+  if (!origin) return;
+  const url = `${origin}${path3}`;
+  for (let round = 0; round < 4; round += 1) {
+    let html = "";
+    try {
+      html = await directHtml(ctx, url, `${origin}/`);
+    } catch {
+      return;
+    }
+    if (CHALLENGE_RE.test(html)) {
+      try {
+        if (!await solveRenji(ctx, origin, html, url)) return;
+      } catch {
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      continue;
+    }
+    if (JS_REDIRECT_RE.test(html) && html.length < 2e3) {
+      await new Promise((resolve) => setTimeout(resolve, 500 + round * 300));
+      continue;
+    }
+    return;
+  }
+}
 var juzongModule = {
   async search(ctx, wd, pg) {
+    const kw = String(wd ?? "").trim();
+    const pageNo = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
+    if (!kw) return { page: 1, pagecount: 1, list: [] };
     await warmSession2(ctx);
     let last = null;
-    for (let attempt = 0; attempt < 5; attempt += 1) {
+    const path3 = `/vodsearch/-------------.html?wd=${encodeURIComponent(kw)}&page=${pageNo}`;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      await prepareSearch(ctx, path3).catch(() => void 0);
       const res = await inner.search(ctx, wd, pg);
       if (res.list.length > 0) return res;
       last = res;
-      if (attempt < 4) await new Promise((resolve) => setTimeout(resolve, 700 + attempt * 900));
+      if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 500 + attempt * 500));
     }
     return last ?? { page: 1, pagecount: 1, list: [] };
   },
@@ -21321,7 +23647,7 @@ var kanmovieModule = {
       list.push({
         vod_id: id,
         vod_name: name,
-        ...pic ? { vod_pic: absUrl3(res?.finalUrl ?? "", pic) } : {},
+        ...pic ? { vod_pic: absUrl4(res?.finalUrl ?? "", pic) } : {},
         ...remarks ? { vod_remarks: remarks } : {},
         ...year ? { vod_year: year } : {}
       });
@@ -21359,7 +23685,7 @@ var kanmovieModule = {
         {
           vod_id: rawId2,
           vod_name: title,
-          ...pic ? { vod_pic: absUrl3(res?.finalUrl ?? "", pic) } : {},
+          ...pic ? { vod_pic: absUrl4(res?.finalUrl ?? "", pic) } : {},
           ...v.remarks ? { vod_remarks: text(v.remarks) } : {},
           ...v.year ? { vod_year: text(v.year) } : {},
           ...v.area ? { vod_area: text(v.area) } : {},
@@ -21375,7 +23701,7 @@ var kanmovieModule = {
   async play(ctx, tok, _flag) {
     const raw = String(tok ?? "").trim();
     if (!raw) return errorPlay("缺少播放令牌", "EPISODE_UNAVAILABLE");
-    const referer = absUrl3(base(ctx), "/");
+    const referer = absUrl4(base(ctx), "/");
     if (/^https?:\/\//i.test(raw)) return resultForUrl(raw, raw, referer);
     const t = readToken(raw);
     if (!t) return errorPlay("播放令牌无效", "EPISODE_UNAVAILABLE");
@@ -21529,7 +23855,7 @@ async function fillLxyyPosters(ctx, origin, list) {
     const dj = dr ? parseJson8(dr.html) : null;
     const dd = asRecord(Array.isArray(dj?.details) ? dj.details[0] : null);
     const pic = text(dd?.pic);
-    return pic ? absUrl3(dr?.finalUrl || origin, pic) : "";
+    return pic ? absUrl4(dr?.finalUrl || origin, pic) : "";
   });
   const done = await runTasksWithinBudget(tasks, {
     concurrency: POSTER_BACKFILL_CONCURRENCY,
@@ -21720,7 +24046,7 @@ var lxyyModule = {
       list.push({
         vod_id: source ? `${source}:${id}` : id,
         vod_name: name,
-        ...pic ? { vod_pic: absUrl3(res?.finalUrl || origin, pic) } : {},
+        ...pic ? { vod_pic: absUrl4(res?.finalUrl || origin, pic) } : {},
         // 客户端搜索结果只有 vod_name / vod_remarks 两个展示位：把采集站名放在备注角标（如「4k60帧🔥 · 已完结」），同名结果才分得清是哪个站
         ...sourceLabel || remarks ? { vod_remarks: [sourceLabel, remarks].filter(Boolean).join(" · ") } : {},
         ...year ? { vod_year: year } : {},
@@ -21780,7 +24106,7 @@ var lxyyModule = {
         {
           vod_id: rawId2,
           vod_name: name,
-          ...pic ? { vod_pic: absUrl3(finalUrl || origin, pic) } : {},
+          ...pic ? { vod_pic: absUrl4(finalUrl || origin, pic) } : {},
           ...remarks ? { vod_remarks: remarks } : {},
           ...year ? { vod_year: year } : {},
           ...area ? { vod_area: area } : {},
@@ -22013,6 +24339,38 @@ async function m101ApiJson(ctx, path3, origin, referer) {
   }
   return j;
 }
+var COUNTRY_NAMES = {
+  CN: "中国大陆",
+  HK: "中国香港",
+  TW: "中国台湾",
+  MO: "中国澳门",
+  US: "美国",
+  GB: "英国",
+  JP: "日本",
+  KR: "韩国",
+  FR: "法国",
+  DE: "德国",
+  IT: "意大利",
+  ES: "西班牙",
+  CA: "加拿大",
+  AU: "澳大利亚",
+  IN: "印度",
+  TH: "泰国",
+  RU: "俄罗斯"
+};
+function tmdbExtras(j) {
+  if (!j) return { actor: "", content: "", area: "" };
+  const cast = Array.isArray(j.cast) ? j.cast.map((x) => typeof x === "string" ? x.trim() : text(asRecord(x)?.name)).filter(Boolean) : [];
+  const content = stripTags(text(j.zh_overview) || text(j.overview)).replace(/\[object Object\]/gi, "").trim();
+  const countries = Array.isArray(j.origin_country) ? j.origin_country.map((x) => text(x).toUpperCase()).filter(Boolean) : [];
+  const prodNames = Array.isArray(j.production_countries) ? j.production_countries.map((x) => asRecord(x)).filter((x) => !!x).map((x) => text(x.iso_3166_1).toUpperCase() || text(x.name)).filter(Boolean) : [];
+  const area = (countries.length > 0 ? countries : prodNames).map((code) => COUNTRY_NAMES[code] || code).filter((v, i, arr) => v && arr.indexOf(v) === i).join(" / ");
+  return {
+    actor: cast.join(" / ").slice(0, 600),
+    content: content.slice(0, 4e3),
+    area: area.slice(0, 60)
+  };
+}
 function buildM101Lines(j) {
   const sources = Array.isArray(j.sources) ? j.sources : [];
   let pic = "";
@@ -22136,6 +24494,12 @@ var m101Module = {
       );
     }
     if (groups.length === 0) return errorDetail("EPISODE_UNAVAILABLE", "101Movies 该影片暂无可播放剧集");
+    let extras = { actor: "", content: "", area: "" };
+    try {
+      const tmdb = await m101ApiJson(ctx, `/api/tmdb/${mediaType}/${encodeURIComponent(tid)}?v=8`, origin, referer);
+      extras = tmdbExtras(tmdb);
+    } catch {
+    }
     return {
       list: [
         {
@@ -22144,6 +24508,9 @@ var m101Module = {
           ...built.pic ? { vod_pic: built.pic } : {},
           ...built.remarks ? { vod_remarks: built.remarks } : {},
           ...built.year ? { vod_year: stripTags(built.year) } : {},
+          ...extras.area ? { vod_area: extras.area } : {},
+          ...extras.actor ? { vod_actor: extras.actor } : {},
+          ...extras.content ? { vod_content: extras.content } : {},
           vod_play_from: from.join("$$$"),
           vod_play_url: groups.join("$$$")
         }
@@ -22208,7 +24575,7 @@ function extractNfyGroups(html) {
     const line = m[2] ?? "";
     const epNo = m[3] ?? "";
     if (!line || !epNo) continue;
-    const href = decodeEntities3(/\bhref="([^"]*)"/i.exec(attrs)?.[1] ?? "");
+    const href = decodeEntities4(/\bhref="([^"]*)"/i.exec(attrs)?.[1] ?? "");
     if (!/\/play\/[A-Za-z0-9_-]+/.test(href)) continue;
     const epNameMatch = /x-text="[^"]*?([^"{}]*第\s*\d+\s*集[^"{}]*)/.exec(m[0] ?? "");
     const name = (epNameMatch?.[1] ?? `第${epNo}集`).trim();
@@ -22248,9 +24615,9 @@ var nfyingshiModule = {
     if (pageError) return errorDetail(pageError, "奈菲影视该影片已失效或暂不可用");
     const token = /\/play\/([A-Za-z0-9_-]+)/.exec(res.finalUrl)?.[1] ?? /\/play\/([A-Za-z0-9_-]+)/.exec(path3)?.[1] ?? "";
     const rootId = token || String(id ?? "").trim();
-    const ogTitle = decodeEntities3(metaContent2(html, "og:title") || "");
-    const pageTitle = decodeEntities3(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "");
-    const title = cleanTitle2(ogTitle || pageTitle).replace(/\s*[-–—_]\s*奈菲影视\s*$/i, "").trim();
+    const ogTitle = decodeEntities4(metaContent2(html, "og:title") || "");
+    const pageTitle2 = decodeEntities4(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "");
+    const title = cleanTitle2(ogTitle || pageTitle2).replace(/\s*[-–—_]\s*奈菲影视\s*$/i, "").trim();
     const lineNames = [];
     for (const m of html.matchAll(/lineName:\s*(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)")/g)) {
       const name = unescapeJs(m[1] ?? m[2] ?? "").trim();
@@ -22277,7 +24644,7 @@ var nfyingshiModule = {
         {
           vod_id: rootId,
           vod_name: title || "奈菲影视",
-          ...pic ? { vod_pic: absUrl3(res.finalUrl, pic) } : {},
+          ...pic ? { vod_pic: absUrl4(res.finalUrl, pic) } : {},
           ...desc ? { vod_content: desc } : {},
           ...outUrl.length ? { vod_play_from: outFrom.join("$$$"), vod_play_url: outUrl.join("$$$") } : {}
         }
@@ -22289,14 +24656,14 @@ var nfyingshiModule = {
     if (!raw) return errorPlay("奈菲影视播放令牌为空", "EPISODE_UNAVAILABLE");
     const origin = originOf3(base(ctx));
     if (/^https?:\/\//i.test(raw) || raw.startsWith("/play/")) {
-      const url2 = /^https?:\/\//i.test(raw) ? raw : absUrl3(base(ctx), raw);
+      const url2 = /^https?:\/\//i.test(raw) ? raw : absUrl4(base(ctx), raw);
       return resultForUrl(url2, url2, `${origin}/`);
     }
     const t = readToken(raw);
     if (!t) return errorPlay("奈菲影视播放令牌无效", "EPISODE_UNAVAILABLE");
     if (t.u) {
       const u = text(t.u);
-      const url2 = /^https?:\/\//i.test(u) ? u : u.startsWith("/play/") ? absUrl3(base(ctx), u) : "";
+      const url2 = /^https?:\/\//i.test(u) ? u : u.startsWith("/play/") ? absUrl4(base(ctx), u) : "";
       if (!url2) return errorPlay("奈菲影视播放地址无效", "EPISODE_UNAVAILABLE");
       return resultForUrl(url2, url2, `${origin}/`);
     }
@@ -22313,7 +24680,7 @@ var nfyingshiModule = {
     const eps = extractNfyGroups(res.html).get(lineKey);
     const ep = eps?.get(epNo) ?? [...eps?.values() ?? []].find((x) => wantedName && x.name === wantedName);
     if (!ep) return errorPlay("奈菲影视该线路或剧集已失效，请重新获取详情", "EPISODE_UNAVAILABLE");
-    const url = absUrl3(res.finalUrl || absUrl3(base(ctx), pagePath), ep.href);
+    const url = absUrl4(res.finalUrl || absUrl4(base(ctx), pagePath), ep.href);
     if (!/^https?:\/\//i.test(url)) return errorPlay("奈菲影视播放地址无效", "EPISODE_UNAVAILABLE");
     if (mediaFormat(url)) return resultForUrl(url, url, `${origin}/`);
     return { parse: 1, url, header: navHeaders(url, res.finalUrl || `${origin}/`, origin) };
@@ -22342,7 +24709,7 @@ function parseParams(html) {
   if (!m) return [];
   const out = [];
   for (const x of (m[1] ?? "").matchAll(/["']([^"']+)["']/g)) {
-    const v = decodeEntities3(x[1] ?? "").trim();
+    const v = decodeEntities4(x[1] ?? "").trim();
     if (v && !out.includes(v)) out.push(v);
   }
   return out;
@@ -22377,7 +24744,7 @@ function parseSearchCards4(html, pageUrl) {
     out.push({
       vod_id: id,
       vod_name: title,
-      ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+      ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
       ...remark ? { vod_remarks: remark } : {},
       .../^(?:19|20)\d{2}$/.test(year) ? { vod_year: year } : {}
     });
@@ -22422,23 +24789,30 @@ var ppnixModule = {
       froms.push("PPnix");
       groups.push(params.map((p) => `${p}$${makeToken2({ i: infoid, p, k: kind })}`).join("#"));
     }
-    const picRaw = metaContent2(res.html, "og:image");
+    const picRaw = metaContent2(res.html, "og:image") || firstImgSrc(res.html.slice(0, 12e4));
     const content = metaContent2(res.html, "description") || metaContent2(res.html, "og:description");
-    const year = labeledField(res.html, ["上映", "年份"], ["国家", "类型", "主演", "导演", "又名", "简介"]);
-    const actor = labeledField(res.html, ["主演"], ["类型", "国家", "导演", "又名", "简介"]);
-    let title = detailTitle2(res.html);
     const h1 = /<h1[^>]*class=["'][^"']*product-title[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i.exec(res.html)?.[1];
-    if (h1) {
-      title = stripTags(h1).replace(/^([\s\S]+?)\s*\(\d{4}\).*$/, "$1").trim();
+    const h1Text = stripTags(h1 ?? "");
+    const year = /\b((?:19|20)\d{2})\b/.exec(h1Text)?.[1] ?? /\d{4}/.exec(labeledField(res.html, ["上映", "年份", "首播"], ["国家", "类型", "主演", "导演", "又名", "简介"]))?.[0] ?? "";
+    const area = labeledField(res.html, ["国家", "地区", "制片地区"], ["类型", "主演", "导演", "又名", "简介"]);
+    const director = labeledField(res.html, ["导演"], ["主演", "类型", "国家", "又名", "简介"]);
+    const actor = labeledField(res.html, ["主演"], ["类型", "国家", "导演", "又名", "简介"]);
+    const remarks = stripTags(/<span\b[^>]*class=["'][^"']*\brate\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(res.html)?.[1] ?? "");
+    let title = detailTitle2(res.html);
+    if (h1Text) {
+      title = h1Text.replace(/^([\s\S]+?)\s*\(\d{4}\).*$/, "$1").trim();
     }
     return {
       list: [
         {
           vod_id: `${kind}:${num}`,
           vod_name: title || `PPnix-${num}`,
-          ...picRaw ? { vod_pic: absUrl3(res.finalUrl, picRaw) } : {},
+          ...picRaw ? { vod_pic: absUrl4(res.finalUrl, picRaw) } : {},
           ...year ? { vod_year: year } : {},
+          ...area ? { vod_area: area.slice(0, 40) } : {},
           ...actor ? { vod_actor: actor } : {},
+          ...director ? { vod_director: director.slice(0, 80) } : {},
+          ...remarks ? { vod_remarks: remarks.slice(0, 30) } : {},
           ...content ? { vod_content: stripTags(content) } : {},
           vod_play_from: froms.join("$$$"),
           vod_play_url: groups.join("$$$")
@@ -22455,7 +24829,7 @@ var ppnixModule = {
     const { origin, baseUrl } = siteBase(ctx);
     const local = mediaFormat(param) ? param : `/info/m3u8/${infoid}/${encodeURIComponent(param)}.m3u8`;
     const pageUrl = origin ? `${baseUrl}/${kind}/${infoid}.html` : "";
-    const mediaUrl = /^https?:\/\//i.test(param) ? param : absUrl3(base(ctx), local);
+    const mediaUrl = /^https?:\/\//i.test(param) ? param : absUrl4(base(ctx), local);
     const referer = pageUrl || `${origin}/`;
     if (mediaFormat(mediaUrl)) return resultForUrl(mediaUrl, pageUrl || mediaUrl, referer);
     return { parse: 1, url: mediaUrl, header: navHeaders(mediaUrl, referer, origin) };
@@ -22466,14 +24840,14 @@ var ppnixModule = {
 function attrValue3(tag, name) {
   const re = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i");
   const m = re.exec(tag);
-  return decodeEntities3(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
+  return decodeEntities4(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
 }
 function parseSearch10(html, pageUrl) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const m of html.matchAll(/<article\b[^>]*class=["'][^"']*search-result-item[^"']*["'][^>]*>([\s\S]*?)<\/article>/gi)) {
     const block = m[1] ?? "";
-    const lm = /href=["']\/detail\.php\?api_id=(\d+)&(?:amp;)?vod_id=(\d+)["']/i.exec(decodeEntities3(block));
+    const lm = /href=["']\/detail\.php\?api_id=(\d+)&(?:amp;)?vod_id=(\d+)["']/i.exec(decodeEntities4(block));
     if (!lm) continue;
     const id = `${lm[1]}_${lm[2]}`;
     if (seen.has(id)) continue;
@@ -22492,7 +24866,7 @@ function parseSearch10(html, pageUrl) {
     }
     if (!title) {
       const ta = /<a\b[^>]*href=["']\/detail\.php[^>]*\btitle=["']([^"']+)["']/i.exec(block)?.[1] ?? "";
-      title = decodeEntities3(ta).trim();
+      title = decodeEntities4(ta).trim();
     }
     if (!title) continue;
     const picRaw = firstImgSrc(block);
@@ -22515,7 +24889,7 @@ function parseSearch10(html, pageUrl) {
     out.push({
       vod_id: id,
       vod_name: title.slice(0, 100),
-      ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+      ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
       ...remarks ? { vod_remarks: remarks } : {}
     });
   }
@@ -22525,7 +24899,19 @@ function parseDetail3(html, apiId, vodId, pageUrl) {
   let title = detailTitle2(html);
   title = title.replace(/\s*·\s*SOTVLA.*$/i, "").trim();
   const picRaw = metaContent2(html, "og:image") || firstImgSrc(html.slice(0, 6e4));
-  const content = metaContent2(html, "description") || metaContent2(html, "og:description");
+  const blurbRaw = /<p\b[^>]*class=["'][^"']*\bblurb\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i.exec(html)?.[1] ?? "";
+  const content = blurbRaw ? stripTags(blurbRaw) : metaContent2(html, "description") || metaContent2(html, "og:description");
+  const metaField = (label) => {
+    const re = new RegExp(`<strong>\\s*${label}\\s*</strong>([\\s\\S]*?)(?=<strong>|</div>)`, "i");
+    const raw = re.exec(html)?.[1] ?? "";
+    return stripTags(raw).replace(/\s+/g, " ").trim();
+  };
+  const yearRaw = metaField("年代");
+  const year = /\d{4}/.exec(yearRaw)?.[0] ?? "";
+  const area = metaField("地区");
+  const actor = metaField("演员");
+  const director = metaField("导演");
+  const remarks = metaField("集数");
   const lineNames = /* @__PURE__ */ new Map();
   for (const m of html.matchAll(/<button\b[^>]*>([\s\S]*?)<\/button>/gi)) {
     const tag = m[0];
@@ -22537,7 +24923,7 @@ function parseDetail3(html, apiId, vodId, pageUrl) {
   const epRe = new RegExp(`/play\\.php\\?api_id=${apiId}&(?:amp;)?vod_id=${vodId}&(?:amp;)?src=(\\d+)&(?:amp;)?ep=(\\d+)`, "i");
   const groups = /* @__PURE__ */ new Map();
   for (const m of html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    const href = decodeEntities3(m[1] ?? "");
+    const href = decodeEntities4(m[1] ?? "");
     const mm = epRe.exec(href);
     if (!mm) continue;
     const src = mm[1] ?? "";
@@ -22565,8 +24951,13 @@ function parseDetail3(html, apiId, vodId, pageUrl) {
   return {
     vod_id: `${apiId}_${vodId}`,
     vod_name: title || `sotvla-${vodId}`,
-    ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+    ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
     ...content ? { vod_content: stripTags(content) } : {},
+    ...year ? { vod_year: year } : {},
+    ...area ? { vod_area: area.slice(0, 40) } : {},
+    ...actor ? { vod_actor: actor.slice(0, 200) } : {},
+    ...director ? { vod_director: director.slice(0, 80) } : {},
+    ...remarks ? { vod_remarks: remarks.slice(0, 40) } : {},
     vod_play_from: froms.join("$$$"),
     vod_play_url: urls.join("$$$")
   };
@@ -22597,15 +24988,15 @@ var sotvlaModule = {
     const e = String(t?.e ?? "").trim();
     if (!a || !v || !s || !e) return errorPlay("播放令牌无效");
     const path3 = `/play.php?api_id=${encodeURIComponent(a)}&vod_id=${encodeURIComponent(v)}&src=${encodeURIComponent(s)}&ep=${encodeURIComponent(e)}`;
-    const pageUrl = absUrl3(base(ctx), path3);
-    const res = await tryFetchText(ctx, path3, { referer: absUrl3(base(ctx), `/detail.php?api_id=${a}&vod_id=${v}`) });
+    const pageUrl = absUrl4(base(ctx), path3);
+    const res = await tryFetchText(ctx, path3, { referer: absUrl4(base(ctx), `/detail.php?api_id=${a}&vod_id=${v}`) });
     if (!res) return errorPlay("sotvla 播放页获取失败", "SITE_UNAVAILABLE");
     if (res) {
       const frames = [...res.html.matchAll(/<iframe\b[^>]*>/gi)].map((m) => m[0]);
       const frame = frames.find((tag) => attrValue3(tag, "id") === "play-player-iframe") ?? frames.find((tag) => /^(?:https?:)?\/\//i.test(attrValue3(tag, "src"))) ?? frames[0] ?? "";
       const src = frame ? attrValue3(frame, "src") : "";
       if (src) {
-        const full = absUrl3(res.finalUrl, src);
+        const full = absUrl4(res.finalUrl, src);
         if (!/^(?:javascript|about|data):/i.test(full)) {
           const variants = [full];
           try {
@@ -22774,7 +25165,7 @@ var yingshidaquanModule = {
       const item = {
         vod_id: srcKey ? `${srcKey}:${vid}` : vid,
         vod_name: name,
-        ...pic ? { vod_pic: absUrl3(res?.finalUrl || origin, pic) } : {},
+        ...pic ? { vod_pic: absUrl4(res?.finalUrl || origin, pic) } : {},
         ...remarks ? { vod_remarks: remarks } : {},
         ...year ? { vod_year: year } : {}
       };
@@ -22843,7 +25234,7 @@ var yingshidaquanModule = {
         {
           vod_id: rawId2,
           vod_name: title,
-          ...pic ? { vod_pic: absUrl3(res?.finalUrl || base(ctx), pic) } : {},
+          ...pic ? { vod_pic: absUrl4(res?.finalUrl || base(ctx), pic) } : {},
           ...remarks ? { vod_remarks: remarks } : {},
           ...year ? { vod_year: year } : {},
           ...area ? { vod_area: area } : {},
@@ -22917,25 +25308,25 @@ function parseSearch11(html, pageUrl, sourceHint) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const m of html.matchAll(/<a\b[^>]*href=["']([^"']*play\.php\?[^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
-    const href = decodeEntities3(m[1] ?? "");
+    const href = decodeEntities4(m[1] ?? "");
     const hm = /play\.php\?id=(\d+)&(?:amp;)?source=([A-Za-z0-9_]+)/i.exec(href);
     if (!hm) continue;
     const vid = hm[1] ?? "";
     const source = hm[2] ?? sourceHint ?? "official";
     const id = `${vid}~${source}`;
     if (seen.has(id)) continue;
-    const inner3 = m[2] ?? "";
+    const inner4 = m[2] ?? "";
     const titleAttr = /\btitle=["']([^"']*)["']/i.exec(m[0])?.[1] ?? "";
-    const h2 = /<h\d[^>]*class=["'][^"']*(?:card-title|title)[^"']*["'][^>]*>([\s\S]*?)<\/h\d>/i.exec(inner3)?.[1] ?? "";
-    let title = stripTags(h2) || decodeEntities3(titleAttr).replace(/^播放[《]?/, "").replace(/[》]?$/, "").trim();
+    const h2 = /<h\d[^>]*class=["'][^"']*(?:card-title|title)[^"']*["'][^>]*>([\s\S]*?)<\/h\d>/i.exec(inner4)?.[1] ?? "";
+    let title = stripTags(h2) || decodeEntities4(titleAttr).replace(/^播放[《]?/, "").replace(/[》]?$/, "").trim();
     if (!title) {
-      title = stripTags(inner3).replace(/^播放[《]?/, "").replace(/[》]?$/, "").trim();
+      title = stripTags(inner4).replace(/^播放[《]?/, "").replace(/[》]?$/, "").trim();
     } else if (/^播放\s*[《]?/.test(title)) {
       title = title.replace(/^播放\s*[《]?/, "").replace(/[》]?$/, "").trim();
     }
     if (!title) continue;
-    const picRaw = firstImgSrc(inner3);
-    const tagBlock = /<div\b[^>]*class=["'][^"']*card-tags[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(inner3)?.[1] ?? "";
+    const picRaw = firstImgSrc(inner4);
+    const tagBlock = /<div\b[^>]*class=["'][^"']*card-tags[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(inner4)?.[1] ?? "";
     const tags = [...tagBlock.matchAll(/<span\b[^>]*>([\s\S]*?)<\/span>/gi)].map((t) => stripTags(t[1] ?? "")).filter(Boolean);
     let remarks = [...new Set(tags)].join(" ").trim();
     if (!remarks) remarks = `${SOURCE_BADGES[source] ?? source} 超清`;
@@ -22944,7 +25335,7 @@ function parseSearch11(html, pageUrl, sourceHint) {
     out.push({
       vod_id: id,
       vod_name: title.slice(0, 100),
-      ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+      ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
       ...remarks ? { vod_remarks: remarks } : {}
     });
   }
@@ -22953,8 +25344,26 @@ function parseSearch11(html, pageUrl, sourceHint) {
 function parsePlayPage(html, vid, source, pageUrl) {
   const watchTitle = /watchTitle\s*=\s*"((?:\\.|[^"\\])*)"/.exec(html)?.[1] ?? "";
   const watchPic = /watchPic\s*=\s*"((?:\\.|[^"\\])*)"/.exec(html)?.[1] ?? "";
-  const title = decodeEntities3(watchTitle.replace(/\\"/g, '"')).trim();
-  const pic = decodeEntities3(watchPic.replace(/\\\//g, "/").replace(/\\"/g, '"')).trim();
+  const title = decodeEntities4(watchTitle.replace(/\\"/g, '"')).trim();
+  const pic = decodeEntities4(watchPic.replace(/\\\//g, "/").replace(/\\"/g, '"')).trim();
+  const infoBlock = /<div\b[^>]*class=["'][^"']*\binfo-meta\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? "";
+  const info = /* @__PURE__ */ new Map();
+  for (const m of infoBlock.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const flat = stripTags(m[1] ?? "");
+    const hit = /^([^:：]{1,12})\s*[:：]\s*(.*)$/.exec(flat);
+    if (hit?.[1] && hit[2] && !info.has(hit[1].trim())) info.set(hit[1].trim(), hit[2].trim());
+  }
+  const yearRaw = info.get("年份") || info.get("年代") || "";
+  const year = /(?:19|20)\d{2}/.exec(yearRaw)?.[0] ?? "";
+  const area = info.get("地区") || info.get("国家") || "";
+  const director = info.get("导演") || "";
+  const actor = info.get("主演") || info.get("演员") || "";
+  const description = /<p\b[^>]*id=["']vod-description["'][^>]*>([\s\S]*?)<\/p>/i.exec(html)?.[1] ?? /<div\b[^>]*class=["'][^"']*\bdesc-box\b[^"']*["'][^>]*>[\s\S]{0,800}?<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(html)?.[1] ?? "";
+  const content = stripTags(description).replace(/\[object Object\]/gi, "").trim();
+  const h1Block = /<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? "";
+  const remarks = stripTags(
+    /<span\b[^>]*class=["'][^"']*\btag\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(h1Block)?.[1] ?? ""
+  );
   const em = /(?:const|let|var)\s+episodes\s*=\s*(\[[\s\S]*?\])\s*;/.exec(html);
   let episodes = [];
   if (em?.[1]) {
@@ -22973,7 +25382,13 @@ function parsePlayPage(html, vid, source, pageUrl) {
   return {
     vod_id: `${vid}~${source}`,
     vod_name: title ? title.replace(/^(?:正在播放|播放)[:：]?\s*/, "") : `zndy-${vid}`,
-    ...pic ? { vod_pic: absUrl3(pageUrl, pic) } : {},
+    ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
+    ...remarks ? { vod_remarks: remarks.slice(0, 60) } : {},
+    ...year ? { vod_year: year } : {},
+    ...area ? { vod_area: area.slice(0, 60) } : {},
+    ...actor ? { vod_actor: actor.slice(0, 600) } : {},
+    ...director ? { vod_director: director.slice(0, 200) } : {},
+    ...content ? { vod_content: content } : {},
     vod_play_from: lineName,
     vod_play_url: urls
   };
@@ -23023,7 +25438,7 @@ var zndyModule = {
     const index = String(t?.n ?? "0").trim();
     if (!vid || !/^\d+$/.test(index)) return errorPlay("播放令牌无效", "EPISODE_UNAVAILABLE");
     const pagePath = `/play.php?id=${encodeURIComponent(vid)}&source=${encodeURIComponent(source)}`;
-    const pageUrl = absUrl3(base(ctx), pagePath);
+    const pageUrl = absUrl4(base(ctx), pagePath);
     let pageOk = false;
     try {
       const page = await tryFetchText(ctx, pagePath);
@@ -23132,11 +25547,11 @@ function isDefaultPoster(raw) {
 }
 function watchPosterFromHtml(html, pageUrl) {
   const og = metaContent2(html, "og:image");
-  if (og && !isDefaultPoster(og)) return absUrl3(pageUrl, og);
+  if (og && !isDefaultPoster(og)) return absUrl4(pageUrl, og);
   const m = /\bposter\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(html);
   if (m?.[1]) {
     const raw = unescapeJs2(m[1]).replace(/\\\//g, "/").trim();
-    if (raw && !isDefaultPoster(raw) && /^(?:https?:\/\/|\/\/|\/)/i.test(raw)) return absUrl3(pageUrl, raw);
+    if (raw && !isDefaultPoster(raw) && /^(?:https?:\/\/|\/\/|\/)/i.test(raw)) return absUrl4(pageUrl, raw);
   }
   return "";
 }
@@ -23168,7 +25583,7 @@ async function fillMissingPosters(ctx, entries) {
       referer: originOf3(base(ctx)) + "/",
       timeoutMs: POSTER_REQUEST_TIMEOUT_MS
     });
-    return res ? watchPosterFromHtml(res.html, res.finalUrl || absUrl3(base(ctx), source.watchUrl)) : "";
+    return res ? watchPosterFromHtml(res.html, res.finalUrl || absUrl4(base(ctx), source.watchUrl)) : "";
   });
   const done = await runTasksWithinBudget(fetchTasks, {
     concurrency: POSTER_CONCURRENCY,
@@ -23237,7 +25652,7 @@ var zip0Module = {
         ...year && year !== "未知" ? { vod_year: year } : {}
       };
       const apiPic = text(r.poster ?? r.pic ?? r.cover ?? r.image);
-      if (apiPic) item.vod_pic = absUrl3(base(useCtx) + "/", apiPic);
+      if (apiPic) item.vod_pic = absUrl4(base(useCtx) + "/", apiPic);
       entries.push({ item, watchUrl: rawUrl });
     }
     await fillMissingPosters(useCtx, entries);
@@ -23313,7 +25728,7 @@ var zip0Module = {
         {
           vod_id: vid,
           vod_name: unescapeJs2(title),
-          ...pic ? { vod_pic: absUrl3(res.finalUrl, pic) } : {},
+          ...pic ? { vod_pic: absUrl4(res.finalUrl, pic) } : {},
           ...remarks ? { vod_remarks: unescapeJs2(remarks) } : {},
           ...year ? { vod_year: unescapeJs2(year) } : {},
           ...area ? { vod_area: unescapeJs2(area) } : {},
@@ -24015,6 +26430,9 @@ function categoryLabel(v) {
   if (Array.isArray(v)) return v.map(categoryLabel).filter(Boolean).join("/");
   return "";
 }
+function cleanDisplayName(raw) {
+  return decodeEntities4(String(raw ?? "").replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim();
+}
 var saVideoModule = {
   async search(ctx, wd, pg) {
     const kw = String(wd ?? "").trim();
@@ -24029,13 +26447,15 @@ var saVideoModule = {
       const r = asRecord(raw);
       if (!r) continue;
       const id = text(r.id);
-      const name = stripTags(text(r.name));
+      const name = cleanDisplayName(text(r.name));
       if (!id || !name) continue;
+      const tagNames = Array.isArray(r.tags) ? r.tags.map((t) => text(asRecord(t)?.name)).filter(Boolean) : [];
+      const remark = tagNames.join(" ") || categoryLabel(r.category);
       list.push({
         vod_id: id,
         vod_name: name,
         ...text(r.img) ? { vod_pic: text(r.img) } : {},
-        ...categoryLabel(r.category) ? { vod_remarks: categoryLabel(r.category) } : {}
+        ...remark ? { vod_remarks: remark } : {}
       });
     }
     const lastPage = Number.parseInt(text(data?.last_page), 10);
@@ -24048,7 +26468,7 @@ var saVideoModule = {
     if (!res) return { list: [], error_code: "SITE_UNAVAILABLE", message: "SA影视详情接口不可用" };
     const d = asRecord(asRecord(res.data)?.data);
     if (!d) return { list: [] };
-    const name = stripTags(text(d.name));
+    const name = cleanDisplayName(text(d.name));
     if (!name) return { list: [] };
     const linkGroups = Array.isArray(d.links) ? d.links : [];
     const episodes = [];
@@ -24080,7 +26500,8 @@ var saVideoModule = {
           ...text(d.img) ? { vod_pic: text(d.img) } : {},
           ...text(d.description) ? { vod_content: text(d.description) } : {},
           ...text(d.issue_year) ? { vod_year: text(d.issue_year) } : {},
-          ...categoryLabel(d.category) || tags.length ? { vod_remarks: categoryLabel(d.category) || tags[0] } : {},
+          ...text(d.area) ? { vod_area: text(d.area) } : {},
+          ...tags.length || categoryLabel(d.category) ? { vod_remarks: tags[0] || categoryLabel(d.category) } : {},
           ...text(d.director) ? { vod_director: text(d.director) } : {},
           ...text(d.actors) ? { vod_actor: text(d.actors) } : {},
           vod_play_from: froms.join("$$$"),
@@ -24099,7 +26520,7 @@ var saVideoModule = {
     const pick = links[Number.isFinite(Number(t.i)) ? Number(t.i) : 0] ?? links[0];
     const path3 = text(pick?.m3u8_url);
     if (!path3) return errorPlay("SA影视未取得播放地址，片源可能已失效", "EPISODE_UNAVAILABLE");
-    const url = absUrl3(base(ctx), path3);
+    const url = absUrl4(base(ctx), path3);
     const fmt = mediaFormat(url, [pick?.format, pick?.type, "hls"].map(text).join(" "));
     return resultForUrl(url, url, originOf3(base(ctx)) + "/", fmt);
   }
@@ -24205,7 +26626,7 @@ async function handshake(ctx, origin, homeUrl) {
     const token = encryptChallenge(challenge.tokenRaw, challenge.staticChars);
     const body = `value=${encodeURIComponent(value2)}&token=${encodeURIComponent(token)}`;
     const posted = await host2.http({
-      url: absUrl3(challengePageUrl || homeUrl, challenge.action),
+      url: absUrl4(challengePageUrl || homeUrl, challenge.action),
       method: "POST",
       headers: requestHeaders4(ctx, {
         "Content-Type": "application/x-www-form-urlencoded",
@@ -24301,6 +26722,58 @@ async function withSearchSlot(origin, task) {
     release();
   }
 }
+function normalizeYear(raw) {
+  return /((?:19|20)\d{2})/.exec(String(raw ?? ""))?.[1] ?? "";
+}
+function extractRemarks2(rawHtml) {
+  let html = String(rawHtml ?? "").trim();
+  if (html.startsWith('"') && html.endsWith('"')) {
+    try {
+      const decoded = JSON.parse(html);
+      if (typeof decoded === "string") html = decoded;
+    } catch {
+    }
+  }
+  const item = (label) => {
+    const re = new RegExp(
+      `<span\\b[^>]*class=["'][^"']*module-info-item-title[^"']*["'][^>]*>\\s*${label}[：:]?\\s*<\\/span>\\s*<div\\b[^>]*class=["'][^"']*module-info-item-content[^"']*["'][^>]*>([\\s\\S]*?)<\\/div>`,
+      "i"
+    );
+    const m = re.exec(html);
+    return m?.[1] ? stripTags(m[1]).trim() : "";
+  };
+  return item("集数") || item("更新");
+}
+async function enrichDetail(ctx, id, siteCtx, res) {
+  const vod = res.list[0];
+  if (!vod) return res;
+  const year = normalizeYear(vod.vod_year);
+  let remarks = String(vod.vod_remarks ?? "").trim();
+  if (!remarks) {
+    try {
+      const origin = originOf3(base(ctx));
+      const jar = siteCtx.site.headers?.Cookie ?? "";
+      const page = await getHost().http({
+        url: `${origin}/detail/${encodeURIComponent(text(id))}.html`,
+        method: "GET",
+        headers: requestHeaders4(siteCtx, jar ? { Cookie: jar } : {}),
+        timeoutMs: ctx.site.limits?.timeoutMs ?? 15e3,
+        followRedirect: true,
+        responseType: "text",
+        charset: "utf-8",
+        cancelToken: ctx.cancelToken
+      });
+      if (page.status >= 200 && page.status < 400 && page.body) remarks = extractRemarks2(page.body);
+    } catch {
+    }
+  }
+  const next = {
+    ...vod,
+    ...year ? { vod_year: year } : {},
+    ...remarks ? { vod_remarks: remarks.slice(0, 30) } : {}
+  };
+  return { ...res, list: [next, ...res.list.slice(1)] };
+}
 var kankanyaModule = {
   async search(ctx, wd, pg) {
     const origin = originOf3(base(ctx));
@@ -24310,7 +26783,8 @@ var kankanyaModule = {
   async detail(ctx, id) {
     if (!text(id)) return { list: [] };
     const siteCtx = await scoped(ctx);
-    return inner2.detail(siteCtx, id);
+    const res = await inner2.detail(siteCtx, id);
+    return enrichDetail(ctx, id, siteCtx, res);
   },
   async play(ctx, tok, flag) {
     if (!text(tok)) return inner2.play(ctx, tok, flag);
@@ -24480,39 +26954,73 @@ function aes128CbcDecryptBase64(b64, keyText, ivText) {
 }
 
 // src/engine/sites/online/czzymovie.ts
+var CANONICAL_ORIGIN = "https://www.4kcz.com";
+function candidateOrigins2(ctx) {
+  const out = [];
+  const add = (raw) => {
+    const origin = originOf3(String(raw ?? "").trim());
+    if (origin && !out.includes(origin)) out.push(origin);
+  };
+  const hosts = (ctx.site.hosts ?? []).map((h) => originOf3(String(h ?? "").trim())).filter(Boolean);
+  const knownSiteHost = hosts.some((h) => /^https?:\/\/(?:[^/]*\.)?(?:czzymovie|4kcz)\.com$/i.test(h));
+  if (knownSiteHost) add(CANONICAL_ORIGIN);
+  for (const h of hosts) add(h);
+  if (!knownSiteHost) add(CANONICAL_ORIGIN);
+  return out;
+}
+function sleep6(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 async function fetchHtml2(ctx, pathOrUrl, referer) {
   const relay = ctx.site.relay;
-  if (!relay?.url) {
-    const r = await tryFetchText(ctx, pathOrUrl, referer ? { referer } : void 0);
-    return r ? { html: r.html, finalUrl: r.finalUrl } : null;
+  const raw = String(pathOrUrl ?? "").trim();
+  if (!raw) return null;
+  let path3 = raw;
+  let absoluteOrigin2 = "";
+  if (/^https?:\/\//i.test(raw)) {
+    absoluteOrigin2 = originOf3(raw);
+    path3 = raw.slice(absoluteOrigin2.length) || "/";
+    if (!path3.startsWith("/")) path3 = `/${path3}`;
   }
-  const target = /^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : `${base(ctx)}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
-  const wrapped = `${relay.url}?u=${encodeURIComponent(target)}`;
-  const timeoutMs = Math.max(ctx.site.limits?.timeoutMs ?? 1e4, 15e3);
-  try {
-    const res = await getHost().http({
-      url: wrapped,
-      method: "GET",
-      headers: {
-        "User-Agent": UA5,
-        "Accept-Language": "zh-CN,zh;q=0.9",
-        Accept: "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
-        ...referer ? { Referer: referer } : {},
-        ...relay.token ? { "X-Relay-Token": relay.token } : {}
-      },
-      timeoutMs,
-      followRedirect: true,
-      responseType: "text",
-      charset: "utf-8",
-      cancelToken: ctx.cancelToken
-    });
-    if (res.status >= 200 && res.status < 400 && res.body.trim()) return { html: res.body, finalUrl: target };
-  } catch {
+  const origins = candidateOrigins2(ctx);
+  if (absoluteOrigin2 && !origins.includes(absoluteOrigin2)) origins.unshift(absoluteOrigin2);
+  for (const origin of origins) {
+    const target = `${origin}${path3.startsWith("/") ? path3 : `/${path3}`}`;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (!relay?.url) {
+        const r = await tryFetchText(ctx, target, referer ? { referer } : void 0);
+        if (r && r.html.trim()) return { html: r.html, finalUrl: r.finalUrl || target };
+      } else {
+        const wrapped = `${relay.url}?u=${encodeURIComponent(target)}`;
+        const timeoutMs = Math.max(ctx.site.limits?.timeoutMs ?? 1e4, 15e3);
+        try {
+          const res = await getHost().http({
+            url: wrapped,
+            method: "GET",
+            headers: {
+              "User-Agent": UA5,
+              "Accept-Language": "zh-CN,zh;q=0.9",
+              Accept: "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+              ...referer ? { Referer: referer } : {},
+              ...relay.token ? { "X-Relay-Token": relay.token } : {}
+            },
+            timeoutMs,
+            followRedirect: true,
+            responseType: "text",
+            charset: "utf-8",
+            cancelToken: ctx.cancelToken
+          });
+          if (res.status >= 200 && res.status < 400 && res.body.trim()) return { html: res.body, finalUrl: target };
+        } catch {
+        }
+      }
+      if (attempt === 0) await sleep6(250);
+    }
   }
   return null;
 }
 function playPathOf(href, pageUrl) {
-  const absolute = absUrl3(pageUrl, decodeEntities3(href)).split("#")[0] ?? "";
+  const absolute = absUrl4(pageUrl, decodeEntities4(href)).split("#")[0] ?? "";
   const m = /^https?:\/\/[^/?#]+(\/[^#]*)?/i.exec(absolute);
   if (m) return (m[1] || "/").split(/[?#]/, 1)[0] || "/";
   return absolute.startsWith("/") ? absolute : `/${absolute}`;
@@ -24552,7 +27060,7 @@ function buildDetail4(html, id, pageUrl) {
   return {
     vod_id: id,
     vod_name: title,
-    ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+    ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
     ...remarks ? { vod_remarks: remarks } : {},
     ...year ? { vod_year: year } : {},
     ...area ? { vod_area: area } : {},
@@ -24565,15 +27073,15 @@ function buildDetail4(html, id, pageUrl) {
 }
 function mediaFromIframe(html, pageUrl) {
   for (const m of html.matchAll(/<iframe\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) {
-    const src = absUrl3(pageUrl, decodeEntities3(m[1] ?? ""));
+    const src = absUrl4(pageUrl, decodeEntities4(m[1] ?? ""));
     const q = src.indexOf("?");
     if (q < 0) continue;
     for (const pair of src.slice(q + 1).split("#")[0].split("&")) {
       const eq = pair.indexOf("=");
       if (eq < 0) continue;
       if (decodePart(pair.slice(0, eq)).toLowerCase() !== "url") continue;
-      const inner3 = decodePart(pair.slice(eq + 1));
-      if (/^https?:\/\//i.test(inner3) && mediaFormat(inner3)) return inner3;
+      const inner4 = decodePart(pair.slice(eq + 1));
+      if (/^https?:\/\//i.test(inner4) && mediaFormat(inner4)) return inner4;
     }
   }
   return "";
@@ -24635,8 +27143,8 @@ var czzymovieModule = {
       path3 = String(t?.p ?? "").trim();
     }
     if (!path3) return errorPlay("播放令牌无效");
-    const res = await fetchHtml2(ctx, path3, originOf3(absUrl3(base(ctx), path3)) + "/");
-    const pageUrl = res?.finalUrl || absUrl3(base(ctx), path3);
+    const res = await fetchHtml2(ctx, path3, `${CANONICAL_ORIGIN}/`);
+    const pageUrl = res?.finalUrl || absUrl4(base(ctx), path3);
     if (!res) return errorPlay("厂长资源播放页获取失败", "SITE_UNAVAILABLE");
     const referer = originOf3(res.finalUrl || pageUrl) + "/";
     const direct = mediaFromIframe(res.html, res.finalUrl || pageUrl) || mediaFromEncryptedConfig(res.html);
@@ -24765,11 +27273,11 @@ async function sseaFetch(ctx, url, opt = {}) {
   return { html: res.body ?? "", finalUrl: res.url || url, status: res.status };
 }
 function isSseaChallenge(html) {
-  const text2 = String(html ?? "");
-  return /<title>\s*系统安全验证\s*<\/title>/i.test(text2) || /<form\b[^>]*\bid=["']f_login["'][^>]*>/i.test(text2) && /vdimgck\.php/i.test(text2);
+  const text3 = String(html ?? "");
+  return /<title>\s*系统安全验证\s*<\/title>/i.test(text3) || /<form\b[^>]*\bid=["']f_login["'][^>]*>/i.test(text3) && /vdimgck\.php/i.test(text3);
 }
 function resolveAgainst(baseUrl, ref) {
-  const h = decodeEntities3(String(ref ?? "")).trim();
+  const h = decodeEntities4(String(ref ?? "")).trim();
   if (!h) return baseUrl;
   if (/^https?:\/\//i.test(h)) return h;
   const origin = originOf3(baseUrl);
@@ -24783,7 +27291,7 @@ function resolveAgainst(baseUrl, ref) {
 }
 function attrOf5(tag, name) {
   const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(tag);
-  return decodeEntities3(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
+  return decodeEntities4(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
 }
 function parseChallengeForm(html, pageUrl) {
   const form = /<form\b([^>]*\bid=["']f_login["'][^>]*)>([\s\S]*?)<\/form>/i.exec(html);
@@ -24940,8 +27448,13 @@ async function searchWithSseaCaptcha(ctx, url, keyword) {
 }
 
 // src/engine/sites/online/auete.ts
+var CURRENT_ORIGIN = "https://www.auete.com";
+var STALE_MIRROR_RE = /^https?:\/\/(?:www\.)?(?:aeete\.com|au325\.com|au1080\.top)$/i;
 function siteOrigin(ctx) {
-  return originOf3(base(ctx));
+  const hosts = (ctx.site.hosts ?? []).map((h) => originOf3(String(h ?? "").trim())).filter(Boolean);
+  const current = hosts.find((h) => !STALE_MIRROR_RE.test(h));
+  if (current) return current;
+  return hosts.length > 0 ? CURRENT_ORIGIN : "";
 }
 function cleanTitle3(input) {
   return String(input ?? "").replace(/^《+/, "").replace(/》+$/, "").replace(/\s+/g, " ").trim();
@@ -24959,11 +27472,11 @@ function parseSearchList(html, pageUrl) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const m of scope.matchAll(/<li\b[^>]*\bdata-href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/li>/gi)) {
-    const href = decodeEntities3(m[1] ?? "").trim();
+    const href = decodeEntities4(m[1] ?? "").trim();
     if (!isDetailPath(href) || seen.has(href)) continue;
     const body = m[2] ?? "";
     const rawTitle = /<h2\b[^>]*>[\s\S]*?<a\b[^>]*\btitle=["']([^"']+)["']/i.exec(body)?.[1] ?? /<a\b[^>]*\btitle=["']([^"']+)["']/i.exec(body)?.[1] ?? /<img\b[^>]*\balt=["']([^"']+)["']/i.exec(body)?.[1] ?? stripTags(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i.exec(body)?.[1] ?? "");
-    const title = cleanTitle3(decodeEntities3(rawTitle));
+    const title = cleanTitle3(decodeEntities4(rawTitle));
     if (!title) continue;
     const pic = firstImgSrc(body);
     const remarks = stripTags(
@@ -24973,7 +27486,7 @@ function parseSearchList(html, pageUrl) {
     out.push({
       vod_id: href,
       vod_name: title.slice(0, 120),
-      ...pic ? { vod_pic: absUrl3(pageUrl, pic) } : {},
+      ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
       ...remarks ? { vod_remarks: remarks.slice(0, 30) } : {}
     });
   }
@@ -24998,15 +27511,15 @@ function parsePlaylist3(html, pageUrl) {
     for (const m of block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
       const attrs = m[1] ?? "";
       const hrefRaw = /\bhref=["']([^"']+)["']/i.exec(attrs)?.[1] ?? "";
-      const href = decodeEntities3(hrefRaw).trim();
+      const href = decodeEntities4(hrefRaw).trim();
       const mm = /\/play-(\d+)-(\d+)\.html(?:[?#]|$)/i.exec(href);
       if (!mm) continue;
       const sid = mm[1] ?? "";
       const nid = mm[2] ?? "";
       if (!sid || !nid) continue;
       const titleAttr = /\btitle=["']([^"']+)["']/i.exec(attrs)?.[1] ?? "";
-      const epName = cleanLabel(stripTags(decodeEntities3(titleAttr) || stripTags(m[2] ?? ""))) || `第${nid}集`;
-      const path3 = absUrl3(pageUrl, href);
+      const epName = cleanLabel(stripTags(decodeEntities4(titleAttr) || stripTags(m[2] ?? ""))) || `第${nid}集`;
+      const path3 = absUrl4(pageUrl, href);
       let group = groups.get(sid);
       if (!group) {
         group = { name: lineName, eps: /* @__PURE__ */ new Map() };
@@ -25046,7 +27559,7 @@ function buildDetail5(html, id, pageUrl) {
   return {
     vod_id: id,
     vod_name: title.slice(0, 120),
-    ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+    ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
     ...remarks ? { vod_remarks: remarks.slice(0, 30) } : {},
     ...year ? { vod_year: year.trim().slice(0, 20) } : {},
     ...area ? { vod_area: area.slice(0, 40) } : {},
@@ -25125,12 +27638,12 @@ var aueteModule = {
     if (!origin) return errorPlay("Auete影视站点域名为空");
     let url = "";
     if (/^https?:\/\//i.test(raw)) url = raw;
-    else if (raw.startsWith("/")) url = absUrl3(`${origin}/`, raw);
+    else if (raw.startsWith("/")) url = absUrl4(`${origin}/`, raw);
     else {
       const parsed = readToken(raw);
       const path3 = text(parsed?.u);
-      if (path3) url = /^https?:\/\//i.test(path3) ? path3 : absUrl3(`${origin}/`, path3);
-      else if (text(parsed?.s) && text(parsed?.n)) url = absUrl3(`${origin}/`, `/play-${text(parsed?.s)}-${text(parsed?.n)}.html`);
+      if (path3) url = /^https?:\/\//i.test(path3) ? path3 : absUrl4(`${origin}/`, path3);
+      else if (text(parsed?.s) && text(parsed?.n)) url = absUrl4(`${origin}/`, `/play-${text(parsed?.s)}-${text(parsed?.n)}.html`);
     }
     if (!/^https?:\/\//i.test(url)) return errorPlay("Auete影视播放地址无效");
     const pageUrl = url;
@@ -25156,7 +27669,7 @@ function siteOrigin2(ctx) {
 }
 function attr2(tag, name) {
   const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(tag);
-  return decodeEntities3(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
+  return decodeEntities4(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
 }
 function normalizeId(raw) {
   const s = text(raw);
@@ -25188,19 +27701,19 @@ function parseSearchList2(html, pageUrl) {
   const seen = /* @__PURE__ */ new Set();
   for (const m of html.matchAll(/<a\b([^>]*\bitem-link\b[^>]*)>([\s\S]*?)<\/a>/gi)) {
     const attrs = m[1] ?? "";
-    const inner3 = m[2] ?? "";
+    const inner4 = m[2] ?? "";
     const href = attr2(attrs, "href");
     const id = /\/detail\/\?(\d+)\.html/i.exec(href)?.[1] ?? "";
     if (!id || seen.has(id)) continue;
-    const title = decodeEntities3(attr2(attrs, "title") || attr2(/<img\b[^>]*>/i.exec(inner3)?.[0] ?? "", "alt")).trim();
+    const title = decodeEntities4(attr2(attrs, "title") || attr2(/<img\b[^>]*>/i.exec(inner4)?.[0] ?? "", "alt")).trim();
     if (!title) continue;
-    const picRaw = firstImgSrc(inner3);
-    const remarks = hdtagText(inner3);
+    const picRaw = firstImgSrc(inner4);
+    const remarks = hdtagText(inner4);
     seen.add(id);
     out.push({
       vod_id: id,
       vod_name: title.slice(0, 120),
-      ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+      ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
       ...remarks ? { vod_remarks: remarks.slice(0, 30) } : {}
     });
   }
@@ -25295,7 +27808,7 @@ function buildDetail6(html, id, pageUrl) {
   return {
     vod_id: id,
     vod_name: title.slice(0, 120),
-    ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+    ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
     ...remarksOut ? { vod_remarks: remarksOut.slice(0, 30) } : {},
     ...year ? { vod_year: year.slice(0, 20) } : {},
     ...area ? { vod_area: area.slice(0, 40) } : {},
@@ -25368,11 +27881,11 @@ var guangsuModule = {
     if (!origin) return errorPlay("光速影视站点域名为空");
     let pageUrl = "";
     if (/^https?:\/\//i.test(raw)) pageUrl = raw;
-    else if (raw.startsWith("/")) pageUrl = absUrl3(`${origin}/`, raw);
+    else if (raw.startsWith("/")) pageUrl = absUrl4(`${origin}/`, raw);
     else {
       const parsed = readToken(raw);
       const path3 = text(parsed?.u);
-      if (path3) pageUrl = /^https?:\/\//i.test(path3) ? path3 : absUrl3(`${origin}/`, path3);
+      if (path3) pageUrl = /^https?:\/\//i.test(path3) ? path3 : absUrl4(`${origin}/`, path3);
     }
     if (!/^https?:\/\//i.test(pageUrl)) return errorPlay("光速影视播放地址无效");
     try {
@@ -25388,7 +27901,7 @@ var guangsuModule = {
         const share = await sseaFetch(ctx, nowUrl, { referer: pageUrl });
         const main2 = extractMainUrl(share.html);
         if (main2) {
-          const mediaUrl = absUrl3(share.finalUrl || nowUrl, main2);
+          const mediaUrl = absUrl4(share.finalUrl || nowUrl, main2);
           if (/^https?:\/\//i.test(mediaUrl)) {
             return resultForUrl(mediaUrl, share.finalUrl || nowUrl, share.finalUrl || nowUrl);
           }
@@ -25413,6 +27926,7 @@ var guangsuModule = {
 
 // src/engine/sites/online/yxxq.ts
 init_log();
+var workingOrigins = /* @__PURE__ */ new Map();
 function asObject3(v) {
   return v && typeof v === "object" && !Array.isArray(v) ? v : null;
 }
@@ -25452,13 +27966,16 @@ async function getHtml(ctx, pathOrUrl, referer = "") {
     if (origin && !origins.some((x) => x.toLowerCase() === origin.toLowerCase())) origins.push(origin);
   }
   if (origins.length === 0) return null;
+  const cacheKey = (origins[0] ?? "").toLowerCase();
+  const cached2 = workingOrigins.get(cacheKey);
+  if (cached2 && !origins.some((x) => x.toLowerCase() === cached2.toLowerCase())) origins.unshift(cached2);
   let discovered = false;
   for (let oi = 0; oi < origins.length; oi += 1) {
     const origin = origins[oi];
     const target = /^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : `${origin}${pathOrUrl.startsWith("/") ? "" : "/"}${pathOrUrl}`;
     const html = await relayGet(ctx, target, referer || `${origin}/`);
     if (!html) continue;
-    if (!discovered && /fetch\(\s*["']\/target\.txt|<title>\s*跳转中|正在跳转/i.test(html)) {
+    if (!discovered && /fallbackDomains\s*=\s*\[|fetch\(\s*["']\/target\.txt|<title>\s*跳转中|正在跳转/i.test(html)) {
       discovered = true;
       const addMirror = (raw) => {
         const host2 = raw.trim().replace(/^\/+/, "").replace(/^https?:\/\//i, "").replace(/\/.*$/, "");
@@ -25471,9 +27988,22 @@ async function getHtml(ctx, pathOrUrl, referer = "") {
       for (const m of html.matchAll(/<link\b[^>]*rel=["']dns-prefetch["'][^>]*href=["']\/\/([^"']+)["']/gi)) {
         addMirror(m[1] ?? "");
       }
-      if (origins.length > 8) origins.splice(8);
+      const fallbackMatch = /\bfallbackDomains\s*=\s*(\[[\s\S]*?\])/.exec(html);
+      if (fallbackMatch?.[1]) {
+        let domains = null;
+        try {
+          domains = JSON.parse(fallbackMatch[1]);
+        } catch {
+          domains = [...fallbackMatch[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1] ?? "");
+        }
+        if (Array.isArray(domains)) {
+          for (const domain of domains) if (typeof domain === "string") addMirror(domain);
+        }
+      }
+      if (origins.length > 20) origins.splice(20);
       continue;
     }
+    if (cacheKey) workingOrigins.set(cacheKey, origin);
     return { html, finalUrl: target, origin };
   }
   return null;
@@ -25522,7 +28052,7 @@ function parseSearchCards5(html, pageUrl) {
     out.push({
       vod_id: href,
       vod_name: title,
-      ...pic ? { vod_pic: absUrl3(pageUrl, pic) } : {},
+      ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
       ...remark ? { vod_remarks: remark } : {}
     });
   }
@@ -25538,7 +28068,7 @@ function parseCardsFallback(html, pageUrl) {
     const title = stripTags(m[3] ?? "");
     if (!title) continue;
     seen.add(href);
-    out.push({ vod_id: href, vod_name: title, ...firstImgSrc(m[3] ?? "") ? { vod_pic: absUrl3(pageUrl, firstImgSrc(m[3] ?? "")) } : {} });
+    out.push({ vod_id: href, vod_name: title, ...firstImgSrc(m[3] ?? "") ? { vod_pic: absUrl4(pageUrl, firstImgSrc(m[3] ?? "")) } : {} });
   }
   return out;
 }
@@ -25592,7 +28122,7 @@ function parseDetail4(html, id, pageUrl) {
   return {
     vod_id: id,
     vod_name: title,
-    ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+    ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
     ...note ? { vod_remarks: note } : {},
     ...ym?.[1] ? { vod_year: ym[1] } : {},
     ...ym?.[2] ? { vod_area: ym[2] } : {},
@@ -25623,7 +28153,7 @@ var yxxqModule = {
     if (!res) return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "映像星球搜索页获取失败" };
     const list = parseSearchCards5(res.html, res.finalUrl);
     let pagecount = pageNo;
-    const htmlDecoded = decodeEntities3(res.html);
+    const htmlDecoded = decodeEntities4(res.html);
     for (const m of htmlDecoded.matchAll(/[?&]page=(\d+)/g)) {
       const n = Number(m[1]);
       if (Number.isFinite(n) && n > pagecount && n <= 500) pagecount = n;
@@ -25744,19 +28274,11 @@ async function directGet(ctx, url, jar, referer = "") {
 function isChallengePage(html) {
   return /<title>\s*人机验证\s*<\/title>|renji_[0-9a-f]+_[0-9a-f]+\.js|识别中……/i.test(html);
 }
-async function handshake2(ctx, origin) {
-  const home = `${origin}/`;
-  const first = await directGet(ctx, home, "");
-  if (!first.body.trim()) throw new Error(`樱之空首页获取失败 status=${first.status}`);
-  let jar = mergeCookies5("", first.cookies);
-  if (!isChallengePage(first.body)) {
-    if (first.status < 200 || first.status >= 400) throw new Error(`樱之空首页获取失败 status=${first.status}`);
-    return jar;
-  }
-  const scriptSrc = /<script[^>]*\bsrc=["']([^"']*renji_[^"']+)["']/i.exec(first.body)?.[1] ?? "";
+async function solveChallenge2(ctx, origin, challengeHtml, jar, pageUrl) {
+  const scriptSrc = /<script[^>]*\bsrc=["']([^"']*renji_[^"']+)["']/i.exec(challengeHtml)?.[1] ?? "";
   if (!scriptSrc) throw new Error("樱之空人机验证脚本地址未识别");
   const scriptUrl = scriptSrc.startsWith("http") ? scriptSrc : `${origin}${scriptSrc.startsWith("/") ? "" : "/"}${scriptSrc}`;
-  const js = await directGet(ctx, scriptUrl, jar, home);
+  const js = await directGet(ctx, scriptUrl, jar, pageUrl || `${origin}/`);
   if (!js.body.trim()) throw new Error(`樱之空验证脚本获取失败 status=${js.status}`);
   jar = mergeCookies5(jar, js.cookies);
   const key = /var\s+key\s*=\s*["']([^"']+)["']/i.exec(js.body)?.[1] ?? "";
@@ -25768,14 +28290,39 @@ async function handshake2(ctx, origin) {
   const md52 = getHost().crypto.md5(decimal);
   const sep = verifyBase.includes("?") ? "" : "?";
   const verifyUrl = verifyBase.endsWith("key=") ? `${origin}${verifyBase}${encodeURIComponent(key)}&value=${md52}` : `${origin}${verifyBase}${sep}key=${encodeURIComponent(key)}&value=${md52}`;
-  const verified = await directGet(ctx, verifyUrl, jar, home);
+  const verified = await directGet(ctx, verifyUrl, jar, scriptUrl);
   if (verified.status < 200 || verified.status >= 400) throw new Error(`樱之空人机验证提交失败 status=${verified.status}`);
   jar = mergeCookies5(jar, verified.cookies);
+  return jar;
+}
+async function handshake2(ctx, origin) {
+  const home = `${origin}/`;
+  const first = await directGet(ctx, home, "");
+  if (!first.body.trim()) throw new Error(`樱之空首页获取失败 status=${first.status}`);
+  let jar = mergeCookies5("", first.cookies);
+  if (!isChallengePage(first.body)) {
+    if (first.status < 200 || first.status >= 400) throw new Error(`樱之空首页获取失败 status=${first.status}`);
+    return jar;
+  }
+  jar = await solveChallenge2(ctx, origin, first.body, jar, home);
   const checked = await directGet(ctx, home, jar);
   if (checked.status < 200 || checked.status >= 400 || !checked.body.trim()) throw new Error(`樱之空验证后首页获取失败 status=${checked.status}`);
   jar = mergeCookies5(jar, checked.cookies);
   if (isChallengePage(checked.body)) throw new Error("樱之空人机验证未通过");
   return jar;
+}
+var solving = /* @__PURE__ */ new Map();
+async function solveAndStore(ctx, origin, challengeHtml, jar, pageUrl) {
+  const inflight2 = solving.get(origin);
+  if (inflight2) return inflight2;
+  const pending = solveChallenge2(ctx, origin, challengeHtml, jar, pageUrl).then((newJar) => {
+    sessions8.set(origin, { jar: newJar, expiresAt: Date.now() + SESSION_TTL_MS4 });
+    return newJar;
+  }).finally(() => {
+    solving.delete(origin);
+  });
+  solving.set(origin, pending);
+  return pending;
 }
 async function ensureSession3(ctx) {
   const origin = originOf3(base(ctx));
@@ -25797,15 +28344,27 @@ async function ensureSession3(ctx) {
 async function getPage(ctx, path3) {
   const origin = originOf3(base(ctx));
   if (!origin) return null;
-  const jar = await ensureSession3(ctx);
+  let jar = await ensureSession3(ctx);
   const url = /^https?:\/\//i.test(path3) ? path3 : `${origin}${path3.startsWith("/") ? "" : "/"}${path3}`;
-  const res = await directGet(ctx, url, jar, `${origin}/`);
+  let res = await directGet(ctx, url, jar, `${origin}/`);
+  if (isChallengePage(res.body)) {
+    try {
+      jar = await solveAndStore(ctx, origin, res.body, jar, url);
+      res = await directGet(ctx, url, jar, `${origin}/`);
+    } catch {
+      const current = sessions8.get(origin);
+      if (current && current.jar === jar) sessions8.delete(origin);
+      return null;
+    }
+  }
   const challenged = isChallengePage(res.body);
   if (challenged || res.status === 401 || res.status === 403) {
     const current = sessions8.get(origin);
     if (current && current.jar === jar) sessions8.delete(origin);
   }
   if (res.status < 200 || res.status >= 400 || !res.body.trim() || challenged) return null;
+  const merged = mergeCookies5(jar, res.cookies);
+  if (merged !== jar) sessions8.set(origin, { jar: merged, expiresAt: Date.now() + SESSION_TTL_MS4 });
   return { html: res.body, finalUrl: url };
 }
 function normalizeSkrTitle(input) {
@@ -25843,7 +28402,7 @@ function parseSearch12(html, pageUrl, keyword) {
     out.push({
       vod_id: id,
       vod_name: title,
-      ...pic ? { vod_pic: absUrl3(pageUrl, pic) } : {},
+      ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
       ...remark ? { vod_remarks: remark } : {},
       ...year ? { vod_year: year } : {}
     });
@@ -25980,7 +28539,7 @@ async function buildDetail7(ctx, html, id, pageUrl) {
   return {
     vod_id: id,
     vod_name: title,
-    ...picRaw ? { vod_pic: absUrl3(pageUrl, picRaw) } : {},
+    ...picRaw ? { vod_pic: absUrl4(pageUrl, picRaw) } : {},
     ...remarks ? { vod_remarks: stripTags(remarks) } : {},
     ...year ? { vod_year: year } : {},
     ...area ? { vod_area: area } : {},
@@ -26117,7 +28676,7 @@ async function playPanToken(ctx, tok, _flag) {
 
 // src/engine/sites/online/aipan.ts
 var FALLBACK_HOSTS2 = ["https://www.aipan.me", "https://aipan.win"];
-function candidateOrigins2(ctx) {
+function candidateOrigins3(ctx) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const raw of [...ctx.site.hosts ?? [], ...FALLBACK_HOSTS2]) {
@@ -26149,7 +28708,7 @@ async function fetchFromOrigin(ctx, origin, path3, opt, timeoutMs) {
   return null;
 }
 async function fetchAipan(ctx, path3, opt) {
-  const origins = candidateOrigins2(ctx);
+  const origins = candidateOrigins3(ctx);
   if (origins.length === 0) return null;
   const timeoutMs = Math.max(ctx.site.limits?.timeoutMs ?? 12e3, 1e4);
   const firstTwo = origins.slice(0, 2);
@@ -26182,10 +28741,10 @@ async function fetchAipan(ctx, path3, opt) {
   }
   return null;
 }
-function parseAipanSearchPayload(text2) {
+function parseAipanSearchPayload(text3) {
   let data;
   try {
-    data = JSON.parse(String(text2 ?? "").trim());
+    data = JSON.parse(String(text3 ?? "").trim());
   } catch {
     return null;
   }
@@ -26230,7 +28789,7 @@ function extractAipanShareLinks(html) {
   const source = String(html ?? "");
   const found = [];
   const pushIfPan = (raw) => {
-    const value2 = decodeEntities3(String(raw ?? "")).trim();
+    const value2 = decodeEntities4(String(raw ?? "")).trim();
     if (!value2) return;
     if (panOfUrl(value2)) found.push(value2);
   };
@@ -26244,7 +28803,7 @@ function extractAipanShareLinks(html) {
   }
   return extractShareLinks(found.join("\n"));
 }
-async function search21(ctx, wd, pg) {
+async function search24(ctx, wd, pg) {
   const pageNo = Math.max(1, Math.floor(Number(pg) || 1));
   const q = String(wd ?? "").trim();
   if (!q) return { page: pageNo, pagecount: pageNo, list: [] };
@@ -26264,7 +28823,7 @@ async function search21(ctx, wd, pg) {
   const pagecount = parsed.total > 0 ? Math.max(1, Math.ceil(parsed.total / parsed.pageSize)) : page;
   return { page, pagecount: Math.max(pagecount, page), list: parsed.list };
 }
-async function detail21(ctx, id) {
+async function detail24(ctx, id) {
   const raw = String(id ?? "").trim();
   if (!raw) return { list: [] };
   if (panOfUrl(raw)) {
@@ -26292,11 +28851,28 @@ async function detail21(ctx, id) {
   const description = metaContent2(html, "description");
   const titleTag = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "";
   const year = /[（(](\d{4})[）)]/.exec(stripTags(titleTag))?.[1] ?? "";
+  const facts = /* @__PURE__ */ new Map();
+  for (const m of html.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/gi)) {
+    const key = stripTags(m[1] ?? "");
+    if (key && !facts.has(key)) facts.set(key, stripTags(m[2] ?? ""));
+  }
+  const area = (() => {
+    for (const m of html.matchAll(/<span\b[^>]*class=["'][^"']*\bbn-pill-muted\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/gi)) {
+      const value2 = stripTags(m[1] ?? "");
+      if (value2 && !/^(?:19|20)\d{2}$/.test(value2) && !value2.includes("/")) return value2;
+    }
+    return "";
+  })();
+  const director = facts.get("导演") ?? "";
+  const actor = facts.get("主演") ?? facts.get("演员") ?? "";
   const vod = {
     vod_id: movieId,
     vod_name: title || `爱盼影片 ${movieId}`,
     ...poster ? { vod_pic: poster } : {},
     ...year ? { vod_year: year } : {},
+    ...area ? { vod_area: area } : {},
+    ...director ? { vod_director: director } : {},
+    ...actor ? { vod_actor: actor } : {},
     ...description ? { vod_content: description } : {},
     vod_play_from: "",
     vod_play_url: ""
@@ -26305,10 +28881,10 @@ async function detail21(ctx, id) {
   if (links.length === 0) return errorDetail("SHARE_INVALID", "爱盼详情页未找到网盘分享链接");
   return expandShareToVod(vod, links, ctx);
 }
-async function play21(ctx, tok, flag) {
+async function play24(ctx, tok, flag) {
   return playPanToken(ctx, tok, flag);
 }
-var aipanModule = { search: search21, detail: detail21, play: play21 };
+var aipanModule = { search: search24, detail: detail24, play: play24 };
 
 // src/engine/sites/online/yingmao.ts
 var API_SIZE = 100;
@@ -26378,7 +28954,7 @@ async function fetchYm(ctx, q) {
   }
   return null;
 }
-async function search22(ctx, wd, pg) {
+async function search25(ctx, wd, pg) {
   const pageNo = Math.max(1, Math.floor(Number(pg) || 1));
   const q = String(wd ?? "").trim();
   if (!q) return { page: pageNo, pagecount: pageNo, list: [] };
@@ -26411,7 +28987,7 @@ function readYmDetail(raw) {
   if (links.length > 0) return { links, title: "", website: "" };
   return null;
 }
-async function detail22(ctx, id) {
+async function detail25(ctx, id) {
   const raw = String(id ?? "").trim();
   const parsed = readYmDetail(raw);
   if (!parsed || parsed.links.length === 0) {
@@ -26425,10 +29001,1237 @@ async function detail22(ctx, id) {
   };
   return expandShareToVod(vod, parsed.links, ctx);
 }
-async function play22(ctx, tok, flag) {
+async function play25(ctx, tok, flag) {
   return playPanToken(ctx, tok, flag);
 }
-var yingmaoModule = { search: search22, detail: detail22, play: play22 };
+var yingmaoModule = { search: search25, detail: detail25, play: play25 };
+
+// src/engine/sites/online/libvioOnline.ts
+function candidateBases2(ctx) {
+  const out = [];
+  for (const raw of ctx.site.hosts ?? []) {
+    const origin = originOf3(String(raw ?? "").trim());
+    if (origin && !out.includes(origin)) out.push(origin);
+  }
+  return out;
+}
+function sleep7(ms) {
+  return new Promise((resolve) => {
+    const g = globalThis;
+    if (typeof g.setTimeout === "function") g.setTimeout(resolve, ms);
+    else resolve();
+  });
+}
+function isLibvioRateLimit(html) {
+  return /请不要频繁操作|搜索时间间隔为|频繁搜索/.test(stripTags(html).slice(0, 400));
+}
+function looksLikeLibvioSearch(html) {
+  return /stui-vodlist|stui-pannel|stui-page/i.test(html) || /action\s*=\s*["']\/search\/-------------.html["']/i.test(html);
+}
+function parseLibvioOnlineLines(html) {
+  const masked = maskNonContent(html);
+  const start = masked.search(/\bid=["']js-online-playlist["']/i);
+  if (start < 0) return [];
+  const afterStart = masked.slice(start);
+  const end = afterStart.search(/\bid=["']js-netdisk-card["']/i);
+  const region = end > 0 ? afterStart.slice(0, end) : afterStart.slice(0, 6e4);
+  const order = [];
+  const names = /* @__PURE__ */ new Map();
+  for (const m of region.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/gi)) {
+    const attrs = m[1] ?? "";
+    if (!/\bdetail-source-tab\b/i.test(attrValue2(attrs, "class"))) continue;
+    const sid = attrValue2(attrs, "data-sid");
+    if (!/^\d+$/.test(sid)) continue;
+    if (!order.includes(sid)) order.push(sid);
+    const name = cleanLineName(m[2] ?? "");
+    if (name && !names.has(sid)) names.set(sid, name);
+  }
+  const groups = /* @__PURE__ */ new Map();
+  for (const m of region.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = m[1] ?? "";
+    const href = attrValue2(attrs, "href");
+    const hit = /\/w\/[A-Za-z0-9_-]+-(\d+)-(\d+)\.html/i.exec(href);
+    if (!hit) continue;
+    const sid = hit[1] ?? "";
+    const nid = hit[2] ?? "";
+    if (!sid || !nid) continue;
+    let eps = groups.get(sid);
+    if (!eps) {
+      eps = [];
+      groups.set(sid, eps);
+    }
+    if (eps.some((e) => e.nid === nid)) continue;
+    const label = attrValue2(attrs, "title") || stripTags(m[2] ?? "");
+    eps.push({ nid, name: cleanEpisodeName(label, nid) });
+  }
+  const lines = [];
+  for (const sid of [...order, ...groups.keys()]) {
+    if (lines.some((l) => l.sid === sid)) continue;
+    const eps = groups.get(sid);
+    if (!eps || eps.length === 0) continue;
+    lines.push({ sid, name: names.get(sid) || `线路${sid}`, episodes: eps });
+  }
+  return lines;
+}
+function buildLibvioPlaylist(lines, id) {
+  const ordered = lines.map((line) => ({
+    sid: line.sid,
+    name: line.name,
+    eps: new Map(line.episodes.map((ep) => [ep.nid, { nid: ep.nid, name: ep.name }]))
+  }));
+  return buildPlaylistValue(ordered, id);
+}
+function parseLibvioOnlineDetail(html, pageUrl, rawId2) {
+  const id = String(rawId2 ?? "").trim();
+  const title = detailTitle2(html) || metaContent2(html, "og:title").replace(/\s*-\s*LIBVIO\s*$/i, "").trim() || id;
+  const pic = metaContent2(html, "og:image") || firstImgSrc(html.slice(0, 6e4));
+  const descHtml = /<span\b[^>]*class=["'][^"']*\bdetail-content\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(html)?.[1] ?? /<span\b[^>]*class=["'][^"']*\bdetail-sketch\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(html)?.[1] ?? "";
+  let content = descHtml ? stripTags(descHtml) : "";
+  if (!content) {
+    content = metaContent2(html, "description") || metaContent2(html, "og:description");
+    if (content && title && content.startsWith(title)) {
+      content = content.slice(title.length).replace(/^\s*剧情[:：]\s*/, "").trim();
+    }
+  }
+  content = content.replace(/\[(?:展开全部|展开部分|收起全部|收起部分|展开|收起)\]/g, "").trim();
+  const eyebrowRaw = /<div\b[^>]*class=["'][^"']*\bvod-eyebrow\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? "";
+  const items = [];
+  for (const m of eyebrowRaw.matchAll(/class=["'][^"']*\bvod-eyebrow__item\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:span|a)>/gi)) {
+    const v = stripTags(m[1] ?? "");
+    if (v) items.push(v);
+  }
+  const isStatus = (s) => /(?:共\s*\d+\s*集|全\s*\d+\s*集|\d+\s*集全|更新(?:至|到)?|已完结|完结|第\s*\d+\s*[集期]|连载|全集)/.test(s);
+  const isLanguage = (s) => /(?:语|话)(?:[,，、]|$)/.test(s);
+  const year = items.find((s) => /^(?:19|20)\d{2}$/.test(s)) ?? "";
+  const status = items.find(isStatus) ?? "";
+  const area = items.find((s) => s !== year && s !== status && !isLanguage(s)) ?? "";
+  const specs = /* @__PURE__ */ new Map();
+  const specsBlock = /<dl\b[^>]*class=["'][^"']*\bvod-specs\b[^"']*["'][^>]*>([\s\S]*?)<\/dl>/i.exec(html)?.[1] ?? "";
+  for (const m of specsBlock.matchAll(/<dt\b[^>]*>([\s\S]*?)<\/dt>\s*<dd\b[^>]*>([\s\S]*?)<\/dd>/gi)) {
+    const key = stripTags(m[1] ?? "").replace(/[:：]\s*$/, "").trim();
+    const value2 = stripTags(m[2] ?? "");
+    if (key && value2 && !specs.has(key)) specs.set(key, value2);
+  }
+  const scoreRaw = /class=["'][^"']*\bscore\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:span|div|a|em)>/i.exec(html)?.[1] ?? "";
+  const score = stripTags(scoreRaw).replace(/分$/, "").trim();
+  const rating = Number.isFinite(Number.parseFloat(score)) && Number.parseFloat(score) > 0 ? `${score}分` : "";
+  const remarks = status || rating || extractRemarks(html);
+  const lines = parseLibvioOnlineLines(html);
+  const playlist = buildLibvioPlaylist(lines, id);
+  return {
+    vod_id: id,
+    vod_name: title,
+    ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
+    ...remarks ? { vod_remarks: remarks } : {},
+    ...year ? { vod_year: year } : {},
+    ...area ? { vod_area: area.slice(0, 60) } : {},
+    ...specs.get("主演") || specs.get("演员") ? { vod_actor: specs.get("主演") || specs.get("演员") } : {},
+    ...specs.get("导演") ? { vod_director: specs.get("导演") } : {},
+    ...content ? { vod_content: content } : {},
+    vod_play_from: playlist.from,
+    vod_play_url: playlist.url
+  };
+}
+function parseLibvioPlayInfo(html) {
+  const pd = extractPlayerData(html, ["player_aaaa", "player_data"]);
+  if (!pd || typeof pd.url !== "string") return null;
+  const decoded = decodePlayerUrl(pd.url, pd.encrypt);
+  if (!/^https?:\/\//i.test(decoded)) return null;
+  const hint = [pd.format, pd.type, pd.mime, pd.contentType].map(text).filter(Boolean).join(" ");
+  return { url: decoded, from: text(pd.from), hint };
+}
+function inferLibvioPageCount(html, itemCount, pg) {
+  let max = Math.max(1, pg);
+  for (const m of html.matchAll(/\/search\/[^"'\s<>]*?-{6,}(\d+)-{2,}\.html/gi)) {
+    const n = Number(m[1]);
+    if (Number.isFinite(n) && n > max && n <= 9999) max = n;
+  }
+  for (const m of html.matchAll(/[?&]page=(\d+)/gi)) {
+    const n = Number(m[1]);
+    if (Number.isFinite(n) && n > max && n <= 9999) max = n;
+  }
+  if (max === pg && itemCount >= 20) max = pg + 1;
+  return Math.max(1, max);
+}
+async function fetchLibvioPage(ctx, path3) {
+  const bases = candidateBases2(ctx);
+  const failures = [];
+  for (const base2 of bases) {
+    try {
+      const hit = await fetchVerifiedHtml(ctx, base2, path3);
+      if (hit.ok && typeof hit.html === "string" && hit.html.trim()) {
+        return { ok: true, base: base2, html: hit.html };
+      }
+      failures.push(`${base2}: ${hit.error ?? `http_${hit.status}`}${hit.message ? `(${hit.message})` : ""}`);
+    } catch (e) {
+      failures.push(`${base2}: ${e instanceof Error && e.message ? e.message : String(e)}`);
+    }
+  }
+  return { ok: false, failures };
+}
+async function search26(ctx, wd, pg) {
+  const kw = String(wd ?? "").trim();
+  const pageNo = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
+  if (!kw) return { page: 1, pagecount: 1, list: [] };
+  if (candidateBases2(ctx).length === 0) {
+    return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "LIBVIO 没有可用域名" };
+  }
+  const path3 = pageNo <= 1 ? `/search/-------------.html?wd=${encodeURIComponent(kw)}` : `/search/${encodeURIComponent(kw)}----------${pageNo}---.html`;
+  const failures = [];
+  for (const base2 of candidateBases2(ctx)) {
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const hit = await fetchVerifiedHtml(ctx, base2, path3);
+        if (!hit.ok || typeof hit.html !== "string" || !hit.html.trim()) {
+          failures.push(`${base2}: ${hit.error ?? `http_${hit.status}`}${hit.message ? `(${hit.message})` : ""}`);
+          break;
+        }
+        if (isLibvioRateLimit(hit.html)) {
+          if (attempt === 0) {
+            await sleep7(5600);
+            continue;
+          }
+          failures.push(`${base2}: 搜索间隔限制（5 秒）`);
+          break;
+        }
+        const list = parseListHtml(hit.html, base2);
+        if (list.length === 0 && !looksLikeLibvioSearch(hit.html)) {
+          failures.push(`${base2}: 非搜索页响应`);
+          break;
+        }
+        return { page: pageNo, pagecount: list.length > 0 ? inferLibvioPageCount(hit.html, list.length, pageNo) : 1, list };
+      } catch (e) {
+        failures.push(`${base2}: ${e instanceof Error && e.message ? e.message : String(e)}`);
+        break;
+      }
+    }
+  }
+  return {
+    page: pageNo,
+    pagecount: pageNo,
+    list: [],
+    error_code: "SITE_UNAVAILABLE",
+    message: `LIBVIO 搜索失败：${failures.join("; ")}`.slice(0, 500)
+  };
+}
+async function detail26(ctx, id) {
+  const raw = String(id ?? "").trim();
+  const idMatch = /\/detail\/([A-Za-z0-9_-]+)\.html/i.exec(raw) ?? /^([A-Za-z0-9_-]+?)(?:\.html)?$/i.exec(raw);
+  const detailId = idMatch?.[1] ?? "";
+  if (!detailId) return errorDetail("SITE_UNAVAILABLE", "LIBVIO 影片 ID 无效");
+  const hit = await fetchLibvioPage(ctx, `/detail/${encodeURIComponent(detailId)}.html`);
+  if (!hit.ok) {
+    return errorDetail("SITE_UNAVAILABLE", `LIBVIO 详情页获取失败：${hit.failures.join("; ")}`.slice(0, 500));
+  }
+  return { list: [parseLibvioOnlineDetail(hit.html, `${hit.base}/detail/${encodeURIComponent(detailId)}.html`, detailId)] };
+}
+async function play26(ctx, tok, _flag) {
+  const raw = String(tok ?? "").trim();
+  if (!raw) return errorPlay("缺少播放令牌");
+  if (/^https?:\/\//i.test(raw)) return resultForUrl(raw, raw, originOf3(raw) + "/");
+  const t = readToken(raw);
+  const id = String(t?.i ?? "").trim();
+  const sid = String(t?.s ?? "").trim();
+  const nid = String(t?.n ?? "").trim();
+  if (!/^[A-Za-z0-9_-]+$/.test(id) || !/^\d+$/.test(sid) || !/^\d+$/.test(nid)) {
+    return errorPlay("播放令牌无效");
+  }
+  const path3 = `/w/${encodeURIComponent(id)}-${sid}-${nid}.html`;
+  const hit = await fetchLibvioPage(ctx, path3);
+  if (!hit.ok) {
+    return errorPlay(`LIBVIO 播放页获取失败：${hit.failures.join("; ")}`.slice(0, 400), "SITE_UNAVAILABLE");
+  }
+  const pageUrl = `${hit.base}${path3}`;
+  const info = parseLibvioPlayInfo(hit.html);
+  if (info) {
+    const fmt = mediaFormat(info.url, info.hint);
+    if (fmt) {
+      return {
+        parse: 0,
+        url: info.url,
+        format: fmt,
+        header: { "User-Agent": UA5, Referer: originOf3(pageUrl) + "/" }
+      };
+    }
+    return {
+      parse: 1,
+      url: info.url,
+      header: navHeaders(info.url, pageUrl, originOf3(pageUrl)),
+      message: `LIBVIO 播放源 ${info.from || "未知"} 指向外部页面，交客户端/解析器打开真实目标`
+    };
+  }
+  const iframe = /<iframe\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/i.exec(hit.html)?.[1] ?? "";
+  if (iframe && /^https?:\/\//i.test(absUrl4(pageUrl, iframe))) {
+    const target = absUrl4(pageUrl, iframe);
+    return {
+      parse: 1,
+      url: target,
+      header: navHeaders(target, pageUrl, originOf3(pageUrl)),
+      message: "LIBVIO 播放页内嵌 iframe，交客户端 WebView 打开真实目标"
+    };
+  }
+  return {
+    parse: 1,
+    url: pageUrl,
+    header: navHeaders(pageUrl, pageUrl, originOf3(pageUrl)),
+    message: "LIBVIO 播放页未找到 player_aaaa，交客户端 WebView 解析"
+  };
+}
+var libvioOnlineModule = { search: search26, detail: detail26, play: play26 };
+
+// src/engine/sites/online/qiweiOnline.ts
+function candidateBases3(ctx) {
+  const out = [];
+  for (const raw of ctx.site.hosts ?? []) {
+    const origin = originOf3(String(raw ?? "").trim());
+    if (origin && !out.includes(origin)) out.push(origin);
+  }
+  return out;
+}
+function labelValue2(html, label) {
+  const masked = maskNonContent(html);
+  const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const m = new RegExp(`<span>\\s*${escaped}\\s*[：:]\\s*</span>([\\s\\S]*?)</div>`, "i").exec(masked);
+  return m?.[1] ? stripTags(m[1]).replace(/\s+/g, " ").trim() : "";
+}
+function onlineRegion(html) {
+  const masked = maskNonContent(html);
+  const start = masked.search(/\bid=["']url-content1["']/i);
+  if (start < 0) return "";
+  const rest = masked.slice(start);
+  const next = /\bid=["']url-content2["']/i.exec(rest.slice(10));
+  return next?.index !== void 0 ? rest.slice(0, 10 + next.index) : rest.slice(0, 26e4);
+}
+function parseQiweiOnlineLines(html, detailId = "") {
+  const region = onlineRegion(html);
+  if (!region) return [];
+  const wantId = String(detailId ?? "").trim();
+  const optionNames = [];
+  const selectMatch = /<select\b[^>]*\bid=["']linkSel["'][^>]*>([\s\S]*?)<\/select>/i.exec(region);
+  if (selectMatch) {
+    for (const m of (selectMatch[1] ?? "").matchAll(/<option\b[^>]*>([\s\S]*?)<\/option>/gi)) {
+      optionNames.push(cleanLineName(m[1] ?? ""));
+    }
+  }
+  const order = [];
+  const groups = /* @__PURE__ */ new Map();
+  for (const m of region.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = m[1] ?? "";
+    const href = attrValue2(attrs, "href");
+    const hit = /\/py\/(\d+)-(\d+)-(\d+)\.html/i.exec(href);
+    if (!hit) continue;
+    const id = hit[1] ?? "";
+    const sid = hit[2] ?? "";
+    const nid = hit[3] ?? "";
+    if (!id || !sid || !nid) continue;
+    if (wantId && id !== wantId) continue;
+    let eps = groups.get(sid);
+    if (!eps) {
+      eps = [];
+      groups.set(sid, eps);
+      order.push(sid);
+    }
+    if (eps.some((e) => e.nid === nid)) continue;
+    eps.push({ nid, name: cleanEpisodeName(stripTags(m[2] ?? ""), nid) });
+  }
+  const lines = [];
+  for (let i = 0; i < order.length; i += 1) {
+    const sid = order[i];
+    const eps = groups.get(sid) ?? [];
+    if (eps.length === 0) continue;
+    const name = optionNames.length === order.length ? optionNames[i] ?? "" : optionNames[i] || "";
+    lines.push({ sid, name: name || `线路${sid}`, episodes: eps });
+  }
+  return lines;
+}
+function buildQiweiPlaylist(lines, id) {
+  const ordered = lines.map((line) => ({
+    sid: line.sid,
+    name: line.name,
+    eps: new Map(line.episodes.map((ep) => [ep.nid, { nid: ep.nid, name: ep.name }]))
+  }));
+  return buildPlaylistValue(ordered, id);
+}
+function parseQiweiOnlineDetail(html, pageUrl, rawId2) {
+  const id = String(rawId2 ?? "").replace(/^.*\/mv\//i, "").replace(/\.html.*$/i, "").trim();
+  const h1Raw = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(maskNonContent(html))?.[1] ?? "";
+  const yearSpan = /<span[^>]*class=["'][^"']*\byear\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(h1Raw)?.[1] ?? "";
+  let title = stripTags(h1Raw.replace(/<span[^>]*class=["'][^"']*\byear\b[^"']*["'][^>]*>[\s\S]*?<\/span>/gi, " "));
+  title = title.replace(/\s*[（(]\d{4}[)）]\s*$/, "").trim();
+  if (!title) {
+    const docTitle = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(maskNonContent(html))?.[1] ?? "";
+    title = stripTags(docTitle).replace(/\s*-\s*七五网.*$/i, "").replace(/在线观看.*$/i, "").trim();
+  }
+  const maskedForPic = maskNonContent(html);
+  let pic = "";
+  const imgAttrs = /<div\b[^>]*class=["'][^"']*\bimg\b[^"']*["'][^>]*>[\s\S]{0,800}?<img\b([^>]*)>/i.exec(maskedForPic)?.[1] ?? "";
+  if (imgAttrs) pic = attrValue2(imgAttrs, "src") || attrValue2(imgAttrs, "data-src") || attrValue2(imgAttrs, "data-original");
+  if (!pic) pic = metaContent2(html, "og:image");
+  if (!pic) {
+    const mainPart = maskedForPic.split(/\bid=["']url["']/i)[0] ?? maskedForPic;
+    for (const img of mainPart.matchAll(/<img\b[^>]*>/gi)) {
+      const src = attrValue2(img[0], "data-original") || attrValue2(img[0], "data-src") || attrValue2(img[0], "src");
+      if (src && !/logo|loading\.|data:image\//i.test(src)) {
+        pic = src;
+        break;
+      }
+    }
+  }
+  const year = /(\d{4})/.exec(stripTags(yearSpan))?.[1] ?? /(?:19|20)\d{2}/.exec(labelValue2(html, "上映"))?.[0] ?? "";
+  const area = labelValue2(html, "地区");
+  const actor = labelValue2(html, "主演");
+  const director = labelValue2(html, "导演");
+  const maskedForSynopsis = maskNonContent(html);
+  const synopsis = /<p\b[^>]*class=["'][^"']*\bsqjj_a\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i.exec(maskedForSynopsis)?.[1] ?? /<p\b[^>]*class=["'][^"']*\bzkjj_a\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/i.exec(maskedForSynopsis)?.[1] ?? "";
+  let content = stripTags(
+    synopsis.replace(
+      /<span\b[^>]*class=["'][^"']*\b(?:zk_jj|sq_jj)\b[^"']*["'][^>]*>[\s\S]*?<\/span>/gi,
+      " "
+    )
+  ).replace(/\[(?:展开全部|展开部分|收起全部|收起部分|展开|收起)\]/g, "").trim();
+  if (!content) {
+    content = stripTags(metaContent2(html, "description"));
+  }
+  const remark = /<div\b[^>]*class=["'][^"']*\botherbox\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(maskNonContent(html))?.[1] ?? "";
+  const remarks = stripTags(/<em[^>]*>([\s\S]*?)<\/em>/i.exec(remark)?.[1] ?? "");
+  const lines = parseQiweiOnlineLines(html, id);
+  const playlist = buildQiweiPlaylist(lines, id);
+  return {
+    vod_id: id,
+    vod_name: title || id,
+    ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
+    ...remarks ? { vod_remarks: remarks } : {},
+    ...year ? { vod_year: year } : {},
+    ...area ? { vod_area: area } : {},
+    ...actor ? { vod_actor: actor.slice(0, 600) } : {},
+    ...director ? { vod_director: director.slice(0, 200) } : {},
+    ...content ? { vod_content: content } : {},
+    vod_play_from: playlist.from,
+    vod_play_url: playlist.url
+  };
+}
+function parseQiweiPlayInfo(html) {
+  const pd = extractPlayerData(html, ["player_aaaa", "player_data"]);
+  if (!pd || typeof pd.url !== "string") return null;
+  const decoded = decodePlayerUrl(pd.url, pd.encrypt);
+  if (!/^https?:\/\//i.test(decoded)) return null;
+  const hint = [pd.format, pd.type, pd.mime, pd.contentType].map(text).filter(Boolean).join(" ");
+  return { url: decoded, from: text(pd.from), hint };
+}
+function looksLikeQiweiDetail(html) {
+  return /<h1\b/i.test(html) && (/id=["']url-content1["']/i.test(html) || /id=["']url["']/i.test(html));
+}
+async function search27(ctx, wd, pg) {
+  const pageNo = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
+  const kw = String(wd ?? "").trim();
+  if (!kw) return { page: 1, pagecount: 1, list: [] };
+  if (!qiweiModule.search) {
+    return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "七味搜索实现不可用" };
+  }
+  try {
+    return await qiweiModule.search(ctx, kw, pageNo);
+  } catch (e) {
+    return {
+      page: pageNo,
+      pagecount: pageNo,
+      list: [],
+      error_code: "SITE_UNAVAILABLE",
+      message: `七味在线搜索失败：${e instanceof Error && e.message ? e.message : String(e)}`.slice(0, 400)
+    };
+  }
+}
+async function detail27(ctx, id) {
+  const raw = String(id ?? "").trim();
+  const idMatch = /\/mv\/(\d+)/i.exec(raw) ?? /^(\d+)(?:\.html)?$/i.exec(raw) ?? /(\d+)(?:\.html)?$/i.exec(raw);
+  const detailId = idMatch?.[1] ?? "";
+  if (!detailId) return errorDetail("SITE_UNAVAILABLE", "七味在线影片 ID 无效");
+  try {
+    const hit = await fetchQiweiDetailRaw(ctx, detailId);
+    if (hit.html && looksLikeQiweiDetail(hit.html)) {
+      return { list: [parseQiweiOnlineDetail(hit.html, hit.pageUrl, detailId)] };
+    }
+  } catch {
+  }
+  const failures = [];
+  for (const base2 of candidateBases3(ctx)) {
+    const path3 = `/mv/${detailId}.html`;
+    const res = await tryFetchText(ctx, `${base2}${path3}`, { referer: `${base2}/` });
+    if (!res) {
+      failures.push(`${base2}: 空响应`);
+      continue;
+    }
+    const documentHtml = htmlDocumentOf(res.html) ?? res.html;
+    if (!looksLikeQiweiDetail(documentHtml)) {
+      failures.push(`${base2}: 非详情页或验证页`);
+      continue;
+    }
+    return { list: [parseQiweiOnlineDetail(documentHtml, res.finalUrl || `${base2}${path3}`, detailId)] };
+  }
+  return errorDetail("SITE_UNAVAILABLE", `七味在线详情获取失败：${failures.join("; ")}`.slice(0, 400));
+}
+async function play27(ctx, tok, _flag) {
+  const raw = String(tok ?? "").trim();
+  if (!raw) return errorPlay("缺少播放令牌");
+  if (/^https?:\/\//i.test(raw)) return resultForUrl(raw, raw, originOf3(raw) + "/");
+  const t = readToken(raw);
+  const id = String(t?.i ?? "").trim();
+  const sid = String(t?.s ?? "").trim();
+  const nid = String(t?.n ?? "").trim();
+  if (!/^\d+$/.test(id) || !/^\d+$/.test(sid) || !/^\d+$/.test(nid)) return errorPlay("播放令牌无效");
+  const path3 = `/py/${id}-${sid}-${nid}.html`;
+  const failures = [];
+  for (const base2 of candidateBases3(ctx)) {
+    const pageUrl = `${base2}${path3}`;
+    const res = await tryFetchText(ctx, pageUrl, { referer: `${base2}/` });
+    if (!res) {
+      failures.push(`${base2}: 空响应`);
+      continue;
+    }
+    const documentHtml = htmlDocumentOf(res.html) ?? res.html;
+    const info = parseQiweiPlayInfo(documentHtml);
+    if (!info) {
+      failures.push(`${base2}: 播放页无 player_aaaa 或 url 为空`);
+      continue;
+    }
+    const fmt = mediaFormat(info.url, info.hint);
+    if (fmt) {
+      return {
+        parse: 0,
+        url: info.url,
+        format: fmt,
+        header: { "User-Agent": UA5, Referer: originOf3(pageUrl) + "/" }
+      };
+    }
+    return {
+      parse: 1,
+      url: info.url,
+      header: navHeaders(info.url, pageUrl, originOf3(pageUrl)),
+      message: `七味在线播放源 ${info.from || "未知"} 指向外部页面，交客户端/解析器打开真实目标`
+    };
+  }
+  return errorPlay(`七味在线播放页获取失败：${failures.join("; ")}`.slice(0, 400), "EPISODE_UNAVAILABLE");
+}
+var qiweiOnlineModule = { search: search27, detail: detail27, play: play27 };
+
+// src/engine/sites/online/guanyingOnline.ts
+function bareId(raw) {
+  return String(raw ?? "").split("|")[0]?.trim() ?? "";
+}
+function encodeUnicodeUrl(raw) {
+  let out = "";
+  for (const ch of String(raw ?? "")) {
+    const cp = ch.codePointAt(0) ?? 0;
+    if (cp > 126 || cp <= 32) out += encodeURIComponent(ch);
+    else out += ch;
+  }
+  return out;
+}
+function parseGuanyingPlaylist(playlist) {
+  if (!Array.isArray(playlist)) return [];
+  const lines = [];
+  const usedCodes = /* @__PURE__ */ new Set();
+  for (const raw of playlist) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const rec = raw;
+    const code = typeof rec.i === "string" ? rec.i.trim() : "";
+    if (!/^[A-Za-z0-9_-]+$/.test(code) || usedCodes.has(code)) continue;
+    const name = cleanLineName(typeof rec.t === "string" ? rec.t : "") || `线路${code}`;
+    const eps = [];
+    const seen = /* @__PURE__ */ new Set();
+    const segments = Array.isArray(rec.list) ? rec.list : [];
+    for (const seg of segments) {
+      if (!Array.isArray(seg) || seg.length < 2) continue;
+      const label = Array.isArray(seg[0]) ? seg[0] : [];
+      const prefix = String(label[0] ?? "").replace(/[\r\n]+/g, "").trim();
+      const suffix = String(label[1] ?? "").replace(/[\r\n]+/g, "").trim();
+      const range = seg[1];
+      let start = Number.NaN;
+      let end = Number.NaN;
+      if (typeof range === "number" && Number.isFinite(range)) {
+        start = Math.floor(range);
+        end = start;
+      } else if (Array.isArray(range) && range.length >= 2) {
+        start = Math.floor(Number(range[0]));
+        end = Math.floor(Number(range[1]));
+      }
+      if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
+      const step = start <= end ? 1 : -1;
+      let guard = 0;
+      for (let n = start; step > 0 ? n <= end : n >= end; n += step) {
+        if (++guard > 5e3) break;
+        const nid = String(n);
+        if (seen.has(nid)) continue;
+        seen.add(nid);
+        eps.push({ nid, name: cleanEpisodeName(`${prefix}${n}${suffix}`, nid) });
+      }
+    }
+    if (eps.length === 0) continue;
+    usedCodes.add(code);
+    lines.push({ sid: code, name, episodes: eps });
+  }
+  return lines;
+}
+function buildGuanyingPlaylist(lines, id) {
+  const ordered = lines.map((line) => ({
+    sid: line.sid,
+    name: line.name,
+    eps: new Map(line.episodes.map((ep) => [ep.nid, { nid: ep.nid, name: ep.name }]))
+  }));
+  return buildPlaylistValue(ordered, id);
+}
+function parseGuanyingPlayInfo(html) {
+  const player = extractAssignedObject(html, "_obj.player");
+  if (player && typeof player.url === "string" && /^(?:https?:)?\/\/|^\//i.test(player.url.trim())) {
+    return { url: player.url.trim(), title: text(player.title) };
+  }
+  const pd = extractPlayerData(html, ["player_aaaa", "player_data"]);
+  if (pd && typeof pd.url === "string") {
+    const decoded = decodePlayerUrl(pd.url, pd.encrypt);
+    if (/^https?:\/\//i.test(decoded)) return { url: decoded, title: text(pd.from) };
+  }
+  return null;
+}
+async function search28(ctx, wd, pg) {
+  const pageNo = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
+  const kw = String(wd ?? "").trim();
+  if (!kw) return { page: 1, pagecount: 1, list: [] };
+  if (!guanyingModule.search) {
+    return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: "观影搜索实现不可用" };
+  }
+  try {
+    return await guanyingModule.search(ctx, kw, pageNo);
+  } catch (e) {
+    return {
+      page: pageNo,
+      pagecount: pageNo,
+      list: [],
+      error_code: "SITE_UNAVAILABLE",
+      message: `观影在线搜索失败：${e instanceof Error && e.message ? e.message : String(e)}`.slice(0, 400)
+    };
+  }
+}
+async function detail28(ctx, id) {
+  const raw = String(id ?? "").trim();
+  if (!raw) return errorDetail("SITE_UNAVAILABLE", "观影在线影片 ID 无效");
+  try {
+    const hit = await fetchGuanyingDetailRaw(ctx, raw);
+    const lines = parseGuanyingPlaylist(hit.downurl.playlist);
+    const playlist = buildGuanyingPlaylist(lines, bareId(raw));
+    return {
+      list: [
+        {
+          ...hit.vod,
+          vod_id: raw,
+          vod_play_from: playlist.from,
+          vod_play_url: playlist.url
+        }
+      ]
+    };
+  } catch (e) {
+    return errorDetail(
+      "SITE_UNAVAILABLE",
+      `观影在线详情获取失败：${e instanceof Error && e.message ? e.message : String(e)}`.slice(0, 400)
+    );
+  }
+}
+async function play28(ctx, tok, _flag) {
+  const raw = String(tok ?? "").trim();
+  if (!raw) return errorPlay("缺少播放令牌");
+  if (/^https?:\/\//i.test(raw)) return resultForUrl(raw, raw, originOf3(raw) + "/");
+  const t = readToken(raw);
+  const code = String(t?.s ?? "").trim();
+  const nid = String(t?.n ?? "").trim();
+  if (!/^[A-Za-z0-9_-]+$/.test(code) || !/^\d+$/.test(nid)) return errorPlay("播放令牌无效");
+  const path3 = `/py/${encodeURIComponent(code)}/${encodeURIComponent(nid)}`;
+  try {
+    const page = await fetchGuanyingPageRaw(ctx, path3);
+    const pageUrl = page.finalUrl || `${page.origin}${path3}`;
+    const info = parseGuanyingPlayInfo(page.html);
+    if (!info) {
+      return {
+        parse: 1,
+        url: pageUrl,
+        header: navHeaders(pageUrl, pageUrl, page.origin),
+        message: "观影播放页未找到 _obj.player，交客户端 WebView 解析"
+      };
+    }
+    let absoluteUrl3 = info.url;
+    if (absoluteUrl3.startsWith("//")) absoluteUrl3 = "https:" + absoluteUrl3;
+    else if (absoluteUrl3.startsWith("/")) absoluteUrl3 = page.origin + absoluteUrl3;
+    const encodedUrl = encodeUnicodeUrl(absoluteUrl3);
+    const fmt = mediaFormat(encodedUrl, "");
+    if (fmt) {
+      return {
+        parse: 0,
+        url: encodedUrl,
+        format: fmt,
+        header: { "User-Agent": UA5, Referer: `${page.origin}/` }
+      };
+    }
+    return {
+      parse: 1,
+      url: encodedUrl,
+      header: navHeaders(encodedUrl, pageUrl, page.origin),
+      message: "观影播放源指向外部页面，交客户端/解析器打开真实目标"
+    };
+  } catch (e) {
+    return errorPlay(
+      `观影在线播放页获取失败：${e instanceof Error && e.message ? e.message : String(e)}`.slice(0, 400),
+      "EPISODE_UNAVAILABLE"
+    );
+  }
+}
+var guanyingOnlineModule = { search: search28, detail: detail28, play: play28 };
+
+// src/engine/sites/online/dandanqi.ts
+init_log();
+var inner3 = createMacCmsHtmlSite({
+  key: "dandanqi",
+  name: "蛋蛋奇",
+  searchPath: "/search/{kw}-------------.html?page={pg}",
+  searchLinkRe: /\/detail\/(\d+)\.html/i,
+  detailPath: "/detail/{id}.html",
+  playPath: "/play/{id}-{sid}-{nid}.html"
+});
+var SESSION_TTL_MS5 = 20 * 60 * 1e3;
+var sessions9 = /* @__PURE__ */ new Map();
+function mergeCookies6(prev, setCookies) {
+  if (!setCookies?.length) return prev;
+  const pairs = /* @__PURE__ */ new Map();
+  for (const part of prev.split("; ").filter(Boolean)) {
+    const i = part.indexOf("=");
+    if (i > 0) pairs.set(part.slice(0, i), part.slice(i + 1));
+  }
+  for (const sc of setCookies) {
+    const first = sc.split(";")[0]?.trim() ?? "";
+    const i = first.indexOf("=");
+    if (i > 0) pairs.set(first.slice(0, i), first.slice(i + 1));
+  }
+  return [...pairs.entries()].map(([k, v]) => `${k}=${v}`).join("; ");
+}
+function parseChallenge4(html) {
+  if (!/人机验证|防火墙正在检查|robot\.php/i.test(html)) return null;
+  const staticChars = /var\s+staticchars\s*=\s*["']([^"']+)["']/i.exec(html)?.[1] ?? "";
+  const tokenRaw = /var\s+token\s*=\s*encrypt\(\s*["']([^"']+)["']\s*\)/i.exec(html)?.[1] ?? "";
+  const action = /var\s+url\s*=\s*["']([^"']*robot\.php[^"']*)["']/i.exec(html)?.[1] ?? "/robot.php";
+  if (!staticChars || !tokenRaw) return null;
+  return { staticChars, tokenRaw, action };
+}
+function encryptChallenge2(raw, staticChars) {
+  const host2 = getHost();
+  const size = staticChars.length;
+  let output = "";
+  for (let i = 0; i < raw.length; i += 1) {
+    const ch = raw[i] ?? "";
+    const pos = staticChars.indexOf(ch);
+    const code = pos >= 0 ? staticChars[(pos + 3) % size] ?? ch : ch;
+    const left = staticChars[i % size] ?? "";
+    const right = staticChars[(i * 7 + 5) % size] ?? "";
+    output += left + code + right;
+  }
+  return host2.crypto.base64Encode(output);
+}
+function requestHeaders5(ctx, extra = {}) {
+  return {
+    "User-Agent": UA5,
+    "Accept-Language": "zh-CN,zh;q=0.9",
+    Accept: "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8",
+    ...ctx.site.headers ?? {},
+    ...extra
+  };
+}
+function withCookie3(ctx, jar) {
+  if (!jar) return ctx;
+  return { ...ctx, site: { ...ctx.site, headers: { ...ctx.site.headers ?? {}, Cookie: jar } } };
+}
+async function handshake3(ctx, origin, homeUrl) {
+  const host2 = getHost();
+  const timeoutMs = ctx.site.limits?.timeoutMs ?? 15e3;
+  const first = await host2.http({
+    url: homeUrl,
+    method: "GET",
+    headers: requestHeaders5(ctx),
+    timeoutMs,
+    followRedirect: true,
+    responseType: "text",
+    charset: "utf-8",
+    cancelToken: ctx.cancelToken
+  });
+  if (first.status < 200 || first.status >= 400 || !first.body.trim()) {
+    throw new Error(`蛋蛋奇首页获取失败 status=${first.status}`);
+  }
+  let jar = mergeCookies6("", first.setCookies);
+  let challenge = parseChallenge4(first.body);
+  if (!challenge) {
+    if (/人机验证|防火墙正在检查/i.test(first.body)) throw new Error("蛋蛋奇人机挑战格式未识别");
+    return jar;
+  }
+  const challengePageUrl = first.url || homeUrl;
+  for (let round = 0; round < 2; round += 1) {
+    if (!challenge) throw new Error("蛋蛋奇人机挑战未完成");
+    const value2 = encryptChallenge2(challengePageUrl, challenge.staticChars);
+    const token = encryptChallenge2(challenge.tokenRaw, challenge.staticChars);
+    const body = `value=${encodeURIComponent(value2)}&token=${encodeURIComponent(token)}`;
+    const posted = await host2.http({
+      url: absUrl4(challengePageUrl || homeUrl, challenge.action),
+      method: "POST",
+      headers: requestHeaders5(ctx, {
+        "Content-Type": "application/x-www-form-urlencoded",
+        Origin: origin,
+        Referer: challengePageUrl || homeUrl,
+        ...jar ? { Cookie: jar } : {}
+      }),
+      body,
+      timeoutMs,
+      followRedirect: true,
+      responseType: "text",
+      charset: "utf-8",
+      cancelToken: ctx.cancelToken
+    });
+    if (posted.status < 200 || posted.status >= 400) {
+      throw new Error(`蛋蛋奇人机验证提交失败 status=${posted.status}`);
+    }
+    jar = mergeCookies6(jar, posted.setCookies);
+    if (!/"msg"\s*:\s*"ok"/i.test(posted.body) && !/msg\s*=\s*ok/i.test(posted.body)) {
+      throw new Error("蛋蛋奇人机验证返回异常");
+    }
+    const checked = await host2.http({
+      url: homeUrl,
+      method: "GET",
+      headers: requestHeaders5(ctx, jar ? { Cookie: jar } : {}),
+      timeoutMs,
+      followRedirect: true,
+      responseType: "text",
+      charset: "utf-8",
+      cancelToken: ctx.cancelToken
+    });
+    if (checked.status < 200 || checked.status >= 400 || !checked.body.trim()) {
+      throw new Error(`蛋蛋奇验证后首页获取失败 status=${checked.status}`);
+    }
+    jar = mergeCookies6(jar, checked.setCookies);
+    challenge = parseChallenge4(checked.body);
+    if (!challenge) {
+      if (/人机验证|防火墙正在检查/i.test(checked.body)) throw new Error("蛋蛋奇人机挑战格式未识别");
+      return jar;
+    }
+  }
+  throw new Error("蛋蛋奇人机验证未通过");
+}
+async function ensureSession4(ctx) {
+  const origin = originOf3(base(ctx));
+  if (!origin) throw new Error("蛋蛋奇站点域名为空");
+  const now = Date.now();
+  const cached2 = sessions9.get(origin);
+  if (cached2 && cached2.expiresAt > now) {
+    if (cached2.pending) return cached2.pending;
+    return cached2.jar;
+  }
+  if (cached2?.pending) return cached2.pending;
+  const pending = handshake3(ctx, origin, `${origin}/`).then((jar) => {
+    sessions9.set(origin, { jar, expiresAt: Date.now() + SESSION_TTL_MS5 });
+    return jar;
+  }).catch((e) => {
+    sessions9.delete(origin);
+    throw e;
+  });
+  sessions9.set(origin, { jar: "", expiresAt: 0, pending });
+  return pending;
+}
+async function scoped2(ctx) {
+  return withCookie3(ctx, await ensureSession4(ctx));
+}
+var dandanqiModule = {
+  async search(ctx, wd, pg) {
+    return inner3.search(await scoped2(ctx), wd, pg);
+  },
+  async detail(ctx, id) {
+    if (!text(id)) return { list: [] };
+    const out = await inner3.detail(await scoped2(ctx), id);
+    return {
+      ...out,
+      list: out.list.map((v) => {
+        const year = /(?:19|20)\d{2}/.exec(v.vod_year ?? "")?.[0];
+        return year ? { ...v, vod_year: year } : v;
+      })
+    };
+  },
+  async play(ctx, tok, flag) {
+    if (!text(tok)) return inner3.play(ctx, tok, flag);
+    const siteCtx = await scoped2(ctx);
+    const out = await inner3.play(siteCtx, tok, flag);
+    const origin = originOf3(base(ctx));
+    const jar = siteCtx.site.headers?.Cookie ?? "";
+    if (out.parse === 1 && typeof out.url === "string" && jar && origin && originOf3(out.url).toLowerCase() === origin.toLowerCase()) {
+      return { ...out, header: { ...out.header ?? navHeaders(out.url, `${origin}/`, origin), Cookie: jar } };
+    }
+    return out;
+  }
+};
+
+// src/engine/sites/online/kkys.ts
+var tokens = /* @__PURE__ */ new Map();
+var TOKEN_TTL_MS = 10 * 60 * 1e3;
+function attrOf6(tag, name) {
+  const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(tag);
+  return decodeEntities4(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
+}
+function cleanLabel3(value2) {
+  return stripTags(value2).replace(/[$#]/g, " ").replace(/\s+/g, " ").trim();
+}
+function coverOf(html) {
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = m[0];
+    for (const name of ["data-original", "data-src", "data-lazy-src", "data-url", "src"]) {
+      const src = attrOf6(tag, name);
+      if (!src || /^data:image\//i.test(src) || /logo_placeholder|loading\.(?:gif|png|svg)/i.test(src)) continue;
+      return src;
+    }
+  }
+  return "";
+}
+async function ensureSearchToken(ctx, origin, force = false) {
+  const hit = tokens.get(origin);
+  if (!force && hit && hit.exp > Date.now()) return hit.value;
+  const home = await tryFetchText(ctx, "/", { referer: `${origin}/` });
+  if (!home) throw new Error("首页获取失败");
+  const token = /<input\b[^>]*\bname=["']t["'][^>]*\bvalue=["']([^"']+)["']/i.exec(home.html)?.[1] ?? /<input\b[^>]*\bvalue=["']([^"']+)["'][^>]*\bname=["']t["']/i.exec(home.html)?.[1] ?? "";
+  const value2 = decodeEntities4(token).trim();
+  if (!value2) throw new Error("首页未找到搜索令牌");
+  tokens.set(origin, { value: value2, exp: Date.now() + TOKEN_TTL_MS });
+  return value2;
+}
+function parseSearchItems(html, pageUrl) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = m[1] ?? "";
+    if (!/\bclass\s*=\s*["'][^"']*\bsearch-result-item\b/i.test(attrs)) continue;
+    const href = attrOf6(attrs, "href");
+    const id = /\/detail\/(\d+)\.html(?:[?#]|$)/i.exec(href)?.[1] ?? "";
+    if (!id || seen.has(id)) continue;
+    const inner4 = m[2] ?? "";
+    const titleRaw = /<div\b[^>]*\bclass\s*=\s*["'][^"']*\btitle\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(inner4)?.[1] ?? attrOf6(/<img\b[^>]*>/i.exec(inner4)?.[0] ?? "", "alt");
+    const title = cleanLabel3(titleRaw);
+    if (!title) continue;
+    const pic = coverOf(inner4);
+    seen.add(id);
+    out.push({
+      vod_id: id,
+      vod_name: title.slice(0, 120),
+      ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {}
+    });
+  }
+  return out;
+}
+function pageCountOf(html, page) {
+  const total = Number(/找到\s*<span[^>]*>\s*(\d+)\s*<\/span>\s*部/.exec(html)?.[1] ?? 0);
+  const fromTotal = total > 0 ? Math.ceil(total / 18) : 1;
+  return Math.max(1, page, fromTotal, detectPageCount(html, page));
+}
+function parseDetail5(html, id, pageUrl, cfg) {
+  const titleBlock = /<div\b[^>]*\bclass\s*=\s*["'][^"']*\bdetail-title\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? "";
+  const strongs = [...titleBlock.matchAll(/<strong\b[^>]*>([\s\S]*?)<\/strong>/gi)].map((m) => cleanLabel3(m[1] ?? ""));
+  let title = (strongs.length >= 2 ? strongs[1] : strongs[0]) ?? "";
+  if (!title) title = cleanLabel3(attrOf6(/<img\b[^>]*\bclass=["'][^"']*\bdetail-poster\b[^"']*["'][^>]*>/i.exec(html)?.[0] ?? "", "alt"));
+  if (!title) title = cleanLabel3(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "").split(/\s*[-_|]\s*/)[0] ?? "";
+  if (!title) title = cfg.name;
+  const picBlock = /<div\b[^>]*\bclass\s*=\s*["'][^"']*\bdetail-pic\b[^"']*["'][^>]*>([\s\S]{0,2500}?)<\/div>/i.exec(html)?.[1] ?? html.slice(0, 6e4);
+  const pic = coverOf(picBlock);
+  const descBlock = /<div\b[^>]*\bclass\s*=\s*["'][^"']*\bdetail-desc\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? "";
+  const content = cleanLabel3(descBlock).replace(/<br\s*\/?>/gi, " ").trim();
+  const tagsBlock = /<div\b[^>]*\bclass\s*=\s*["'][^"']*\bdetail-tags\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? "";
+  const tags = [...tagsBlock.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => cleanLabel3(m[1] ?? "")).filter(Boolean);
+  const year = tags.find((t) => /^(?:19|20)\d{2}$/.test(t)) ?? "";
+  const area = tags.find(
+    (t) => t !== year && t.length <= 16 && !/[,，、/]/.test(t) && /(?:中国|大陆|香港|台湾|澳门|美国|日本|韩国|泰国|英国|法国|德国|印度|俄罗斯|加拿大|澳大利亚|新西兰|新加坡|马来西亚|越南|西班牙|意大利|土耳其|巴西|墨西哥|阿根廷|欧洲|欧美|亚洲|海外)/.test(t)
+  ) ?? "";
+  const rows = /* @__PURE__ */ new Map();
+  for (const m of html.matchAll(
+    /<div\b[^>]*\bclass=["'][^"']*\bdetail-info-row-side\b[^"']*["'][^>]*>([\s\S]*?)<\/div>\s*<div\b[^>]*\bclass=["'][^"']*\bdetail-info-row-main\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi
+  )) {
+    const key = cleanLabel3(m[1] ?? "").replace(/[:：]\s*$/, "").trim();
+    const value2 = cleanLabel3(m[2] ?? "").trim();
+    if (key && value2 && !rows.has(key)) rows.set(key, value2);
+  }
+  const director = rows.get("导演") ?? rows.get("導演") ?? "";
+  const actor = rows.get("演员") ?? rows.get("主演") ?? "";
+  const remarks = rows.get("备注") ?? rows.get("状态") ?? "";
+  const playStart = html.search(/<div\b[^>]*\bclass=["'][^"']*\bdetail-play-box\b/i);
+  const playHtml = playStart >= 0 ? html.slice(playStart) : html;
+  const sourceBlock = /<div\b[^>]*\bclass=["'][^"']*\bsource-list-box-main\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(playHtml)?.[1] ?? "";
+  const lineNames = [...sourceBlock.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map((m) => {
+    const label = /<span\b[^>]*\bclass=["'][^"']*\bsource-item-label\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(m[1] ?? "")?.[1];
+    return cleanLabel3(label ?? m[1] ?? "");
+  });
+  const episodeGroups = [...playHtml.matchAll(/<div\b[^>]*\bclass=["']episode-list["'][^>]*>([\s\S]*?)<\/div>/gi)].map((m) => m[1] ?? "");
+  const froms = [];
+  const urlGroups = [];
+  for (let i = 0; i < episodeGroups.length; i += 1) {
+    const rowsOut = [];
+    for (const a of (episodeGroups[i] ?? "").matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const attrs = a[1] ?? "";
+      const href = attrOf6(attrs, "href");
+      if (!/^\/play\/\d+-\d+-\d+\.html(?:[?#]|$)/i.test(href)) continue;
+      const label = cleanLabel3(a[2] ?? "") || `第${attrOf6(attrs, "data-index") || rowsOut.length + 1}集`;
+      rowsOut.push(`${label}$${makeToken2({ u: href })}`);
+    }
+    if (rowsOut.length === 0) continue;
+    froms.push((lineNames[i] || `线路${froms.length + 1}`).slice(0, 40));
+    urlGroups.push(rowsOut.join("#"));
+  }
+  return {
+    vod_id: id,
+    vod_name: title.slice(0, 120),
+    ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
+    ...year ? { vod_year: year } : {},
+    ...area ? { vod_area: area.slice(0, 40) } : {},
+    ...director ? { vod_director: director.slice(0, 200) } : {},
+    ...actor ? { vod_actor: actor.slice(0, 600) } : {},
+    ...content ? { vod_content: content.slice(0, 2e3) } : {},
+    ...remarks ? { vod_remarks: remarks.slice(0, 60) } : {},
+    vod_play_from: froms.join("$$$"),
+    vod_play_url: urlGroups.join("$$$")
+  };
+}
+function createKkysSite(cfg) {
+  return {
+    async search(ctx, wd, pg) {
+      const kw = String(wd ?? "").trim();
+      const page = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
+      if (!kw) return { page: 1, pagecount: 1, list: [] };
+      const origin = originOf3(base(ctx));
+      if (!origin) return { page, pagecount: page, list: [], error_code: "SITE_UNAVAILABLE", message: `${cfg.name} 站点域名为空` };
+      let lastError = "";
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          const token = await ensureSearchToken(ctx, origin, attempt > 0);
+          const query = `k=${encodeURIComponent(kw)}&t=${encodeURIComponent(token)}${page > 1 ? `&page=${page}` : ""}`;
+          const res = await tryFetchText(ctx, `/search?${query}`, { referer: `${origin}/` });
+          if (!res) {
+            lastError = "搜索页响应为空";
+            continue;
+          }
+          const list = parseSearchItems(res.html, res.finalUrl);
+          if (list.length > 0 || attempt > 0) {
+            return { page, pagecount: pageCountOf(res.html, page), list };
+          }
+          lastError = "搜索结果为空";
+        } catch (e) {
+          lastError = e instanceof Error ? e.message : String(e);
+        }
+      }
+      return { page, pagecount: page, list: [], error_code: "SITE_UNAVAILABLE", message: `${cfg.name} 搜索失败：${lastError}` };
+    },
+    async detail(ctx, id) {
+      const rawId2 = String(id ?? "").trim();
+      if (!rawId2) return { list: [] };
+      const origin = originOf3(base(ctx));
+      const res = await tryFetchText(ctx, `/detail/${encodeURIComponent(rawId2)}.html`, { referer: `${origin}/` });
+      if (!res) return errorDetail("SITE_UNAVAILABLE", `${cfg.name} 详情页获取失败`);
+      const vod = parseDetail5(res.html, rawId2, res.finalUrl, cfg);
+      if (!vod.vod_play_url) return errorDetail("EPISODE_UNAVAILABLE", `${cfg.name} 详情页未找到可用线路`);
+      return { list: [vod] };
+    },
+    async play(ctx, tok, _flag) {
+      const raw = String(tok ?? "").trim();
+      if (!raw) return errorPlay("缺少播放令牌");
+      const parsed = readToken(raw);
+      const path3 = String(parsed?.u ?? "").trim();
+      if (!/^\/play\/\d+-\d+-\d+\.html(?:[?#]|$)/i.test(path3)) return errorPlay("播放令牌无效");
+      const origin = originOf3(base(ctx));
+      const pageUrl = absUrl4(base(ctx), path3);
+      const res = await tryFetchText(ctx, path3, { referer: `${origin}/` });
+      if (!res) return errorPlay(`${cfg.name} 播放页获取失败`, "SITE_UNAVAILABLE");
+      const html = res.html;
+      const sourceMatch = /\bplaySource\s*=\s*\{[\s\S]{0,1600}?\bsrc\s*:\s*["']([^"']+)["']/i.exec(html);
+      if (sourceMatch?.[1]) {
+        const src = decodeEntities4(sourceMatch[1]).replace(/\\\//g, "/").trim();
+        if (/^https?:\/\//i.test(src)) {
+          const hint = /\bplaySource\s*=\s*\{[\s\S]{0,1600}?\btype\s*:\s*["']([^"']+)["']/i.exec(html)?.[1] ?? "";
+          const direct = resultForUrl(src, res.finalUrl || pageUrl, `${origin}/`, hint);
+          if (direct.parse === 0) return directResult(ctx, src, res.finalUrl || pageUrl, `${origin}/`, hint);
+        }
+      }
+      if (!/playSource|xgplayer|video-error-btn|episode-item/i.test(html)) {
+        return errorPlay(`${cfg.name} 播放页未找到可用片源`, "EPISODE_UNAVAILABLE");
+      }
+      const finalUrl = res.finalUrl || pageUrl;
+      return { parse: 1, url: finalUrl, header: navHeaders(finalUrl, `${origin}/`, origin), message: `${cfg.name} 播放页（交客户端 WebView）` };
+    }
+  };
+}
+var haohaokanModule = createKkysSite({ key: "haohaokan", name: "好好看" });
+var kekeModule = createKkysSite({ key: "103-39-111-180-29", name: "可可影视" });
+
+// src/engine/sites/online/zhuiying.ts
+function cleanLabel4(value2) {
+  return stripTags(value2).replace(/[$#]/g, " ").replace(/\s+/g, " ").trim();
+}
+function attrOf7(tag, name) {
+  const m = new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i").exec(tag);
+  return decodeEntities4(m?.[1] ?? m?.[2] ?? m?.[3] ?? "").trim();
+}
+function tokenFromUrl(url) {
+  return /\/video\/([A-Za-z0-9]+)\.html(?:[?#]|$)/i.exec(String(url ?? ""))?.[1] ?? "";
+}
+function parseSearchJson(raw, pageUrl) {
+  const j = parseJson8(raw);
+  if (!j || Number(j.code) !== 1 || !Array.isArray(j.list)) return null;
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const row of j.list) {
+    const token = tokenFromUrl(text(row.vod_url)) || tokenFromUrl(text(row.url));
+    if (!token || seen.has(token)) continue;
+    const name = cleanLabel4(text(row.vod_name));
+    if (!name) continue;
+    const pic = text(row.vod_pic).trim();
+    const remarks = cleanLabel4(text(row.vod_remarks));
+    seen.add(token);
+    out.push({
+      vod_id: token,
+      vod_name: name.slice(0, 120),
+      ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
+      ...remarks ? { vod_remarks: remarks.slice(0, 60) } : {}
+    });
+  }
+  return {
+    page: Number.isFinite(Number(j.page)) && Number(j.page) >= 1 ? Math.floor(Number(j.page)) : 1,
+    pagecount: Number.isFinite(Number(j.pagecount)) && Number(j.pagecount) >= 1 ? Math.floor(Number(j.pagecount)) : 1,
+    list: out
+  };
+}
+function parseDetail6(html, id, pageUrl) {
+  const title = cleanLabel4(/<h1\b[^>]*\bclass=["'][^"']*\bdetail-title\b[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? "") || cleanLabel4(/<meta\b[^>]*property=["']og:title["'][^>]*content=["']([^"']+)["']/i.exec(html)?.[1] ?? "").replace(
+    /\s*(?:高清)?免费在线观看.*$/,
+    ""
+  ) || cleanLabel4(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? "").split(/\s*[-_|]\s*/)[0] || "追影";
+  const yearRaw = /<span\b[^>]*\bclass=["'][^"']*\bdetail-year\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(html)?.[1] ?? "";
+  const year = /(?:19|20)\d{2}/.exec(cleanLabel4(yearRaw))?.[0] ?? "";
+  const remarks = cleanLabel4(/<div\b[^>]*\bclass=["'][^"']*\bposter-badge\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? "");
+  let area = "";
+  for (const m of html.matchAll(
+    /<div\b[^>]*\bclass=["'][^"']*\bmatrix-item\b[^"']*["'][^>]*>[\s\S]{0,400}?<span\b[^>]*\bclass=["'][^"']*\bm-val\b[^"']*["'][^>]*>([\s\S]*?)<\/span>\s*<span\b[^>]*\bclass=["'][^"']*\bm-lbl\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/gi
+  )) {
+    if (/国家|地区|区域/.test(cleanLabel4(m[2] ?? ""))) {
+      area = cleanLabel4(m[1] ?? "");
+      if (area) break;
+    }
+  }
+  let director = "";
+  let actor = "";
+  for (const m of html.matchAll(/<div\b[^>]*\bclass=["'][^"']*\bactor-line\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi)) {
+    const line = m[1] ?? "";
+    const label = cleanLabel4(/<span\b[^>]*\bclass=["'][^"']*\blabel\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(line)?.[1] ?? "").replace(/[:：]\s*$/, "");
+    const value2 = cleanLabel4(/<span\b[^>]*\bclass=["'][^"']*\bval\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(line)?.[1] ?? "");
+    if (!value2 || /^(?:未知|暂无|内详|n\/a|-)$/i.test(value2)) continue;
+    if (/导演|導演/.test(label) && !director) director = value2;
+    else if (/主演|演员/.test(label) && !actor) actor = value2;
+  }
+  const content = cleanLabel4(/<div\b[^>]*\bclass=["'][^"']*\bsynopsis-text\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i.exec(html)?.[1] ?? "") || cleanLabel4(/<meta\b[^>]*property=["']og:description["'][^>]*content=["']([^"']+)["']/i.exec(html)?.[1] ?? "");
+  const posterBlock = /<div\b[^>]*\bclass=["'][^"']*\bdetail-poster-wrap\b[^"']*["'][^>]*>([\s\S]{0,2500}?)<\/div>/i.exec(html)?.[1] ?? "";
+  const pic = firstImgSrc(posterBlock) || firstImgSrc(html.slice(0, 8e4));
+  const froms = [];
+  const urlGroups = [];
+  for (const tab of html.matchAll(/<div\b([^>]*\bclass=["'][^"']*\bsource-tab\b[^"']*["'][^>]*)>([\s\S]*?)<\/div>/gi)) {
+    const attrs = tab[1] ?? "";
+    const target = attrOf7(attrs, "data-target") || attrOf7(attrs, "data-ep-target") || "";
+    if (!target) continue;
+    const name = cleanLabel4(/<span\b[^>]*\bclass=["'][^"']*\btab-name\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i.exec(tab[2] ?? "")?.[1] ?? "") || cleanLabel4(tab[2] ?? "").replace(/\s*\d+\s*$/, "") || `线路${froms.length + 1}`;
+    const listRe = new RegExp(
+      `<div\\b[^>]*\\bid=["']${target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["'][^>]*>([\\s\\S]*?)<\\/div>`,
+      "i"
+    );
+    const listHtml = listRe.exec(html)?.[1] ?? "";
+    const eps = [];
+    for (const a of listHtml.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const attrsA = a[1] ?? "";
+      const href = attrOf7(attrsA, "href");
+      if (!/^\/play\/[A-Za-z0-9]+-\d+-\d+\.html(?:[?#]|$)/i.test(href)) continue;
+      const label = cleanLabel4(a[2] ?? "") || `第${attrOf7(attrsA, "data-name") || eps.length + 1}集`;
+      eps.push(`${label}$${makeToken2({ u: href })}`);
+    }
+    if (eps.length === 0) continue;
+    froms.push(cleanLineName(name).slice(0, 40) || `线路${froms.length + 1}`);
+    urlGroups.push(eps.join("#"));
+  }
+  return {
+    vod_id: id,
+    vod_name: title.slice(0, 120),
+    ...pic ? { vod_pic: absUrl4(pageUrl, pic) } : {},
+    ...year ? { vod_year: year } : {},
+    ...area ? { vod_area: area.slice(0, 40) } : {},
+    ...director ? { vod_director: director.slice(0, 200) } : {},
+    ...actor ? { vod_actor: actor.slice(0, 600) } : {},
+    ...content ? { vod_content: content.slice(0, 2e3) } : {},
+    ...remarks ? { vod_remarks: remarks.slice(0, 60) } : {},
+    vod_play_from: froms.join("$$$"),
+    vod_play_url: urlGroups.join("$$$")
+  };
+}
+async function fetchPlayPage(ctx, path3, origin, referer) {
+  const first = await tryFetchText(ctx, path3, { referer });
+  if (first) return first;
+  return tryFetchText(ctx, path3, { referer });
+}
+var zhuiyingModule = {
+  async search(ctx, wd, pg) {
+    const kw = String(wd ?? "").trim();
+    const page = Number.isFinite(pg) && pg >= 1 ? Math.floor(pg) : 1;
+    if (!kw) return { page: 1, pagecount: 1, list: [] };
+    const origin = originOf3(base(ctx));
+    if (!origin) return { page, pagecount: page, list: [], error_code: "SITE_UNAVAILABLE", message: "追影站点域名为空" };
+    const path3 = `/index.php/ajax/search_list?wd=${encodeURIComponent(kw)}&tid=0&page=${page}&limit=10`;
+    const res = await tryFetchText(ctx, path3, {
+      referer: `${origin}/vod/search/wd/${encodeURIComponent(kw)}.html`,
+      headers: {
+        "X-Requested-With": "XMLHttpRequest",
+        Accept: "application/json, text/javascript, */*; q=0.01"
+      }
+    });
+    if (!res) return { page, pagecount: page, list: [], error_code: "SITE_UNAVAILABLE", message: "追影搜索接口不可用" };
+    const parsed = parseSearchJson(res.html, res.finalUrl || `${origin}/`);
+    if (!parsed) return { page, pagecount: page, list: [], error_code: "SITE_UNAVAILABLE", message: "追影搜索接口返回异常" };
+    return parsed;
+  },
+  async detail(ctx, id) {
+    const token = String(id ?? "").trim();
+    if (!/^[A-Za-z0-9]+$/.test(token)) return { list: [] };
+    const origin = originOf3(base(ctx));
+    const res = await tryFetchText(ctx, `/video/${encodeURIComponent(token)}.html`, { referer: `${origin}/` });
+    if (!res) return errorDetail("SITE_UNAVAILABLE", "追影详情页获取失败");
+    const vod = parseDetail6(res.html, token, res.finalUrl);
+    if (!vod.vod_play_url) return errorDetail("EPISODE_UNAVAILABLE", "追影详情页未找到可用线路");
+    return { list: [vod] };
+  },
+  async play(ctx, tok, _flag) {
+    const raw = String(tok ?? "").trim();
+    if (!raw) return errorPlay("缺少播放令牌");
+    const parsed = readToken(raw);
+    const path3 = String(parsed?.u ?? "").trim();
+    if (!/^\/play\/[A-Za-z0-9]+-\d+-\d+\.html(?:[?#]|$)/i.test(path3)) return errorPlay("播放令牌无效");
+    const origin = originOf3(base(ctx));
+    const pageUrl = absUrl4(base(ctx), path3);
+    const res = await fetchPlayPage(ctx, path3, origin, `${origin}/`);
+    if (!res) return errorPlay("追影播放页获取失败", "SITE_UNAVAILABLE");
+    const html = res.html;
+    const direct = /["']?directUrl["']?\s*:\s*["']([^"']*)["']/i.exec(html)?.[1] ?? "";
+    if (/^https?:\/\//i.test(direct.replace(/\\\//g, "/"))) {
+      const src = decodeEntities4(direct).replace(/\\\//g, "/");
+      const out = resultForUrl(src, res.finalUrl || pageUrl, `${origin}/`);
+      if (out.parse === 0) return out;
+    }
+    if (!/MAC_PLAY_CONFIG|sourceType|directUrl|player\.js/i.test(html)) {
+      return errorPlay("追影播放页未找到可用片源", "EPISODE_UNAVAILABLE");
+    }
+    const finalUrl = res.finalUrl || pageUrl;
+    return {
+      parse: 1,
+      url: finalUrl,
+      header: navHeaders(finalUrl, `${origin}/`, origin),
+      message: "追影播放页（MAC_PLAY_CONFIG 动态取流，交客户端 WebView）"
+    };
+  }
+};
 
 // src/engine/sites/online/index.ts
 var onlineSites = {
@@ -26531,7 +30334,16 @@ var onlineSites = {
   "skr-skr1-cc-9": skrModule,
   // 网盘聚合站（search → detail 抽分享链接 → pan hub 展开 → play 走 hub）
   "aipan-me-25": aipanModule,
-  "yingmao-cangku": yingmaoModule
+  "yingmao-cangku": yingmaoModule,
+  // Tier1 同站多能力：在线线路独立成 Tier2 条目（不复用 Tier1 key，避免覆盖网盘/磁力模块）
+  "libvio-online": libvioOnlineModule,
+  "qiwei-online": qiweiOnlineModule,
+  "guanying-online": guanyingOnlineModule,
+  // Tier2 未接入候选复测：人机验证后可用 MacCMS mx 模板
+  dandanqi: dandanqiModule,
+  haohaokan: haohaokanModule,
+  "103-39-111-180-29": kekeModule,
+  zhuiying: zhuiyingModule
 };
 
 // src/engine/sites/index.ts
@@ -26961,8 +30773,8 @@ function applyStaleGrace(items, prevMap, nowMs, graceMs, hardGraceMs = graceMs) 
   return kept;
 }
 function isHardFailure(it) {
-  const text2 = `${it.reason ?? ""} ${it.staleReason ?? ""}`;
-  return /(?:^|\b)status=403\b|\bHTTP\s*403\b|无可用域名|没有可用域名|no available (?:host|domain)|\bstatus=0\b|errorType=(?:connect|dns|timeout|cancelled)/i.test(text2);
+  const text3 = `${it.reason ?? ""} ${it.staleReason ?? ""}`;
+  return /(?:^|\b)status=403\b|\bHTTP\s*403\b|无可用域名|没有可用域名|no available (?:host|domain)|\bstatus=0\b|errorType=(?:connect|dns|timeout|cancelled)/i.test(text3);
 }
 async function runPool(items, worker, n) {
   const out = new Array(items.length);

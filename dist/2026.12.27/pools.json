@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T08:33:27.310Z",
+ "at": "2026-12-27T02:03:04.558Z",
  "pools": {
   "wogg": {
    "key": "wogg",
@@ -42,15 +42,17 @@
   },
   "guanying": {
    "key": "guanying",
-   "source": "remote:config_site",
+   "source": "releasePage",
    "module": "guanying",
    "hosts": [
-    "https://www.xn--rhqp87dfoiv9a830g.com",
-    "https://www.xn--74qy8dk4drvg29x.com",
     "https://www.xn--wcv59z.com",
+    "https://www.xn--kivn76b41nnhi.com",
+    "https://www.xn--10vr61a3xc5x3b.com",
     "https://www.xn--vcsx1ip8b8w4i.com",
     "https://www.xn--74qz10cqsltibh40akss.com",
-    "https://www.hgeme.com"
+    "https://www.hgeme.com",
+    "https://www.hgeme.net",
+    "https://www.hgeme.org"
    ],
    "sites": [
     "guanying"
@@ -58,10 +60,11 @@
   },
   "duoduo": {
    "key": "duoduo",
-   "source": "remote:config_site",
+   "source": "releasePage",
    "module": "duoduo",
    "hosts": [
     "https://tv.yydsys.top",
+    "https://pan.yydsys.de",
     "https://tv.yydsys.cc",
     "https://tv.214521.xyz"
    ],
@@ -93,13 +96,17 @@
   },
   "qiwei": {
    "key": "qiwei",
-   "source": "remote:config_site",
+   "source": "releasePage",
    "module": "qiwei",
    "hosts": [
-    "https://www.qwmp4.com",
-    "https://www.qwmkv.com",
-    "https://www.qwfilm.com",
-    "https://www.qwfun.com"
+    "https://www.qmp4.com",
+    "https://www.gmp4.com",
+    "https://www.xn--7gqrnv16j.com",
+    "https://www.75avi.com",
+    "https://www.75mkv.com",
+    "https://www.75dvd.com",
+    "https://www.75film.com",
+    "https://www.75dyw.com"
    ],
    "sites": [
     "qiwei"
@@ -107,12 +114,14 @@
   },
   "libvio": {
    "key": "libvio",
-   "source": "remote:config_site",
+   "source": "releasePage",
    "module": "libvio",
    "hosts": [
+    "https://libvio.host",
+    "https://www.libvio.to",
+    "https://libviobd.com",
     "https://www.libvio.pw",
-    "https://www.libvio.io",
-    "https://libviobd.com"
+    "https://www.libviohd.com"
    ],
    "sites": [
     "libvio"
@@ -120,13 +129,16 @@
   },
   "panku": {
    "key": "panku",
-   "source": "remote:config_site",
+   "source": "releasePage",
    "module": "panku",
    "hosts": [
     "https://4k.pianku.online",
     "https://4k01.pianku.online",
     "https://4k02.pianku.online",
-    "https://4k03.pianku.online"
+    "https://4k03.pianku.online",
+    "https://nullbr111.pianku.online",
+    "https://nullbr222.pianku.online",
+    "https://nullbr333.pianku.online"
    ],
    "sites": [
     "panku"
@@ -253,6 +265,17 @@
     "czzymovie"
    ]
   },
+  "libvio-online": {
+   "key": "libvio-online",
+   "source": "remote:config_site",
+   "module": "libvio-online",
+   "hosts": [
+    "https://www.libviohd.com"
+   ],
+   "sites": [
+    "libvio-online"
+   ]
+  },
   "auete-video": {
    "key": "auete-video",
    "source": "remote:config_site",
@@ -341,6 +364,17 @@
     "guangsu-yingshi"
    ]
   },
+  "haohaokan": {
+   "key": "haohaokan",
+   "source": "remote:config_site",
+   "module": "haohaokan",
+   "hosts": [
+    "https://www.hhkan2.com"
+   ],
+   "sites": [
+    "haohaokan"
+   ]
+  },
   "4kvm-cc-18": {
    "key": "4kvm-cc-18",
    "source": "remote:config_site",
@@ -372,6 +406,17 @@
    ],
    "sites": [
     "sa-video"
+   ]
+  },
+  "dandanqi": {
+   "key": "dandanqi",
+   "source": "remote:config_site",
+   "module": "dandanqi",
+   "hosts": [
+    "https://www.dandanqi.cc"
+   ],
+   "sites": [
+    "dandanqi"
    ]
   },
   "zndy": {
@@ -412,7 +457,7 @@
    "source": "remote:config_site",
    "module": "jianyunys",
    "hosts": [
-    "https://jianyunys.com"
+    "https://www.xmfyy.cc"
    ],
    "sites": [
     "jianyunys"
@@ -451,6 +496,17 @@
     "didahd"
    ]
   },
+  "zhuiying": {
+   "key": "zhuiying",
+   "source": "remote:config_site",
+   "module": "zhuiying",
+   "hosts": [
+    "https://zhuiying3.cc"
+   ],
+   "sites": [
+    "zhuiying"
+   ]
+  },
   "dhvideo": {
    "key": "dhvideo",
    "source": "remote:config_site",
@@ -482,6 +538,17 @@
    ],
    "sites": [
     "aipan-me-25"
+   ]
+  },
+  "103-39-111-180-29": {
+   "key": "103-39-111-180-29",
+   "source": "remote:config_site",
+   "module": "103-39-111-180-29",
+   "hosts": [
+    "https://www.kkys14.com"
+   ],
+   "sites": [
+    "103-39-111-180-29"
    ]
   },
   "skr-skr1-cc-9": {
@@ -559,6 +626,28 @@
    ],
    "sites": [
     "yxxq25-cc-74"
+   ]
+  },
+  "qiwei-online": {
+   "key": "qiwei-online",
+   "source": "remote:config_site",
+   "module": "qiwei-online",
+   "hosts": [
+    "https://www.75mkv.com"
+   ],
+   "sites": [
+    "qiwei-online"
+   ]
+  },
+  "guanying-online": {
+   "key": "guanying-online",
+   "source": "remote:config_site",
+   "module": "guanying-online",
+   "hosts": [
+    "https://www.xn--wcv59z.com"
+   ],
+   "sites": [
+    "guanying-online"
    ]
   },
   "gy4k": {
@@ -713,6 +802,39 @@
    ],
    "sites": [
     "acg-rip-10"
+   ]
+  },
+  "qiwei-magnet": {
+   "key": "qiwei-magnet",
+   "source": "remote:config_site",
+   "module": "qiwei-magnet",
+   "hosts": [
+    "https://www.qmp4.com"
+   ],
+   "sites": [
+    "qiwei-magnet"
+   ]
+  },
+  "guanying-magnet": {
+   "key": "guanying-magnet",
+   "source": "remote:config_site",
+   "module": "guanying-magnet",
+   "hosts": [
+    "https://www.xn--wcv59z.com"
+   ],
+   "sites": [
+    "guanying-magnet"
+   ]
+  },
+  "panku-magnet": {
+   "key": "panku-magnet",
+   "source": "remote:config_site",
+   "module": "panku-magnet",
+   "hosts": [
+    "https://4k.pianku.online"
+   ],
+   "sites": [
+    "panku-magnet"
    ]
   },
   "cms-fhapi9-com": {

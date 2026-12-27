@@ -1,7 +1,7 @@
 name: daily-health-refresh
 
 # 每天北京时间 03:30（= UTC 19:30 前一天）探活并更新发布包
-# 远端 origin/main 是客户端读取的发布树（dist + README + .github/workflows + scripts/ci-publish-api.mjs），不是开发源码树。
+# 远端 origin/main 是客户端读取的发布树（dist + README + .github/workflows + scripts/ci-publish-api.mjs + 发布页刷新脚本 + 最小 seeds），不是开发源码树。
 # 探活工具随 dist/tools/health-probe.mjs 发布，Actions 检出后直接运行，无需安装依赖，也不下载任何 actions/*。
 #
 # 2026-12-18 抗网络故障改造：VPS → github.com:443 的 git 链路会建连后挂起/低速/超时（actions/checkout 的 git fetch 与 git push 均会失败），
@@ -11,6 +11,11 @@ name: daily-health-refresh
 #      不再执行任何 git fetch / git push / actions/checkout；提交后回读 ref 校验。
 # 2026-12-25：VPS 出口访问部分站点被 Cloudflare/风控拦（探活假阴性，站点被健康过滤下架）；新增 workflow_dispatch mode=cloud-preview
 #   在 GitHub 托管 ubuntu-latest 上只读对比探活结果（不提交），用于评估改用托管 runner 做每日探活。
+# 2026-12-26：VPS 定时 job 在探活前刷新 4K 发布页（check.js：guanying、qiwei；站点专用 HTML：panku、libvio、duoduo）：
+#   发布树带 scripts/refresh-release.mjs、release-pages.mjs、release-dist.mjs 与 seeds/4k-pan.json、seeds/remote/release-pages.json 时执行
+#   `node scripts/refresh-release.mjs --site guanying,qiwei,panku,libvio,duoduo --dist dist`，就地更新当前 dist 的 pools/catalog/manifest/version；
+#   随后 health-probe --apply 从新 catalog 重建 sites.json 并重算摘要，ci-publish-api 提交整个工作区。
+#   旧发布树缺工具/种子，或抓取/应用失败：只输出 ::warning:: 并沿用现有池继续探活，不阻断每日任务。
 on:
   schedule:
     - cron: "30 19 * * *"
@@ -78,6 +83,20 @@ jobs:
           node -v
           curl --version | head -1
           node -e "const v=require('./dist/version.json'); console.log('published version', v.version, 'sites', v.sitesVersion)"
+
+      - name: Refresh 4K release-page pools (guanying + qiwei + panku + libvio + duoduo, best effort)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! test -f scripts/refresh-release.mjs || ! test -f scripts/release-pages.mjs || ! test -f scripts/release-dist.mjs || ! test -f seeds/4k-pan.json || ! test -f seeds/remote/release-pages.json; then
+            echo "::warning::release-page refresh skipped: refresh scripts or seeds missing from published tree; continuing with existing pools"
+          else
+            if node scripts/refresh-release.mjs --site guanying,qiwei,panku,libvio,duoduo --dist dist; then
+              echo "[refresh-release] guanying + qiwei + panku + libvio + duoduo release-page pools refreshed in dist before health probe"
+            else
+              echo "::warning::release-page refresh failed, continuing with existing pools"
+            fi
+          fi
 
       - name: Probe all sites (health.json + filter sites.json to ok only)
         run: |

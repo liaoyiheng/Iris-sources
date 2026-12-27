@@ -1,0 +1,103 @@
+{
+  "updatedAt": "2026-12-26T16:51:59.518Z",
+  "sites": {
+    "guanying": {
+      "releasePage": "https://www.xn--ykq321c.com/",
+      "scriptUrl": "https://www.xn--ykq321c.com/check.js",
+      "source": "checkjs",
+      "hosts": [
+        "https://www.xn--wcv59z.com/",
+        "https://www.xn--kivn76b41nnhi.com/",
+        "https://www.xn--10vr61a3xc5x3b.com/",
+        "https://www.xn--vcsx1ip8b8w4i.com/",
+        "https://www.xn--74qz10cqsltibh40akss.com/",
+        "https://www.hgeme.com/",
+        "https://www.hgeme.net/",
+        "https://www.hgeme.org/"
+      ],
+      "fetchedAt": "2026-12-26T16:51:59.518Z"
+    },
+    "qiwei": {
+      "releasePage": "https://www.suigame.com/",
+      "scriptUrl": "https://www.suigame.com/check.js",
+      "source": "checkjs",
+      "hosts": [
+        "https://www.qmp4.com/",
+        "https://www.gmp4.com/",
+        "https://www.xn--7gqrnv16j.com/",
+        "https://www.75avi.com/",
+        "https://www.75mkv.com/",
+        "https://www.75dvd.com/",
+        "https://www.75film.com/",
+        "https://www.75dyw.com/"
+      ],
+      "fetchedAt": "2026-12-26T16:51:59.518Z"
+    },
+    "duoduo": {
+      "releasePage": "https://tv.yydsys.top/index.php/label/web.html",
+      "scriptUrl": "https://tv.yydsys.top/index.php/label/web.html",
+      "source": "duoduo-label",
+      "hosts": [
+        "https://tv.yydsys.top/",
+        "https://pan.yydsys.de/",
+        "https://tv.yydsys.cc/",
+        "https://tv.214521.xyz/"
+      ],
+      "fetchedAt": "2026-12-26T16:51:59.518Z"
+    },
+    "libvio": {
+      "releasePage": "https://ifabu.vip/",
+      "scriptUrl": "https://ifabu.vip/",
+      "source": "libvio-html",
+      "hosts": [
+        "https://libvio.host/",
+        "https://www.libvio.to/",
+        "https://libviobd.com/",
+        "https://www.libvio.pw/",
+        "https://www.libviohd.com/"
+      ],
+      "fetchedAt": "2026-12-26T16:51:59.518Z"
+    },
+    "panku": {
+      "releasePage": "https://fb.pianku.online/",
+      "scriptUrl": "https://fb.pianku.online/",
+      "source": "panku-html",
+      "hosts": [
+        "https://4k.pianku.online/",
+        "https://4k01.pianku.online/",
+        "https://4k02.pianku.online/",
+        "https://4k03.pianku.online/",
+        "https://nullbr111.pianku.online/",
+        "https://nullbr222.pianku.online/",
+        "https://nullbr333.pianku.online/"
+      ],
+      "fetchedAt": "2026-12-26T16:51:59.518Z"
+    }
+  },
+  "tier2": {
+    "101movies-pages-dev-62": {
+      "releasePage": "https://101go.pages.dev/",
+      "source": "101go-html",
+      "main": "https://101movies.cc/",
+      "backup": "https://101movies.pages.dev/",
+      "httpStatus": 200,
+      "title": "101Movies Guide",
+      "mainCurlStatus": "cloudflare-challenge-html",
+      "verifiedAt": "2026-12-27T01:46:38.676Z",
+      "refresh": "metadata-only",
+      "note": "发布页 101go.pages.dev 列 Main=101movies.cc、Backup=101movies.pages.dev；seeds.url 保持已验证的 pages.dev，101movies.cc 对 curl 返回 CF challenge；不进入 sites/pools/build，不自动改写 online url"
+    },
+    "yxxq25-cc-74": {
+      "releasePage": "https://www.yxxqvip.cc/",
+      "source": "yxxq-home-html",
+      "alternates": [
+        "https://www.yingxiangxingqiu.cc/"
+      ],
+      "httpStatus": 200,
+      "title": "线路导航",
+      "verifiedAt": "2026-12-27T01:46:38.676Z",
+      "refresh": "metadata-only",
+      "note": "www.yxxqvip.cc 与 www.yingxiangxingqiu.cc 返回字节一致的官方回家页（线路导航，页面自标 www.yxxqvip.cc · 官方回家页）；seeds.url 保持 www.yxxq25.cc（跳转壳），镜像发现由 yxxq.ts 处理；不进入 sites/pools/build"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "version": "2026.12.26.5",
- "generatedAt": "2026-12-26T08:33:27.310Z",
+ "version": "2026.12.27",
+ "generatedAt": "2026-12-27T02:03:04.558Z",
  "sites": [
   {
    "key": "wogg",
@@ -146,13 +146,14 @@
    ],
    "group": "4k-pan",
    "hosts": [
-    "https://www.xn--rhqp87dfoiv9a830g.com",
-    "https://www.xn--74qy8dk4drvg29x.com",
     "https://www.xn--wcv59z.com",
+    "https://www.xn--kivn76b41nnhi.com",
+    "https://www.xn--10vr61a3xc5x3b.com",
     "https://www.xn--vcsx1ip8b8w4i.com",
     "https://www.xn--74qz10cqsltibh40akss.com",
     "https://www.hgeme.com",
-    "https://www.xn--10vr61a3xc5x3b.com"
+    "https://www.hgeme.net",
+    "https://www.hgeme.org"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -190,9 +191,9 @@
    "group": "4k-pan",
    "hosts": [
     "https://tv.yydsys.top",
+    "https://pan.yydsys.de",
     "https://tv.yydsys.cc",
-    "https://tv.214521.xyz",
-    "https://pan.yydsys.de"
+    "https://tv.214521.xyz"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -303,14 +304,12 @@
    ],
    "group": "4k-pan",
    "hosts": [
-    "https://www.qwmp4.com",
-    "https://www.qwmkv.com",
-    "https://www.qwfilm.com",
-    "https://www.qwfun.com",
     "https://www.qmp4.com",
     "https://www.gmp4.com",
+    "https://www.xn--7gqrnv16j.com",
     "https://www.75avi.com",
     "https://www.75mkv.com",
+    "https://www.75dvd.com",
     "https://www.75film.com",
     "https://www.75dyw.com"
    ],
@@ -353,11 +352,10 @@
    ],
    "group": "4k-pan",
    "hosts": [
-    "https://www.libvio.pw",
-    "https://www.libvio.io",
-    "https://libviobd.com",
     "https://libvio.host",
     "https://www.libvio.to",
+    "https://libviobd.com",
+    "https://www.libvio.pw",
     "https://www.libviohd.com"
    ],
    "limits": {
@@ -737,6 +735,32 @@
    }
   },
   {
+   "key": "libvio-online",
+   "tier": 2,
+   "name": "LIBVIO",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "libvio-online",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.libviohd.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
    "key": "auete-video",
    "tier": 2,
    "name": "Auete影视",
@@ -964,6 +988,32 @@
    }
   },
   {
+   "key": "haohaokan",
+   "tier": 2,
+   "name": "好好看",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "haohaokan",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.hhkan2.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
    "key": "4kvm-cc-18",
    "tier": 2,
    "name": "4k影视",
@@ -1029,6 +1079,32 @@
    "group": "online",
    "hosts": [
     "https://www.lsjys11.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "dandanqi",
+   "tier": 2,
+   "name": "蛋蛋奇",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "dandanqi",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.dandanqi.cc"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -1132,7 +1208,7 @@
    "requiredPans": [],
    "group": "online",
    "hosts": [
-    "https://jianyunys.com"
+    "https://www.xmfyy.cc"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -1224,6 +1300,32 @@
    }
   },
   {
+   "key": "zhuiying",
+   "tier": 2,
+   "name": "追影",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "zhuiying",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://zhuiying3.cc"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
    "key": "dhvideo",
    "tier": 2,
    "name": "豆花电影网",
@@ -1300,6 +1402,32 @@
    "group": "online",
    "hosts": [
     "https://www.aipan.me"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "103-39-111-180-29",
+   "tier": 2,
+   "name": "可可影视",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "103-39-111-180-29",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.kkys14.com"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -1487,6 +1615,62 @@
     "url": "https://iris-relay.novelver.xyz/_relay",
     "token": "b6081db1a4f34af4bbda19dd585e0adb270c442b4d43553c"
    },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "qiwei-online",
+   "tier": 2,
+   "name": "七味 4K 在线",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "qiwei-online",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.75mkv.com"
+   ],
+   "ocrRelay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "b6081db1a4f34af4bbda19dd585e0adb270c442b4d43553c"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "guanying-online",
+   "tier": 2,
+   "name": "观影 4K 在线",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "guanying-online",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "online",
+   "hosts": [
+    "https://www.xn--wcv59z.com"
+   ],
    "limits": {
     "timeoutMs": 15000,
     "maxQps": 4,
@@ -1850,6 +2034,88 @@
    "group": "magnet",
    "hosts": [
     "https://acg.rip"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "qiwei-magnet",
+   "tier": 4,
+   "name": "七味磁力",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "qiwei-magnet",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://www.qmp4.com"
+   ],
+   "ocrRelay": {
+    "url": "https://iris-relay.novelver.xyz/_relay",
+    "token": "b6081db1a4f34af4bbda19dd585e0adb270c442b4d43553c"
+   },
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "guanying-magnet",
+   "tier": 4,
+   "name": "观影磁力",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "guanying-magnet",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://www.xn--wcv59z.com"
+   ],
+   "limits": {
+    "timeoutMs": 15000,
+    "maxQps": 4,
+    "maxPages": 3
+   },
+   "capabilities": {
+    "search": true,
+    "detail": true,
+    "play": true
+   }
+  },
+  {
+   "key": "panku-magnet",
+   "tier": 4,
+   "name": "盘库磁力",
+   "enabled": true,
+   "dialect": "ported",
+   "module": "panku-magnet",
+   "searchable": true,
+   "quickSearch": true,
+   "filterable": false,
+   "requiredPans": [],
+   "group": "magnet",
+   "hosts": [
+    "https://4k.pianku.online"
    ],
    "limits": {
     "timeoutMs": 15000,

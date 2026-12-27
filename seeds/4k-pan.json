@@ -1,0 +1,158 @@
+{
+  "generatedAt": "2026-12-15",
+  "source": "item.txt/config_site.json + 首页发布页扫描",
+  "sites": [
+    {
+      "key": "wogg",
+      "name": "💓‍玩偶┃4K💓‍",
+      "domains": [
+        "https://www.wogg.net/",
+        "https://www.wogg.live/",
+        "https://woggpan.888484.xyz/",
+        "https://woggpan.333232.xyz/"
+      ],
+      "releasePage": null,
+      "updateSource": "item.txt(config_site)"
+    },
+    {
+      "key": "huajuan",
+      "name": "💓花卷┃4K💓‍",
+      "domains": [
+        "https://www.hjzhencai.top/",
+        "https://www.huanjuanwp.shop/",
+        "https://www.guangyashe.top/"
+      ],
+      "releasePage": null,
+      "updateSource": "item.txt(config_site)"
+    },
+    {
+      "key": "muou",
+      "name": "💓木偶┃4K💓",
+      "domains": [
+        "http://333.333291.xyz/",
+        "https://666.666291.xyz/",
+        "https://www.muoua.top",
+        "http://123.666291.xyz/"
+      ],
+      "releasePage": null,
+      "updateSource": "item.txt(config_site)"
+    },
+    {
+      "key": "guanying",
+      "name": "💓‍观影┃4K💓‍",
+      "domains": [
+        "https://www.xn--wcv59z.com/",
+        "https://www.xn--kivn76b41nnhi.com/",
+        "https://www.xn--10vr61a3xc5x3b.com/",
+        "https://www.xn--vcsx1ip8b8w4i.com/",
+        "https://www.xn--74qz10cqsltibh40akss.com/",
+        "https://www.hgeme.com/",
+        "https://www.hgeme.net/",
+        "https://www.hgeme.org/"
+      ],
+      "releasePage": "https://www.xn--ykq321c.com/",
+      "updateSource": "releasePage"
+    },
+    {
+      "key": "duoduo",
+      "name": "💓多多┃4K💓",
+      "domains": [
+        "https://tv.yydsys.top/",
+        "https://pan.yydsys.de/",
+        "https://tv.yydsys.cc/",
+        "https://tv.214521.xyz/"
+      ],
+      "releasePage": "https://tv.yydsys.top/index.php/label/web.html",
+      "updateSource": "releasePage"
+    },
+    {
+      "key": "huban",
+      "name": "💓虎斑┃4K💓",
+      "domains": [
+        "http://103.40.14.172:16968/"
+      ],
+      "releasePage": null,
+      "updateSource": "item.txt(config_site)"
+    },
+    {
+      "key": "jutou",
+      "name": "💓剧透┃4K💓",
+      "domains": [
+        "https://1.star2.cn/"
+      ],
+      "releasePage": null,
+      "updateSource": "item.txt(config_site)"
+    },
+    {
+      "key": "qiwei",
+      "name": "七味 4K",
+      "domains": [
+        "https://www.qmp4.com/",
+        "https://www.gmp4.com/",
+        "https://www.xn--7gqrnv16j.com/",
+        "https://www.75avi.com/",
+        "https://www.75mkv.com/",
+        "https://www.75dvd.com/",
+        "https://www.75film.com/",
+        "https://www.75dyw.com/"
+      ],
+      "releasePage": "https://www.suigame.com/",
+      "updateSource": "releasePage"
+    },
+    {
+      "key": "libvio",
+      "name": "💓立播┃4K💓",
+      "domains": [
+        "https://libvio.host/",
+        "https://www.libvio.to/",
+        "https://libviobd.com/",
+        "https://www.libvio.pw/",
+        "https://www.libviohd.com/"
+      ],
+      "releasePage": "https://ifabu.vip/",
+      "updateSource": "releasePage"
+    },
+    {
+      "key": "panku",
+      "name": "💓盘库┃4K💓",
+      "domains": [
+        "https://4k.pianku.online/",
+        "https://4k01.pianku.online/",
+        "https://4k02.pianku.online/",
+        "https://4k03.pianku.online/",
+        "https://nullbr111.pianku.online/",
+        "https://nullbr222.pianku.online/",
+        "https://nullbr333.pianku.online/"
+      ],
+      "releasePage": "https://fb.pianku.online/",
+      "updateSource": "releasePage"
+    },
+    {
+      "key": "kuaiying",
+      "name": "💓快影┃4K💓",
+      "domains": [
+        "http://38.76.197.172:12521"
+      ],
+      "releasePage": null,
+      "updateSource": "item.txt(config_site)"
+    },
+    {
+      "key": "labi",
+      "name": "💓蜡笔┃4K💓",
+      "domains": [
+        "https://www.mmpanpan.site"
+      ],
+      "releasePage": null,
+      "updateSource": "item.txt(config_site)"
+    },
+    {
+      "key": "shandian",
+      "name": "shandian",
+      "domains": [
+        "http://shandian.blog"
+      ],
+      "releasePage": null,
+      "updateSource": "item.txt(config_site)"
+    }
+  ]
+}

@@ -17,10 +17,10 @@ seeds/       四类站点清单
   4k-pan.json / online.json / cms.json / magnet.json
   remote/    item.txt、config_site.json、String.txt、meta.json（4K 站公共配置）
 src/         引擎核心（engine、fetch、rules、types、pan 网盘中枢、sites/_base.ts）
-scripts/     refresh-config.mjs（拉配置）、publish.mjs / publish-remote.mjs（发布）
+scripts/     refresh-config.mjs（拉公共配置）、refresh-release.mjs / release-pages.mjs / release-dist.mjs（发布页刷新与就地更新 dist）、publish.mjs / publish-remote.mjs（发布）
 relay/       取页中继服务源码（VPS 上跑）
 debug/       按站点调试目录（debug/<站点 key>/）
-docs/        规范与契约：PORT_GUIDE、PACK-INTERFACE-CONTRACT、ARCHITECTURE、PAN-REGISTRY、REFRESH-CONFIG、RELAY
+docs/        规范与契约：PORT_GUIDE、PACK-INTERFACE-CONTRACT、ARCHITECTURE、PAN-REGISTRY、REFRESH-CONFIG、REFRESH-RELEASE、HEALTH-REFRESH、RELAY
 ```
 
 ## 两个入口约定
@@ -32,5 +32,8 @@ docs/        规范与契约：PORT_GUIDE、PACK-INTERFACE-CONTRACT、ARCHITECTU
 
 ```
 node scripts/refresh-config.mjs      拉 item.txt → config_site 域名池 → seeds/remote/
+node scripts/refresh-release.mjs     拉各站地址发布页（check.js / 站点专用 HTML）→ 回写 seeds 与发布页快照（已接入 guanying、qiwei、panku、libvio、duoduo）
 node scripts/publish.mjs --git       白名单发布 dist（不要 git add -A）
 ```
+
+每日 `health.yml` 的 VPS job 在探活前以 best-effort 方式运行 `refresh-release.mjs --site guanying,qiwei,panku,libvio,duoduo --dist dist`（缺工具/失败只 warning 并沿用旧池）；是否已在远端生效以首次 `publish.mjs --git` 为准，详见 `docs/REFRESH-RELEASE.md`。
