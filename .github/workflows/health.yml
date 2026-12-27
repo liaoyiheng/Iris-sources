@@ -162,9 +162,9 @@ jobs:
           curl --version | head -1
           uname -a
 
-        - name: Probe all sites (cloud preview; no publish)
-          run: |
-            node dist/tools/health-probe.mjs --dist dist --concurrency 6
+      - name: Probe all sites (cloud preview; no publish)
+        run: |
+          node dist/tools/health-probe.mjs --dist dist --concurrency 6
 
       - name: Print cloud preview summary
         if: always()
