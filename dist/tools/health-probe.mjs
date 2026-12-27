@@ -17433,6 +17433,8 @@ function parseLegacyRss(text3) {
 
 // src/engine/sites/cms/maccms.ts
 var SEARCH_ACTIONS = ["detail", "videolist", "list"];
+var SEARCH_MAX_ROUNDS = 2;
+var EMPTY_LIST_REASON = "接口返回空列表";
 var DETAIL_ACTIONS = ["detail", "videolist", "list"];
 var MEDIA_EXTENSIONS2 = /* @__PURE__ */ new Set([
   "m3u8",
@@ -17693,49 +17695,64 @@ async function search6(ctx, wd, pg) {
   const pageNo = normalizePage(pg);
   let lastReason = "";
   let emptyResult = null;
-  for (const ac of SEARCH_ACTIONS) {
-    const url = apiUrl(ctx, [
-      ["ac", ac],
-      ["wd", keyword],
-      ["pg", pageNo]
-    ]);
-    let body;
-    try {
-      body = await fetchBody(ctx, url);
-    } catch (e) {
-      if (isActionSpecificHttpError(e)) {
+  let nonEmptyFailureReason = "";
+  for (let round = 0; round < SEARCH_MAX_ROUNDS; round += 1) {
+    let roundAllEmpty = true;
+    let roundSawExplicitEmpty = false;
+    for (const ac of SEARCH_ACTIONS) {
+      const url = apiUrl(ctx, [
+        ["ac", ac],
+        ["wd", keyword],
+        ["pg", pageNo]
+      ]);
+      let body;
+      try {
+        body = await fetchBody(ctx, url);
+      } catch (e) {
+        if (isActionSpecificHttpError(e)) {
+          lastReason = messageOf(e);
+          roundAllEmpty = false;
+          continue;
+        }
+        throw e;
+      }
+      let env;
+      try {
+        env = decodePayload(body, ctx.site.key);
+      } catch (e) {
         lastReason = messageOf(e);
+        roundAllEmpty = false;
+        if (looksLikeDocumentError(body)) throw e;
         continue;
       }
-      throw e;
+      if (env.list.length === 0) {
+        if (pageNo > 1) return resultFromEnvelope(env, pageNo, []);
+        emptyResult = resultFromEnvelope(env, pageNo, []);
+        lastReason = EMPTY_LIST_REASON;
+        if (env.explicitEmpty) roundSawExplicitEmpty = true;
+        continue;
+      }
+      roundAllEmpty = false;
+      const items = env.list.map((v) => buildVod(v)).filter((v) => v !== null);
+      if (items.length === 0) {
+        lastReason = "接口返回的条目缺少 vod_id 或 vod_name";
+        nonEmptyFailureReason = lastReason;
+        continue;
+      }
+      if (!items.some((v) => isRelevantTitle(v.vod_name, keyword))) {
+        lastReason = `接口忽略关键词（返回 ${items.length} 条内容，标题均与“${keyword}”无关）`;
+        nonEmptyFailureReason = lastReason;
+        continue;
+      }
+      return resultFromEnvelope(env, pageNo, items);
     }
-    let env;
-    try {
-      env = decodePayload(body, ctx.site.key);
-    } catch (e) {
-      lastReason = messageOf(e);
-      if (looksLikeDocumentError(body)) throw e;
-      continue;
-    }
-    if (env.list.length === 0) {
-      if (env.explicitEmpty || pageNo > 1) return resultFromEnvelope(env, pageNo, []);
-      emptyResult = resultFromEnvelope(env, pageNo, []);
-      lastReason = "接口返回空列表";
-      continue;
-    }
-    const items = env.list.map((v) => buildVod(v)).filter((v) => v !== null);
-    if (items.length === 0) {
-      lastReason = "接口返回的条目缺少 vod_id 或 vod_name";
-      continue;
-    }
-    if (!items.some((v) => isRelevantTitle(v.vod_name, keyword))) {
-      lastReason = `接口忽略关键词（返回 ${items.length} 条内容，标题均与“${keyword}”无关）`;
-      continue;
-    }
-    return resultFromEnvelope(env, pageNo, items);
+    if (pageNo > 1 || !roundAllEmpty || !roundSawExplicitEmpty || round + 1 >= SEARCH_MAX_ROUNDS) break;
+  }
+  if (nonEmptyFailureReason) {
+    throw siteUnavailable(`${ctx.site.key} 搜索失败：${nonEmptyFailureReason}`);
   }
   if (emptyResult) {
-    return lastReason === "接口返回空列表" ? { ...emptyResult, message: "未找到匹配内容" } : emptyResult;
+    return lastReason === EMPTY_LIST_REASON ? { ...emptyResult, message: "未找到匹配内容" } : emptyResult;
   }
   throw siteUnavailable(`${ctx.site.key} 搜索失败：${lastReason || "接口无有效响应"}`);
 }
@@ -18575,12 +18592,55 @@ async function search8(ctx, wd, pg) {
   if (!kw) return { page: pageNo, pagecount: 1, list: [] };
   const rawBase = baseUrlOf(ctx);
   try {
-    const path3 = pageNo > 1 ? `/?s=${encodeURIComponent(kw)}&paged=${pageNo}` : `/?s=${encodeURIComponent(kw)}`;
+    const path3 = pageNo > 1 ? `/page/${pageNo}?s=${encodeURIComponent(kw)}` : `/?s=${encodeURIComponent(kw)}`;
     const page = await fetchHtml(ctx, path3, { referer: `${rawBase}/` });
     const list = parsePostCards(page.html, page.base || originOfUrl2(rawBase));
     return { page: pageNo, pagecount: inferPageCount5(page.html, pageNo, { itemCount: list.length }), list };
   } catch (e) {
     return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: errorText2(e) };
+  }
+}
+function parsePostId(html) {
+  return /"postId"\s*:\s*"(\d+)"/i.exec(html)?.[1] ?? /btwpc_(\d+)\s*=/.exec(html)?.[1] ?? "";
+}
+function downEntryName(rawLabel, rawTitle) {
+  let name = cleanText(rawLabel).replace(/\s*下载页面\s*$/i, "").trim();
+  if (!name) {
+    name = cleanText(rawTitle).replace(/^点击进入\s*/i, "").replace(/\s*下载页面\s*$/i, "").trim();
+  }
+  return name;
+}
+async function resolveDownPhp(ctx, href, detailUrl, postId) {
+  const absolute = absoluteUrl2(originOfUrl2(detailUrl), href);
+  const cookie = postId ? `btwpc_${postId}=${postId}` : "";
+  try {
+    const page = await fetchHtml(ctx, absolute, {
+      referer: detailUrl,
+      timeoutMs: 15e3,
+      ...cookie ? { headers: { Cookie: cookie } } : {}
+    });
+    const fileId = /file_id\s*:\s*["'](\d+)["']/i.exec(page.html)?.[1] ?? "";
+    const fc = /fc\s*:\s*["']([^"']+)["']/i.exec(page.html)?.[1] ?? "";
+    if (!fileId || !fc) return null;
+    const callPath = /url\s*:\s*["']([^"']*callfile\.php[^"']*)["']/i.exec(page.html)?.[1] ?? "/callfile/callfile.php";
+    const callUrl = absoluteUrl2(originOfUrl2(page.finalUrl || absolute), callPath);
+    const body = `file_id=${encodeURIComponent(fileId)}&fc=${encodeURIComponent(fc)}`;
+    const res = await postText(ctx, callUrl, body, page.finalUrl || absolute, {
+      "X-Requested-With": "XMLHttpRequest",
+      Accept: "application/json, text/javascript, */*; q=0.01",
+      ...cookie ? { Cookie: cookie } : {}
+    }, 15e3);
+    let data;
+    try {
+      data = JSON.parse(res.html.trim());
+    } catch {
+      return null;
+    }
+    if (Number(data.error) !== 0 || typeof data.down !== "string") return null;
+    const url = normalizeMagnet(data.down);
+    return /^magnet:\?/i.test(url) && magnetKey(url) ? { name: "", url } : null;
+  } catch {
+    return null;
   }
 }
 async function detail8(ctx, id) {
@@ -18595,7 +18655,25 @@ async function detail8(ctx, id) {
     const title = cleanText(firstMatch(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i, html)) || cleanText(firstMatch(/<title[^>]*>([\s\S]*?)<\/title>/i, html)).replace(/_BT世界网.*$/, "");
     const mainPicTag = /<div\b[^>]*id=["']mainpic["'][^>]*>[\s\S]*?(<img\b[^>]*>)/i.exec(html)?.[1] ?? "";
     const pic = mainPicTag ? tagAttrs(mainPicTag).src ?? "" : "";
-    const entries = extractMagnetEntries(html);
+    let entries = extractMagnetEntries(html);
+    if (entries.length === 0 && /\/down\.php\?/i.test(html)) {
+      const postId = parsePostId(html);
+      const seen = /* @__PURE__ */ new Set();
+      const resolved = [];
+      for (const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+        const attrs = tagAttrs(`<a ${m[1] ?? ""}>`);
+        const href = (attrs.href ?? "").trim();
+        if (!/\/down\.php\?/i.test(href)) continue;
+        const item = await resolveDownPhp(ctx, href, page.finalUrl || url, postId);
+        if (!item) continue;
+        const key = magnetKey(item.url);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        item.name = downEntryName(m[2] ?? "", attrs.title ?? "");
+        resolved.push(item);
+      }
+      entries = resolved;
+    }
     return { list: [detailFromEntries(raw, title, absoluteUrl2(page.base || base2, pic), entries)] };
   } catch (e) {
     return { list: [], message: errorText2(e) };
@@ -18640,10 +18718,15 @@ async function search9(ctx, wd, pg) {
   const pageNo = Math.max(1, Math.floor(Number(pg) || 1));
   if (!kw) return { page: pageNo, pagecount: 1, list: [] };
   try {
-    const path3 = `/search/${encodeURIComponent(kw)}${pageNo > 1 ? `/page/${pageNo}` : ""}`;
+    const path3 = `/search/${encodeURIComponent(kw)}${pageNo > 1 ? `/${pageNo}` : ""}`;
     const page = await fetchHtml(ctx, path3, { referer: `${baseUrlOf(ctx)}/` });
     const list = parseSearchCards(page.html, page.base || baseUrlOf(ctx));
-    return { page: pageNo, pagecount: inferPageCount5(page.html, pageNo, { itemCount: list.length }), list };
+    let maxPage2 = 0;
+    for (const m of page.html.matchAll(/\/search\/[^"'?#\s]+\/(\d+)(?=["'?#\s]|$)/gi)) {
+      maxPage2 = Math.max(maxPage2, Number(m[1]) || 0);
+    }
+    const pagecount = Math.max(maxPage2, inferPageCount5(page.html, pageNo, { itemCount: list.length }));
+    return { page: pageNo, pagecount, list };
   } catch (e) {
     return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: errorText2(e) };
   }
@@ -18720,11 +18803,9 @@ async function detail9(ctx, id) {
 async function play9(ctx, tok) {
   const direct = directPlay(tok);
   if (direct) return direct;
-  const raw = String(tok ?? "").trim().split(/\$\$\$|#/)[0]?.trim() ?? "";
-  let path3 = "";
-  if (raw.startsWith("tdown:")) path3 = raw.slice(6);
-  else if (/^\/tdown\/\d+\.html$/i.test(raw)) path3 = raw;
-  if (!/^\/tdown\/\d+\.html$/i.test(path3)) return playMissing("磁力令牌无效");
+  const found = /(?:tdown:)?\/tdown\/\d+\.html/i.exec(String(tok ?? ""));
+  if (!found) return playMissing("磁力令牌无效");
+  const path3 = found[0].replace(/^tdown:/i, "");
   try {
     const magnet = await resolveTdown(ctx, path3, `${originOfUrl2(baseUrlOf(ctx))}/`);
     return magnet ? { parse: 0, url: magnet } : playMissing("下载页未找到磁力链接");
@@ -18784,7 +18865,8 @@ async function search10(ctx, wd, pg) {
       timeoutMs: 18e3
     });
     const list = parseSearchRows(page.html, page.base || baseUrlOf(ctx));
-    return { page: pageNo, pagecount: inferPageCount5(page.html, pageNo, { itemCount: list.length }), list };
+    const pagecount = inferPageCount5(page.html, 1, { itemCount: list.length });
+    return { page: pageNo, pagecount, list };
   } catch (e) {
     return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: errorText2(e) };
   }
@@ -18856,6 +18938,38 @@ var dianyinggang = { search: search10, detail: detail10, play: play10 };
 
 // src/engine/sites/magnet/cilixiong.ts
 var PAGE_SIZE7 = 20;
+var SEARCH_TIMEOUT_MS = 3e4;
+var PAGED_TIMEOUT_MS = 3e4;
+var DETAIL_TIMEOUT_MS = 3e4;
+function parseSearchPager(html, origin, itemCount) {
+  const links = /* @__PURE__ */ new Map();
+  for (const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const attrs = tagAttrs(`<a ${m[1] ?? ""}>`);
+    const href = (attrs.href ?? "").trim();
+    if (!/\/e\/search\/result\/index\.php\?/i.test(href)) continue;
+    const label = cleanText(m[2] ?? "");
+    if (!/^\d+$/.test(label)) continue;
+    const page = Number(label);
+    if (!Number.isInteger(page) || page < 1 || links.has(page)) continue;
+    links.set(page, absoluteUrl2(origin, href));
+  }
+  let lastLabel = 1;
+  for (const page of links.keys()) if (page > lastLabel) lastLabel = page;
+  const pagecount = Math.max(inferPageCount5(html, 1, { itemCount, pageSize: PAGE_SIZE7 }), lastLabel);
+  return { pagecount, hrefFor: (page) => links.get(page) ?? "" };
+}
+async function postSearch(ctx, origin, body) {
+  let lastError = new Error("磁力熊搜索请求失败");
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      return await postText(ctx, `${origin}/e/search/index.php`, body, `${origin}/`, {}, SEARCH_TIMEOUT_MS);
+    } catch (e) {
+      lastError = e;
+      if (isCancelledError(e)) break;
+    }
+  }
+  throw lastError;
+}
 function parseSearchCards2(html, base2) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
@@ -18887,33 +19001,22 @@ async function search11(ctx, wd, pg) {
   const origin = originOfUrl2(ctx.site.hosts?.[0] ?? "") || String(ctx.site.hosts?.[0] ?? "").replace(/\/+$/, "");
   try {
     const body = `classid=${encodeURIComponent("1,2")}&show=title&tempid=1&keyboard=${encodeURIComponent(kw)}&page=${pageNo}`;
-    let page = await postText(ctx, `${origin}/e/search/index.php`, body, `${origin}/`, {}, 25e3);
-    let html = page.html;
-    let base2 = page.base || origin;
-    if (pageNo > 1) {
-      const searchid = /[?&]searchid=(\d+)/i.exec(page.finalUrl || "")?.[1] ?? /[?&](?:amp;)?searchid=(\d+)/i.exec(html)?.[1] ?? "";
-      if (searchid) {
-        try {
-          const paged = await fetchHtml(
-            ctx,
-            `${origin}/e/search/result/index.php?page=${pageNo}&searchid=${searchid}`,
-            { referer: page.finalUrl || `${origin}/`, timeoutMs: 28e3 }
-          );
-          if (paged.html) {
-            page = paged;
-            html = paged.html;
-            base2 = paged.base || base2;
-          }
-        } catch {
-        }
-      }
+    const first = await postSearch(ctx, origin, body);
+    const firstList = parseSearchCards2(first.html, first.base || origin);
+    const pager = parseSearchPager(first.html, origin, firstList.length);
+    if (pageNo === 1) return { page: 1, pagecount: pager.pagecount, list: firstList };
+    const target = pager.hrefFor(pageNo);
+    if (!target) return { page: pageNo, pagecount: pager.pagecount, list: [] };
+    try {
+      const paged = await fetchHtml(ctx, target, {
+        referer: first.finalUrl || `${origin}/`,
+        timeoutMs: PAGED_TIMEOUT_MS
+      });
+      const list = parseSearchCards2(paged.html, paged.base || origin);
+      return { page: pageNo, pagecount: pager.pagecount, list };
+    } catch (e) {
+      return { page: pageNo, pagecount: pager.pagecount, list: [], error_code: "SITE_UNAVAILABLE", message: errorText2(e) };
     }
-    const list = parseSearchCards2(html, base2);
-    return {
-      page: pageNo,
-      pagecount: inferPageCount5(html, pageNo, { itemCount: list.length, pageSize: PAGE_SIZE7 }),
-      list
-    };
   } catch (e) {
     return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: errorText2(e) };
   }
@@ -18929,7 +19032,18 @@ async function detail11(ctx, id) {
   if (!resolvedUrl) return { list: [], error_code: "SITE_UNAVAILABLE", message: DOMAIN_BOUNDARY_MESSAGE };
   url = resolvedUrl;
   try {
-    const page = await fetchHtml(ctx, url, { referer: `${originOfUrl2(url)}/`, timeoutMs: 28e3 });
+    let page = null;
+    let lastError = new Error("磁力熊详情请求失败");
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        page = await fetchHtml(ctx, url, { referer: `${originOfUrl2(url)}/`, timeoutMs: DETAIL_TIMEOUT_MS });
+        break;
+      } catch (e) {
+        lastError = e;
+        if (isCancelledError(e)) break;
+      }
+    }
+    if (!page) throw lastError;
     const html = page.html;
     const title = cleanText(firstMatch(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i, html)) || cleanText(firstMatch(/<title[^>]*>([\s\S]*?)<\/title>/i, html)).replace(/\s*[-–—|]\s*磁力熊.*$/i, "");
     let pic = metaContent3(html, "og:image");
@@ -18949,8 +19063,110 @@ async function play11(_ctx, tok) {
 var cilixiong = { search: search11, detail: detail11, play: play11 };
 
 // src/engine/sites/magnet/ciligou.ts
+init_net();
 var originCache = /* @__PURE__ */ new Map();
 var ORIGIN_TTL = 30 * 60 * 1e3;
+var challengeCache = /* @__PURE__ */ new Map();
+var CHALLENGE_TTL = 15 * 60 * 1e3;
+function mergeCookies3(prev, setCookies) {
+  if (!setCookies?.length) return prev;
+  const pairs = /* @__PURE__ */ new Map();
+  for (const part of prev.split("; ").filter(Boolean)) {
+    const i = part.indexOf("=");
+    if (i > 0) pairs.set(part.slice(0, i), part.slice(i + 1));
+  }
+  for (const sc of setCookies) {
+    const first = sc.split(";")[0]?.trim() ?? "";
+    const i = first.indexOf("=");
+    if (i > 0) pairs.set(first.slice(0, i), first.slice(i + 1));
+  }
+  return [...pairs.entries()].map(([k, v]) => `${k}=${v}`).join("; ");
+}
+function isChallengeHtml(html) {
+  return /cf-im-under-attack|challenge-c|act=challenge|请点击下面按钮以继续访问/i.test(html);
+}
+async function ensureChallengeCookie(ctx, origin, force = false) {
+  const hit = challengeCache.get(origin);
+  if (!force && hit && hit.exp > Date.now()) return hit.cookie;
+  const baseHeaders3 = {
+    "User-Agent": MAGNET_UA,
+    Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.5"
+  };
+  const first = await request(`${origin}/`, {
+    headers: baseHeaders3,
+    timeoutMs: 16e3,
+    retries: 0,
+    cancelToken: ctx.cancelToken
+  });
+  if (first.status < 200 || first.status >= 400) throw new Error(`磁力狗验证页获取失败 status=${first.status}`);
+  let cookie = mergeCookies3("", first.setCookies);
+  if (isChallengeHtml(first.body)) {
+    const posted = await request(`${origin}/`, {
+      method: "POST",
+      headers: {
+        ...baseHeaders3,
+        "Content-Type": "application/x-www-form-urlencoded",
+        Origin: origin,
+        Referer: `${origin}/`,
+        ...cookie ? { Cookie: cookie } : {}
+      },
+      body: "act=challenge",
+      timeoutMs: 16e3,
+      retries: 0,
+      cancelToken: ctx.cancelToken
+    });
+    if (posted.status < 200 || posted.status >= 400) throw new Error(`磁力狗访问验证提交失败 status=${posted.status}`);
+    cookie = mergeCookies3(cookie, posted.setCookies);
+    let ok = false;
+    try {
+      ok = Number(JSON.parse(posted.body).code) === 1;
+    } catch {
+      ok = false;
+    }
+    if (!ok) throw new Error("磁力狗访问验证返回异常");
+    const home = await request(`${origin}/`, {
+      headers: { ...baseHeaders3, ...cookie ? { Cookie: cookie } : {} },
+      timeoutMs: 16e3,
+      retries: 0,
+      cancelToken: ctx.cancelToken
+    });
+    if (home.status < 200 || home.status >= 400 || isChallengeHtml(home.body)) {
+      throw new Error("磁力狗访问验证未通过");
+    }
+    cookie = mergeCookies3(cookie, home.setCookies);
+  }
+  challengeCache.set(origin, { cookie, exp: Date.now() + CHALLENGE_TTL });
+  return cookie;
+}
+async function fetchOriginHtml(ctx, origin, path3, referer, timeoutMs) {
+  const target = `${origin}${path3}`;
+  const get2 = async (cookie2) => {
+    const res = await request(target, {
+      headers: {
+        "User-Agent": MAGNET_UA,
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.5",
+        Referer: referer,
+        ...cookie2 ? { Cookie: cookie2 } : {}
+      },
+      timeoutMs,
+      retries: 0,
+      cancelToken: ctx.cancelToken
+    });
+    if (res.status < 200 || res.status >= 400 || !res.body) throw new Error(`磁力狗页面获取失败 status=${res.status}`);
+    const finalUrl = res.url || target;
+    return { html: res.body, base: originOfUrl2(finalUrl) || origin, finalUrl, truncated: res.truncated };
+  };
+  let cookie = await ensureChallengeCookie(ctx, origin);
+  let page = await get2(cookie);
+  if (isChallengeHtml(page.html)) {
+    cookie = await ensureChallengeCookie(ctx, origin, true);
+    page = await get2(cookie);
+  }
+  if (isChallengeHtml(page.html)) throw new Error("磁力狗访问验证未通过");
+  return page;
+}
 function decodeJump(html) {
   const token = /window\.atob\s*\(\s*["']([^"']+)["']\s*\)/i.exec(html)?.[1] ?? "";
   if (!token) return "";
@@ -19007,8 +19223,12 @@ function parseSearch(html, origin) {
     });
   }
   const total = Number(firstMatch(/相关结果\s*(\d+)\s*个/i, html) || "0");
-  const perPage = out.length || 12;
-  const pagecount = total > 0 ? Math.max(1, Math.ceil(total / perPage)) : 1;
+  const pager = firstMatch(/<ul\b[^>]*class=["'][^"']*\bpagination\b[^"']*["'][^>]*>([\s\S]*?)<\/ul>/i, html);
+  let maxPage2 = 0;
+  for (const m of pager.matchAll(/[?&](?:amp;)?p=(\d+)/gi)) {
+    maxPage2 = Math.max(maxPage2, Number(m[1]) || 0);
+  }
+  const pagecount = Math.max(1, maxPage2 || (total > 0 ? Math.ceil(total / 12) : 1));
   return { list: out, pagecount };
 }
 async function search12(ctx, wd, pg) {
@@ -19018,8 +19238,8 @@ async function search12(ctx, wd, pg) {
   try {
     const origin = await resolveOrigin(ctx);
     const word = b64encode(kw).replace(/=+$/, "");
-    const path3 = `${origin}/search?word=${encodeURIComponent(word)}&sort=time${pageNo > 1 ? `&p=${pageNo}` : ""}`;
-    const page = await fetchHtml(ctx, path3, { referer: `${origin}/`, timeoutMs: 16e3 });
+    const path3 = `/search?word=${encodeURIComponent(word)}&sort=time${pageNo > 1 ? `&p=${pageNo}` : ""}`;
+    const page = await fetchOriginHtml(ctx, origin, path3, `${origin}/`, 16e3);
     const parsed = parseSearch(page.html, origin);
     return { page: pageNo, pagecount: parsed.pagecount, list: parsed.list };
   } catch (e) {
@@ -19035,7 +19255,8 @@ async function detail12(ctx, id) {
     if (/^[a-z0-9]{12,}$/i.test(raw)) candidate = `${origin}/information/${raw}`;
     const url = resolveDetailUrl(ctx, candidate, [origin]);
     if (!url) return { list: [], error_code: "SITE_UNAVAILABLE", message: DOMAIN_BOUNDARY_MESSAGE };
-    const page = await fetchHtml(ctx, url, { referer: `${origin}/`, timeoutMs: 18e3 });
+    const targetOrigin = originOfUrl2(url);
+    const page = await fetchOriginHtml(ctx, targetOrigin, url.slice(targetOrigin.length) || "/", `${origin}/`, 18e3);
     const html = page.html;
     const title = cleanText(firstMatch(/<h1\b[^>]*class=["'][^"']*\bInformation_title\b[^"']*["'][^>]*>([\s\S]*?)<\/h1>/i, html)) || cleanText(firstMatch(/<title[^>]*>([\s\S]*?)<\/title>/i, html)).replace(/\s*[-–—|]\s*磁力狗.*$/i, "");
     const magnets = extractMagnets(html);
@@ -19090,6 +19311,8 @@ async function search13(ctx, wd, pg) {
       timeoutMs: 14e3
     });
     const list = parseSearch2(page.html, page.base || base2);
+    const firstPageCount = inferPageCount5(page.html, 1, { itemCount: list.length });
+    if (firstPageCount <= 1) return { page: 1, pagecount: 1, list };
     return { page: pageNo, pagecount: inferPageCount5(page.html, pageNo, { itemCount: list.length }), list };
   } catch (e) {
     return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: errorText2(e) };
@@ -19111,7 +19334,9 @@ function parseBtRows(html) {
 async function resolveBt(ctx, base2, path3) {
   const url = absoluteUrl2(base2, path3);
   const page = await fetchHtml(ctx, url, { referer: `${base2}/`, timeoutMs: 14e3 });
-  const magnet = extractMagnets(page.html)[0] ?? "";
+  const textarea = firstMatch(/<textarea\b[^>]*\bid=["']link-input["'][^>]*>([\s\S]*?)<\/textarea>/i, page.html);
+  const full = textarea ? normalizeMagnet(textarea).replace(/#/g, "%23") : "";
+  const magnet = /^magnet:\?/i.test(full) && magnetKey(full) ? full : extractMagnets(page.html)[0] ?? "";
   const rawTitle = cleanText(firstMatch(/<title[^>]*>([\s\S]*?)<\/title>/i, page.html));
   const title = rawTitle.replace(/\s*[-–—|]\s*磁力下载\s*[-–—|]\s*美剧粉\s*$/i, "").trim();
   return { magnet, title };
@@ -19181,7 +19406,15 @@ async function detail13(ctx, id) {
         return { name: row.label, token: `bt:${row.path}` };
       }
     }));
-    const playlist = makeTokenPlaylist(resolved);
+    const unique = [];
+    const seenKeys = /* @__PURE__ */ new Set();
+    for (const item of resolved) {
+      const key = magnetKey(item.token) || `token:${item.token}`;
+      if (seenKeys.has(key)) continue;
+      seenKeys.add(key);
+      unique.push(item);
+    }
+    const playlist = makeTokenPlaylist(unique);
     if (playlist) {
       vod.vod_play_from = "磁力";
       vod.vod_play_url = playlist;
@@ -19195,7 +19428,9 @@ async function detail13(ctx, id) {
 async function play13(ctx, tok) {
   const direct = directPlay(tok);
   if (direct) return direct;
-  const raw = String(tok ?? "").trim().split(/\$\$\$|#/)[0]?.trim() ?? "";
+  const rawRow = String(tok ?? "").trim().split(/\$\$\$|#/)[0]?.trim() ?? "";
+  const dollar = rawRow.lastIndexOf("$");
+  const raw = dollar >= 0 ? rawRow.slice(dollar + 1).trim() : rawRow;
   let path3 = "";
   if (raw.startsWith("bt:")) path3 = raw.slice(3);
   else if (/^\/bt\/\d+\.html$/i.test(raw)) path3 = raw;
@@ -19235,16 +19470,86 @@ function parseSearch3(html, base2) {
   }
   return out;
 }
+function formatSize4(bytes) {
+  const n = Number(bytes);
+  if (!Number.isFinite(n) || n <= 0) return "0 B";
+  const units = ["B", "KB", "MB", "GB", "TB"];
+  const i = Math.min(Math.floor(Math.log(n) / Math.log(1024)), units.length - 1);
+  const value2 = n / 1024 ** i;
+  const digits = i >= 3 ? 2 : i >= 2 ? 1 : 0;
+  return `${value2.toFixed(digits)} ${units[i]}`;
+}
+function parseApiSearch(payload, pageNo = 1) {
+  if (!payload || typeof payload !== "object") return null;
+  const data = payload.data;
+  if (!data || typeof data !== "object") return null;
+  const rawItems = data.items;
+  if (!Array.isArray(rawItems)) return null;
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const raw of rawItems) {
+    const id = Number(raw?.id);
+    const title = cleanText(String(raw?.title ?? ""));
+    if (!Number.isFinite(id) || id <= 0 || !title || seen.has(String(id))) continue;
+    seen.add(String(id));
+    const size = raw?.content_size_bytes;
+    out.push({
+      vod_id: `/t/${Math.floor(id)}`,
+      vod_name: title,
+      ...Number.isFinite(Number(size)) && Number(size) > 0 ? { vod_remarks: formatSize4(size) } : {}
+    });
+  }
+  const pagination = data.pagination;
+  const total = Math.floor(Number(pagination?.total_pages));
+  let pagecount = Number.isFinite(total) && total > 0 ? total : 1;
+  if (!(Number.isFinite(total) && total > 0)) {
+    if (pagination?.has_next === true) pagecount = Math.max(pagecount, pageNo + 1);
+    const nextUrl = String(pagination?.next_url ?? "");
+    const nextPage = /(?:[?&]page=|\/page\/)(\d+)/.exec(nextUrl)?.[1];
+    if (nextPage) pagecount = Math.max(pagecount, Number(nextPage) || 0);
+  }
+  return { list: out, pagecount };
+}
 async function search14(ctx, wd, pg) {
   const kw = String(wd ?? "").trim();
   const pageNo = Math.max(1, Math.floor(Number(pg) || 1));
   if (!kw) return { page: pageNo, pagecount: 1, list: [] };
   const base2 = baseUrlOf(ctx);
   try {
-    const path3 = `/?term=${encodeURIComponent(kw)}${pageNo > 1 ? `&page=${pageNo}` : ""}`;
-    const page = await fetchHtml(ctx, path3, { referer: `${base2}/`, timeoutMs: 16e3 });
-    const list = parseSearch3(page.html, page.base || base2);
-    return { page: pageNo, pagecount: inferPageCount5(page.html, pageNo, { itemCount: list.length }), list };
+    const query = `${encodeURIComponent(kw)}${pageNo > 1 ? `&page=${pageNo}` : ""}`;
+    const api2 = await fetchHtml(ctx, `/api/public/posts?term=${query}`, {
+      referer: `${base2}/`,
+      headers: { Accept: "application/json, text/plain, */*" },
+      timeoutMs: 16e3
+    });
+    let payload = null;
+    try {
+      payload = JSON.parse(api2.html);
+    } catch {
+      payload = null;
+    }
+    const parsed = parseApiSearch(payload, pageNo);
+    if (parsed) {
+      let pagecount = parsed.pagecount;
+      const pagination = payload?.data?.pagination;
+      if (pagination?.total_pages == null) {
+        try {
+          const countPage = await fetchHtml(ctx, `/api/public/posts?term=${encodeURIComponent(kw)}&count=1`, {
+            referer: `${base2}/`,
+            headers: { Accept: "application/json, text/plain, */*" },
+            timeoutMs: 16e3
+          });
+          const countPayload = JSON.parse(countPage.html);
+          const total = Math.floor(Number(countPayload?.data?.total_pages));
+          if (Number.isFinite(total) && total > 0) pagecount = Math.max(pagecount, total);
+        } catch {
+        }
+      }
+      return { page: pageNo, pagecount, list: parsed.list };
+    }
+    const legacy = await fetchHtml(ctx, `/?term=${query}`, { referer: `${base2}/`, timeoutMs: 16e3 });
+    const list = parseSearch3(legacy.html, legacy.base || base2);
+    return { page: pageNo, pagecount: inferPageCount5(legacy.html, pageNo, { itemCount: list.length }), list };
   } catch (e) {
     return { page: pageNo, pagecount: pageNo, list: [], error_code: "SITE_UNAVAILABLE", message: errorText2(e) };
   }
@@ -19268,6 +19573,42 @@ async function detail14(ctx, id) {
   try {
     const page = await fetchHtml(ctx, url, { referer: `${origin}/`, timeoutMs: 18e3 });
     const html = page.html;
+    const legacyHtml = /<a\b[^>]*href=["'][^"']+\.torrent(?:\?[^"']*)?["']/i.test(html) || /\bpost-show-content\b/i.test(html);
+    if (!legacyHtml && numeric) {
+      const apiUrl2 = `${origin}/api/public/posts/${numeric}`;
+      if (!isUrlAllowed(apiUrl2, allowedOriginsFor(ctx))) {
+        return { list: [detailFromEntries(raw, "", "", [])], message: "详情接口不在站点允许域名内" };
+      }
+      const api2 = await fetchHtml(ctx, apiUrl2, {
+        referer: url,
+        headers: { Accept: "application/json, text/plain, */*" },
+        timeoutMs: 16e3
+      });
+      let data = null;
+      try {
+        const payload = JSON.parse(api2.html);
+        data = payload?.data && typeof payload.data === "object" ? payload.data : null;
+      } catch {
+        data = null;
+      }
+      if (!data) return { list: [detailFromEntries(raw, "", "", [])], message: "ACG 详情接口返回非 JSON" };
+      const title2 = cleanText(String(data.title ?? ""));
+      const torrentUrl2 = `${origin}/t/${numeric}.torrent`;
+      if (!isUrlAllowed(torrentUrl2, allowedOriginsFor(ctx))) {
+        return { list: [detailFromEntries(raw, title2, "", [])], message: "种子下载地址不在站点允许域名内" };
+      }
+      const bytes2 = await fetchBinary(ctx, torrentUrl2, {
+        Referer: url,
+        Accept: "application/x-bittorrent,application/octet-stream,*/*"
+      }, 2e4);
+      if (!bytes2) return { list: [detailFromEntries(raw, title2, "", [])], message: "种子文件下载失败" };
+      const magnet2 = magnetFromTorrent(bytes2);
+      const entries2 = magnet2 ? [{ name: title2 || "磁力资源", url: magnet2 }] : [];
+      return {
+        list: [detailFromEntries(raw, title2, "", entries2)],
+        ...magnet2 ? {} : { message: "种子文件中未找到有效 info 字典" }
+      };
+    }
     const panelTitle = firstMatch(
       /<div\b[^>]*class=["'][^"']*\bpost-show-content\b[^"']*["'][^>]*>[\s\S]*?<div\b[^>]*class=["'][^"']*\bpanel-heading\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i,
       html
@@ -19302,6 +19643,10 @@ var acgRip = { search: search14, detail: detail14, play: play14 };
 // src/engine/sites/magnet/juhebd.ts
 var JUHEBD_AUX_ORIGINS = ["https://res.juhebd.com"];
 var JUHEBD_RES_ORIGIN = "https://res.juhebd.com";
+function isValidBtihKey(key) {
+  const hash = key.replace(/^btih:/i, "");
+  return /^[0-9a-f]{40}$/i.test(hash) || /^[a-z2-7]{32}$/i.test(hash);
+}
 function parseSearch4(html, base2) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
@@ -19418,7 +19763,7 @@ async function detail15(ctx, id) {
       if (String(row?.type ?? "").toLowerCase() !== "magnet") continue;
       const magnet = normalizeMagnet(String(row?.url ?? ""));
       const key = magnetKey(magnet);
-      if (!/^magnet:\?/i.test(magnet) || !key || seen.has(key)) continue;
+      if (!/^magnet:\?/i.test(magnet) || !isValidBtihKey(key) || seen.has(key)) continue;
       seen.add(key);
       const fname = cleanText(String(row?.filename ?? ""));
       const ver = cleanText(String(row?.version ?? ""));
@@ -19560,28 +19905,6 @@ function parseSearch5(html, base2) {
   }
   return out;
 }
-function extractDirectEntries(html, baseUrl) {
-  const out = [];
-  const seen = /* @__PURE__ */ new Set();
-  for (const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
-    const attrs = tagAttrs(`<a ${m[1] ?? ""}>`);
-    const href = (attrs.href ?? "").trim();
-    if (!href) continue;
-    const hit = /https?:\/\/[^"'\s<>]+?\.m3u8(?:\?[^"'\s<>]*)?/i.exec(href);
-    if (!hit) continue;
-    let url = hit[0];
-    const idx = url.toLowerCase().indexOf(".m3u8");
-    if (idx >= 0) {
-      const tail = url.slice(idx + 5);
-      if (tail.startsWith("?") && /[\u4e00-\u9fff]/.test(tail)) url = url.slice(0, idx + 5);
-    }
-    if (!/^https?:\/\//i.test(url) || seen.has(url)) continue;
-    seen.add(url);
-    const name = cleanText((m[2] ?? "").replace(/<[^>]+>/g, " ")) || `第${out.length + 1}集`;
-    out.push({ name, url });
-  }
-  return out;
-}
 async function search16(ctx, wd, pg) {
   const kw = String(wd ?? "").trim();
   const pageNo = Math.max(1, Math.floor(Number(pg) || 1));
@@ -19626,35 +19949,25 @@ async function detail16(ctx, id) {
       resUrl = a ? tagAttrs(`<a ${a[1] ?? ""}>`).href ?? "" : "";
     }
     let entries = [];
-    let directEntries = [];
     if (resUrl) {
       const resourceUrl = absoluteUrl2(base2, resUrl);
       if (isUrlAllowed(resourceUrl, allowedOriginsFor(ctx, AINUNU_AUX_ORIGINS))) {
         const resource = await fetchHtml(ctx, resourceUrl, { referer: page.url || url, timeoutMs: 2e4 });
         entries = extractMagnetEntries(stripScripts2(resource.html));
-        if (entries.length === 0) directEntries = extractDirectEntries(stripScripts2(resource.html), resourceUrl);
       }
     }
     if (entries.length === 0) entries = extractMagnetEntries(stripScripts2(html));
-    if (entries.length === 0 && directEntries.length === 0) directEntries = extractDirectEntries(stripScripts2(html), base2);
     const vod = entries.length > 0 ? detailFromEntries(raw, title, pic, entries, "磁力") : {
       vod_id: raw,
       vod_name: title.trim() || "磁力资源",
-      ...pic ? { vod_pic: pic } : {},
-      ...directEntries.length > 0 ? {
-        vod_play_from: "在线播放",
-        vod_play_url: makeTokenPlaylist(directEntries.map((e) => ({ name: e.name, token: e.url })))
-      } : {}
+      ...pic ? { vod_pic: pic } : {}
     };
-    return { list: [vod], ...entries.length || directEntries.length ? {} : { message: resUrl ? "资源页面未找到磁力或直链" : "详情页未找到资源页面入口" } };
+    return { list: [vod], ...entries.length ? {} : { message: resUrl ? "资源页面未找到磁力" : "详情页未找到资源页面入口" } };
   } catch (e) {
     return { list: [], message: errorText2(e) };
   }
 }
 async function play16(_ctx, tok) {
-  const raw = String(tok ?? "").trim();
-  const direct = /https?:\/\/[^"'\s<>]+?\.m3u8(?:\?[^"'\s<>]*)?/i.exec(raw)?.[0] ?? "";
-  if (direct) return { parse: 0, url: direct };
   return directPlay(tok) ?? playMissing("磁力令牌无效");
 }
 var ainunu = { search: search16, detail: detail16, play: play16 };
@@ -19854,6 +20167,7 @@ function parseSearch8(html, base2) {
       const end = inner4.indexOf("</span></span>", marker);
       if (end >= 0) inner4 = inner4.slice(end + "</span></span>".length);
     }
+    inner4 = inner4.replace(/<\/?span\b[^>]*>/gi, "");
     let title = cleanText(inner4).replace(/^(影视|音乐|图像|文档书籍|压缩文件|安装包|其他)\s+/, "").trim();
     if (!title) title = cleanText(a[2] ?? "");
     if (!title) continue;
@@ -19881,8 +20195,9 @@ async function search19(ctx, wd, pg) {
     });
     const html = page.html;
     const list = parseSearch8(html, page.base || originOfUrl2(base2) || base2);
-    const total = Number(firstMatch(/共\s*(\d+)\s*条/, html)) || 0;
-    let pagecount = total > 0 && list.length > 0 ? Math.ceil(total / list.length) : pageNo;
+    const pagerTotal = Number(firstMatch(/第\s*\d+\s*\/\s*(\d+)\+?\s*页/, html)) || 0;
+    const total = Number(firstMatch(/共\s*(\d+)\+?\s*条/, html)) || 0;
+    let pagecount = pagerTotal > 0 ? pagerTotal : total > 0 && list.length > 0 ? Math.ceil(total / list.length) : pageNo;
     for (const m of html.matchAll(/\/search-[^"']+?-0-0-(\d+)\.html/g)) {
       const n = Number(m[1]);
       if (Number.isFinite(n) && n > pagecount) pagecount = n;
@@ -20705,7 +21020,7 @@ var aimovieModule = {
 init_net();
 init_log();
 var UA7 = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
-function mergeCookies3(prev, setCookies) {
+function mergeCookies4(prev, setCookies) {
   if (!setCookies?.length) return prev;
   const pairs = /* @__PURE__ */ new Map();
   for (const part of prev.split("; ").filter(Boolean)) {
@@ -20760,7 +21075,7 @@ async function dhGet(ctx, rawUrl, referer) {
         ...jar ? { Cookie: jar } : {}
       }
     });
-    jar = mergeCookies3(jar, res.setCookies);
+    jar = mergeCookies4(jar, res.setCookies);
     const html = String(res.body ?? "");
     const challenge = parseChallenge2(html);
     if (challenge) {
@@ -26540,7 +26855,7 @@ var SESSION_TTL_MS3 = 20 * 60 * 1e3;
 var SEARCH_INTERVAL_MS = 3200;
 var sessions6 = /* @__PURE__ */ new Map();
 var searchGates = /* @__PURE__ */ new Map();
-function mergeCookies4(prev, setCookies) {
+function mergeCookies5(prev, setCookies) {
   if (!setCookies?.length) return prev;
   const pairs = /* @__PURE__ */ new Map();
   for (const part of prev.split("; ").filter(Boolean)) {
@@ -26611,7 +26926,7 @@ async function handshake(ctx, origin, homeUrl) {
   if (first.status < 200 || first.status >= 400 || !first.body.trim()) {
     throw new Error(`看看鸭首页获取失败 status=${first.status}`);
   }
-  let jar = mergeCookies4("", first.setCookies);
+  let jar = mergeCookies5("", first.setCookies);
   let challenge = parseChallenge3(first.body);
   if (!challenge) {
     if (/人机验证|防火墙正在检查/i.test(first.body)) {
@@ -26644,7 +26959,7 @@ async function handshake(ctx, origin, homeUrl) {
     if (posted.status < 200 || posted.status >= 400) {
       throw new Error(`看看鸭人机验证提交失败 status=${posted.status}`);
     }
-    jar = mergeCookies4(jar, posted.setCookies);
+    jar = mergeCookies5(jar, posted.setCookies);
     if (!/"msg"\s*:\s*"ok"/i.test(posted.body) && !/msg\s*=\s*ok/i.test(posted.body)) {
       throw new Error("看看鸭人机验证返回异常");
     }
@@ -26661,7 +26976,7 @@ async function handshake(ctx, origin, homeUrl) {
     if (checked.status < 200 || checked.status >= 400 || !checked.body.trim()) {
       throw new Error(`看看鸭验证后首页获取失败 status=${checked.status}`);
     }
-    jar = mergeCookies4(jar, checked.setCookies);
+    jar = mergeCookies5(jar, checked.setCookies);
     challenge = parseChallenge3(checked.body);
     if (!challenge) {
       if (/人机验证|防火墙正在检查/i.test(checked.body)) {
@@ -28225,7 +28540,7 @@ var yxxqModule = {
 init_log();
 var SESSION_TTL_MS4 = 20 * 60 * 1e3;
 var sessions8 = /* @__PURE__ */ new Map();
-function mergeCookies5(prev, setCookies) {
+function mergeCookies6(prev, setCookies) {
   if (!setCookies?.length) return prev;
   const pairs = /* @__PURE__ */ new Map();
   for (const part of prev.split("; ").filter(Boolean)) {
@@ -28280,7 +28595,7 @@ async function solveChallenge2(ctx, origin, challengeHtml, jar, pageUrl) {
   const scriptUrl = scriptSrc.startsWith("http") ? scriptSrc : `${origin}${scriptSrc.startsWith("/") ? "" : "/"}${scriptSrc}`;
   const js = await directGet(ctx, scriptUrl, jar, pageUrl || `${origin}/`);
   if (!js.body.trim()) throw new Error(`樱之空验证脚本获取失败 status=${js.status}`);
-  jar = mergeCookies5(jar, js.cookies);
+  jar = mergeCookies6(jar, js.cookies);
   const key = /var\s+key\s*=\s*["']([^"']+)["']/i.exec(js.body)?.[1] ?? "";
   const value2 = /value\s*=\s*["']([^"']+)["']/i.exec(js.body)?.[1] ?? "";
   const verifyBase = /c\.get\(\s*["']([^"']+)["']/i.exec(js.body)?.[1] ?? "";
@@ -28292,14 +28607,14 @@ async function solveChallenge2(ctx, origin, challengeHtml, jar, pageUrl) {
   const verifyUrl = verifyBase.endsWith("key=") ? `${origin}${verifyBase}${encodeURIComponent(key)}&value=${md52}` : `${origin}${verifyBase}${sep}key=${encodeURIComponent(key)}&value=${md52}`;
   const verified = await directGet(ctx, verifyUrl, jar, scriptUrl);
   if (verified.status < 200 || verified.status >= 400) throw new Error(`樱之空人机验证提交失败 status=${verified.status}`);
-  jar = mergeCookies5(jar, verified.cookies);
+  jar = mergeCookies6(jar, verified.cookies);
   return jar;
 }
 async function handshake2(ctx, origin) {
   const home = `${origin}/`;
   const first = await directGet(ctx, home, "");
   if (!first.body.trim()) throw new Error(`樱之空首页获取失败 status=${first.status}`);
-  let jar = mergeCookies5("", first.cookies);
+  let jar = mergeCookies6("", first.cookies);
   if (!isChallengePage(first.body)) {
     if (first.status < 200 || first.status >= 400) throw new Error(`樱之空首页获取失败 status=${first.status}`);
     return jar;
@@ -28307,7 +28622,7 @@ async function handshake2(ctx, origin) {
   jar = await solveChallenge2(ctx, origin, first.body, jar, home);
   const checked = await directGet(ctx, home, jar);
   if (checked.status < 200 || checked.status >= 400 || !checked.body.trim()) throw new Error(`樱之空验证后首页获取失败 status=${checked.status}`);
-  jar = mergeCookies5(jar, checked.cookies);
+  jar = mergeCookies6(jar, checked.cookies);
   if (isChallengePage(checked.body)) throw new Error("樱之空人机验证未通过");
   return jar;
 }
@@ -28363,7 +28678,7 @@ async function getPage(ctx, path3) {
     if (current && current.jar === jar) sessions8.delete(origin);
   }
   if (res.status < 200 || res.status >= 400 || !res.body.trim() || challenged) return null;
-  const merged = mergeCookies5(jar, res.cookies);
+  const merged = mergeCookies6(jar, res.cookies);
   if (merged !== jar) sessions8.set(origin, { jar: merged, expiresAt: Date.now() + SESSION_TTL_MS4 });
   return { html: res.body, finalUrl: url };
 }
@@ -29695,7 +30010,7 @@ var inner3 = createMacCmsHtmlSite({
 });
 var SESSION_TTL_MS5 = 20 * 60 * 1e3;
 var sessions9 = /* @__PURE__ */ new Map();
-function mergeCookies6(prev, setCookies) {
+function mergeCookies7(prev, setCookies) {
   if (!setCookies?.length) return prev;
   const pairs = /* @__PURE__ */ new Map();
   for (const part of prev.split("; ").filter(Boolean)) {
@@ -29760,7 +30075,7 @@ async function handshake3(ctx, origin, homeUrl) {
   if (first.status < 200 || first.status >= 400 || !first.body.trim()) {
     throw new Error(`蛋蛋奇首页获取失败 status=${first.status}`);
   }
-  let jar = mergeCookies6("", first.setCookies);
+  let jar = mergeCookies7("", first.setCookies);
   let challenge = parseChallenge4(first.body);
   if (!challenge) {
     if (/人机验证|防火墙正在检查/i.test(first.body)) throw new Error("蛋蛋奇人机挑战格式未识别");
@@ -29791,7 +30106,7 @@ async function handshake3(ctx, origin, homeUrl) {
     if (posted.status < 200 || posted.status >= 400) {
       throw new Error(`蛋蛋奇人机验证提交失败 status=${posted.status}`);
     }
-    jar = mergeCookies6(jar, posted.setCookies);
+    jar = mergeCookies7(jar, posted.setCookies);
     if (!/"msg"\s*:\s*"ok"/i.test(posted.body) && !/msg\s*=\s*ok/i.test(posted.body)) {
       throw new Error("蛋蛋奇人机验证返回异常");
     }
@@ -29808,7 +30123,7 @@ async function handshake3(ctx, origin, homeUrl) {
     if (checked.status < 200 || checked.status >= 400 || !checked.body.trim()) {
       throw new Error(`蛋蛋奇验证后首页获取失败 status=${checked.status}`);
     }
-    jar = mergeCookies6(jar, checked.setCookies);
+    jar = mergeCookies7(jar, checked.setCookies);
     challenge = parseChallenge4(checked.body);
     if (!challenge) {
       if (/人机验证|防火墙正在检查/i.test(checked.body)) throw new Error("蛋蛋奇人机挑战格式未识别");

@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
- "version": "2026.12.27.2",
- "generatedAt": "2026-12-27T02:17:37.128Z",
+ "version": "2026.12.27.3",
+ "generatedAt": "2026-12-27T05:17:02.447Z",
  "sites": [
   {
    "key": "wogg",
@@ -2129,58 +2129,6 @@
    }
   },
   {
-   "key": "cms-fhapi9-com",
-   "tier": 3,
-   "name": "🔞番号资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "http://fhapi9.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-155api-com",
-   "tier": 3,
-   "name": "🔞155-资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://155api.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
    "key": "cms-360zyzz-com",
    "tier": 3,
    "name": "🎬360 资源",
@@ -2233,58 +2181,6 @@
    }
   },
   {
-   "key": "cms-api-ddapi-cc",
-   "tier": 3,
-   "name": "🔞滴滴资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://api.ddapi.cc/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-api-douapi-cc",
-   "tier": 3,
-   "name": "🔞豆豆资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://api.douapi.cc/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
    "key": "cms-api-guangsuapi-com",
    "tier": 3,
    "name": "🎬光速资源",
@@ -2298,32 +2194,6 @@
    "group": "cms",
    "hosts": [
     "https://api.guangsuapi.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-api-souavzy-vip",
-   "tier": 3,
-   "name": "🔞souav资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://api.souavzy.vip/api.php/provide/vod"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -2389,32 +2259,6 @@
    }
   },
   {
-   "key": "cms-api-xiaojizy-live",
-   "tier": 3,
-   "name": "🔞小鸡资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://api.xiaojizy.live/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
    "key": "cms-api-zuidapi-com",
    "tier": 3,
    "name": "🎬最大资源",
@@ -2428,84 +2272,6 @@
    "group": "cms",
    "hosts": [
     "https://api.zuidapi.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-apidanaizi-com",
-   "tier": 3,
-   "name": "🔞-大奶子-",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://apidanaizi.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-apilj-com",
-   "tier": 3,
-   "name": "🔞辣椒资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://apilj.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-apiyutu-com",
-   "tier": 3,
-   "name": "🔞玉兔资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://apiyutu.com/api.php/provide/vod"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -2545,58 +2311,6 @@
    }
   },
   {
-   "key": "cms-ckzy-me",
-   "tier": 3,
-   "name": "🔞 CK-资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://ckzy.me/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-dadiapi-com",
-   "tier": 3,
-   "name": "🔞大地资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://dadiapi.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
    "key": "cms-hhzyapi-com-2",
    "tier": 3,
    "name": "🎬豪华资源",
@@ -2610,84 +2324,6 @@
    "group": "cms",
    "hosts": [
     "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-hsckzy-xyz",
-   "tier": 3,
-   "name": "🔞黄色仓库",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://hsckzy.xyz/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-hsckzy888-com",
-   "tier": 3,
-   "name": "🔞黄色资源啊啊",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://hsckzy888.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-jkunzyapi-com",
-   "tier": 3,
-   "name": "🔞jkun资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://jkunzyapi.com/api.php/provide/vod"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -2753,32 +2389,6 @@
    }
   },
   {
-   "key": "cms-slapibf-com",
-   "tier": 3,
-   "name": "🔞森林资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://slapibf.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
    "key": "cms-subocj-com",
    "tier": 3,
    "name": "🎬速播资源",
@@ -2792,84 +2402,6 @@
    "group": "cms",
    "hosts": [
     "https://subocj.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-thzy1-me",
-   "tier": 3,
-   "name": "🔞桃花资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://thzy1.me/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-www-gdlsp-com",
-   "tier": 3,
-   "name": "🔞香奶儿资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://www.gdlsp.com/api/json.php"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-www-heiliaozyapi-com",
-   "tier": 3,
-   "name": "🔞黑料资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://www.heiliaozyapi.com/api.php/provide/vod"
    ],
    "limits": {
     "timeoutMs": 15000,
@@ -2935,32 +2467,6 @@
    }
   },
   {
-   "key": "cms-www-kxgav-com",
-   "tier": 3,
-   "name": "🔞白嫖资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://www.kxgav.com/api/json.php"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
    "key": "cms-www-mdzyapi-com",
    "tier": 3,
    "name": "🎬魔都资源",
@@ -2974,110 +2480,6 @@
    "group": "cms",
    "hosts": [
     "https://www.mdzyapi.com/api.php/provide/vod"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-www-msnii-com",
-   "tier": 3,
-   "name": "🔞-美少女-",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://www.msnii.com/api/json.php"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-www-pgxdy-com",
-   "tier": 3,
-   "name": "🔞-黄AVZY",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://www.pgxdy.com/api/json.php"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-www-xrbsp-com",
-   "tier": 3,
-   "name": "🔞淫水机资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://www.xrbsp.com/api/json.php"
-   ],
-   "limits": {
-    "timeoutMs": 15000,
-    "maxQps": 4,
-    "maxPages": 3
-   },
-   "capabilities": {
-    "search": true,
-    "detail": true,
-    "play": true
-   }
-  },
-  {
-   "key": "cms-xingba222-com",
-   "tier": 3,
-   "name": "🔞杏吧资源",
-   "enabled": true,
-   "dialect": "ported",
-   "module": "cms-maccms",
-   "searchable": true,
-   "quickSearch": true,
-   "filterable": false,
-   "requiredPans": [],
-   "group": "cms",
-   "hosts": [
-    "https://xingba222.com/api.php/provide/vod"
    ],
    "limits": {
     "timeoutMs": 15000,
