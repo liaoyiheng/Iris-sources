@@ -2419,6 +2419,9 @@ var PAN_SHOW_TRANSCODE_DEFAULT = "false";
 var PAN_SHARE_TIMEOUT_MS = 15e3;
 var PAN_MAX_SHARES_PER_PROVIDER = 3;
 var PAN_POOL_SIZE = 6;
+var PAN_FAST_TIMEOUT_MS = 8e3;
+var PAN_SINGLE_SHARE_TIMEOUT_MS = 1e4;
+var PAN_FAST_MAX_SHARES_PER_PROVIDER = 2;
 var UNSUPPORTED_PROVIDER = "Unsupported provider";
 var NO_PAN_RESOURCE = "没有找到可播放的网盘资源";
 var RESOLVE_TIMEOUT_SUFFIX = ": resolve timeout";
@@ -2512,6 +2515,10 @@ async function resolveShare(registry2, list, options = {}) {
   const counts = /* @__PURE__ */ new Map();
   const seen = /* @__PURE__ */ new Set();
   const pairs = [];
+  const maxPerProvider = Math.max(
+    0,
+    Math.floor(options.maxSharesPerProvider ?? PAN_MAX_SHARES_PER_PROVIDER)
+  );
   for (const item of list) {
     const url = item === null || item === void 0 ? "" : item.trim();
     if (url.length === 0) continue;
@@ -2521,7 +2528,7 @@ async function resolveShare(registry2, list, options = {}) {
     if (driver === null) continue;
     const id = driver.id();
     const used = counts.get(id) ?? 0;
-    if (used < PAN_MAX_SHARES_PER_PROVIDER) {
+    if (used < maxPerProvider) {
       counts.set(id, used + 1);
       pairs.push({ driver, url });
     }
@@ -2549,22 +2556,34 @@ async function resolveShare(registry2, list, options = {}) {
     }
   );
   const nodes2 = [];
+  const outcomes = [];
   for (let index = 0; index < results.length; index += 1) {
     const result = results[index];
     const pair = pairs[index];
     const id = pair === void 0 ? "" : pair.driver.id();
     if (result === void 0 || result === TIMED_OUT) {
-      errors.push(id + RESOLVE_TIMEOUT_SUFFIX);
+      const message = id + RESOLVE_TIMEOUT_SUFFIX;
+      errors.push(message);
       codes.push(10);
+      outcomes.push({ provider: id, url: pair?.url ?? "", node: null, error: message, code: 10 });
       continue;
     }
     if (result.node !== null) nodes2.push(result.node);
     if (result.error.length > 0) {
       errors.push(result.error);
       codes.push(typeof result.code === "number" ? result.code : 15);
+      outcomes.push({
+        provider: id,
+        url: pair?.url ?? "",
+        node: result.node,
+        error: result.error,
+        code: typeof result.code === "number" ? result.code : 15
+      });
+    } else {
+      outcomes.push({ provider: id, url: pair?.url ?? "", node: result.node, error: "" });
     }
   }
-  return { nodes: nodes2, errors, codes };
+  return { nodes: nodes2, errors, codes, outcomes };
 }
 async function resolvePlay(registry2, token) {
   const key = token.a ?? "";
@@ -2717,36 +2736,386 @@ function buildPlayLines(vod, nodes2, settings, options = {}) {
   vod.vod_play_from = fromList.join("$$$");
   vod.vod_play_url = urlList.join("$$$");
 }
-async function resolveShareToVod(vod, registry2, list, options = {}) {
-  const result = await resolveShare(registry2, list, options);
-  if (resolveFailed(result)) {
-    const message = result.errors.length === 0 ? NO_PAN_RESOURCE : result.errors[0] ?? NO_PAN_RESOURCE;
-    const numeric = result.codes && result.codes.length > 0 ? result.codes[0] : void 0;
-    let finalCode = classifyPanFailure(message, numeric);
-    if (finalCode === "SITE_UNAVAILABLE" && result.codes && result.codes.length > 1) {
-      for (let i = 1; i < result.codes.length; i += 1) {
-        const alt = classifyPanFailure(result.errors[i] ?? message, result.codes[i]);
-        if (alt !== "SITE_UNAVAILABLE") {
-          finalCode = alt;
-          break;
-        }
+function clientPanIdOf(provider) {
+  switch (provider) {
+    case "quark":
+    case "uc":
+    case "baidu":
+    case "aliyun":
+    case "guangya":
+    case "thunder":
+      return provider;
+    case "pan115":
+      return "p115";
+    case "pan123":
+      return "p123";
+    case "pan189":
+      return "p189";
+    case "pan139":
+      return "p139";
+    default:
+      return null;
+  }
+}
+function withSharePassword(url, provider, pwd) {
+  const value2 = String(pwd ?? "").trim();
+  if (!value2) return url;
+  const param = provider === "pan115" ? "password" : provider === "guangya" ? "code" : "pwd";
+  const names = provider === "pan189" ? "(?:pwd|password|accessCode)" : provider === "guangya" ? "(?:pwd|password|code)" : provider === "aliyun" ? "(?:pwd|password|passcode|code)" : "(?:pwd|password|passcode)";
+  const existing = new RegExp(`([?&])${names}=[^&#]*`, "i");
+  if (existing.test(url)) return url.replace(existing, `$1${param}=${encodeURIComponent(value2)}`);
+  return `${url}${url.includes("?") ? "&" : "?"}${param}=${encodeURIComponent(value2)}`;
+}
+function setVodShareMeta(vod, pending, failed) {
+  const target = vod;
+  if (pending.length > 0) target.pendingShares = [...pending];
+  else delete target.pendingShares;
+  if (failed.length > 0) target.failedShares = [...failed];
+  else delete target.failedShares;
+}
+var FAILURE_PRIORITY = {
+  PAN_AUTH_EXPIRED: 0,
+  PAN_AUTH_REQUIRED: 1,
+  SHARE_PASSWORD_REQUIRED: 2,
+  SHARE_INVALID: 3,
+  PAN_QUOTA_FULL: 4,
+  EPISODE_UNAVAILABLE: 5,
+  SITE_UNAVAILABLE: 6
+};
+function failurePriority(code) {
+  return FAILURE_PRIORITY[String(code ?? "")] ?? 7;
+}
+function shortFailureStatus(share) {
+  switch (share.error_code) {
+    case "PAN_AUTH_EXPIRED":
+      return "登录已过期";
+    case "PAN_AUTH_REQUIRED":
+      return "未配置凭据";
+    case "SHARE_PASSWORD_REQUIRED":
+      return "需要提取码";
+    case "SHARE_INVALID":
+      return "分享已取消/失效";
+    case "PAN_QUOTA_FULL":
+      return "空间不足/转存受限";
+    case "EPISODE_UNAVAILABLE":
+      return "无可用媒体";
+    case "SITE_UNAVAILABLE":
+      return /resolve timeout|超时|timeout/i.test(share.message) ? "超时" : "暂时不可用";
+    default:
+      return "暂时不可用";
+  }
+}
+function aggregateFailedShares(failedShares) {
+  if (failedShares.length === 0) return null;
+  const byPan = /* @__PURE__ */ new Map();
+  for (const share of failedShares) {
+    const code = classifyPanFailure(share.message, void 0);
+    const normalized = share.error_code ?? code;
+    const current = byPan.get(share.pan);
+    if (!current || failurePriority(normalized) < failurePriority(current.code)) {
+      byPan.set(share.pan, { share, code: normalized });
+    }
+  }
+  let best = null;
+  for (const item of byPan.values()) {
+    if (!best || failurePriority(item.code) < failurePriority(best.code)) best = item;
+  }
+  if (!best) return null;
+  const message = [...byPan.values()].map((item) => `${item.share.label || providerName(item.share.pan)}：${shortFailureStatus({ ...item.share, error_code: item.code })}`).join("；");
+  const auth = best.code === "PAN_AUTH_REQUIRED" || best.code === "PAN_AUTH_EXPIRED";
+  const authPan = auth ? panIdFromText(best.share.message) ?? best.share.pan : void 0;
+  return {
+    message: message || CONTRACT_ERROR_MESSAGE[best.code],
+    error_code: best.code,
+    ...authPan ? { pan: authPan } : {}
+  };
+}
+function failureFromResolve(errors, codes, extra = {}, failedShares) {
+  if (failedShares && failedShares.length > 0) {
+    const aggregated = aggregateFailedShares(failedShares);
+    if (aggregated) {
+      return {
+        ok: false,
+        message: aggregated.message,
+        error_code: aggregated.error_code,
+        ...aggregated.pan ? { pan: aggregated.pan } : {},
+        failedShares: [...failedShares],
+        ...extra
+      };
+    }
+  }
+  const message = errors.length === 0 ? NO_PAN_RESOURCE : errors[0] ?? NO_PAN_RESOURCE;
+  const numeric = codes && codes.length > 0 ? codes[0] : void 0;
+  let finalCode = classifyPanFailure(message, numeric);
+  if (finalCode === "SITE_UNAVAILABLE" && codes && codes.length > 1) {
+    for (let i = 1; i < codes.length; i += 1) {
+      const alt = classifyPanFailure(errors[i] ?? message, codes[i]);
+      if (alt !== "SITE_UNAVAILABLE" && failurePriority(alt) < failurePriority(finalCode)) {
+        finalCode = alt;
       }
     }
-    const auth = finalCode === "PAN_AUTH_REQUIRED" || finalCode === "PAN_AUTH_EXPIRED";
-    const pan = auth ? panIdFromText(message) : void 0;
+  }
+  const auth = finalCode === "PAN_AUTH_REQUIRED" || finalCode === "PAN_AUTH_EXPIRED";
+  const pan = auth ? panIdFromText(message) : void 0;
+  return {
+    ok: false,
+    message: message || CONTRACT_ERROR_MESSAGE[finalCode],
+    error_code: finalCode,
+    ...pan ? { pan } : {},
+    ...extra
+  };
+}
+function failedSharesFromOutcomes(outcomes) {
+  const out = [];
+  for (const outcome of outcomes ?? []) {
+    if (outcome.node && outcome.node.files.length > 0) continue;
+    const panId = clientPanIdOf(outcome.provider) ?? panIdFromText(outcome.error);
+    if (!panId) continue;
+    const message = outcome.error || NO_PAN_RESOURCE;
+    out.push({
+      pan: panId,
+      label: providerName(outcome.provider),
+      url: outcome.url,
+      error_code: classifyPanFailure(message, outcome.code),
+      message
+    });
+  }
+  return out;
+}
+async function resolveFastGroup(registry2, entries, timeoutMs, sharePassword) {
+  const pendingMap = /* @__PURE__ */ new Map();
+  for (const entry of entries) {
+    const url = withSharePassword(entry.url, entry.provider, sharePassword);
+    const task = resolveShare(registry2, [url], {
+      pool: 1,
+      timeoutMs,
+      maxSharesPerProvider: 1
+    }).then((result) => {
+      const outcome = result.outcomes?.[0] ?? {
+        provider: entry.provider,
+        url,
+        node: null,
+        error: result.errors[0] ?? NO_PAN_RESOURCE,
+        code: result.codes?.[0]
+      };
+      return { entry, outcome };
+    }).catch(
+      (error) => ({
+        entry,
+        outcome: {
+          provider: entry.provider,
+          url,
+          node: null,
+          error: messageOf3(error),
+          code: 15
+        }
+      })
+    );
+    pendingMap.set(entry, task);
+  }
+  const failures = [];
+  let timer;
+  const deadline = new Promise((resolve) => {
+    timer = setTimeout(() => resolve("__deadline__"), timeoutMs);
+  });
+  try {
+    while (pendingMap.size > 0) {
+      const racers = [...pendingMap.values()].map(
+        (task) => task.then((res) => ({ tag: "result", res }))
+      );
+      const winner = await Promise.race([
+        ...racers,
+        deadline.then(() => ({ tag: "timeout" }))
+      ]);
+      if (winner.tag === "timeout") break;
+      pendingMap.delete(winner.res.entry);
+      if (winner.res.outcome.node && winner.res.outcome.node.files.length > 0) {
+        return { success: winner.res, failures, pending: [...pendingMap.keys()] };
+      }
+      failures.push(winner.res);
+    }
+  } finally {
+    if (timer !== void 0) clearTimeout(timer);
+  }
+  const timedOut = [...pendingMap.keys()].map((entry) => ({
+    entry,
+    outcome: {
+      provider: entry.provider,
+      url: entry.url,
+      node: null,
+      error: entry.provider + RESOLVE_TIMEOUT_SUFFIX,
+      code: 10
+    }
+  }));
+  return { success: null, failures: [...failures, ...timedOut], pending: [] };
+}
+async function resolveShareToVodFast(vod, registry2, list, options) {
+  const rawList = (list ?? []).map((item) => String(item ?? "").trim()).filter(Boolean);
+  const uniqueInput = [...new Set(rawList)];
+  if (uniqueInput.length === 0) return null;
+  const seen = /* @__PURE__ */ new Set();
+  const counts = /* @__PURE__ */ new Map();
+  const entries = [];
+  for (const item of rawList) {
+    if (seen.has(item)) continue;
+    seen.add(item);
+    const driver = dispatch(registry2, item);
+    if (driver === null) continue;
+    const provider = driver.id();
+    const panId = clientPanIdOf(provider);
+    if (panId === null) continue;
+    const index = (counts.get(provider) ?? 0) + 1;
+    counts.set(provider, index);
+    entries.push({ provider, panId, label: providerName(provider), url: item, index });
+  }
+  if (entries.length === 0) return null;
+  const settings = options.settings ?? readPanSettings((_key, fallback) => fallback);
+  const configured = options.configuredPans;
+  const restrictToConfigured = configured !== void 0 && configured.size > 0;
+  const isConfigured = (provider) => !restrictToConfigured ? true : configured.has(provider);
+  const maxPerProvider = Math.max(
+    1,
+    Math.floor(options.maxSharesPerProvider ?? PAN_FAST_MAX_SHARES_PER_PROVIDER)
+  );
+  const kept = entries.filter((entry) => entry.index <= maxPerProvider);
+  const sorted = kept.slice().sort((a, b) => {
+    const ca = isConfigured(a.provider) ? 0 : 1;
+    const cb = isConfigured(b.provider) ? 0 : 1;
+    if (ca !== cb) return ca - cb;
+    return priorityRank(settings, a.provider) - priorityRank(settings, b.provider);
+  });
+  const single = options.singleShare === true || kept.length === 1;
+  const timeoutMs = single ? options.singleTimeoutMs ?? PAN_SINGLE_SHARE_TIMEOUT_MS : options.fastTimeoutMs ?? PAN_FAST_TIMEOUT_MS;
+  const failed = [];
+  const failedCodes = [];
+  const failureOf = (entry, outcome, fallback, fallbackCode) => {
+    const message = outcome?.error || fallback || NO_PAN_RESOURCE;
+    const numeric = outcome?.code ?? fallbackCode;
+    const code = classifyPanFailure(message, numeric);
+    failed.push({
+      pan: entry.panId,
+      label: entry.label,
+      url: entry.url,
+      error_code: code,
+      message
+    });
+    failedCodes.push(numeric ?? 15);
+  };
+  if (single) {
+    const entry = kept[0];
+    if (!isConfigured(entry.provider)) {
+      setVodShareMeta(vod, [], []);
+      return {
+        ok: false,
+        message: `未配置${entry.label}网盘凭据，请先登录后再展开该分享`,
+        error_code: "PAN_AUTH_REQUIRED",
+        pan: entry.panId
+      };
+    }
+    const url = withSharePassword(entry.url, entry.provider, options.sharePassword);
+    const result = await resolveShare(registry2, [url], {
+      pool: 1,
+      timeoutMs,
+      maxSharesPerProvider: 1
+    });
+    const outcome = result.outcomes?.[0];
+    if (outcome?.node && outcome.node.files.length > 0) {
+      buildPlayLines(vod, [outcome.node], settings, {
+        append: false,
+        ucPanCookieConfigured: options.ucPanCookieConfigured === true
+      });
+      setVodShareMeta(vod, [], []);
+      if (outcome.node.truncated === true) vod.truncated = true;
+      return { ok: true, message: "", ...outcome.node.truncated === true ? { truncated: true } : {} };
+    }
+    failureOf(entry, outcome, result.errors[0] ?? "", result.codes?.[0]);
+    setVodShareMeta(vod, [], failed);
+    return failureFromResolve(failed.map((item) => item.message), failedCodes, {}, failed);
+  }
+  const groups = [];
+  for (const entry of sorted) {
+    const last = groups[groups.length - 1];
+    if (last && last.provider === entry.provider) last.entries.push(entry);
+    else groups.push({ provider: entry.provider, entries: [entry] });
+  }
+  const settledUrls = /* @__PURE__ */ new Set();
+  let nodes2 = [];
+  for (const group of groups) {
+    if (!isConfigured(group.provider)) continue;
+    const groupResult = await resolveFastGroup(
+      registry2,
+      group.entries,
+      timeoutMs,
+      options.sharePassword
+    );
+    for (const item of groupResult.failures) {
+      failureOf(item.entry, item.outcome, item.outcome.error, item.outcome.code);
+      settledUrls.add(item.entry.url);
+    }
+    if (groupResult.success?.outcome.node) {
+      settledUrls.add(groupResult.success.entry.url);
+      nodes2 = [groupResult.success.outcome.node];
+      break;
+    }
+  }
+  const pending = sorted.filter((entry) => !settledUrls.has(entry.url)).map((entry) => ({ pan: entry.panId, label: entry.label, url: entry.url, index: entry.index }));
+  if (nodes2.length > 0) {
+    buildPlayLines(vod, nodes2, settings, {
+      append: false,
+      ucPanCookieConfigured: options.ucPanCookieConfigured === true
+    });
+    setVodShareMeta(vod, pending, failed);
+    const truncated = nodes2.some((node) => node.truncated === true);
+    if (truncated) vod.truncated = true;
+    return {
+      ok: true,
+      message: "",
+      ...truncated ? { truncated: true } : {},
+      ...pending.length > 0 ? { pendingShares: pending } : {},
+      ...failed.length > 0 ? { failedShares: failed } : {}
+    };
+  }
+  setVodShareMeta(vod, pending, failed);
+  if (failed.length === 0 && pending.length > 0) {
+    const first = pending[0];
     return {
       ok: false,
-      message: message || CONTRACT_ERROR_MESSAGE[finalCode],
-      error_code: finalCode,
-      ...pan ? { pan } : {}
+      message: `没有已配置凭据的网盘（待展开 ${pending.length} 条分享）`,
+      error_code: "PAN_AUTH_REQUIRED",
+      pan: first.pan,
+      pendingShares: pending
     };
+  }
+  return failureFromResolve(failed.map((item) => item.message), failedCodes, {
+    ...pending.length > 0 ? { pendingShares: pending } : {}
+  }, failed);
+}
+async function resolveShareToVod(vod, registry2, list, options = {}) {
+  const mode = options.mode === "full" ? "full" : "fast";
+  if (mode === "fast") {
+    const fast = await resolveShareToVodFast(vod, registry2, list, options);
+    if (fast !== null) return fast;
+  }
+  setVodShareMeta(vod, [], []);
+  const result = await resolveShare(registry2, list, options);
+  if (resolveFailed(result)) {
+    const failedShares = failedSharesFromOutcomes(result.outcomes);
+    setVodShareMeta(vod, [], failedShares);
+    return failureFromResolve(
+      result.errors,
+      result.codes,
+      failedShares.length > 0 ? { failedShares } : {},
+      failedShares
+    );
   }
   const settings = options.settings ?? readPanSettings((_key, fallback) => fallback);
   buildPlayLines(vod, result.nodes, settings, {
     append: false,
     ucPanCookieConfigured: options.ucPanCookieConfigured === true
   });
-  return { ok: true, message: "" };
+  const truncated = result.nodes.some((node) => node.truncated === true);
+  if (truncated) vod.truncated = true;
+  return { ok: true, message: "", ...truncated ? { truncated: true } : {} };
 }
 
 // src/engine/sites/_bases/pan/driver.ts
@@ -2797,6 +3166,7 @@ function createPanHub(drivers, options = {}) {
   const ucPanCookieConfigured = options.ucPanCookieConfigured === true;
   const log = options.log ?? ((_message) => {
   });
+  const configuredPans = options.configuredPans;
   const settings = () => readPanSettings(getSetting);
   return {
     registry: registry2,
@@ -2807,11 +3177,15 @@ function createPanHub(drivers, options = {}) {
     buildPlayLines: (vod, nodes2, append = false) => {
       buildPlayLines(vod, nodes2, settings(), { append, ucPanCookieConfigured });
     },
-    resolveShareToVod: async (vod, list) => resolveShareToVod(vod, registry2, list, {
+    resolveShareToVod: async (vod, list, callOptions = {}) => resolveShareToVod(vod, registry2, list, {
       pool,
       timeoutMs,
       settings: settings(),
-      ucPanCookieConfigured
+      ucPanCookieConfigured,
+      ...callOptions,
+      ...configuredPans !== void 0 ? {
+        configuredPans: typeof configuredPans === "function" ? configuredPans() : configuredPans
+      } : {}
     }),
     credentialProviders: () => collectCredentialProviders(registry2, options.builtinCredentials ?? [])
   };
@@ -2986,8 +3360,12 @@ var USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (
 var SHARE_LINK_RE = /pan\.quark\.cn\/s\/([A-Za-z0-9]+)/;
 var SHARE_STAGES = ["shareToken", "shareDetail"];
 var TEMP_DIR_NAME = "IrisopticTemp";
-var MAX_DEPTH = 10;
-var MAX_PAGES = 20;
+var MAX_DEPTH = 3;
+var MAX_PAGES = 5;
+var MAX_DIRS = 12;
+var OWN_MAX_PAGES = 20;
+var DETAIL_TIMEOUT_MS = 6e3;
+var DETAIL_REQUEST = { timeoutMs: DETAIL_TIMEOUT_MS, retries: 0 };
 var LIST_PAGE_SIZE = 100;
 var TASK_POLL_LIMIT = 20;
 var TASK_POLL_INTERVAL_MS = 500;
@@ -3223,6 +3601,9 @@ function createQuarkDriver(getCookie) {
     const code = jint(json, "code", jint(json, "status", 0));
     const message = apiMessage(json);
     const lower = message.toLowerCase();
+    if (code === 41031 || code === 41012) {
+      return panError(3, "quark", stage, "夸克分享链接已失效（分享者封禁或已取消）", raw);
+    }
     if (isShareStage(stage)) {
       return panError(3, "quark", stage, "夸克分享链接失效或已取消", raw);
     }
@@ -3244,16 +3625,18 @@ function createQuarkDriver(getCookie) {
     return panError(15, "quark", stage, "夸克接口返回异常", raw);
   }
   function classifyHttpFailure(stage, status, body, errorType) {
+    const json = body.length > 0 ? parseJson(body) : null;
+    const bizCode = json === null ? 0 : jint(json, "code", jint(json, "status", 0));
+    if (bizCode === 41031 || bizCode === 41012) {
+      return panError(3, "quark", stage, "夸克分享链接已失效（分享者封禁或已取消）", body);
+    }
     if (isShareStage(stage) && (status === 404 || status === 410)) {
       return panError(3, "quark", stage, "夸克分享链接失效或已取消", body);
     }
-    if (body.length > 0) {
-      const json = parseJson(body);
-      if (json !== null) {
-        const classified = classifyApiError2(stage, json, body);
-        if (classified.code === 3 || classified.code === 4 || classified.code === 7) {
-          return classified;
-        }
+    if (json !== null) {
+      const classified = classifyApiError2(stage, json, body);
+      if (classified.code === 3 || classified.code === 4 || classified.code === 7) {
+        return classified;
       }
     }
     if (status === 401 || status === 403) {
@@ -3283,25 +3666,31 @@ function createQuarkDriver(getCookie) {
     if (body.length === 0) throw panError(15, "quark", stage, "夸克接口返回为空");
     const json = parseJson(body);
     if (json === null) throw panError(15, "quark", stage, "夸克接口返回不是 JSON", body);
+    const bizCode = jint(json, "code", jint(json, "status", 0));
+    if (bizCode === 41031 || bizCode === 41012) {
+      throw classifyApiError2(stage, json, body);
+    }
     if (isQuotaResponse(json) || isCookieExpiredResponse(json)) {
       throw classifyApiError2(stage, json, body);
     }
     return body;
   }
-  async function postJson4(url, body, stage) {
+  async function postJson4(url, body, stage, opts = {}) {
     const res = await request(url, {
       method: "POST",
       headers: headers2(),
       body,
-      followRedirect: true
+      followRedirect: true,
+      ...opts
     });
     return checkResponse(res, stage);
   }
-  async function getText(url, stage) {
+  async function getText(url, stage, opts = {}) {
     const res = await request(url, {
       method: "GET",
       headers: headers2(),
-      followRedirect: true
+      followRedirect: true,
+      ...opts
     });
     return checkResponse(res, stage);
   }
@@ -3311,11 +3700,12 @@ function createQuarkDriver(getCookie) {
     if (data === null) throw panError(15, "quark", stage, "夸克接口返回异常", text3);
     return data;
   }
-  async function fetchShareToken(pwdId, passcode) {
+  async function fetchShareToken(pwdId, passcode, opts = {}) {
     const text3 = await postJson4(
       SHARE_API + "/share/sharepage/token?" + PC_QUERY,
       JSON.stringify({ pwd_id: pwdId, passcode }),
-      "shareToken"
+      "shareToken",
+      opts
     );
     const json = parseJson(text3);
     const data = json === null ? null : jobj(json, "data");
@@ -3334,9 +3724,9 @@ function createQuarkDriver(getCookie) {
     }
     throw panError(15, "quark", "shareToken", "夸克接口返回异常", text3);
   }
-  async function fetchShareDetail(page, pwdId, stoken, pdirFid) {
+  async function fetchShareDetail(page, pwdId, stoken, pdirFid, opts = {}) {
     const url = SHARE_API + "/share/sharepage/detail?" + PC_QUERY + "&pwd_id=" + encodeURIComponent(pwdId) + "&stoken=" + encodeURIComponent(stoken) + "&pdir_fid=" + encodeURIComponent(pdirFid) + "&force=0&_page=" + page + "&_size=" + LIST_PAGE_SIZE + "&_fetch_banner=1&_fetch_share=1&_fetch_total=1&_sort=file_type:asc,file_name:asc";
-    const text3 = await getText(url, "shareDetail");
+    const text3 = await getText(url, "shareDetail", opts);
     const json = parseJson(text3);
     if (json === null) throw panError(15, "quark", "shareDetail", "夸克接口返回不是 JSON", text3);
     const data = jobj(json, "data");
@@ -3345,14 +3735,18 @@ function createQuarkDriver(getCookie) {
     }
     return data;
   }
-  async function collectMedia3(pwdId, stoken, pdirFid, depth, visited) {
+  async function collectMedia3(pwdId, stoken, pdirFid, depth, visited, budget, opts = {}) {
     const files = [];
     const dirs = [];
-    if (depth > MAX_DEPTH || visited.has(pdirFid)) return files;
+    if (depth > MAX_DEPTH) {
+      budget.truncated = true;
+      return files;
+    }
+    if (visited.has(pdirFid)) return files;
     visited.add(pdirFid);
     let firstFid = "";
     for (let page = 1; page <= MAX_PAGES; page += 1) {
-      const detail29 = await fetchShareDetail(page, pwdId, stoken, pdirFid);
+      const detail29 = await fetchShareDetail(page, pwdId, stoken, pdirFid, opts);
       if (depth === 0 && page === 1) {
         const share2 = jobj(detail29, "share");
         firstFid = share2 === null ? "" : jstr(share2, "first_fid", "");
@@ -3371,13 +3765,31 @@ function createQuarkDriver(getCookie) {
         }
       }
       if (!hasNextPage(detail29, list, page)) break;
+      if (page === MAX_PAGES) {
+        budget.truncated = true;
+        break;
+      }
     }
-    if (files.length > 0 || depth >= MAX_DEPTH) return files;
+    if (files.length > 0) return files;
+    if (depth >= MAX_DEPTH) {
+      if (dirs.length > 0) budget.truncated = true;
+      return files;
+    }
     if (dirs.length === 0 && depth === 0 && firstFid.length > 0 && firstFid !== "0") {
-      return collectMedia3(pwdId, stoken, firstFid, depth + 1, visited);
+      if (budget.dirsUsed >= MAX_DIRS) {
+        budget.truncated = true;
+        return files;
+      }
+      budget.dirsUsed += 1;
+      return collectMedia3(pwdId, stoken, firstFid, depth + 1, visited, budget, opts);
     }
     for (const dir of dirs) {
-      const found = await collectMedia3(pwdId, stoken, dir.fid, depth + 1, visited);
+      if (budget.dirsUsed >= MAX_DIRS) {
+        budget.truncated = true;
+        break;
+      }
+      budget.dirsUsed += 1;
+      const found = await collectMedia3(pwdId, stoken, dir.fid, depth + 1, visited, budget, opts);
       if (found.length > 0) return found;
     }
     return files;
@@ -3386,8 +3798,9 @@ function createQuarkDriver(getCookie) {
     if (isEmpty(req.c)) {
       throw panError(2, "quark", "parse", "不是有效的夸克分享链接");
     }
-    const stoken = await fetchShareToken(req.c, req.d);
-    const entries = await collectMedia3(req.c, stoken, "0", 0, /* @__PURE__ */ new Set());
+    const stoken = await fetchShareToken(req.c, req.d, DETAIL_REQUEST);
+    const budget = { dirsUsed: 0, truncated: false };
+    const entries = await collectMedia3(req.c, stoken, "0", 0, /* @__PURE__ */ new Set(), budget, DETAIL_REQUEST);
     if (entries.length === 0) {
       throw panError(14, "quark", "resolveShare", "夸克分享中没有可播放的媒体文件", "");
     }
@@ -3410,7 +3823,11 @@ function createQuarkDriver(getCookie) {
         d: JSON.stringify(payload)
       };
     });
-    return { provider: isEmpty(req.a) ? "quark" : req.a, files };
+    return {
+      provider: isEmpty(req.a) ? "quark" : req.a,
+      files,
+      ...budget.truncated ? { truncated: true } : {}
+    };
   }
   async function listOwnDir(dirFid, page) {
     const url = API + "/file/sort?" + PC_QUERY + "&uc_param_str=&pdir_fid=" + encodeURIComponent(dirFid) + "&_page=" + page + "&_size=" + LIST_PAGE_SIZE + "&_fetch_total=1&_fetch_sub_dirs=0&_sort=file_type:asc,updated_at:desc";
@@ -3418,7 +3835,7 @@ function createQuarkDriver(getCookie) {
     return requireData(text3, "saveDir");
   }
   async function findTempDir() {
-    for (let page = 1; page <= MAX_PAGES; page += 1) {
+    for (let page = 1; page <= OWN_MAX_PAGES; page += 1) {
       const data = await listOwnDir("0", page);
       const list = jarr(data, "list");
       if (list === null || list.length === 0) break;
@@ -3492,7 +3909,7 @@ function createQuarkDriver(getCookie) {
     if (dirFid.length === 0) return 0;
     let removed = 0;
     try {
-      for (let round = 0; round < MAX_PAGES; round += 1) {
+      for (let round = 0; round < OWN_MAX_PAGES; round += 1) {
         const data = await listOwnDir(dirFid, 1);
         const list = jarr(data, "list");
         if (list === null || list.length === 0) break;
@@ -3829,7 +4246,14 @@ function createQuarkDriver(getCookie) {
         payload.stoken = await fetchShareToken(payload.pwdId, payload.passcode);
       }
       if (payload.shareFidToken.length === 0) {
-        const entries = await collectMedia3(payload.pwdId, payload.stoken, "0", 0, /* @__PURE__ */ new Set());
+        const entries = await collectMedia3(
+          payload.pwdId,
+          payload.stoken,
+          "0",
+          0,
+          /* @__PURE__ */ new Set(),
+          { dirsUsed: 0, truncated: false }
+        );
         const hit = entries.find((item) => item.fid === payload.fid);
         if (hit === void 0) {
           throw panError(3, "quark", "resolvePlay", "夸克分享中的文件已失效或被删除", "");
@@ -3923,8 +4347,11 @@ var MEDIA_EXTS = [
 ];
 var SUB_EXTS = ["srt", "ass", "ssa", "vtt", "sup", "sub", "idx"];
 var PAGE_SIZE = 100;
-var MAX_PAGES2 = 20;
+var MAX_PAGES2 = 5;
 var MAX_DEPTH2 = 3;
+var MAX_DIRS2 = 12;
+var OWN_MAX_PAGES2 = 20;
+var DETAIL_TIMEOUT_MS2 = 6e3;
 var SAVE_DIR_NAME = "IrisopticTemp";
 var TASK_POLL_LIMIT2 = 20;
 var TASK_POLL_INTERVAL_MS2 = 500;
@@ -4019,6 +4446,13 @@ function apiObject(res, stage, shareStage) {
     throw panError(15, PROVIDER, stage, "UC接口请求失败（无响应）");
   }
   const body = res.body ?? "";
+  if (body.length > 0 && (body.includes("41031") || body.includes("41012"))) {
+    const probe = parseJsonObject(body);
+    const probeCode = probe === null ? 0 : numberOf(probe.code) ?? numberOf(probe.status) ?? 0;
+    if (probeCode === 41031 || probeCode === 41012) {
+      throw panError(3, PROVIDER, stage, "UC分享链接已失效（分享者封禁或已取消）", body);
+    }
+  }
   if (res.status === 404 || res.status === 410) {
     if (shareStage) {
       throw panError(3, PROVIDER, stage, "UC分享链接失效或已取消", body);
@@ -4046,6 +4480,9 @@ function apiObject(res, stage, shareStage) {
   const message = textOf(parsed.message) || textOf(parsed.msg);
   const success = res.status >= 200 && res.status < 300 && (code === 0 || code === 200);
   if (success) return parsed;
+  if (code === 41031 || code === 41012) {
+    throw panError(3, PROVIDER, stage, "UC分享链接已失效（分享者封禁或已取消）", body);
+  }
   if (shareStage) {
     if (/提取码|passcode/i.test(message)) {
       throw panError(4, PROVIDER, stage, "UC分享链接需要提取码", body);
@@ -4053,6 +4490,14 @@ function apiObject(res, stage, shareStage) {
     throw panError(3, PROVIDER, stage, "UC分享链接失效或已取消", body);
   }
   throw mapApiError(parsed, stage, body);
+}
+function parseJsonObject(body) {
+  try {
+    const parsed = JSON.parse(body);
+    return isRecord(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
 }
 async function postJson(url, payload, cookie, stage, timeoutMs) {
   return ucFetch(
@@ -4066,8 +4511,8 @@ async function postJson(url, payload, cookie, stage, timeoutMs) {
     stage
   );
 }
-async function getJson(url, cookie, stage) {
-  return ucFetch(url, { method: "GET", headers: apiHeaders(cookie) }, stage);
+async function getJson(url, cookie, stage, timeoutMs) {
+  return ucFetch(url, { method: "GET", headers: apiHeaders(cookie), timeoutMs }, stage);
 }
 function dataObject(obj) {
   return isRecord(obj.data) ? obj.data : null;
@@ -4117,12 +4562,13 @@ function encodePayload(payload) {
     passcode: payload.passcode
   });
 }
-async function fetchStoken(cookie, pwdId, passcode) {
+async function fetchStoken(cookie, pwdId, passcode, timeoutMs) {
   const res = await postJson(
     API2 + "/share/sharepage/token?pr=UCBrowser&fr=pc",
     { pwd_id: pwdId, passcode },
     cookie,
-    "shareToken"
+    "shareToken",
+    timeoutMs
   );
   const obj = apiObject(res, "shareToken", true);
   const data = dataObject(obj);
@@ -4132,9 +4578,9 @@ async function fetchStoken(cookie, pwdId, passcode) {
   }
   return stoken;
 }
-async function fetchDetailPage(cookie, pwdId, stoken, pdirFid, page) {
+async function fetchDetailPage(cookie, pwdId, stoken, pdirFid, page, timeoutMs) {
   const url = API2 + "/share/sharepage/detail?pr=UCBrowser&fr=pc&pwd_id=" + encodeURIComponent(pwdId) + "&stoken=" + encodeURIComponent(stoken) + "&pdir_fid=" + encodeURIComponent(pdirFid) + "&force=0&_page=" + page + "&_size=" + PAGE_SIZE + "&_fetch_banner=1&_fetch_share=1&_fetch_total=1&_sort=file_type:asc,file_name:asc";
-  const res = await getJson(url, cookie, "shareDetail");
+  const res = await getJson(url, cookie, "shareDetail", timeoutMs);
   const obj = apiObject(res, "shareDetail", true);
   const data = dataObject(obj);
   if (data === null || !Array.isArray(data.list)) {
@@ -4142,10 +4588,10 @@ async function fetchDetailPage(cookie, pwdId, stoken, pdirFid, page) {
   }
   return data;
 }
-async function listFolder(cookie, pwdId, stoken, pdirFid) {
+async function listFolder(cookie, pwdId, stoken, pdirFid, timeoutMs, budget) {
   const items = [];
   for (let page = 1; page <= MAX_PAGES2; page += 1) {
-    const data = await fetchDetailPage(cookie, pwdId, stoken, pdirFid, page);
+    const data = await fetchDetailPage(cookie, pwdId, stoken, pdirFid, page, timeoutMs);
     const list = Array.isArray(data.list) ? data.list : [];
     for (const raw of list) {
       if (isRecord(raw)) items.push(raw);
@@ -4153,6 +4599,10 @@ async function listFolder(cookie, pwdId, stoken, pdirFid) {
     if (list.length < PAGE_SIZE) break;
     const total = numberOf(data.total) ?? 0;
     if (total > 0 && page * PAGE_SIZE >= total) break;
+    if (page === MAX_PAGES2) {
+      budget.truncated = true;
+      break;
+    }
   }
   return items;
 }
@@ -4176,19 +4626,33 @@ function isMediaEntry2(entry) {
   if (entry.formatType === "application/octet-stream") return true;
   return MEDIA_EXTS.includes(extOf(entry.name));
 }
-async function collectMedia(cookie, pwdId, stoken) {
+async function collectMedia(cookie, pwdId, stoken, detail29) {
   const out = [];
   const visited = /* @__PURE__ */ new Set();
+  const budget = detail29?.budget ?? { dirsUsed: 0, truncated: false };
+  const timeoutMs = detail29?.timeoutMs;
   async function walk(dirFid, parentPath, depth) {
-    if (depth > MAX_DEPTH2) return;
+    if (depth > MAX_DEPTH2) {
+      budget.truncated = true;
+      return;
+    }
     const key = dirFid.length > 0 ? dirFid : "0";
     if (visited.has(key)) return;
     visited.add(key);
-    const items = await listFolder(cookie, pwdId, stoken, key);
+    const items = await listFolder(cookie, pwdId, stoken, key, timeoutMs, budget);
     for (const raw of items) {
       const entry = toEntry(raw, parentPath);
       if (entry.fid.length === 0) continue;
       if (entry.isDir) {
+        if (depth >= MAX_DEPTH2) {
+          budget.truncated = true;
+          continue;
+        }
+        if (budget.dirsUsed >= MAX_DIRS2) {
+          budget.truncated = true;
+          continue;
+        }
+        budget.dirsUsed += 1;
         const nextPath = parentPath.length > 0 ? parentPath + "/" + entry.name : entry.name;
         await walk(entry.fid, nextPath, depth + 1);
         continue;
@@ -4255,7 +4719,7 @@ async function refreshCookie(cookie, onRefreshed, canCommit) {
   }
 }
 async function ensureSaveDir(cookie) {
-  for (let page = 1; page <= MAX_PAGES2; page += 1) {
+  for (let page = 1; page <= OWN_MAX_PAGES2; page += 1) {
     const res2 = await getJson(
       API2 + "/file/sort?pr=UCBrowser&fr=pc&pdir_fid=0&_page=" + page + "&_size=" + PAGE_SIZE + "&_fetch_total=1&_fetch_sub_dirs=0&_sort=file_type:asc,file_name:asc",
       cookie,
@@ -4618,8 +5082,12 @@ function createUcDriver(getCookie) {
         throw panError(2, PROVIDER, "parse", "不是有效的 UC 分享链接");
       }
       const cookie = currentCookie();
-      const stoken = await fetchStoken(cookie, pwdId, req.d);
-      const entries = await collectMedia(cookie, pwdId, stoken);
+      const stoken = await fetchStoken(cookie, pwdId, req.d, DETAIL_TIMEOUT_MS2);
+      const budget = { dirsUsed: 0, truncated: false };
+      const entries = await collectMedia(cookie, pwdId, stoken, {
+        timeoutMs: DETAIL_TIMEOUT_MS2,
+        budget
+      });
       if (entries.length === 0) {
         throw panError(14, PROVIDER, "resolveShare", "UC分享中没有可播放的媒体文件", "");
       }
@@ -4640,7 +5108,11 @@ function createUcDriver(getCookie) {
           d: encodePayload(payload)
         };
       });
-      return { provider: req.a.length > 0 ? req.a : PROVIDER, files };
+      return {
+        provider: req.a.length > 0 ? req.a : PROVIDER,
+        files,
+        ...budget.truncated ? { truncated: true } : {}
+      };
     },
     async parse(token) {
       const payload = parsePayload(token.b ?? "");
@@ -4782,8 +5254,12 @@ var UA_WEB = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 var SHARE_LINK_RE2 = /pan\.baidu\.com\/s\/([A-Za-z0-9_-]+)/;
 var SHARE_PATH_RE = /\/s\/1?([A-Za-z0-9_-]+)/;
 var PAGE_SIZE2 = 100;
-var MAX_PAGES3 = 20;
+var MAX_PAGES3 = 5;
 var MAX_DEPTH3 = 3;
+var MAX_DIRS3 = 12;
+var OWN_MAX_PAGES3 = 20;
+var DETAIL_TIMEOUT_MS3 = 6e3;
+var DETAIL_REQUEST2 = { timeoutMs: DETAIL_TIMEOUT_MS3, retries: 0 };
 var SAVE_DIR = "/IrisopticTemp";
 var UNLIMITED_DEVUID = "73CED981D0F186D12BC18CAE1684FFD5|VSRCQTF6W";
 var UNLIMITED_SIGN_PREFIX = "ebrcUYiuxaZv2XGu7KIYKxUrqfnOfpDF";
@@ -5032,7 +5508,10 @@ function apiError(stage, body) {
 function classifyShareError(json, body, stage) {
   const errno = errnoOf(json);
   const message = jstr2(json, "show_msg", "") || jstr2(json, "err_msg", "") || jstr2(json, "errmsg", "");
-  if (errno === -9 || message.includes("提取码") || message.includes("验证码")) {
+  if (errno === 9019 || errno === -7 || errno === -9) {
+    return panError(3, PROVIDER2, stage, "百度分享链接失效或不存在", snippet2(body));
+  }
+  if (message.includes("提取码") || message.includes("验证码")) {
     return panError(4, PROVIDER2, stage, "百度分享需要提取码或提取码错误", snippet2(body));
   }
   if (errno === 105 || errno === 115 || message.includes("失效") || message.includes("不存在") || message.includes("过期") || message.includes("取消")) {
@@ -5059,7 +5538,13 @@ function toDir(json) {
       if (item !== null) entries.push(toEntry2(item));
     }
   }
-  return { uk: jstr2(json, "uk", ""), shareId: jstr2(json, "share_id", ""), entries };
+  const total = jint2(json, "total", -1);
+  return {
+    uk: jstr2(json, "uk", ""),
+    shareId: jstr2(json, "share_id", ""),
+    entries,
+    ...total >= 0 ? { total } : {}
+  };
 }
 function decodePlayPayload2(text3) {
   const o = parseJson2(text3);
@@ -5110,28 +5595,30 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     }
     return { json, body };
   }
-  async function getJson2(url, cookieValue, stage) {
+  async function getJson2(url, cookieValue, stage, opts = {}) {
     const res = await request(url, {
       method: "GET",
       headers: baseHeaders3(cookieValue),
-      followRedirect: true
+      followRedirect: true,
+      ...opts
     });
     return parseJsonResponse(res, stage);
   }
-  async function postFormJson(url, cookieValue, form, stage) {
+  async function postFormJson(url, cookieValue, form, stage, opts = {}) {
     const res = await request(url, {
       method: "POST",
       headers: formHeaders(cookieValue),
       body: formBody(form),
-      followRedirect: true
+      followRedirect: true,
+      ...opts
     });
     return parseJsonResponse(res, stage);
   }
-  async function verifyShare(surl, pwd, cookieValue) {
+  async function verifyShare(surl, pwd, cookieValue, opts = {}) {
     if (isEmpty2(pwd)) return "";
     try {
       const url = ORIGIN + "/share/verify?t=" + String(Date.now() * 1e3) + "&surl=" + encodeValue(surl);
-      const { json, body } = await postFormJson(url, cookieValue, { pwd }, "verify");
+      const { json, body } = await postFormJson(url, cookieValue, { pwd }, "verify", opts);
       if (errnoOf(json) !== 0) throw classifyShareError(json, body, "verify");
       return jstr2(json, "randsk", "");
     } catch (err) {
@@ -5148,7 +5635,8 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         const res = await request(req.b, {
           method: "GET",
           headers: baseHeaders3(clean),
-          followRedirect: true
+          followRedirect: true,
+          ...DETAIL_REQUEST2
         });
         const body = (res.body ?? "").replace(/&amp;/g, "&");
         surl = queryParam(res.url, "surl") || queryParam(body, "surl") || normalizeSurl(req.b);
@@ -5161,7 +5649,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     if (isEmpty2(surl)) throw panError(3, PROVIDER2, "parse", "百度分享 shorturl 解析失败");
     let shareCookie = clean;
     if (!isEmpty2(pwd)) {
-      const sekey = await verifyShare(surl, pwd, clean);
+      const sekey = await verifyShare(surl, pwd, clean, DETAIL_REQUEST2);
       if (isEmpty2(sekey)) {
         throw panError(4, PROVIDER2, "verify", "百度分享提取码错误或已失效");
       }
@@ -5169,11 +5657,11 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     }
     return { surl, pwd, cookie: shareCookie };
   }
-  async function listRootOnce(ctx) {
+  async function listRootOnce(ctx, budget) {
     let acc = null;
     for (let page = 1; page <= MAX_PAGES3; page += 1) {
       const url = ORIGIN + "/share/list?desc=1&showempty=0&page=" + page + "&num=100&order=time&shorturl=" + encodeValue(ctx.surl) + "&root=1";
-      const { json, body } = await getJson2(url, ctx.cookie, "shareDetail");
+      const { json, body } = await getJson2(url, ctx.cookie, "shareDetail", DETAIL_REQUEST2);
       if (errnoOf(json) !== 0) throw classifyShareError(json, body, "shareDetail");
       const dir = toDir(json);
       if (dir.entries.length === 0) break;
@@ -5185,22 +5673,21 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         if (!isEmpty2(dir.shareId)) acc.shareId = dir.shareId;
       }
       if (dir.entries.length < PAGE_SIZE2) break;
+      const total = dir.total ?? -1;
+      const hasMore = total >= 0 ? page * PAGE_SIZE2 < total : dir.entries.length >= PAGE_SIZE2;
+      if (!hasMore) break;
+      if (page === MAX_PAGES3) {
+        budget.truncated = true;
+        break;
+      }
     }
     if (acc === null) throw panError(15, PROVIDER2, "shareDetail", "百度分享目录解析失败");
     return acc;
   }
-  async function listRoot(ctx) {
-    try {
-      return await listRootOnce(ctx);
-    } catch (err) {
-      if (err instanceof PanError2 && err.code !== 15) throw err;
-      return await listRootOnce(ctx);
-    }
-  }
   async function listDirPage(ctx, dir, entry, page) {
     try {
       const url = ORIGIN + "/share/list?uk=" + encodeValue(dir.uk) + "&shareid=" + encodeValue(dir.shareId) + "&order=other&desc=1&showempty=0&page=" + page + "&num=100&dir=" + encodeValue(entry.path) + "&t=" + String(Date.now() * 1e3);
-      const { json, body } = await getJson2(url, ctx.cookie, "shareDetail");
+      const { json, body } = await getJson2(url, ctx.cookie, "shareDetail", DETAIL_REQUEST2);
       if (errnoOf(json) !== 0) throw classifyShareError(json, body, "shareDetail");
       const out = toDir(json);
       out.uk = dir.uk;
@@ -5211,12 +5698,24 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
       throw panError(15, PROVIDER2, "shareDetail", "百度子目录解析失败：" + errMsg(err), "");
     }
   }
-  async function collectMedia3(ctx, dir, displayPath, out, depth, seen) {
-    if (dir === null || depth > MAX_DEPTH3) return;
+  async function collectMedia3(ctx, dir, displayPath, out, depth, seen, budget) {
+    if (dir === null) return;
+    if (depth > MAX_DEPTH3) {
+      budget.truncated = true;
+      return;
+    }
     if (!seen.add(dir.uk + ":" + dir.shareId + ":" + displayPath)) return;
     for (const entry of dir.entries) {
       if (entry.isDir) {
-        if (depth >= MAX_DEPTH3) continue;
+        if (depth >= MAX_DEPTH3) {
+          budget.truncated = true;
+          continue;
+        }
+        if (budget.dirsUsed >= MAX_DIRS3) {
+          budget.truncated = true;
+          continue;
+        }
+        budget.dirsUsed += 1;
         let acc = null;
         for (let page = 1; page <= MAX_PAGES3; page += 1) {
           const sub = await listDirPage(ctx, dir, entry, page);
@@ -5224,9 +5723,16 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
           if (acc === null) acc = sub;
           else acc.entries.push(...sub.entries);
           if (sub.entries.length < PAGE_SIZE2) break;
+          const total = sub.total ?? -1;
+          const hasMore = total >= 0 ? page * PAGE_SIZE2 < total : sub.entries.length >= PAGE_SIZE2;
+          if (!hasMore) break;
+          if (page === MAX_PAGES3) {
+            budget.truncated = true;
+            break;
+          }
         }
         const next = isEmpty2(entry.name) ? displayPath : isEmpty2(displayPath) ? entry.name : displayPath + "/" + entry.name;
-        await collectMedia3(ctx, acc, next, out, depth + 1, seen);
+        await collectMedia3(ctx, acc, next, out, depth + 1, seen, budget);
       } else if (!isSubtitleName(entry.name) && (entry.category === "1" || isMediaName(entry.name))) {
         out.push({ entry, displayPath });
       }
@@ -5234,9 +5740,10 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
   }
   async function requestShare(req) {
     const ctx = await resolveShareContext(req, cookie());
-    const root = await listRoot(ctx);
+    const budget = { dirsUsed: 0, truncated: false };
+    const root = await listRootOnce(ctx, budget);
     const hits = [];
-    await collectMedia3(ctx, root, "", hits, 0, /* @__PURE__ */ new Set());
+    await collectMedia3(ctx, root, "", hits, 0, /* @__PURE__ */ new Set(), budget);
     hits.sort((a, b) => naturalCompare(a.entry.name, b.entry.name));
     if (hits.length === 0) {
       throw panError(14, PROVIDER2, "resolveShare", "百度分享中没有可播放的媒体文件");
@@ -5259,7 +5766,11 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
         d: JSON.stringify(payload)
       };
     });
-    return { provider: isEmpty2(req.a) ? PROVIDER2 : req.a, files };
+    return {
+      provider: isEmpty2(req.a) ? PROVIDER2 : req.a,
+      files,
+      ...budget.truncated ? { truncated: true } : {}
+    };
   }
   async function fetchBdstoken(cookieValue) {
     try {
@@ -5274,7 +5785,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     }
   }
   async function saveDirExists(cookieValue) {
-    for (let page = 1; page <= MAX_PAGES3; page += 1) {
+    for (let page = 1; page <= OWN_MAX_PAGES3; page += 1) {
       try {
         const res = await request(
           ORIGIN + "/api/list?clienttype=0&app_id=250528&web=1&order=time&desc=1&num=100&page=" + page,
@@ -5599,10 +6110,11 @@ var UA_LOGIN = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KH
 var LOGIN_REFERER = "https://login.123pan.com/centerlogin?redirect_url=https%3A%2F%2Fwww.123684.com&source_page=website";
 var SHARE_LINK_RE3 = /(?:^|[^A-Za-z0-9.-])(?:https?:\/\/)?(?:(?:www\.)?123(?:684|865|912|592|pan)\.(?:com|cn)|[A-Za-z0-9]+\.share\.[A-Za-z0-9.-]+)(?::\d+)?\/(?:s|123pan)\/([A-Za-z0-9_-]+)(?:\.html)?/i;
 var PAGE_SIZE3 = 100;
-var MAX_PAGES_PER_DIR = 100;
+var MAX_PAGES_PER_DIR = 5;
 var MAX_DEPTH4 = 3;
-var MAX_DIRECTORIES = 256;
+var MAX_DIRS4 = 12;
 var MAX_MEDIA_FILES = 5e3;
+var DETAIL_TIMEOUT_MS4 = 6e3;
 var MEDIA_EXTENSIONS = [
   "mp4",
   "mkv",
@@ -5891,6 +6403,7 @@ async function fetchSharePage(shareKey, sharePwd, parentId, offset, token, stage
     method: "GET",
     headers: headers2,
     followRedirect: true,
+    timeoutMs: DETAIL_TIMEOUT_MS4,
     retries: 0
   });
   const json = parseApiResponse(res, stage, "share");
@@ -5914,7 +6427,7 @@ async function fetchShareInfo(shareKey, sharePwd, token, headers2) {
   const firstPage = await fetchSharePage(shareKey, sharePwd, "0", 0, token, "shareInfo", headers2);
   return { info: firstPage.info, firstPage };
 }
-async function listDirectory(shareKey, sharePwd, parentId, token, headers2, firstPage) {
+async function listDirectory(shareKey, sharePwd, parentId, token, headers2, firstPage, budget) {
   const entries = [];
   let page = firstPage;
   let offset = 0;
@@ -5928,34 +6441,42 @@ async function listDirectory(shareKey, sharePwd, parentId, token, headers2, firs
     page = void 0;
     if (count < PAGE_SIZE3 || next <= 0 || next === offset) break;
     offset = next;
+    if (index === MAX_PAGES_PER_DIR - 1 && budget !== void 0) budget.truncated = true;
   }
   return entries;
 }
-async function collectMedia2(shareKey, sharePwd, token, headers2) {
+async function collectMedia2(shareKey, sharePwd, token, headers2, budget = { dirsUsed: 0, truncated: false }) {
   const shareInfo = await fetchShareInfo(shareKey, sharePwd, token, headers2);
   const media = [];
   const queue = [
     { id: "0", path: "", depth: 0, firstPage: shareInfo.firstPage }
   ];
   const visited = /* @__PURE__ */ new Set(["0"]);
-  let directories = 0;
   while (queue.length > 0) {
     const task = queue.shift();
     if (task === void 0) break;
-    directories += 1;
-    if (directories > MAX_DIRECTORIES) break;
     const entries = await listDirectory(
       shareKey,
       sharePwd,
       task.id,
       token,
       headers2,
-      task.firstPage
+      task.firstPage,
+      budget
     );
     for (const entry of entries) {
       if (entry.isDir) {
-        if (task.depth < MAX_DEPTH4 && entry.fileId.length > 0 && !visited.has(entry.fileId)) {
+        if (task.depth >= MAX_DEPTH4) {
+          budget.truncated = true;
+          continue;
+        }
+        if (budget.dirsUsed >= MAX_DIRS4) {
+          budget.truncated = true;
+          continue;
+        }
+        if (entry.fileId.length > 0 && !visited.has(entry.fileId)) {
           visited.add(entry.fileId);
+          budget.dirsUsed += 1;
           queue.push({
             id: entry.fileId,
             path: joinPath(task.path, entry.name),
@@ -5968,7 +6489,10 @@ async function collectMedia2(shareKey, sharePwd, token, headers2) {
         media.push({ ...entry, parentPath: task.path });
       }
     }
-    if (media.length >= MAX_MEDIA_FILES) break;
+    if (media.length >= MAX_MEDIA_FILES) {
+      budget.truncated = true;
+      break;
+    }
   }
   return media;
 }
@@ -6063,6 +6587,7 @@ function createPan123Driver(getCookie) {
         remember: true
       }),
       followRedirect: true,
+      timeoutMs: DETAIL_TIMEOUT_MS4,
       retries: 0
     });
     if (res.status === 401 || res.status === 403) {
@@ -6161,7 +6686,8 @@ function createPan123Driver(getCookie) {
     }
     const token = await accessToken();
     const headers2 = apiHeaders2(token);
-    const media = await collectMedia2(shareKey, (req.d ?? "").trim(), token, headers2);
+    const budget = { dirsUsed: 0, truncated: false };
+    const media = await collectMedia2(shareKey, (req.d ?? "").trim(), token, headers2, budget);
     if (media.length === 0) {
       throw panError(14, PROVIDER3, "resolveShare", "123 分享中没有可播放的媒体文件", "");
     }
@@ -6183,7 +6709,11 @@ function createPan123Driver(getCookie) {
         d: encodePlayPayload(payload)
       };
     });
-    return { provider: req.a.length > 0 ? req.a : PROVIDER3, files };
+    return {
+      provider: req.a.length > 0 ? req.a : PROVIDER3,
+      files,
+      ...budget.truncated ? { truncated: true } : {}
+    };
   }
   async function parse(token) {
     const payload = decodePlayPayload3(token.b ?? "");
@@ -6532,8 +7062,10 @@ var CODE_RE = /\/s\/([A-Za-z0-9_-]+)/i;
 var PWD_QUERY_RE = /[?&#](?:password|pwd|passcode|receive_code)=([A-Za-z0-9]+)/i;
 var PWD_TEXT_RE = /(?:提取码|访问码|密码)\s*[:：]?\s*([A-Za-z0-9]{4,8})/i;
 var PAGE_SIZE4 = 40;
-var MAX_PAGES4 = 50;
+var MAX_PAGES4 = 5;
 var MAX_DEPTH5 = 3;
+var MAX_DIRS5 = 12;
+var DETAIL_TIMEOUT_MS5 = 6e3;
 var VIDEO_SUFFIXES2 = [
   ".mp4",
   ".mkv",
@@ -6699,13 +7231,21 @@ function createPan115Driver(getCookie) {
     }
     const files = [];
     const visited = /* @__PURE__ */ new Set();
+    const budget = { dirsUsed: 0, truncated: false };
     async function walk(cid, depth) {
-      if (depth > MAX_DEPTH5) return;
+      if (depth > MAX_DEPTH5) {
+        budget.truncated = true;
+        return;
+      }
       if (visited.has(cid)) return;
       visited.add(cid);
       for (let page = 0; page < MAX_PAGES4; page++) {
         const url = LIST_API + "?share_code=" + encodeURIComponent(shareCode) + "&offset=" + String(page * PAGE_SIZE4) + "&limit=" + String(PAGE_SIZE4) + "&asc=1&o=file_name&receive_code=" + encodeURIComponent(receiveCode) + "&cid=" + encodeURIComponent(cid);
-        const res = await request115(url, { headers: getHeaders(cookie) });
+        const res = await request115(url, {
+          headers: getHeaders(cookie),
+          timeoutMs: DETAIL_TIMEOUT_MS5,
+          retries: 0
+        });
         const json = parseJson4(res.body);
         if (json === null) {
           throw panError(15, "pan115", "list", "115 分享列表解析失败", res.body);
@@ -6729,22 +7269,37 @@ function createPan115Driver(getCookie) {
             });
           } else if ("cid" in item) {
             const child = jstr3(item, "cid");
-            if (!isEmpty3(child)) await walk(child, depth + 1);
+            if (!isEmpty3(child)) {
+              if (depth >= MAX_DEPTH5) {
+                budget.truncated = true;
+                continue;
+              }
+              if (budget.dirsUsed >= MAX_DIRS5) {
+                budget.truncated = true;
+                continue;
+              }
+              budget.dirsUsed += 1;
+              await walk(child, depth + 1);
+            }
           }
         }
         if (list.length < PAGE_SIZE4) break;
+        if (page === MAX_PAGES4 - 1) {
+          budget.truncated = true;
+          break;
+        }
       }
     }
     await walk("0", 0);
-    return files;
+    return { files, truncated: budget.truncated };
   }
   async function requestShare(req) {
     try {
-      const files = await listShare(req);
+      const { files, truncated } = await listShare(req);
       if (files.length === 0) {
         throw panError(14, "pan115", "resolveShare", "115 分享中没有可播放的媒体文件");
       }
-      return { provider: req.a, files };
+      return { provider: req.a, files, ...truncated ? { truncated: true } : {} };
     } catch (err) {
       if (err instanceof PanError2) throw err;
       throw panError(
@@ -6879,8 +7434,11 @@ var PASSWORD_RE = /(?:提取码|访问码|密码|pwd|pass(?:code)?)\s*[:：=]?\s
 var ENCRYPTED_SHARE_RE = /ydyp_([a-f0-9]+)/i;
 var VIDEO_NAME_RE = /\.(mp4|mkv|avi|mov|wmv|flv|webm|m4v|ts|m2ts|iso|mpg|mpeg|rmvb)$/;
 var LIST_PAGE_SIZE2 = 200;
-var MAX_PAGES5 = 50;
-var MAX_DEPTH6 = 4;
+var MAX_PAGES5 = 5;
+var MAX_DEPTH6 = 3;
+var MAX_DIRS6 = 12;
+var DETAIL_TIMEOUT_MS6 = 6e3;
+var DETAIL_REQUEST3 = { timeoutMs: DETAIL_TIMEOUT_MS6, retries: 0 };
 var EXPIRY_SKEW_MS = 3e5;
 var PLAYBACK_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36 115Browser/26.0.7.2";
 var PLAYBACK_REFERER = "https://yun.139.com/";
@@ -7250,12 +7808,13 @@ function createPan139Driver(getCreds) {
     cachedSession = session;
     cachedSessionSource = creds2().session ?? "";
   }
-  async function postJson4(url, body, headers2, label) {
+  async function postJson4(url, body, headers2, label, opts = {}) {
     const res = await request(url, {
       method: "POST",
       headers: headers2,
       body,
-      followRedirect: true
+      followRedirect: true,
+      ...opts
     });
     if (res.status >= 200 && res.status < 300) {
       if (isEmpty4(res.body)) throw new Error(label + "返回为空");
@@ -7333,7 +7892,8 @@ function createPan139Driver(getCreds) {
         SHARE_LIST_URL,
         body,
         deviceHeaders(device()),
-        "移动分享列表"
+        "移动分享列表",
+        DETAIL_REQUEST3
       );
       ensureBusinessOk(3, "移动分享列表", json);
       const data = jobj4(json, "data");
@@ -7344,8 +7904,11 @@ function createPan139Driver(getCreds) {
       throw pan139Error(15, "listShare", "移动分享目录读取失败: " + errorText(err), "");
     }
   }
-  async function collectMedia3(shareCode, passCode, path3, displayPath, depth, out, seenFiles, seenDirs) {
-    if (depth > MAX_DEPTH6) return;
+  async function collectMedia3(shareCode, passCode, path3, displayPath, depth, out, seenFiles, seenDirs, budget) {
+    if (depth > MAX_DEPTH6) {
+      budget.truncated = true;
+      return;
+    }
     if (!seenDirs.add(path3)) return;
     const dirs = [];
     const listedDirs = /* @__PURE__ */ new Set();
@@ -7386,9 +7949,21 @@ function createPan139Driver(getCreds) {
       }
       const total = (caList === null ? 0 : caList.length) + (coList === null ? 0 : coList.length);
       if (total < LIST_PAGE_SIZE2) break;
+      if (page === MAX_PAGES5 - 1) {
+        budget.truncated = true;
+        break;
+      }
     }
-    if (depth >= MAX_DEPTH6) return;
+    if (depth >= MAX_DEPTH6) {
+      if (dirs.length > 0) budget.truncated = true;
+      return;
+    }
     for (const dir of dirs) {
+      if (budget.dirsUsed >= MAX_DIRS6) {
+        budget.truncated = true;
+        break;
+      }
+      budget.dirsUsed += 1;
       const nextDisplay = isEmpty4(displayPath) ? dir.name : displayPath + "/" + dir.name;
       await collectMedia3(
         shareCode,
@@ -7398,12 +7973,14 @@ function createPan139Driver(getCreds) {
         depth + 1,
         out,
         seenFiles,
-        seenDirs
+        seenDirs,
+        budget
       );
     }
   }
   async function requestShare(req) {
     const entries = [];
+    const budget = { dirsUsed: 0, truncated: false };
     await collectMedia3(
       req.c,
       req.d,
@@ -7412,7 +7989,8 @@ function createPan139Driver(getCreds) {
       0,
       entries,
       /* @__PURE__ */ new Set(),
-      /* @__PURE__ */ new Set()
+      /* @__PURE__ */ new Set(),
+      budget
     );
     entries.sort((a, b) => {
       const byName = compareNatural(a.fileName, b.fileName);
@@ -7439,7 +8017,11 @@ function createPan139Driver(getCreds) {
         d: JSON.stringify(payload)
       };
     });
-    return { provider: isEmpty4(req.a) ? PROVIDER4 : req.a, files };
+    return {
+      provider: isEmpty4(req.a) ? PROVIDER4 : req.a,
+      files,
+      ...budget.truncated ? { truncated: true } : {}
+    };
   }
   async function registerProxyStream2(url, streamHeaders) {
     if (url.length === 0) return null;
@@ -7633,7 +8215,11 @@ var FILES_FILTER_COMPLETE = encodeURIComponent(
 var FILES_FILTER_ACTIVE = encodeURIComponent(JSON.stringify({ trashed: { eq: false } }));
 var TEMP_DIR_NAME2 = "IrisopticTemp";
 var MAX_PAGES6 = 200;
-var MAX_DIR_DEPTH = 4;
+var DETAIL_MAX_PAGES = 5;
+var MAX_DIR_DEPTH = 3;
+var MAX_DIRS7 = 12;
+var DETAIL_TIMEOUT_MS7 = 6e3;
+var DETAIL_REQUEST4 = { timeoutMs: DETAIL_TIMEOUT_MS7, retries: 0 };
 var RESTORE_POLL_ATTEMPTS = 15;
 var RESTORE_POLL_INTERVAL_MS = 300;
 var TOKEN_REFRESH_MARGIN_MS = 5 * 60 * 1e3;
@@ -7787,7 +8373,7 @@ function classifyApiError(stage, body) {
   if (lower.includes("pass_code") || lower.includes("password") || message.includes("提取码")) {
     return panError(4, PROVIDER5, stage, "迅雷分享提取码错误或缺失", body);
   }
-  if (lower.includes("share") && (lower.includes("expired") || lower.includes("not_found") || lower.includes("deleted"))) {
+  if (lower.includes("share") && (lower.includes("expired") || lower.includes("not_found") || lower.includes("deleted")) || code === "41031" || code === "41012") {
     return panError(3, PROVIDER5, stage, "迅雷分享链接失效或已取消", body);
   }
   if (!lower.includes("unauthorized") && !lower.includes("token") && !lower.includes("login") && !message.includes("登录")) {
@@ -7819,10 +8405,10 @@ function httpFailure(stage, res) {
   if (body.length > 0) return classifyApiError(stage, body);
   return panError(15, PROVIDER5, stage, "迅雷请求失败：HTTP " + res.status, "");
 }
-async function getApiJson(url, stage, headers2) {
+async function getApiJson(url, stage, headers2, opts = {}) {
   let res;
   try {
-    res = await request(url, { method: "GET", headers: headers2, followRedirect: true });
+    res = await request(url, { method: "GET", headers: headers2, followRedirect: true, ...opts });
   } catch (err) {
     throw panError(15, PROVIDER5, stage, "迅雷请求失败：" + messageOf5(err), "");
   }
@@ -7834,14 +8420,15 @@ async function getApiJson(url, stage, headers2) {
   if (json["error"] !== void 0) throw classifyApiError(stage, res.body);
   return json;
 }
-async function postApiJson(url, body, headers2, stage) {
+async function postApiJson(url, body, headers2, stage, opts = {}) {
   let res;
   try {
     res = await request(url, {
       method: "POST",
       headers: headers2,
       body: JSON.stringify(body),
-      followRedirect: true
+      followRedirect: true,
+      ...opts
     });
   } catch (err) {
     throw panError(15, PROVIDER5, stage, "迅雷请求失败：" + messageOf5(err), "");
@@ -8225,7 +8812,7 @@ function createThunderDriver(getCreds) {
     }
     return token;
   }
-  async function captchaTokenForShare() {
+  async function captchaTokenForShare(opts = {}) {
     const cfg = currentConfig();
     const deviceId = deviceIdOf(cfg);
     const timestamp = String(Date.now());
@@ -8242,7 +8829,7 @@ function createThunderDriver(getCreds) {
       },
       redirect_uri: REDIRECT_URI
     };
-    const json = await postApiJson(CAPTCHA_INIT_URL, body, guestHeaders(""), "captcha");
+    const json = await postApiJson(CAPTCHA_INIT_URL, body, guestHeaders(""), "captcha", opts);
     return rememberCaptchaToken(cfg, json);
   }
   async function captchaTokenForApi(action) {
@@ -8266,7 +8853,7 @@ function createThunderDriver(getCreds) {
     const json = await postApiJson(CAPTCHA_INIT_URL, body, headers2, "captcha");
     return rememberCaptchaToken(cfg, json);
   }
-  async function collectShareEntries(node, shareId, passCodeToken, parentId, dirName, depth, out) {
+  async function collectShareEntries(node, shareId, passCodeToken, parentId, dirName, depth, out, budget) {
     const list = jarr5(node, "files");
     if (list === null) return;
     for (const raw of list) {
@@ -8289,13 +8876,21 @@ function createThunderDriver(getCreds) {
         }
         continue;
       }
-      if (depth >= MAX_DIR_DEPTH) continue;
+      if (depth >= MAX_DIR_DEPTH) {
+        budget.truncated = true;
+        continue;
+      }
+      if (budget.dirsUsed >= MAX_DIRS7) {
+        budget.truncated = true;
+        continue;
+      }
+      budget.dirsUsed += 1;
       const nextDir = dirName.length === 0 ? name : dirName + "/" + name;
-      const captcha = await captchaTokenForShare();
+      const captcha = await captchaTokenForShare(DETAIL_REQUEST4);
       let pageToken = "";
-      for (let page = 0; page < MAX_PAGES6; page += 1) {
+      for (let page = 0; page < DETAIL_MAX_PAGES; page += 1) {
         const url = SHARE_DETAIL_URL + "?share_id=" + encodeValue2(shareId) + "&parent_id=" + encodeValue2(id) + "&pass_code_token=" + encodeValue2(passCodeToken) + "&page_token=" + encodeValue2(pageToken) + "&limit=30&scene=NORMAL&order=NAME_ASC_V2&thumbnail_size=SIZE_MEDIUM";
-        const sub = await getApiJson(url, "shareFolder", guestHeaders(captcha));
+        const sub = await getApiJson(url, "shareFolder", guestHeaders(captcha), DETAIL_REQUEST4);
         checkShareStatus(sub, "shareFolder");
         await collectShareEntries(
           sub,
@@ -8304,10 +8899,15 @@ function createThunderDriver(getCreds) {
           parentIdOf(sub),
           nextDir,
           depth + 1,
-          out
+          out,
+          budget
         );
         const next = nextPageTokenOf(sub);
         if (next.length === 0 || next === pageToken) break;
+        if (page === DETAIL_MAX_PAGES - 1) {
+          budget.truncated = true;
+          break;
+        }
         pageToken = next;
       }
     }
@@ -8315,7 +8915,7 @@ function createThunderDriver(getCreds) {
   async function fetchPassCodeToken(shareId, passCode) {
     const captcha = await captchaTokenForShare();
     const url = SHARE_URL + "?share_id=" + encodeValue2(shareId) + "&pass_code=" + encodeValue2(passCode) + "&limit=1&page_token=&thumbnail_size=SIZE_SMALL";
-    const node = await getApiJson(url, "shareList", guestHeaders(captcha));
+    const node = await getApiJson(url, "shareList", guestHeaders(captcha), DETAIL_REQUEST4);
     checkShareStatus(node, "shareList");
     const token = jstr5(node, "pass_code_token");
     if (token.length === 0) {
@@ -8327,10 +8927,11 @@ function createThunderDriver(getCreds) {
     const files = [];
     let passCodeToken = "";
     let pageToken = "";
-    const captcha = await captchaTokenForShare();
-    for (let page = 0; page < MAX_PAGES6; page += 1) {
+    const budget = { dirsUsed: 0, truncated: false };
+    const captcha = await captchaTokenForShare(DETAIL_REQUEST4);
+    for (let page = 0; page < DETAIL_MAX_PAGES; page += 1) {
       const url = SHARE_URL + "?share_id=" + encodeValue2(shareId) + "&pass_code=" + encodeValue2(passCode) + "&limit=999&page_token=" + encodeValue2(pageToken) + "&thumbnail_size=SIZE_SMALL";
-      const node = await getApiJson(url, "shareList", guestHeaders(captcha));
+      const node = await getApiJson(url, "shareList", guestHeaders(captcha), DETAIL_REQUEST4);
       checkShareStatus(node, "shareList");
       if (passCodeToken.length === 0) passCodeToken = jstr5(node, "pass_code_token");
       if (passCodeToken.length === 0) {
@@ -8349,13 +8950,18 @@ function createThunderDriver(getCreds) {
         parentIdOf(node),
         "",
         0,
-        files
+        files,
+        budget
       );
       const next = nextPageTokenOf(node);
       if (next.length === 0 || next === pageToken) break;
+      if (page === DETAIL_MAX_PAGES - 1) {
+        budget.truncated = true;
+        break;
+      }
       pageToken = next;
     }
-    return { shareId, passCodeToken, files };
+    return { shareId, passCodeToken, files, truncated: budget.truncated };
   }
   async function requestShare(req) {
     if (isEmpty5(req.c)) {
@@ -8394,7 +9000,11 @@ function createThunderDriver(getCreds) {
         d: JSON.stringify(payload)
       };
     });
-    return { provider: req.a.length > 0 ? req.a : PROVIDER5, files };
+    return {
+      provider: req.a.length > 0 ? req.a : PROVIDER5,
+      files,
+      ...info.truncated === true ? { truncated: true } : {}
+    };
   }
   async function ensureSaveDir2() {
     const action = await captchaTokenForApi("get:/drive/v1/files");
@@ -8717,8 +9327,11 @@ var OPEN_APP_KEY = "600100422";
 var PC_APP_ID = "8025431004";
 var PC_CLIENT_SUFFIX = "clientType=TELEPC&version=6.2&channelId=web_cloud.189.cn";
 var LIST_PAGE_SIZE3 = 60;
-var MAX_LIST_PAGES = 200;
-var MAX_DEPTH7 = 4;
+var MAX_LIST_PAGES = 5;
+var MAX_DEPTH7 = 3;
+var MAX_DIRS8 = 12;
+var DETAIL_TIMEOUT_MS8 = 6e3;
+var DETAIL_REQUEST5 = { timeoutMs: DETAIL_TIMEOUT_MS8, retries: 0 };
 var MEDIA_EXTS3 = [
   "mp4",
   "mkv",
@@ -8929,7 +9542,7 @@ function apiErrorFromBody(stage, body) {
   if (message.includes("访问码") || message.includes("提取码") || lower.includes("accesscode") || codeLower.includes("accesscode")) {
     return panError(4, PROVIDER6, stage, "天翼分享访问码错误或缺失", body);
   }
-  if (message.includes("不存在") || message.includes("失效") || message.includes("取消") || message.includes("过期") || lower.includes("not found") || lower.includes("notfound") || lower.includes("expired") || lower.includes("canceled") || codeLower.includes("sharenotfound") || codeLower.includes("shareexpired") || codeLower.includes("sharecanceled")) {
+  if (message.includes("不存在") || message.includes("失效") || message.includes("取消") || message.includes("过期") || lower.includes("not found") || lower.includes("notfound") || lower.includes("expired") || lower.includes("canceled") || codeLower.includes("sharenotfound") || codeLower.includes("shareexpired") || codeLower.includes("sharecanceled") || codeLower === "41031" || codeLower === "41012") {
     return panError(3, PROVIDER6, stage, "天翼分享链接失效或已取消", body);
   }
   if (message.includes("登录") || message.includes("Cookie") || message.includes("cookie") || lower.includes("token") || lower.includes("session") || codeLower.includes("token") || codeLower.includes("session")) {
@@ -9060,15 +9673,19 @@ function parseShareInfo(body) {
   }
   return info;
 }
-async function collectDir(info, fileId, dirName, isFolder, shareCode, accessCode, depth, out, visited) {
-  if (depth > MAX_DEPTH7) return;
+async function collectDir(info, fileId, dirName, isFolder, shareCode, accessCode, depth, out, visited, budget) {
+  if (depth > MAX_DEPTH7) {
+    budget.truncated = true;
+    return;
+  }
   for (let page = 1; page <= MAX_LIST_PAGES; page += 1) {
     try {
       const url = LIST_DIR_API + String(Math.random()) + "&pageNum=" + page + "&pageSize=" + LIST_PAGE_SIZE3 + "&fileId=" + urlEncode2(fileId) + "&shareDirFileId=" + urlEncode2(fileId) + "&isFolder=" + (isFolder ? "true" : "false") + "&shareId=" + urlEncode2(info.shareId) + "&shareMode=" + urlEncode2(info.shareMode) + "&iconOption=5&orderBy=filename&descending=false&accessCode=" + urlEncode2(accessCode);
       const res = await request(url, {
         method: "GET",
         headers: shareHeaders(shareCode, accessCode),
-        followRedirect: true
+        followRedirect: true,
+        ...DETAIL_REQUEST5
       });
       const body = res.body ?? "";
       const root = parseJson7(body);
@@ -9098,7 +9715,12 @@ async function collectDir(info, fileId, dirName, isFolder, shareCode, accessCode
           if (folder === null) continue;
           const folderId = optString(folder, "id");
           if (isEmpty6(folderId) || visited.has(folderId)) continue;
+          if (budget.dirsUsed >= MAX_DIRS8) {
+            budget.truncated = true;
+            break;
+          }
           visited.add(folderId);
+          budget.dirsUsed += 1;
           await collectDir(
             info,
             folderId,
@@ -9108,11 +9730,18 @@ async function collectDir(info, fileId, dirName, isFolder, shareCode, accessCode
             accessCode,
             depth + 1,
             out,
-            visited
+            visited,
+            budget
           );
         }
+      } else if (folderArr.length > 0) {
+        budget.truncated = true;
       }
       if (fileArr.length + folderArr.length < LIST_PAGE_SIZE3) return;
+      if (page === MAX_LIST_PAGES) {
+        budget.truncated = true;
+        return;
+      }
     } catch (err) {
       if (err instanceof PanError2) throw err;
       throw panError(15, PROVIDER6, "listShareDir", "天翼目录读取失败: " + messageOf6(err), "");
@@ -9300,7 +9929,8 @@ function createTianyiDriver(getCreds) {
     const res = await request(url, {
       method: "GET",
       headers: shareHeaders(shareCode, accessCode),
-      followRedirect: true
+      followRedirect: true,
+      ...DETAIL_REQUEST5
     });
     return parseShareInfo(res.body ?? "");
   }
@@ -9313,6 +9943,7 @@ function createTianyiDriver(getCreds) {
     try {
       const info = await fetchShareInfo2(shareCode, accessCode);
       const entries = [];
+      const budget = { dirsUsed: 0, truncated: false };
       if (info.isFolder) {
         const visited = /* @__PURE__ */ new Set();
         if (!isEmpty6(info.fileId)) visited.add(info.fileId);
@@ -9325,7 +9956,8 @@ function createTianyiDriver(getCreds) {
           accessCode,
           1,
           entries,
-          visited
+          visited,
+          budget
         );
       } else if (hasMediaExt(info.fileName)) {
         entries.push({
@@ -9355,7 +9987,11 @@ function createTianyiDriver(getCreds) {
           d: JSON.stringify(payload)
         };
       });
-      return { provider: isEmpty6(share2.a) ? PROVIDER6 : share2.a, files };
+      return {
+        provider: isEmpty6(share2.a) ? PROVIDER6 : share2.a,
+        files,
+        ...budget.truncated ? { truncated: true } : {}
+      };
     } catch (err) {
       if (err instanceof PanError2) throw err;
       throw panError(3, PROVIDER6, "shareInfo", "天翼分享信息获取失败: " + messageOf6(err), "");
@@ -9538,11 +10174,13 @@ var SHARE_LINK_RE6 = /https?:\/\/(?:www\.)?guangyapan\.com\/s\/[^\s]+/i;
 var SHARE_ID_RE = /\/s\/([^#?\s]+)/;
 var SHARE_CODE_RE = /[?&]code=([A-Za-z0-9]{4})/;
 var PAGE_SIZE5 = 50;
-var MAX_PAGES7 = 20;
+var MAX_PAGES7 = 5;
 var MAX_DEPTH8 = 3;
+var MAX_DIRS9 = 12;
 var TASK_POLL_LIMIT3 = 10;
 var TASK_POLL_INTERVAL_MS3 = 500;
 var REQUEST_TIMEOUT_MS = 15e3;
+var DETAIL_TIMEOUT_MS9 = 6e3;
 var TOKEN_REFRESH_LEEWAY_SECONDS = 300;
 var VIP_CACHE_TTL_MS = 6 * 60 * 60 * 1e3;
 var CLEANUP_DELAY_MS = 6e4;
@@ -9577,7 +10215,7 @@ function messageOf7(error) {
 function isObject(value2) {
   return typeof value2 === "object" && value2 !== null && !Array.isArray(value2);
 }
-function parseJsonObject(text3) {
+function parseJsonObject2(text3) {
   if (isEmpty7(text3)) return null;
   try {
     const value2 = JSON.parse(text3 ?? "");
@@ -9621,13 +10259,13 @@ function gyErrorFromBody(stage, text3) {
   let message = "";
   let lower = "";
   let code = 0;
-  const json = parseJsonObject(text3);
+  const json = parseJsonObject2(text3);
   if (json !== null) {
     message = jstr6(json, "msg", jstr6(json, "message", ""));
     lower = message.toLowerCase();
     code = jint3(json, "code", jint3(json, "status", 0));
   }
-  const shareGone = (stage === "shareToken" || stage === "shareList") && (code === 404 || code === 410 || message.includes("分享") && (message.includes("失效") || message.includes("不存在") || message.includes("取消") || message.includes("过期")));
+  const shareGone = (stage === "shareToken" || stage === "shareList") && (code === 404 || code === 410 || code === 41031 || code === 41012 || message.includes("分享") && (message.includes("失效") || message.includes("不存在") || message.includes("取消") || message.includes("过期")));
   if (shareGone) return gyError(3, stage, "光鸭分享链接失效或已取消", text3);
   if (code === 401 || code === 403 || lower.includes("token") || message.includes("登录")) {
     return gyError(6, stage, "光鸭 Token 已失效，请重新登录", text3);
@@ -9788,7 +10426,7 @@ function parseFileList(raw) {
   return out;
 }
 function decodePlayPayload5(text3) {
-  const o = parseJsonObject(text3);
+  const o = parseJsonObject2(text3);
   if (o === null) return null;
   return {
     fileId: jstr6(o, "fileId", jstr6(o, "a", "")),
@@ -9869,7 +10507,7 @@ function createGuangyaDriver(getCreds) {
     );
     return run;
   }
-  async function apiPost(path3, body, contentType = "application/json") {
+  async function apiPost(path3, body, contentType = "application/json", timeoutMs = REQUEST_TIMEOUT_MS) {
     const headers2 = {
       "user-agent": UA3,
       referer: REFERER,
@@ -9881,7 +10519,7 @@ function createGuangyaDriver(getCreds) {
       method: "POST",
       headers: headers2,
       body,
-      timeoutMs: REQUEST_TIMEOUT_MS,
+      timeoutMs,
       retries: 0
     });
     return typeof res.body === "string" ? res.body : "";
@@ -9921,8 +10559,11 @@ function createGuangyaDriver(getCreds) {
       throw gyError(6, "refreshToken", "光鸭 Token 刷新失败: " + messageOf7(error), "");
     }
   }
-  async function collectShareFiles(accessToken, parentId, parentPath, depth, out, seen) {
-    if (depth > MAX_DEPTH8) return;
+  async function collectShareFiles(accessToken, parentId, parentPath, depth, out, seen, budget) {
+    if (depth > MAX_DEPTH8) {
+      budget.truncated = true;
+      return;
+    }
     if (!seen.add(parentId)) return;
     for (let page = 0; page < MAX_PAGES7; page += 1) {
       let list;
@@ -9936,7 +10577,9 @@ function createGuangyaDriver(getCreds) {
             parentId,
             orderBy: 0,
             sortType: 0
-          })
+          }),
+          "application/json",
+          DETAIL_TIMEOUT_MS9
         );
         const data = objField(readJsonObject(text3), "data");
         const raw = data === null ? null : data["list"];
@@ -9944,9 +10587,18 @@ function createGuangyaDriver(getCreds) {
         if (list.length === 0) return;
         for (const file of list) {
           if (file.resType === 2) {
+            if (depth >= MAX_DEPTH8) {
+              budget.truncated = true;
+              continue;
+            }
+            if (budget.dirsUsed >= MAX_DIRS9) {
+              budget.truncated = true;
+              continue;
+            }
+            budget.dirsUsed += 1;
             let dirName = file.fileName;
             if (parentPath.length > 0) dirName = parentPath + "/" + dirName;
-            await collectShareFiles(accessToken, file.fileId, dirName, depth + 1, out, seen);
+            await collectShareFiles(accessToken, file.fileId, dirName, depth + 1, out, seen, budget);
           } else if (file.resType !== 2 && !isSubtitleName2(file.fileName) && (file.fileType === 2 || file.fileType === 3 || isVideoName2(file.fileName))) {
             file.accessToken = accessToken;
             file.parentPath = parentPath;
@@ -9954,6 +10606,10 @@ function createGuangyaDriver(getCreds) {
           }
         }
         if (list.length < PAGE_SIZE5) return;
+        if (page === MAX_PAGES7 - 1) {
+          budget.truncated = true;
+          return;
+        }
       } catch (error) {
         throw gyError(15, "shareList", "光鸭分享列表获取失败: " + messageOf7(error), "");
       }
@@ -9967,7 +10623,7 @@ function createGuangyaDriver(getCreds) {
     const codeMatched = SHARE_CODE_RE.exec(url);
     const code = codeMatched === null ? "" : codeMatched[1] ?? "";
     const body = code.length === 0 ? JSON.stringify({ shareId }) : JSON.stringify({ code, shareId });
-    const text3 = await apiPost("/get_share_access_token", body);
+    const text3 = await apiPost("/get_share_access_token", body, "application/json", DETAIL_TIMEOUT_MS9);
     const data = objField(readJsonObject(text3), "data");
     const accessToken = data === null ? "" : jstr6(data, "accessToken");
     if (accessToken.length === 0) throw gyErrorFromBody("shareToken", text3);
@@ -9977,8 +10633,9 @@ function createGuangyaDriver(getCreds) {
     try {
       const accessToken = await fetchShareAccessToken(shareUrl);
       const out = [];
-      await collectShareFiles(accessToken, "", "", 0, out, /* @__PURE__ */ new Set());
-      return out;
+      const budget = { dirsUsed: 0, truncated: false };
+      await collectShareFiles(accessToken, "", "", 0, out, /* @__PURE__ */ new Set(), budget);
+      return { files: out, truncated: budget.truncated };
     } catch (error) {
       if (error instanceof PanError2) throw error;
       throw gyError(3, "shareToken", "光鸭分享 Token 获取失败: " + messageOf7(error), "");
@@ -10040,7 +10697,7 @@ function createGuangyaDriver(getCreds) {
     for (let i = 0; i < TASK_POLL_LIMIT3; i += 1) {
       try {
         const text3 = await apiPost("/get_task_status", JSON.stringify({ taskId }));
-        const data = objField(parseJsonObject(text3), "data");
+        const data = objField(parseJsonObject2(text3), "data");
         if (data !== null && jint3(data, "status", 0) === 2) return true;
       } catch {
       }
@@ -10052,7 +10709,7 @@ function createGuangyaDriver(getCreds) {
     const ids = [...new Set(fileIds.filter((id) => id.length > 0))];
     if (ids.length === 0) return true;
     const text3 = await apiPost("/file/delete_file", JSON.stringify({ fileIds: ids }));
-    const data = objField(parseJsonObject(text3), "data");
+    const data = objField(parseJsonObject2(text3), "data");
     const taskId = data === null ? "" : jstr6(data, "taskId");
     if (taskId.length === 0) return false;
     return waitTask(taskId);
@@ -10122,7 +10779,7 @@ function createGuangyaDriver(getCreds) {
   async function fetchSpeedUrl(fileId) {
     try {
       const text3 = await apiPost("/file/get_file_detail", JSON.stringify({ fileId }));
-      const data = objField(parseJsonObject(text3), "data");
+      const data = objField(parseJsonObject2(text3), "data");
       const raw = data === null ? null : data["videoResource"];
       if (Array.isArray(raw)) {
         const resources = raw.filter((item) => isObject(item));
@@ -10182,7 +10839,7 @@ function createGuangyaDriver(getCreds) {
         timeoutMs: REQUEST_TIMEOUT_MS,
         retries: 0
       });
-      const json = parseJsonObject(typeof res.body === "string" ? res.body : "");
+      const json = parseJsonObject2(typeof res.body === "string" ? res.body : "");
       const data = objField(json, "data");
       if (data !== null && "vipStatus" in data) {
         const vip = jint3(data, "vipStatus", 3) !== 3;
@@ -10194,7 +10851,7 @@ function createGuangyaDriver(getCreds) {
     return false;
   }
   async function requestShare(req) {
-    const list = await listSharedFiles(req.b);
+    const { files: list, truncated } = await listSharedFiles(req.b);
     if (list.length === 0) {
       throw gyError(14, "resolveShare", "光鸭分享中没有可播放的媒体文件", "");
     }
@@ -10218,7 +10875,7 @@ function createGuangyaDriver(getCreds) {
         d: JSON.stringify(payload)
       });
     }
-    return { provider: req.a, files };
+    return { provider: req.a, files, ...truncated ? { truncated: true } : {} };
   }
   async function parseToken6(token) {
     const payload = decodePlayPayload5(typeof token.b === "string" ? token.b : "");
@@ -10354,12 +11011,12 @@ function mapItems(items) {
 function itemKey(f) {
   return f.file_id;
 }
-async function collectMarked(load, keyOf2) {
+async function collectMarked(load, keyOf2, maxPages = MAX_PAGES8, state2) {
   const out = [];
   const seenMarkers = /* @__PURE__ */ new Set();
   const seenItems = /* @__PURE__ */ new Set();
   let marker;
-  for (let page = 0; page < MAX_PAGES8; page += 1) {
+  for (let page = 0; page < maxPages; page += 1) {
     const slice = await load(marker);
     if (slice.items.length === 0) break;
     for (const item of slice.items) {
@@ -10372,6 +11029,7 @@ async function collectMarked(load, keyOf2) {
     if (!next || seenMarkers.has(next)) break;
     seenMarkers.add(next);
     marker = next;
+    if (page + 1 >= maxPages && state2) state2.truncated = true;
   }
   return out;
 }
@@ -10466,12 +11124,16 @@ var aliyunDriver = {
       return verifyFailure(e);
     }
   },
-  async resolveShare(ref, creds2) {
+  async resolveShare(ref, creds2, options = {}) {
+    const timeoutMs = options.timeoutMs ?? 15e3;
+    const maxPages = Math.max(1, Math.floor(options.maxPages ?? MAX_PAGES8));
     const token = await refreshAccessToken(creds2);
     const shareToken = await request(`${OPEN_API}/adrive/v1.0/share_link/get_share_token`, {
       method: "POST",
       headers: headers(token),
-      body: JSON.stringify({ share_id: ref.shareId, share_pwd: ref.pwd ?? "" })
+      body: JSON.stringify({ share_id: ref.shareId, share_pwd: ref.pwd ?? "" }),
+      timeoutMs,
+      retries: 0
     });
     if (shareToken.status >= 400) throw new Error(`aliyun share_link http ${shareToken.status}`);
     const st = JSON.parse(shareToken.body);
@@ -10489,25 +11151,33 @@ var aliyunDriver = {
             ...marker ? { marker } : {},
             order_by: "name",
             order_direction: "ASC"
-          })
+          }),
+          timeoutMs,
+          retries: 0
         });
         if (list.status < 200 || list.status >= 300) throw new Error(`aliyun share list http ${list.status}`);
         const lj = JSON.parse(list.body);
         return { items: Array.isArray(lj.items) ? lj.items : [], next: lj.next_marker };
       },
-      itemKey
+      itemKey,
+      maxPages,
+      options.state
     );
     return {
       ref,
       files: mapItems(rows)
     };
   },
-  async listShareDir(ref, dirFid, creds2) {
+  async listShareDir(ref, dirFid, creds2, options = {}) {
+    const timeoutMs = options.timeoutMs ?? 15e3;
+    const maxPages = Math.max(1, Math.floor(options.maxPages ?? MAX_PAGES8));
     const token = await refreshAccessToken(creds2);
     const shareToken = await request(`${OPEN_API}/adrive/v1.0/share_link/get_share_token`, {
       method: "POST",
       headers: headers(token),
-      body: JSON.stringify({ share_id: ref.shareId, share_pwd: ref.pwd ?? "" })
+      body: JSON.stringify({ share_id: ref.shareId, share_pwd: ref.pwd ?? "" }),
+      timeoutMs,
+      retries: 0
     });
     if (shareToken.status >= 400) throw new Error(`aliyun share_link http ${shareToken.status}`);
     const st = JSON.parse(shareToken.body);
@@ -10525,13 +11195,17 @@ var aliyunDriver = {
             ...marker ? { marker } : {},
             order_by: "name",
             order_direction: "ASC"
-          })
+          }),
+          timeoutMs,
+          retries: 0
         });
         if (list.status < 200 || list.status >= 300) throw new Error(`aliyun share list http ${list.status}`);
         const lj = JSON.parse(list.body);
         return { items: Array.isArray(lj.items) ? lj.items : [], next: lj.next_marker };
       },
-      itemKey
+      itemKey,
+      maxPages,
+      options.state
     );
     return mapItems(rows);
   },
@@ -10614,6 +11288,9 @@ var SHARE_RE2 = /https?:\/\/(?:www\.)?(?:aliyundrive|alipan)\.com\/s\/([A-Za-z0-
 var PWD_RE = /[?&](?:pwd|password|code)=([^&#\s]+)/i;
 var MEDIA_RE = /\.(?:mp4|mkv|mov|ts|m2ts|avi|flv|wmv|webm|iso|mpg|mpeg|rmvb|m4v|3gp)$/i;
 var MAX_DEPTH9 = 3;
+var MAX_DIRS10 = 12;
+var DETAIL_SHARE_LIST_OPTIONS = { maxPages: 5, timeoutMs: 6e3 };
+var coreShareApi = aliyunDriver;
 function mapError(err, stage) {
   if (err instanceof PanError2) return err;
   const code = err?.code;
@@ -10628,13 +11305,29 @@ function mapError(err, stage) {
 async function flattenShare(ref, creds2) {
   const out = [];
   const visited = /* @__PURE__ */ new Set();
+  let dirsUsed = 0;
+  let truncated = false;
+  const listState = {};
   async function walk(dirFid, depth) {
-    if (depth > MAX_DEPTH9) return;
+    if (depth > MAX_DEPTH9) {
+      truncated = true;
+      return;
+    }
     if (dirFid !== "" && visited.has(dirFid)) return;
     if (dirFid !== "") visited.add(dirFid);
-    const files = dirFid === "" ? (await aliyunDriver.resolveShare(ref, creds2)).files : await aliyunDriver.listShareDir?.(ref, dirFid, creds2) ?? [];
+    const files = dirFid === "" ? (await coreShareApi.resolveShare(ref, creds2, { ...DETAIL_SHARE_LIST_OPTIONS, state: listState })).files : await coreShareApi.listShareDir?.(ref, dirFid, creds2, { ...DETAIL_SHARE_LIST_OPTIONS, state: listState }) ?? [];
+    if (listState.truncated) truncated = true;
     for (const f of files) {
       if (f.dir) {
+        if (depth >= MAX_DEPTH9) {
+          truncated = true;
+          continue;
+        }
+        if (dirsUsed >= MAX_DIRS10) {
+          truncated = true;
+          continue;
+        }
+        dirsUsed += 1;
         await walk(f.fid, depth + 1);
       } else if (MEDIA_RE.test(f.name)) {
         out.push(f);
@@ -10642,7 +11335,7 @@ async function flattenShare(ref, creds2) {
     }
   }
   await walk("", 0);
-  return out;
+  return { files: out, truncated };
 }
 function createAliyunDriver(getCreds = () => ({})) {
   function creds2() {
@@ -10673,8 +11366,11 @@ function createAliyunDriver(getCreds = () => ({})) {
   async function requestShare(req) {
     const ref = { pan: "aliyun", url: req.b, shareId: req.c, pwd: req.d };
     let rows;
+    let truncated = false;
     try {
-      rows = await flattenShare(ref, creds2());
+      const flat = await flattenShare(ref, creds2());
+      rows = flat.files;
+      truncated = flat.truncated;
     } catch (e) {
       throw mapError(e, "request");
     }
@@ -10686,7 +11382,8 @@ function createAliyunDriver(getCreds = () => ({})) {
         b: f.name,
         c: f.size ?? 0,
         d: JSON.stringify({ fid: f.fid, name: f.name })
-      }))
+      })),
+      ...truncated ? { truncated: true } : {}
     };
   }
   async function parsePlay(token) {
@@ -10769,6 +11466,30 @@ function readCredsFrom(localMap, panId) {
   if (local && Object.keys(local).length > 0) return local;
   return hostCredsFor(panId);
 }
+var PROVIDER_CRED_KEY = {
+  quark: "quark",
+  uc: "uc",
+  baidu: "baidu",
+  aliyun: "aliyun",
+  pan189: "p189",
+  pan139: "p139",
+  pan115: "p115",
+  pan123: "p123",
+  guangya: "guangya",
+  thunder: "thunder"
+};
+function hasAnyCredValue(creds2) {
+  if (!creds2) return false;
+  return Object.keys(creds2).some((key) => String(creds2[key] ?? "").trim().length > 0);
+}
+function configuredProviders(localMap) {
+  const out = /* @__PURE__ */ new Set();
+  for (const [provider, credKey] of Object.entries(PROVIDER_CRED_KEY)) {
+    const creds2 = localMap ? readCredsFrom(localMap, credKey) : hostCredsFor(credKey);
+    if (hasAnyCredValue(creds2)) out.add(provider);
+  }
+  return out;
+}
 function readCreds(panId) {
   return readCredsFrom(activeCreds, panId);
 }
@@ -10820,7 +11541,8 @@ function getPanHub() {
   if (Object.keys(snapshot).length > 0) {
     return createPanHub(buildPanDrivers(snapshot), {
       getSetting: makeSettingGetter(snapshot),
-      ucPanCookieConfigured: Boolean((readCredsFrom(snapshot, "uc")?.cookie ?? "").trim())
+      ucPanCookieConfigured: Boolean((readCredsFrom(snapshot, "uc")?.cookie ?? "").trim()),
+      configuredPans: configuredProviders(snapshot)
     });
   }
   if (cached) return cached;
@@ -10842,7 +11564,8 @@ function getPanHub() {
   );
   cached = createPanHub(buildPanDrivers(), {
     getSetting: makeSettingGetter(null),
-    ucPanCookieConfigured: Boolean((readCreds("uc")?.cookie ?? "").trim())
+    ucPanCookieConfigured: Boolean((readCreds("uc")?.cookie ?? "").trim()),
+    configuredPans: () => configuredProviders(null)
   });
   return cached;
 }
@@ -10987,6 +11710,14 @@ function extractShareLinks(html) {
   }
   for (const m of decodedSource.matchAll(/ydyp_[a-f0-9]+/gi)) push(m[0]);
   return orderShareLinks([...seen]);
+}
+function panExpandOptions(ctx) {
+  const opts = ctx.opts ?? {};
+  const pwd = String(opts.sharePassword ?? opts.pwd ?? "").trim();
+  return {
+    mode: opts.mode === "full" ? "full" : "fast",
+    ...pwd ? { sharePassword: pwd } : {}
+  };
 }
 function textOf3(html) {
   return html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
@@ -11386,7 +12117,25 @@ function createPanCmsSite(cfg) {
   }
   const filterSuggest = cfg.filterSuggestByKeyword ?? cfg.key === "huajuan";
   const extraHosts = cfg.fallbackHosts ?? (cfg.key === "huajuan" ? ["https://www.guangyashe.top"] : []);
-  async function fetchFromHost(ctx, base2, path3, deadline) {
+  const recentGoodHost = /* @__PURE__ */ new Map();
+  const RECENT_GOOD_TTL_MS = 5 * 60 * 1e3;
+  function goodKey(ctx) {
+    return String(ctx.site.key ?? cfg.key ?? "");
+  }
+  function rememberGoodHost(ctx, base2) {
+    const normalized = base2.replace(/\/+$/, "");
+    if (normalized) recentGoodHost.set(goodKey(ctx), { base: normalized, at: Date.now() });
+  }
+  function recentGoodBase(ctx) {
+    const hit = recentGoodHost.get(goodKey(ctx));
+    if (!hit) return "";
+    if (Date.now() - hit.at > RECENT_GOOD_TTL_MS) {
+      recentGoodHost.delete(goodKey(ctx));
+      return "";
+    }
+    return hit.base;
+  }
+  async function fetchFromHost(ctx, base2, path3, deadline, timeoutCapMs = 8e3) {
     const remain = deadline - Date.now();
     if (remain < 300) return null;
     const origin = base2.replace(/\/+$/, "");
@@ -11394,7 +12143,7 @@ function createPanCmsSite(cfg) {
       const page = await fetchPage({ ...ctx.site, hosts: [origin] }, path3, {}, {
         maxHosts: 1,
         charset: "utf-8",
-        timeoutMs: Math.min(remain, 8e3),
+        timeoutMs: Math.min(remain, timeoutCapMs),
         headers: { "User-Agent": UA4, Referer: origin + "/" },
         cancelToken: ctx.cancelToken
       });
@@ -11405,7 +12154,7 @@ function createPanCmsSite(cfg) {
     }
     return null;
   }
-  async function fetchPath(ctx, path3) {
+  async function fetchPath(ctx, path3, timeoutCapMs = 8e3) {
     const merged = [];
     const seen = /* @__PURE__ */ new Set();
     for (const h of [...ctx.site.hosts ?? [], ...extraHosts]) {
@@ -11423,6 +12172,14 @@ function createPanCmsSite(cfg) {
       seenOrdered.add(base2);
       ordered.push(base2);
     }
+    const recent = recentGoodBase(ctx);
+    if (recent) {
+      const index = ordered.findIndex((base2) => base2 === recent || originOf2(base2) === originOf2(recent));
+      if (index > 0) {
+        const [hit] = ordered.splice(index, 1);
+        if (hit) ordered.unshift(hit);
+      }
+    }
     const deadline = Date.now() + (ctx.site.limits?.timeoutMs ?? 15e3);
     const firstTwo = ordered.slice(0, 2);
     if (firstTwo.length > 0) {
@@ -11430,7 +12187,7 @@ function createPanCmsSite(cfg) {
         let pending = firstTwo.length;
         let settled = false;
         for (const base2 of firstTwo) {
-          fetchFromHost(ctx, base2, path3, deadline).then((r) => {
+          fetchFromHost(ctx, base2, path3, deadline, timeoutCapMs).then((r) => {
             if (settled) return;
             if (r) {
               settled = true;
@@ -11448,12 +12205,18 @@ function createPanCmsSite(cfg) {
           });
         }
       });
-      if (winner) return winner;
+      if (winner) {
+        rememberGoodHost(ctx, winner.base);
+        return winner;
+      }
     }
     for (const base2 of ordered.slice(2)) {
       if (Date.now() > deadline - 200) break;
-      const r = await fetchFromHost(ctx, base2, path3, deadline);
-      if (r) return r;
+      const r = await fetchFromHost(ctx, base2, path3, deadline, timeoutCapMs);
+      if (r) {
+        rememberGoodHost(ctx, r.base);
+        return r;
+      }
     }
     return null;
   }
@@ -11534,7 +12297,7 @@ function createPanCmsSite(cfg) {
     }
     const digits = extractDetailId2(raw);
     if (!digits) return { list: [], error_code: "SITE_UNAVAILABLE", message: "影片 ID 无效" };
-    const hit = await fetchPath(ctx, detailPath.replace("{id}", digits));
+    const hit = await fetchPath(ctx, detailPath.replace("{id}", digits), 5e3);
     if (!hit) return { list: [], error_code: "SITE_UNAVAILABLE", message: "详情页获取失败（站点不可用或已更换域名）" };
     const { vod, links } = parsePanDetailHtml(hit.text, hit.base, raw, cfg.fallbackName ?? "");
     if (links.length === 0) {
@@ -11550,11 +12313,30 @@ function createPanCmsSite(cfg) {
     setActiveCreds(ctx.creds);
     try {
       const hub = getPanHub();
-      const r = await hub.resolveShareToVod(vod, links);
-      if (r.ok) return { list: [vod] };
+      const r = await hub.resolveShareToVod(
+        vod,
+        links,
+        panExpandOptions(ctx)
+      );
+      if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
+      else delete vod.pendingShares;
+      if (r.failedShares?.length) vod.failedShares = r.failedShares;
+      else delete vod.failedShares;
+      const extra = {
+        ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
+        ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
+        ...r.truncated ? { truncated: true } : {}
+      };
+      if (r.ok) return { list: [vod], ...extra };
       const msg = r.message || "网盘解析失败";
       const code = r.error_code ?? classifyPanFailure(msg);
-      return { list: [], error_code: code, message: msg, ...r.pan ? { pan: r.pan } : {} };
+      return {
+        list: r.pendingShares?.length ? [vod] : [],
+        error_code: code,
+        message: msg,
+        ...r.pan ? { pan: r.pan } : {},
+        ...extra
+      };
     } catch (e) {
       const info = contractErrorFrom(e);
       return {
@@ -12706,6 +13488,32 @@ async function expandShareLinks(vod, links, ctx) {
   setActiveCreds(ctx.creds);
   try {
     const hub = getPanHub();
+    if (typeof hub.resolveShareToVod === "function") {
+      const r = await hub.resolveShareToVod(
+        vod,
+        links,
+        panExpandOptions(ctx)
+      );
+      if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
+      else delete vod.pendingShares;
+      if (r.failedShares?.length) vod.failedShares = r.failedShares;
+      else delete vod.failedShares;
+      const extra = {
+        ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
+        ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
+        ...r.truncated ? { truncated: true } : {}
+      };
+      if (r.ok) return { list: [vod], ...extra };
+      const msg = r.message || "网盘解析失败";
+      const code = r.error_code ?? classifyPanFailure(msg);
+      return {
+        list: [vod],
+        message: msg,
+        error_code: code,
+        ...r.pan ? { pan: r.pan } : {},
+        ...extra
+      };
+    }
     const deadline = Date.now() + EXPAND_PHASE_BUDGET_MS;
     const primaryCount = Math.min(links.length, EXPAND_PRIMARY_LINKS);
     const primaryPromise = resolveGroupWithin(hub, links.slice(0, primaryCount), deadline);
@@ -12739,7 +13547,12 @@ async function expandShareLinks(vod, links, ctx) {
   }
 }
 async function detail(ctx, rawId2) {
-  const id = extractVodId(String(rawId2 ?? ""));
+  const raw = String(rawId2 ?? "").trim();
+  if (panOfUrl(raw)) {
+    const vod2 = { vod_id: raw, vod_name: raw, vod_play_from: "", vod_play_url: "" };
+    return expandShareLinks(vod2, [raw], ctx);
+  }
+  const id = extractVodId(raw);
   if (!id) return { list: [], message: "盘库影片 ID 无效", error_code: "SITE_UNAVAILABLE" };
   const bases = orderedBases(ctx);
   if (bases.length === 0) {
@@ -13631,12 +14444,28 @@ async function expand(vod, links, ctx) {
     const hub = getPanHub();
     const r = await hub.resolveShareToVod(
       vod,
-      links
+      links,
+      panExpandOptions(ctx)
     );
-    if (r.ok) return { list: [vod] };
+    if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
+    else delete vod.pendingShares;
+    if (r.failedShares?.length) vod.failedShares = r.failedShares;
+    else delete vod.failedShares;
+    const extra = {
+      ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
+      ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
+      ...r.truncated ? { truncated: true } : {}
+    };
+    if (r.ok) return { list: [vod], ...extra };
     const msg = r.message || "网盘解析失败";
     const code = r.error_code ?? classifyPanFailure(msg);
-    return { list: [], error_code: code, message: msg, ...r.pan ? { pan: r.pan } : {} };
+    return {
+      list: r.pendingShares?.length ? [vod] : [],
+      error_code: code,
+      message: msg,
+      ...r.pan ? { pan: r.pan } : {},
+      ...extra
+    };
   } catch (e) {
     const info = contractErrorFrom(e);
     return {
@@ -14517,11 +15346,30 @@ async function expand2(vod, links, ctx) {
   setActiveCreds(ctx.creds);
   try {
     const hub = getPanHub();
-    const r = await hub.resolveShareToVod(vod, links);
-    if (r.ok) return { list: [vod] };
+    const r = await hub.resolveShareToVod(
+      vod,
+      links,
+      panExpandOptions(ctx)
+    );
+    if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
+    else delete vod.pendingShares;
+    if (r.failedShares?.length) vod.failedShares = r.failedShares;
+    else delete vod.failedShares;
+    const extra = {
+      ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
+      ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
+      ...r.truncated ? { truncated: true } : {}
+    };
+    if (r.ok) return { list: [vod], ...extra };
     const msg = r.message || "网盘解析失败";
     const code = r.error_code ?? classifyPanFailure(msg);
-    return { list: [], error_code: code, message: msg, ...r.pan ? { pan: r.pan } : {} };
+    return {
+      list: r.pendingShares?.length ? [vod] : [],
+      error_code: code,
+      message: msg,
+      ...r.pan ? { pan: r.pan } : {},
+      ...extra
+    };
   } catch (e) {
     const info = contractErrorFrom(e);
     return {
@@ -15539,11 +16387,30 @@ async function expand3(vod, links, ctx) {
   setActiveCreds(ctx.creds);
   try {
     const hub = getPanHub();
-    const r = await hub.resolveShareToVod(vod, links);
-    if (r.ok) return { list: [vod] };
+    const r = await hub.resolveShareToVod(
+      vod,
+      links,
+      panExpandOptions(ctx)
+    );
+    if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
+    else delete vod.pendingShares;
+    if (r.failedShares?.length) vod.failedShares = r.failedShares;
+    else delete vod.failedShares;
+    const extra = {
+      ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
+      ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
+      ...r.truncated ? { truncated: true } : {}
+    };
+    if (r.ok) return { list: [vod], ...extra };
     const msg = r.message || "网盘解析失败";
     const code = r.error_code ?? classifyPanFailure(msg);
-    return { list: [], error_code: code, message: msg, ...r.pan ? { pan: r.pan } : {} };
+    return {
+      list: r.pendingShares?.length ? [vod] : [],
+      error_code: code,
+      message: msg,
+      ...r.pan ? { pan: r.pan } : {},
+      ...extra
+    };
   } catch (e) {
     const info = contractErrorFrom(e);
     return {
@@ -15701,11 +16568,17 @@ init_log();
 var REQUEST_TIMEOUT_MS3 = 15e3;
 var OCR_TIMEOUT_MS = 25e3;
 var PAGE_BUDGET_MS = 45e3;
+var DETAIL_REQUEST_TIMEOUT_MS = 6e3;
+var DETAIL_BUDGET_MS = 15e3;
+var DETAIL_RACE_WIDTH = 2;
+var FORBIDDEN_COOLDOWN_MS = 10 * 60 * 1e3;
 var CAPTCHA_ROUNDS = 3;
 var SESSION_TTL_MS2 = 30 * 60 * 1e3;
 var OCR_RANGES = "0-9a-z";
 var sessions5 = /* @__PURE__ */ new Map();
 var preferredOrigins = /* @__PURE__ */ new Map();
+var blockedOrigins = /* @__PURE__ */ new Map();
+var detailAttemptSeq = 0;
 function errorMessage3(e) {
   if (e instanceof Error && e.message) return e.message;
   return String(e ?? "未知错误");
@@ -15841,24 +16714,48 @@ function requestHeaders2(ctx, jar, extra = {}) {
   return headers2;
 }
 async function sendHttp2(req) {
+  const request2 = (async () => {
+    try {
+      return await getHost().http(req);
+    } catch (e) {
+      return {
+        status: 0,
+        url: req.url,
+        headers: {},
+        setCookies: [],
+        body: "",
+        errorType: "unknown",
+        errorMessage: errorMessage3(e)
+      };
+    }
+  })();
+  const limit = req.timeoutMs;
+  if (!limit || limit <= 0) return await request2;
+  let timer;
   try {
-    return await getHost().http(req);
-  } catch (e) {
-    return {
-      status: 0,
-      url: req.url,
-      headers: {},
-      setCookies: [],
-      body: "",
-      errorType: "unknown",
-      errorMessage: errorMessage3(e)
-    };
+    const timeout = new Promise((resolve) => {
+      timer = setTimeout(() => {
+        resolve({
+          status: 0,
+          url: req.url,
+          headers: {},
+          setCookies: [],
+          body: "",
+          errorType: "timeout",
+          errorMessage: `请求超时（${limit}ms）`
+        });
+      }, limit);
+    });
+    return await Promise.race([request2, timeout]);
+  } finally {
+    if (timer !== void 0) clearTimeout(timer);
   }
 }
 async function sessionRequest(ctx, session, url, opt = {}) {
   const extra = { ...opt.headers ?? {} };
   if (opt.referer) extra.Referer = opt.referer;
-  const timeout = Math.max(1e3, Math.min(REQUEST_TIMEOUT_MS3, opt.timeoutMs ?? REQUEST_TIMEOUT_MS3));
+  const timeout = Math.max(1, Math.min(REQUEST_TIMEOUT_MS3, opt.timeoutMs ?? REQUEST_TIMEOUT_MS3));
+  const cancelToken = opt.cancelToken ?? ctx.cancelToken;
   const res = await sendHttp2({
     url,
     method: opt.method ?? "GET",
@@ -15868,7 +16765,7 @@ async function sessionRequest(ctx, session, url, opt = {}) {
     followRedirect: true,
     responseType: "text",
     charset: "utf-8",
-    ...ctx.cancelToken ? { cancelToken: ctx.cancelToken } : {}
+    ...cancelToken ? { cancelToken } : {}
   });
   const raw = String(res.body ?? "");
   const trimmed = raw.replace(/^\uFEFF/, "").trim();
@@ -15943,13 +16840,15 @@ function relayEndpoint(ctx) {
   const endpoint = /\/_ocr$/i.test(raw) ? raw : /\/_relay$/i.test(raw) ? raw.replace(/\/_relay$/i, "/_ocr") : `${raw}/_ocr`;
   return { endpoint, ...relay.token ? { token: relay.token } : {} };
 }
-async function ocrViaRelay2(ctx, imageUrl, cookie) {
+async function ocrViaRelay2(ctx, imageUrl, cookie, opt = {}) {
   const relay = relayEndpoint(ctx);
   const query = [
     `u=${encodeURIComponent(imageUrl)}`,
     `c=${encodeURIComponent(cookie)}`,
     `ranges=${encodeURIComponent(OCR_RANGES)}`
   ].join("&");
+  const timeout = Math.max(1, Math.min(OCR_TIMEOUT_MS, opt.timeoutMs ?? OCR_TIMEOUT_MS));
+  const cancelToken = opt.cancelToken ?? ctx.cancelToken;
   const res = await sendHttp2({
     url: `${relay.endpoint}?${query}`,
     method: "GET",
@@ -15957,12 +16856,12 @@ async function ocrViaRelay2(ctx, imageUrl, cookie) {
       Accept: "application/json",
       ...relay.token ? { "X-Relay-Token": relay.token } : {}
     },
-    timeoutMs: OCR_TIMEOUT_MS,
+    timeoutMs: timeout,
     retries: 0,
     followRedirect: true,
     responseType: "text",
     charset: "utf-8",
-    ...ctx.cancelToken ? { cancelToken: ctx.cancelToken } : {}
+    ...cancelToken ? { cancelToken } : {}
   });
   if (res.status < 200 || res.status >= 400) {
     throw new Error(`OCR 中继请求失败 ${describeResponse(res)}`);
@@ -15990,7 +16889,7 @@ async function ocrViaRelay2(ctx, imageUrl, cookie) {
   if (candidates.length === 0) throw new Error("OCR 中继返回空识别结果");
   return { text: textValue, variants, candidates: candidates.slice(0, 24) };
 }
-async function submitVerifyCode(ctx, session, endpointWithCode, code, pageUrl, origin) {
+async function submitVerifyCode(ctx, session, endpointWithCode, code, pageUrl, origin, opt = {}) {
   const res = await sessionRequest(ctx, session, endpointWithCode + encodeURIComponent(code), {
     method: "POST",
     body: "",
@@ -16000,7 +16899,9 @@ async function submitVerifyCode(ctx, session, endpointWithCode, code, pageUrl, o
       "X-Requested-With": "XMLHttpRequest",
       Accept: "application/json, text/javascript, */*; q=0.01",
       Origin: origin
-    }
+    },
+    ...opt.timeoutMs !== void 0 ? { timeoutMs: opt.timeoutMs } : {},
+    ...opt.cancelToken ? { cancelToken: opt.cancelToken } : {}
   });
   const body = String(res.body ?? "").replace(/^\uFEFF/, "").trim();
   let ok = false;
@@ -16014,20 +16915,34 @@ async function submitVerifyCode(ctx, session, endpointWithCode, code, pageUrl, o
   }
   return { ok, status: res.status, response: body.replace(/\s+/g, " ").slice(0, 120) };
 }
-async function solveCaptchaRound(ctx, session, captchaHtml, pageUrl, origin) {
+async function solveCaptchaRound(ctx, session, captchaHtml, pageUrl, origin, control) {
   const imagePath = parseCaptchaImagePath(captchaHtml);
   const imageUrl = freshImageUrl(resolveUrl2(pageUrl, imagePath));
   let ocr;
   try {
-    ocr = await ocrViaRelay2(ctx, imageUrl, formatCookies(session.jar));
+    const remain = control.deadline - Date.now();
+    if (remain < 500) return { ok: false, detail: "OCR失败：详情预算耗尽" };
+    ocr = await ocrViaRelay2(ctx, imageUrl, formatCookies(session.jar), {
+      timeoutMs: Math.min(control.ocrTimeoutMs, remain),
+      cancelToken: control.cancelToken
+    });
   } catch (e) {
     return { ok: false, detail: `OCR失败：${errorMessage3(e)}` };
   }
   const verifyEndpoint = verifyBaseUrl(captchaHtml, origin);
   let last = "";
   for (const code of ocr.candidates) {
+    if (control.isCancelled?.()) return { ok: false, detail: "验证已取消" };
+    const remain = control.deadline - Date.now();
+    if (remain < 300) {
+      last = "详情预算耗尽";
+      break;
+    }
     try {
-      const out = await submitVerifyCode(ctx, session, verifyEndpoint, code, pageUrl, origin);
+      const out = await submitVerifyCode(ctx, session, verifyEndpoint, code, pageUrl, origin, {
+        timeoutMs: Math.min(control.requestTimeoutMs, remain),
+        cancelToken: control.cancelToken
+      });
       if (out.ok) return { ok: true, detail: `verify_check code=1 (${code})` };
       last = `verify_check(${code}) status=${out.status} body=${out.response || "-"}`;
     } catch (e) {
@@ -16039,13 +16954,15 @@ async function solveCaptchaRound(ctx, session, captchaHtml, pageUrl, origin) {
     detail: `OCR=${ocr.text || "?"} candidates=${ocr.candidates.join("/")}；${last || "无候选"}`
   };
 }
-async function fetchWithCaptcha(ctx, session, targetUrl, referer, deadline) {
+async function fetchWithCaptcha(ctx, session, targetUrl, referer, deadline, control = { requestTimeoutMs: REQUEST_TIMEOUT_MS3, ocrTimeoutMs: OCR_TIMEOUT_MS }) {
   const getPage2 = async () => {
+    if (control.isCancelled?.()) throw new Error("详情请求已取消");
     const remain = deadline - Date.now();
     if (remain < 800) throw new Error("站点请求超时");
     return await sessionRequest(ctx, session, targetUrl, {
       referer,
-      timeoutMs: Math.min(REQUEST_TIMEOUT_MS3, remain)
+      timeoutMs: Math.min(control.requestTimeoutMs, remain),
+      cancelToken: control.cancelToken
     });
   };
   let rounds = 0;
@@ -16057,11 +16974,13 @@ async function fetchWithCaptcha(ctx, session, targetUrl, referer, deadline) {
     return { res: null, failed: errorMessage3(e), rounds, lastDetail };
   }
   for (; ; ) {
-    if (res.status < 200 || res.status >= 400) {
-      return { res, failed: describeResponse(res), rounds, lastDetail };
-    }
     const html = String(res.body ?? "");
-    if (!isCaptchaPage2(html)) return { res, rounds, lastDetail };
+    if (!isCaptchaPage2(html)) {
+      if (res.status < 200 || res.status >= 400) {
+        return { res, failed: describeResponse(res), rounds, lastDetail };
+      }
+      return { res, rounds, lastDetail };
+    }
     if (rounds >= CAPTCHA_ROUNDS) {
       return {
         res,
@@ -16070,9 +16989,21 @@ async function fetchWithCaptcha(ctx, session, targetUrl, referer, deadline) {
         lastDetail
       };
     }
+    if (control.isCancelled?.()) {
+      return { res, failed: "详情请求已取消", rounds, lastDetail };
+    }
     rounds += 1;
     const pageUrl = res.url || targetUrl;
-    const solved = await solveCaptchaRound(ctx, session, html, pageUrl, session.origin);
+    const solved = await solveCaptchaRound(ctx, session, html, pageUrl, session.origin, {
+      deadline,
+      requestTimeoutMs: control.requestTimeoutMs,
+      ocrTimeoutMs: control.ocrTimeoutMs,
+      cancelToken: control.cancelToken,
+      isCancelled: control.isCancelled
+    });
+    if (control.isCancelled?.()) {
+      return { res, failed: "详情请求已取消", rounds, lastDetail };
+    }
     if (!solved.ok) {
       lastDetail = solved.detail;
       continue;
@@ -16279,15 +17210,207 @@ function candidateOrigins(ctx) {
   for (const host2 of ctx.site.hosts ?? []) add(host2);
   return out;
 }
+function isOriginBlocked(origin) {
+  const key = origin.toLowerCase();
+  const until = blockedOrigins.get(key);
+  if (until === void 0) return false;
+  if (until <= Date.now()) {
+    blockedOrigins.delete(key);
+    return false;
+  }
+  return true;
+}
+function blockOrigin(origin) {
+  blockedOrigins.set(origin.toLowerCase(), Date.now() + FORBIDDEN_COOLDOWN_MS);
+}
+function unblockOrigin(origin) {
+  blockedOrigins.delete(origin.toLowerCase());
+}
+function isPureForbidden(res) {
+  return res.status === 403 && !isCaptchaPage2(String(res.body ?? ""));
+}
+function createDetailAttempt(origin) {
+  detailAttemptSeq += 1;
+  const token = `qiwei-detail-${Date.now().toString(36)}-${detailAttemptSeq}`;
+  const attempt = {
+    origin,
+    token,
+    control: {
+      requestTimeoutMs: DETAIL_REQUEST_TIMEOUT_MS,
+      ocrTimeoutMs: DETAIL_REQUEST_TIMEOUT_MS,
+      cancelToken: token,
+      isCancelled: () => attempt.cancelled
+    },
+    cancelled: false,
+    cancel: () => {
+      if (attempt.cancelled) return;
+      attempt.cancelled = true;
+      try {
+        getHost().cancel?.(token);
+      } catch {
+      }
+    }
+  };
+  return attempt;
+}
+async function attemptDetailOrigin(ctx, detailId, deadline, attempt) {
+  const origin = attempt.origin;
+  if (attempt.cancelled) return { ok: false, origin, error: `${origin}: 已取消`, cancelled: true };
+  try {
+    const session = getSession4(ctx, origin);
+    const target = `${origin}/mv/${detailId}.html`;
+    const outcome = await withLock(
+      session,
+      () => fetchWithCaptcha(ctx, session, target, `${origin}/`, deadline, attempt.control)
+    );
+    if (attempt.cancelled) return { ok: false, origin, error: `${origin}: 已取消`, cancelled: true };
+    if (!outcome.res || outcome.failed) {
+      const why = outcome.failed || "无响应";
+      const detail29 = outcome.lastDetail && !why.includes(outcome.lastDetail) ? `；${outcome.lastDetail}` : "";
+      if (outcome.res && isPureForbidden(outcome.res)) blockOrigin(origin);
+      return {
+        ok: false,
+        origin,
+        error: `${origin}: ${why}${detail29}`,
+        globalOcrFailure: isGlobalOcrFailure(`${why} ${outcome.lastDetail}`)
+      };
+    }
+    const html = String(outcome.res.body ?? "");
+    if (isCaptchaPage2(html) || !/<h1\b/i.test(html)) {
+      return { ok: false, origin, error: `${origin}: 详情页结构异常` };
+    }
+    return { ok: true, origin, html };
+  } catch (e) {
+    return { ok: false, origin, error: `${origin}: ${errorMessage3(e)}` };
+  }
+}
+async function raceDetailOrigins(ctx, origins, detailId, deadline) {
+  if (origins.length === 0) return { errors: [] };
+  const attempts = origins.map((origin) => createDetailAttempt(origin));
+  const errors = [];
+  let settled = 0;
+  return await new Promise((resolve) => {
+    let finished = false;
+    let timer;
+    const finish = (outcome, keep) => {
+      if (finished) return;
+      finished = true;
+      if (timer !== void 0) clearTimeout(timer);
+      for (const attempt of attempts) {
+        if (attempt !== keep) attempt.cancel();
+      }
+      resolve(outcome);
+    };
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) {
+      finish({ errors: ["详情页请求超时"], timedOut: true });
+      return;
+    }
+    timer = setTimeout(() => {
+      finish({ errors: errors.length ? errors : ["详情页请求超时"], timedOut: true });
+    }, remaining);
+    for (const attempt of attempts) {
+      void attemptDetailOrigin(ctx, detailId, deadline, attempt).then((result) => {
+        if (finished) return;
+        if (result.ok) {
+          finish({ winner: result, errors }, attempt);
+          return;
+        }
+        errors.push(result.error || `${attempt.origin}: 未知错误`);
+        if (result.globalOcrFailure) {
+          finish({ errors, globalFailure: true });
+          return;
+        }
+        settled += 1;
+        if (settled >= attempts.length) finish({ errors });
+      }).catch(() => void 0);
+    }
+  });
+}
+async function fetchQiweiDetailPage(ctx, detailId) {
+  const allOrigins = candidateOrigins(ctx);
+  if (allOrigins.length === 0) {
+    return { ok: false, origin: "", html: "", message: "七味详情页获取失败" };
+  }
+  const deadline = Date.now() + DETAIL_BUDGET_MS;
+  const key = preferredKey(ctx);
+  const cached2 = preferredOrigins.get(key);
+  const cachedOrigin = cached2 ? allOrigins.find((origin) => origin.toLowerCase() === cached2.toLowerCase()) : void 0;
+  const errors = [];
+  const accept = (winner) => {
+    preferredOrigins.set(key, winner.origin);
+    unblockOrigin(winner.origin);
+    return { ok: true, origin: winner.origin, html: winner.html ?? "" };
+  };
+  if (cachedOrigin && !isOriginBlocked(cachedOrigin)) {
+    const solo = await raceDetailOrigins(ctx, [cachedOrigin], detailId, deadline);
+    if (solo.winner) return accept(solo.winner);
+    errors.push(...solo.errors);
+    if (solo.globalFailure) {
+      const last = errors[errors.length - 1] ?? "未知错误";
+      return { ok: false, origin: "", html: "", message: `七味详情获取失败：${last}` };
+    }
+  }
+  const rest = allOrigins.filter(
+    (origin) => origin !== cachedOrigin && !isOriginBlocked(origin)
+  );
+  for (let i = 0; i < rest.length; i += DETAIL_RACE_WIDTH) {
+    if (Date.now() >= deadline - 200) {
+      errors.push("详情页请求超时");
+      break;
+    }
+    const batch = rest.slice(i, i + DETAIL_RACE_WIDTH).filter((origin) => !isOriginBlocked(origin));
+    if (batch.length === 0) continue;
+    const outcome = await raceDetailOrigins(ctx, batch, detailId, deadline);
+    if (outcome.winner) return accept(outcome.winner);
+    errors.push(...outcome.errors);
+    if (outcome.globalFailure) break;
+    if (outcome.timedOut || Date.now() >= deadline - 200) break;
+  }
+  const lastError = errors[errors.length - 1] ?? "";
+  if (!lastError && allOrigins.every((origin) => isOriginBlocked(origin))) {
+    return {
+      ok: false,
+      origin: "",
+      html: "",
+      message: "七味详情获取失败：候选域名均处于 403 熔断期"
+    };
+  }
+  return {
+    ok: false,
+    origin: "",
+    html: "",
+    message: lastError ? `七味详情获取失败：${lastError}` : "七味详情页获取失败"
+  };
+}
 async function expand4(vod, links, ctx) {
   setActiveCreds(ctx.creds);
   try {
     const hub = getPanHub();
-    const r = await hub.resolveShareToVod(vod, links);
-    if (r.ok) return { list: [vod] };
+    const r = await hub.resolveShareToVod(
+      vod,
+      links,
+      panExpandOptions(ctx)
+    );
+    if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
+    else delete vod.pendingShares;
+    if (r.failedShares?.length) vod.failedShares = r.failedShares;
+    else delete vod.failedShares;
+    const extra = {
+      ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
+      ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
+      ...r.truncated ? { truncated: true } : {}
+    };
+    if (r.ok) return { list: [vod], ...extra };
     const msg = r.message || "网盘解析失败";
     const code = r.error_code ?? classifyPanFailure(msg);
-    return { list: [], error_code: code, message: msg, ...r.pan ? { pan: r.pan } : {} };
+    return {
+      list: r.pendingShares?.length ? [vod] : [],
+      error_code: code,
+      message: msg,
+      ...r.pan ? { pan: r.pan } : {},
+      ...extra
+    };
   } catch (e) {
     const info = contractErrorFrom(e);
     return {
@@ -16361,49 +17484,16 @@ async function detail5(ctx, id) {
   }
   const detailId = extractDetailId(raw);
   if (!detailId) return { list: [], error_code: "SITE_UNAVAILABLE", message: "影片 ID 无效" };
-  const origins = candidateOrigins(ctx);
-  const deadline = Date.now() + PAGE_BUDGET_MS;
-  let lastError = "";
-  let hit = null;
-  for (const origin of origins) {
-    if (Date.now() >= deadline - 1e3) {
-      lastError ||= "详情页请求超时";
-      break;
-    }
-    const session = getSession4(ctx, origin);
-    try {
-      const target = `${origin}/mv/${detailId}.html`;
-      const outcome = await withLock(
-        session,
-        () => fetchWithCaptcha(ctx, session, target, `${origin}/`, deadline)
-      );
-      if (!outcome.res || outcome.failed) {
-        const why = outcome.failed || "无响应";
-        lastError = `${origin}: ${why}${outcome.lastDetail && !why.includes(outcome.lastDetail) ? `；${outcome.lastDetail}` : ""}`;
-        if (isGlobalOcrFailure(`${why} ${outcome.lastDetail}`)) break;
-        continue;
-      }
-      const html = String(outcome.res.body ?? "");
-      if (isCaptchaPage2(html) || !/<h1\b/i.test(html)) {
-        lastError = `${origin}: 详情页结构异常`;
-        continue;
-      }
-      hit = { origin, html };
-      preferredOrigins.set(preferredKey(ctx), origin);
-      break;
-    } catch (e) {
-      lastError = `${origin}: ${errorMessage3(e)}`;
-    }
-  }
-  if (!hit) {
+  const fetched = await fetchQiweiDetailPage(ctx, detailId);
+  if (!fetched.ok) {
     return {
       list: [],
       error_code: "SITE_UNAVAILABLE",
-      message: lastError ? `七味详情获取失败：${lastError}` : "七味详情页获取失败"
+      message: fetched.message ?? "七味详情页获取失败"
     };
   }
-  const pageUrl = `${hit.origin}/mv/${detailId}.html`;
-  const meta = parseDetailMeta3(hit.html, pageUrl);
+  const pageUrl = `${fetched.origin}/mv/${detailId}.html`;
+  const meta = parseDetailMeta3(fetched.html, pageUrl);
   const vod = {
     vod_id: raw,
     vod_name: meta.title || "七味 4K",
@@ -16417,7 +17507,7 @@ async function detail5(ctx, id) {
   if (meta.actor) vod.vod_actor = meta.actor;
   if (meta.director) vod.vod_director = meta.director;
   if (meta.content) vod.vod_content = meta.content;
-  const links = cleanQiweiShareLinks(hit.html);
+  const links = cleanQiweiShareLinks(fetched.html);
   if (links.length === 0) {
     return {
       list: [vod],
@@ -16465,40 +17555,15 @@ async function fetchQiweiDetailRaw(ctx, idOrUrl) {
   if (!raw) throw new Error("影片 ID 无效");
   const detailId = extractDetailId(raw);
   if (!detailId) throw new Error("影片 ID 无效");
-  const origins = candidateOrigins(ctx);
-  const deadline = Date.now() + PAGE_BUDGET_MS;
-  let lastError = "";
-  for (const origin of origins) {
-    if (Date.now() >= deadline - 1e3) {
-      lastError ||= "详情页请求超时";
-      break;
-    }
-    const session = getSession4(ctx, origin);
-    try {
-      const target = `${origin}/mv/${detailId}.html`;
-      const outcome = await withLock(
-        session,
-        () => fetchWithCaptcha(ctx, session, target, `${origin}/`, deadline)
-      );
-      if (!outcome.res || outcome.failed) {
-        const why = outcome.failed || "无响应";
-        lastError = `${origin}: ${why}${outcome.lastDetail && !why.includes(outcome.lastDetail) ? `；${outcome.lastDetail}` : ""}`;
-        if (isGlobalOcrFailure(`${why} ${outcome.lastDetail}`)) break;
-        continue;
-      }
-      const html = String(outcome.res.body ?? "");
-      if (isCaptchaPage2(html) || !/<h1\b/i.test(html)) {
-        lastError = `${origin}: 详情页结构异常`;
-        continue;
-      }
-      preferredOrigins.set(preferredKey(ctx), origin);
-      const pageUrl = `${origin}/mv/${detailId}.html`;
-      return { origin, pageUrl, html, meta: parseDetailMeta3(html, pageUrl) };
-    } catch (e) {
-      lastError = `${origin}: ${errorMessage3(e)}`;
-    }
-  }
-  throw new Error(lastError ? `七味详情获取失败：${lastError}` : "七味详情页获取失败");
+  const fetched = await fetchQiweiDetailPage(ctx, detailId);
+  if (!fetched.ok) throw new Error(fetched.message ?? "七味详情页获取失败");
+  const pageUrl = `${fetched.origin}/mv/${detailId}.html`;
+  return {
+    origin: fetched.origin,
+    pageUrl,
+    html: fetched.html,
+    meta: parseDetailMeta3(fetched.html, pageUrl)
+  };
 }
 
 // src/engine/sites/pan4k/sites.ts
@@ -18940,7 +20005,7 @@ var dianyinggang = { search: search10, detail: detail10, play: play10 };
 var PAGE_SIZE7 = 20;
 var SEARCH_TIMEOUT_MS = 3e4;
 var PAGED_TIMEOUT_MS = 3e4;
-var DETAIL_TIMEOUT_MS = 3e4;
+var DETAIL_TIMEOUT_MS10 = 3e4;
 function parseSearchPager(html, origin, itemCount) {
   const links = /* @__PURE__ */ new Map();
   for (const m of html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
@@ -19036,7 +20101,7 @@ async function detail11(ctx, id) {
     let lastError = new Error("磁力熊详情请求失败");
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
-        page = await fetchHtml(ctx, url, { referer: `${originOfUrl2(url)}/`, timeoutMs: DETAIL_TIMEOUT_MS });
+        page = await fetchHtml(ctx, url, { referer: `${originOfUrl2(url)}/`, timeoutMs: DETAIL_TIMEOUT_MS10 });
         break;
       } catch (e) {
         lastError = e;
@@ -30865,6 +31930,159 @@ function makeCtx(site) {
     creds
   };
 }
+function hostOriginKey(raw) {
+  const m = /^(https?):\/\/([^/?#]+)/i.exec(String(raw ?? "").trim());
+  if (!m) return "";
+  const scheme = m[1].toLowerCase();
+  let authority = m[2].toLowerCase();
+  if (scheme === "http" && authority.endsWith(":80")) authority = authority.slice(0, -3);
+  else if (scheme === "https" && authority.endsWith(":443")) authority = authority.slice(0, -4);
+  return `${scheme}://${authority}`;
+}
+function median(values) {
+  if (values.length === 0) return void 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const hi = sorted[mid];
+  if (sorted.length % 2 === 1) return hi;
+  return (sorted[mid - 1] + hi) / 2;
+}
+function summarizeHostAttempts(host2, attempts) {
+  const valid = attempts.filter((a) => a.errorType !== "cancelled");
+  const successes = valid.filter((a) => a.status >= 200 && a.status < 400);
+  const latencies = successes.map((a) => a.latencyMs).filter((ms) => Number.isFinite(ms) && ms >= 0);
+  const latencyMs = median(latencies);
+  let failures = 0;
+  for (const a of valid) {
+    if (a.status >= 200 && a.status < 400) failures = 0;
+    else failures += 1;
+  }
+  const last = valid[valid.length - 1];
+  return {
+    host: host2,
+    status: last?.status ?? 0,
+    ...latencyMs !== void 0 ? { latencyMs } : {},
+    ok: successes.length > 0,
+    failures,
+    forbidden: valid.some((a) => a.status === 403),
+    attempts: valid.length
+  };
+}
+function createHostAttemptCollector(knownOrigins = /* @__PURE__ */ new Set()) {
+  const byOrigin = /* @__PURE__ */ new Map();
+  const targetUrl = (rawUrl) => {
+    const raw = String(rawUrl ?? "").trim();
+    const outer = hostOriginKey(raw);
+    if (!outer || knownOrigins.size === 0 || knownOrigins.has(outer)) return raw;
+    const m = /[?&]u=([^&#]+)/.exec(raw);
+    if (!m) return raw;
+    try {
+      const decoded = decodeURIComponent(m[1].replace(/\+/g, " "));
+      const inner4 = hostOriginKey(decoded);
+      if (inner4 && knownOrigins.has(inner4)) return decoded;
+    } catch {
+    }
+    return raw;
+  };
+  return {
+    record(url, status, latencyMs, errorType) {
+      const origin = hostOriginKey(targetUrl(url));
+      if (!origin) return;
+      const list = byOrigin.get(origin) ?? [];
+      list.push({
+        status: Number.isFinite(status) ? status : 0,
+        latencyMs: Number.isFinite(latencyMs) ? Math.max(0, latencyMs) : Number.NaN,
+        ...errorType ? { errorType } : {}
+      });
+      byOrigin.set(origin, list);
+    },
+    resultsFor(hosts) {
+      const out = [];
+      const seen = /* @__PURE__ */ new Set();
+      for (const raw of hosts) {
+        const origin = hostOriginKey(raw);
+        if (!origin || seen.has(origin)) continue;
+        seen.add(origin);
+        const attempts = byOrigin.get(origin);
+        if (!attempts?.length) continue;
+        const summary = summarizeHostAttempts(String(raw), attempts);
+        if (summary.attempts > 0) out.push(summary);
+      }
+      return out;
+    }
+  };
+}
+function normalizeFailureThreshold(value2) {
+  if (value2 === void 0) return 2;
+  return Number.isFinite(value2) && value2 >= 0 ? Math.floor(value2) : 2;
+}
+function hostReorderOptionsFromEnv(env = process.env) {
+  const rawThreshold = env.IRIS_HEALTH_HOST_FAIL_THRESHOLD;
+  const parsed = rawThreshold === void 0 || rawThreshold === "" ? 2 : Number(rawThreshold);
+  const failureThreshold = Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : 2;
+  const rawDrop = String(env.IRIS_HEALTH_HOST_DROP_403 ?? "1").trim().toLowerCase();
+  const dropForbidden = !(rawDrop === "0" || rawDrop === "false" || rawDrop === "off" || rawDrop === "no");
+  return { failureThreshold, dropForbidden };
+}
+function reorderHostsByProbe(hosts, results, options = {}) {
+  if (hosts.length <= 1 || results.length === 0) return hosts.slice();
+  const byOrigin = /* @__PURE__ */ new Map();
+  for (const result of results) {
+    const origin = hostOriginKey(result.host);
+    if (origin) byOrigin.set(origin, result);
+  }
+  const failureThreshold = normalizeFailureThreshold(options.failureThreshold);
+  const dropForbidden = options.dropForbidden ?? true;
+  const entries = hosts.map((host2, index) => {
+    const origin = hostOriginKey(host2);
+    const result = origin ? byOrigin.get(origin) : void 0;
+    if (!result || result.attempts <= 0) return { host: host2, index, kind: "unobserved" };
+    if (result.ok) {
+      const latency = result.latencyMs;
+      if (typeof latency === "number" && Number.isFinite(latency) && latency >= 0) {
+        return { host: host2, index, kind: "success", latency, result };
+      }
+      return { host: host2, index, kind: "unobserved", result };
+    }
+    return { host: host2, index, kind: "failure", result };
+  });
+  const successes = [];
+  const unobserved = [];
+  const failures = [];
+  for (const entry of entries) {
+    if (entry.kind === "success") successes.push(entry);
+    else if (entry.kind === "failure") failures.push(entry);
+    else unobserved.push(entry);
+  }
+  if (successes.length === 0) return hosts.slice();
+  successes.sort(
+    (a, b) => (a.latency ?? Number.POSITIVE_INFINITY) - (b.latency ?? Number.POSITIVE_INFINITY) || a.index - b.index
+  );
+  const keptFailures = failures.filter((entry) => {
+    const result = entry.result;
+    if (dropForbidden && result.forbidden) return false;
+    if (failureThreshold > 0 && result.failures >= failureThreshold) return false;
+    return true;
+  });
+  return [...successes, ...unobserved, ...keptFailures].map((entry) => entry.host);
+}
+function applyHostReorderToSites(sites, records, options = {}) {
+  const byKey = new Map(records.map((r) => [r.key, r]));
+  return sites.map((site) => {
+    const current = site.hosts;
+    if (!Array.isArray(current) || current.length <= 1) return site;
+    const results = byKey.get(site.key)?.hostResults;
+    if (!results || results.length === 0) return site;
+    const nextHosts = reorderHostsByProbe(current, results, options);
+    if (nextHosts.length === current.length && nextHosts.every((h, i) => h === current[i])) return site;
+    return { ...site, hosts: nextHosts };
+  });
+}
+function toHealthProbeRecord(item) {
+  if (!item.hostResults) return item;
+  const { hostResults: _hostResults, ...rest } = item;
+  return rest;
+}
 function firstEpisode(vod) {
   const playUrl = String(vod?.vod_play_url ?? "");
   const line = playUrl.split("$$$")[0] ?? "";
@@ -31104,6 +32322,24 @@ async function runPool(items, worker, n) {
   await Promise.all(runners);
   return out;
 }
+function installHostObserver(collector) {
+  const host2 = getHost();
+  const original = host2.http;
+  host2.http = async (req) => {
+    const started = Date.now();
+    try {
+      const res = await original.call(host2, req);
+      collector.record(req.url, Number(res?.status) || 0, Date.now() - started, res?.errorType);
+      return res;
+    } catch (error) {
+      collector.record(req.url, 0, Date.now() - started, "exception");
+      throw error;
+    }
+  };
+  return () => {
+    host2.http = original;
+  };
+}
 async function main() {
   const argv = process.argv.slice(2);
   const arg = (name, def = "") => {
@@ -31149,22 +32385,46 @@ async function main() {
     console.error(`[health] --only 含 catalog 中不存在的 key：${unknownOnly.join(", ")}`);
     process.exit(1);
   }
+  const siteByKey = new Map(catalog.sites.map((s) => [s.key, s]));
+  const knownOrigins = /* @__PURE__ */ new Set();
+  for (const s of catalog.sites) {
+    for (const h of s.hosts ?? []) {
+      const origin = hostOriginKey(h);
+      if (origin) knownOrigins.add(origin);
+    }
+  }
   const targets = catalog.sites.filter((s) => ONLY.length ? ONLY.includes(s.key) : true);
   console.log(`[health] probing ${targets.length}/${catalog.sites.length} sites, concurrency=${CONCURRENCY}, creds=${creds ? "yes" : "no"}`);
   const t0 = Date.now();
   let done = 0;
-  const items = await runPool(
-    targets,
-    async (s) => {
-      const r = await probeOne(s, { modules: PORTED, prevMap });
-      done += 1;
-      console.log(
-        `[${String(done).padStart(3)}/${targets.length}] t${r.tier} ${String(r.key).padEnd(18)} ${r.state === "ok" ? "OK  " : "DOWN"} stage=${String(r.stage).padEnd(6)} s=${String(r.search).padStart(3)} l=${String(r.lines).padStart(3)} p=${String(r.play ?? "-").padEnd(12)} ${r.reason ? String(r.reason).slice(0, 60) : ""} ${r.elapsedMs ?? 0}ms`
-      );
-      return r;
-    },
-    CONCURRENCY
-  );
+  const collector = APPLY ? createHostAttemptCollector(knownOrigins) : null;
+  const restoreHostHttp = collector ? installHostObserver(collector) : () => {
+  };
+  let items = [];
+  try {
+    items = await runPool(
+      targets,
+      async (s) => {
+        const r = await probeOne(s, { modules: PORTED, prevMap });
+        done += 1;
+        console.log(
+          `[${String(done).padStart(3)}/${targets.length}] t${r.tier} ${String(r.key).padEnd(18)} ${r.state === "ok" ? "OK  " : "DOWN"} stage=${String(r.stage).padEnd(6)} s=${String(r.search).padStart(3)} l=${String(r.lines).padStart(3)} p=${String(r.play ?? "-").padEnd(12)} ${r.reason ? String(r.reason).slice(0, 60) : ""} ${r.elapsedMs ?? 0}ms`
+        );
+        return r;
+      },
+      CONCURRENCY
+    );
+  } finally {
+    restoreHostHttp();
+  }
+  if (APPLY && collector) {
+    for (const item of items) {
+      const site = siteByKey.get(item.key);
+      if (!site || !Array.isArray(site.hosts) || site.hosts.length <= 1) continue;
+      const hostResults = collector.resultsFor(site.hosts);
+      if (hostResults.length > 0) item.hostResults = hostResults;
+    }
+  }
   let staleKept = 0;
   if (APPLY && ONLY.length === 0) {
     const configured = Number(process.env.IRIS_HEALTH_GRACE_DAYS ?? "14");
@@ -31197,10 +32457,11 @@ async function main() {
       tier1: "search + detail(lines>0)；不从探活发起 play",
       tier234: "search + detail + play 全通",
       publish: "发布 state===ok 的站点；全量 --apply 时软失败 14 天内曾 ok 的站点按 ok(stale:true) 宽限保留，403/无可用域名/status=0 等硬失败仅保留 1 天（环境变量 IRIS_HEALTH_GRACE_DAYS / IRIS_HEALTH_HARD_GRACE_DAYS 可调，0 关闭）",
+      hostOrder: "仅全量 --apply：按本轮实际请求的 2xx/3xx 成功耗时中位数升序重排 sites.json 的 hosts；未观测域名保持相对顺序并排在成功域名后；纯失败域名置后，明确 403 或连续失败达阈值（IRIS_HEALTH_HOST_FAIL_THRESHOLD，默认 2，0 关闭；IRIS_HEALTH_HOST_DROP_403 默认 1）剔除；无成功观测则保持原顺序，单 host 不变",
       keywords: KEYWORDS
     },
     summary: { total: items.length, ok: okCount, down: items.length - okCount, byTier, elapsedMs: Date.now() - t0 },
-    items
+    items: items.map(toHealthProbeRecord)
   };
   if (APPLY) {
     const okKeysPreview = new Set(items.filter((x) => x.state === "ok").map((x) => x.key));
@@ -31259,7 +32520,8 @@ async function main() {
       } : { state: "unverified", checkedAt: null, okAt: null, stage: "none", consecutiveFails: 0 };
       return { ...s, health };
     });
-    const published = decorated.filter((s) => s.health && s.health.state === "ok");
+    const orderedDecorated = applyHostReorderToSites(decorated, items, hostReorderOptionsFromEnv());
+    const published = orderedDecorated.filter((s) => s.health && s.health.state === "ok");
     const prevSitesDoc = readJson(sitesPath, null) || {};
     const oldVer = String(prevSitesDoc.version ?? manifest.sitesConfig?.version ?? `${version}.1`);
     const prefix = `${version}.`;
@@ -31332,14 +32594,21 @@ if (isMain) {
   });
 }
 export {
+  applyHostReorderToSites,
   applyStaleGrace,
+  createHostAttemptCollector,
   firstEpisode,
+  hostOriginKey,
+  hostReorderOptionsFromEnv,
   isHardFailure,
   main,
   makeCtx,
   mediaReachable,
   playOk,
   probeOne,
+  reorderHostsByProbe,
   runPool,
+  summarizeHostAttempts,
+  toHealthProbeRecord,
   withTimeout
 };
