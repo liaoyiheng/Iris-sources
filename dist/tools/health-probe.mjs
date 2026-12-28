@@ -1871,16 +1871,156 @@ import path2 from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
+// src/engine/sites/pan4k/cms.ts
+init_fetch();
+init_hosts();
+
+// src/engine/sites/_bases/pan/errors.ts
+var CONTRACT_ERROR_MESSAGE = {
+  PAN_AUTH_REQUIRED: "请先在客户端登录对应网盘",
+  PAN_AUTH_EXPIRED: "网盘登录已过期，请重新登录",
+  PAN_QUOTA_FULL: "网盘空间不足或转存次数已达上限，请清理后重试",
+  SHARE_INVALID: "分享链接无效、已失效或被删除，请换源重试",
+  SHARE_PASSWORD_REQUIRED: "该分享需要提取码，请补全提取码后重试",
+  EPISODE_UNAVAILABLE: "该剧集或播放源已失效（可能被删除或防盗链拦截），请换源重试",
+  SITE_UNAVAILABLE: "源站暂时不可用，请稍后重试或切换其他源"
+};
+var KNOWN_CODES = /* @__PURE__ */ new Set([
+  "PAN_AUTH_REQUIRED",
+  "PAN_AUTH_EXPIRED",
+  "PAN_QUOTA_FULL",
+  "SHARE_INVALID",
+  "SHARE_PASSWORD_REQUIRED",
+  "EPISODE_UNAVAILABLE",
+  "SITE_UNAVAILABLE"
+]);
+function isContractErrorCode(value2) {
+  return typeof value2 === "string" && KNOWN_CODES.has(value2);
+}
+function panIdFromProvider(raw) {
+  const v = String(raw ?? "").trim();
+  const map = {
+    quark: "quark",
+    uc: "uc",
+    baidu: "baidu",
+    aliyun: "aliyun",
+    pan189: "p189",
+    "189": "p189",
+    p189: "p189",
+    pan115: "p115",
+    "115": "p115",
+    p115: "p115",
+    pan123: "p123",
+    "123": "p123",
+    p123: "p123",
+    pan139: "p139",
+    "139": "p139",
+    p139: "p139",
+    guangya: "guangya",
+    thunder: "thunder",
+    xunlei: "thunder"
+  };
+  return map[v];
+}
+function panIdFromText(text3) {
+  const s = String(text3 ?? "");
+  if (/夸克|quark/i.test(s)) return "quark";
+  if (/\bUC\b|ucpan|drive\.uc/i.test(s)) return "uc";
+  if (/百度|baidu/i.test(s)) return "baidu";
+  if (/阿里云盘|阿里|aliyun|alipan/i.test(s)) return "aliyun";
+  if (/天翼|pan189|p189|189\s*云盘/i.test(s)) return "p189";
+  if (/移动云盘|移动|pan139|p139|139\s*云盘/i.test(s)) return "p139";
+  if (/(?:115\s*(?:网盘|云盘|Cookie|分享|播放|接口|登录|获取|下载)|pan115|p115|\[115\]|【115】)/i.test(s)) return "p115";
+  if (/(?:123\s*(?:网盘|云盘|Cookie|分享|播放|接口|登录|获取|下载)|pan123|p123|\[123\]|【123】)/i.test(s)) return "p123";
+  if (/光鸭|guangya/i.test(s)) return "guangya";
+  if (/迅雷|thunder|xunlei/i.test(s)) return "thunder";
+  return void 0;
+}
+function classifyPanFailure(message, code) {
+  const msg = String(message ?? "");
+  if (code === 7 || /空间不足|容量不足|转存次数|quota|capacity|no space/i.test(msg)) {
+    return "PAN_QUOTA_FULL";
+  }
+  if (code === 4 || /需要提取码|提取码.{0,6}(?:错误|不正确)|missing passcode|passcode required/i.test(msg)) {
+    return "SHARE_PASSWORD_REQUIRED";
+  }
+  if (code === 5) return "PAN_AUTH_REQUIRED";
+  if (code === 6) return "PAN_AUTH_EXPIRED";
+  if (code === 3) return "SHARE_INVALID";
+  if (code === 2) return "SHARE_INVALID";
+  if (/未配置|未登录|未授权|还没有配置|请先.{0,8}(?:登录|配置|授权)|请先去配置中心|缺少.{0,12}(?:Cookie|凭证|授权)|NO_COOKIE/i.test(
+    msg
+  )) {
+    return "PAN_AUTH_REQUIRED";
+  }
+  if (/(?:Cookie|登录|授权|(?:^|[^A-Za-z])Token|凭据|凭证).{0,16}(?:已?失效|过期)|重新登录|登录态.{0,4}过期/i.test(
+    msg
+  )) {
+    return "PAN_AUTH_EXPIRED";
+  }
+  if (/(?:分享|链接).{0,12}(?:失效|过期|取消|删除|不存在|违规|封禁|无效|格式不正确|不正确)|已取消分享|无效的?分享|不支持的分享|无法访问该分享|分享不存在|已被删除/i.test(
+    msg
+  )) {
+    return "SHARE_INVALID";
+  }
+  if (/中转分支已停用|已停用|不支持播放|未实现|不支持该盘|unsupported/i.test(msg)) {
+    return "SITE_UNAVAILABLE";
+  }
+  if (code === 14 || /没有可播放|未找到.{0,8}(?:网盘)?分享链接|未找到可播|未找到媒体|没有(?:找到)?可播/i.test(msg)) {
+    return "EPISODE_UNAVAILABLE";
+  }
+  if (code === 11 || code === 12) return "EPISODE_UNAVAILABLE";
+  if (/防盗链|403|404|410|剧集.{0,6}(?:失效|不存在|下线)|集.{0,4}(?:失效|不存在|下线)|源.{0,4}(?:失效|不存在)|播放地址为空|未取到.{0,8}(?:播放|直链)|未返回.{0,6}(?:播放|地址)|获取播放地址失败|取址失败/i.test(
+    msg
+  )) {
+    return "EPISODE_UNAVAILABLE";
+  }
+  return "SITE_UNAVAILABLE";
+}
+function messageOf2(e) {
+  if (typeof e === "string") return e;
+  if (e instanceof Error) return e.message;
+  if (e && typeof e === "object" && typeof e.message === "string") {
+    return e.message;
+  }
+  return "";
+}
+function contractErrorFrom(e) {
+  const obj = e && typeof e === "object" ? e : void 0;
+  const rawCode = obj?.error_code ?? obj?.code;
+  const numeric = typeof rawCode === "number" ? rawCode : void 0;
+  const rawMessage = messageOf2(e).trim();
+  let code;
+  if (typeof rawCode === "string" && isContractErrorCode(rawCode)) {
+    code = rawCode;
+  } else {
+    code = classifyPanFailure(rawMessage, numeric);
+  }
+  const pan = panIdFromProvider(obj?.provider ?? obj?.pan);
+  return {
+    code,
+    message: rawMessage || CONTRACT_ERROR_MESSAGE[code],
+    ...pan ? { pan } : {}
+  };
+}
+function panPlayFailure(e) {
+  const info = contractErrorFrom(e);
+  return {
+    kind: "error",
+    parse: 0,
+    url: "",
+    error_code: info.code,
+    message: info.message,
+    ...info.pan ? { pan: info.pan } : {}
+  };
+}
+
 // src/engine/sites/_base.ts
 init_fetch();
 init_util();
 function base(ctx) {
   return String((ctx.site.hosts ?? [])[0] ?? "").replace(/\/+$/, "");
 }
-
-// src/engine/sites/pan4k/cms.ts
-init_fetch();
-init_hosts();
 
 // src/engine/sites/_bases/pan/contract.ts
 var PanError2 = class _PanError extends Error {
@@ -2271,146 +2411,6 @@ function inferMediaFormat(url, hints = []) {
     if (fromName) return fromName;
   }
   return void 0;
-}
-
-// src/engine/sites/_bases/pan/errors.ts
-var CONTRACT_ERROR_MESSAGE = {
-  PAN_AUTH_REQUIRED: "请先在客户端登录对应网盘",
-  PAN_AUTH_EXPIRED: "网盘登录已过期，请重新登录",
-  PAN_QUOTA_FULL: "网盘空间不足或转存次数已达上限，请清理后重试",
-  SHARE_INVALID: "分享链接无效、已失效或被删除，请换源重试",
-  SHARE_PASSWORD_REQUIRED: "该分享需要提取码，请补全提取码后重试",
-  EPISODE_UNAVAILABLE: "该剧集或播放源已失效（可能被删除或防盗链拦截），请换源重试",
-  SITE_UNAVAILABLE: "源站暂时不可用，请稍后重试或切换其他源"
-};
-var KNOWN_CODES = /* @__PURE__ */ new Set([
-  "PAN_AUTH_REQUIRED",
-  "PAN_AUTH_EXPIRED",
-  "PAN_QUOTA_FULL",
-  "SHARE_INVALID",
-  "SHARE_PASSWORD_REQUIRED",
-  "EPISODE_UNAVAILABLE",
-  "SITE_UNAVAILABLE"
-]);
-function isContractErrorCode(value2) {
-  return typeof value2 === "string" && KNOWN_CODES.has(value2);
-}
-function panIdFromProvider(raw) {
-  const v = String(raw ?? "").trim();
-  const map = {
-    quark: "quark",
-    uc: "uc",
-    baidu: "baidu",
-    aliyun: "aliyun",
-    pan189: "p189",
-    "189": "p189",
-    p189: "p189",
-    pan115: "p115",
-    "115": "p115",
-    p115: "p115",
-    pan123: "p123",
-    "123": "p123",
-    p123: "p123",
-    pan139: "p139",
-    "139": "p139",
-    p139: "p139",
-    guangya: "guangya",
-    thunder: "thunder",
-    xunlei: "thunder"
-  };
-  return map[v];
-}
-function panIdFromText(text3) {
-  const s = String(text3 ?? "");
-  if (/夸克|quark/i.test(s)) return "quark";
-  if (/\bUC\b|ucpan|drive\.uc/i.test(s)) return "uc";
-  if (/百度|baidu/i.test(s)) return "baidu";
-  if (/阿里云盘|阿里|aliyun|alipan/i.test(s)) return "aliyun";
-  if (/天翼|pan189|p189|189\s*云盘/i.test(s)) return "p189";
-  if (/移动云盘|移动|pan139|p139|139\s*云盘/i.test(s)) return "p139";
-  if (/(?:115\s*(?:网盘|云盘|Cookie|分享|播放|接口|登录|获取|下载)|pan115|p115|\[115\]|【115】)/i.test(s)) return "p115";
-  if (/(?:123\s*(?:网盘|云盘|Cookie|分享|播放|接口|登录|获取|下载)|pan123|p123|\[123\]|【123】)/i.test(s)) return "p123";
-  if (/光鸭|guangya/i.test(s)) return "guangya";
-  if (/迅雷|thunder|xunlei/i.test(s)) return "thunder";
-  return void 0;
-}
-function classifyPanFailure(message, code) {
-  const msg = String(message ?? "");
-  if (code === 7 || /空间不足|容量不足|转存次数|quota|capacity|no space/i.test(msg)) {
-    return "PAN_QUOTA_FULL";
-  }
-  if (code === 4 || /需要提取码|提取码.{0,6}(?:错误|不正确)|missing passcode|passcode required/i.test(msg)) {
-    return "SHARE_PASSWORD_REQUIRED";
-  }
-  if (code === 5) return "PAN_AUTH_REQUIRED";
-  if (code === 6) return "PAN_AUTH_EXPIRED";
-  if (code === 3) return "SHARE_INVALID";
-  if (code === 2) return "SHARE_INVALID";
-  if (/未配置|未登录|未授权|还没有配置|请先.{0,8}(?:登录|配置|授权)|请先去配置中心|缺少.{0,12}(?:Cookie|凭证|授权)|NO_COOKIE/i.test(
-    msg
-  )) {
-    return "PAN_AUTH_REQUIRED";
-  }
-  if (/(?:Cookie|登录|授权|(?:^|[^A-Za-z])Token|凭据|凭证).{0,16}(?:已?失效|过期)|重新登录|登录态.{0,4}过期/i.test(
-    msg
-  )) {
-    return "PAN_AUTH_EXPIRED";
-  }
-  if (/(?:分享|链接).{0,12}(?:失效|过期|取消|删除|不存在|违规|封禁|无效|格式不正确|不正确)|已取消分享|无效的?分享|不支持的分享|无法访问该分享|分享不存在|已被删除/i.test(
-    msg
-  )) {
-    return "SHARE_INVALID";
-  }
-  if (/中转分支已停用|已停用|不支持播放|未实现|不支持该盘|unsupported/i.test(msg)) {
-    return "SITE_UNAVAILABLE";
-  }
-  if (code === 14 || /没有可播放|未找到.{0,8}(?:网盘)?分享链接|未找到可播|未找到媒体|没有(?:找到)?可播/i.test(msg)) {
-    return "EPISODE_UNAVAILABLE";
-  }
-  if (code === 11 || code === 12) return "EPISODE_UNAVAILABLE";
-  if (/防盗链|403|404|410|剧集.{0,6}(?:失效|不存在|下线)|集.{0,4}(?:失效|不存在|下线)|源.{0,4}(?:失效|不存在)|播放地址为空|未取到.{0,8}(?:播放|直链)|未返回.{0,6}(?:播放|地址)|获取播放地址失败|取址失败/i.test(
-    msg
-  )) {
-    return "EPISODE_UNAVAILABLE";
-  }
-  return "SITE_UNAVAILABLE";
-}
-function messageOf2(e) {
-  if (typeof e === "string") return e;
-  if (e instanceof Error) return e.message;
-  if (e && typeof e === "object" && typeof e.message === "string") {
-    return e.message;
-  }
-  return "";
-}
-function contractErrorFrom(e) {
-  const obj = e && typeof e === "object" ? e : void 0;
-  const rawCode = obj?.error_code ?? obj?.code;
-  const numeric = typeof rawCode === "number" ? rawCode : void 0;
-  const rawMessage = messageOf2(e).trim();
-  let code;
-  if (typeof rawCode === "string" && isContractErrorCode(rawCode)) {
-    code = rawCode;
-  } else {
-    code = classifyPanFailure(rawMessage, numeric);
-  }
-  const pan = panIdFromProvider(obj?.provider ?? obj?.pan);
-  return {
-    code,
-    message: rawMessage || CONTRACT_ERROR_MESSAGE[code],
-    ...pan ? { pan } : {}
-  };
-}
-function panPlayFailure(e) {
-  const info = contractErrorFrom(e);
-  return {
-    kind: "error",
-    parse: 0,
-    url: "",
-    error_code: info.code,
-    message: info.message,
-    ...info.pan ? { pan: info.pan } : {}
-  };
 }
 
 // src/engine/sites/_bases/pan/hub.ts
@@ -2884,11 +2884,10 @@ async function resolveShareToVod(vod, registry2, list, options = {}) {
     const driver = dispatch(registry2, url);
     return driver ? withSharePassword(url, driver.id(), suppliedPwd) : item;
   }) : list;
-  setVodShareMeta(vod, []);
   const result = await resolveShare(registry2, shareList, options);
+  const failedShares = failedSharesFromOutcomes(result.outcomes);
+  setVodShareMeta(vod, failedShares);
   if (resolveFailed(result)) {
-    const failedShares = failedSharesFromOutcomes(result.outcomes);
-    setVodShareMeta(vod, failedShares);
     return failureFromResolve(
       result.errors,
       result.codes,
@@ -2903,7 +2902,12 @@ async function resolveShareToVod(vod, registry2, list, options = {}) {
   });
   const truncated = result.nodes.some((node) => node.truncated === true);
   if (truncated) vod.truncated = true;
-  return { ok: true, message: "", ...truncated ? { truncated: true } : {} };
+  return {
+    ok: true,
+    message: "",
+    ...failedShares.length > 0 ? { failedShares } : {},
+    ...truncated ? { truncated: true } : {}
+  };
 }
 
 // src/engine/sites/_bases/pan/driver.ts
@@ -4067,7 +4071,7 @@ function createQuarkDriver(getCookie) {
     const type = payload.fileName.toLowerCase().endsWith(".iso") ? "video/x-iso" : "";
     return { url, type, headers: headers3 };
   }
-  async function parseToken6(token) {
+  async function parseToken3(token) {
     let timer;
     try {
       return await Promise.race([
@@ -4102,7 +4106,7 @@ function createQuarkDriver(getCookie) {
     match,
     share,
     request: requestShare,
-    parse: parseToken6,
+    parse: parseToken3,
     credential,
     meta: () => meta
   };
@@ -5756,7 +5760,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
       return null;
     }
   }
-  async function parseToken6(token) {
+  async function parseToken3(token) {
     const payload = decodePlayPayload2(token.b);
     if (payload === null || isEmpty2(payload.fsId)) {
       throw panError(11, PROVIDER2, "resolvePlay", "百度播放参数无效");
@@ -5876,7 +5880,7 @@ function createBaiduDriver(getCookie, getUkWhitelist = () => "") {
     match,
     share,
     request: requestShare,
-    parse: parseToken6,
+    parse: parseToken3,
     credential,
     meta: () => meta
   };
@@ -7888,7 +7892,7 @@ function createPan139Driver(getCreds) {
       throw pan139Error(code, "original", text3, "");
     }
   }
-  async function parseToken6(token) {
+  async function parseToken3(token) {
     const o = parseJson5(token.b);
     const payload = {
       shareCode: jstr4(o, "shareCode"),
@@ -7962,7 +7966,7 @@ function createPan139Driver(getCreds) {
     match,
     share,
     request: requestShare,
-    parse: parseToken6,
+    parse: parseToken3,
     credential,
     meta: () => meta
   };
@@ -9028,7 +9032,7 @@ function createThunderDriver(getCreds) {
     if (local !== null) return { url: local, type, headers: {} };
     return { url: upstream, type, headers: upstreamHeaders };
   }
-  async function parseToken6(token) {
+  async function parseToken3(token) {
     const payload = decodePlayPayload4(token.b);
     if (payload === null || payload.fileId.length === 0) {
       throw panError(11, PROVIDER5, "resolvePlay", "迅雷播放参数无效", "");
@@ -9087,7 +9091,7 @@ function createThunderDriver(getCreds) {
     match: isThunderShare,
     share: shareOf,
     request: requestShare,
-    parse: parseToken6,
+    parse: parseToken3,
     credential,
     meta
   });
@@ -9832,7 +9836,7 @@ function createTianyiDriver(getCreds) {
     }
     return "";
   }
-  async function parseToken6(token) {
+  async function parseToken3(token) {
     const payload = decodePlayPayload6(token.b ?? "");
     if (payload === null || isEmpty6(payload.a)) {
       throw panError(11, PROVIDER6, "resolvePlay", "天翼播放参数无效", "");
@@ -9891,7 +9895,7 @@ function createTianyiDriver(getCreds) {
     match,
     share,
     request: requestShare,
-    parse: parseToken6,
+    parse: parseToken3,
     credential,
     meta: () => meta
   };
@@ -10661,7 +10665,7 @@ function createGuangyaDriver(getCreds) {
     }
     return { provider: req.a, files, ...truncated ? { truncated: true } : {} };
   }
-  async function parseToken6(token) {
+  async function parseToken3(token) {
     const payload = decodePlayPayload5(typeof token.b === "string" ? token.b : "");
     if (payload === null || payload.fileId.length === 0) {
       throw gyError(11, "resolvePlay", "光鸭播放参数无效", "");
@@ -10749,7 +10753,7 @@ function createGuangyaDriver(getCreds) {
     match,
     share,
     request: requestShare,
-    parse: parseToken6,
+    parse: parseToken3,
     credential,
     meta: () => meta
   };
@@ -10818,6 +10822,11 @@ async function collectMarked(load, keyOf2, maxPages = MAX_PAGES8, state2) {
   return out;
 }
 var tokenCache = new TtlLru({ maxEntries: 16, ttlMs: 2 * 60 * 60 * 1e3 });
+var SHARE_TOKEN_TTL_MS = 5 * 60 * 1e3;
+var shareTokenCache = new TtlLru({
+  maxEntries: 64,
+  ttlMs: SHARE_TOKEN_TTL_MS
+});
 function tokenCacheKey(creds2) {
   return accountFingerprint({
     refreshToken: creds2["refresh_token"] ?? creds2["refreshToken"] ?? ""
@@ -10834,6 +10843,15 @@ async function refreshAccessToken(creds2) {
   const rt = creds2["refresh_token"] ?? creds2["refreshToken"];
   if (!rt) throw authRequired("aliyun");
   const key = tokenCacheKey(creds2);
+  const cachedToken = tokenCache.get(key);
+  if (cachedToken && cachedToken.expiresAt > Date.now() + 6e4) return cachedToken.accessToken;
+  return withSingleFlight(
+    "aliyun:refresh-access-token",
+    () => refreshAccessTokenInner(creds2, rt, key),
+    rt
+  );
+}
+async function refreshAccessTokenInner(creds2, rt, key) {
   const cachedToken = tokenCache.get(key);
   if (cachedToken && cachedToken.expiresAt > Date.now() + 6e4) return cachedToken.accessToken;
   let j = null;
@@ -10871,6 +10889,63 @@ async function refreshAccessToken(creds2) {
   const next = { accessToken: j.access_token, expiresAt: Date.now() + lifetimeMs };
   tokenCache.set(key, next, lifetimeMs);
   return next.accessToken;
+}
+function shareTokenCacheKey(creds2, ref) {
+  return accountFingerprint({
+    account: tokenCacheKey(creds2),
+    shareId: ref.shareId,
+    pwd: ref.pwd ?? ""
+  });
+}
+async function getShareToken(ref, creds2, accessToken, timeoutMs) {
+  const key = shareTokenCacheKey(creds2, ref);
+  const hit = shareTokenCache.get(key);
+  if (hit && hit.expiresAt > Date.now() + 15e3) return hit.token;
+  const shareToken = await request(`${OPEN_API}/adrive/v1.0/share_link/get_share_token`, {
+    method: "POST",
+    headers: headers(accessToken),
+    body: JSON.stringify({ share_id: ref.shareId, share_pwd: ref.pwd ?? "" }),
+    timeoutMs,
+    retries: 0
+  });
+  if (shareToken.status >= 400) throw new Error(`aliyun share_link http ${shareToken.status}`);
+  const st = JSON.parse(shareToken.body);
+  if (!st.share_token) throw new Error("aliyun share_token 缺失");
+  shareTokenCache.set(
+    key,
+    { token: st.share_token, expiresAt: Date.now() + SHARE_TOKEN_TTL_MS },
+    SHARE_TOKEN_TTL_MS
+  );
+  return st.share_token;
+}
+async function listShareChildren(ref, creds2, parentFileId, options, timeoutMs, maxPages) {
+  const token = await refreshAccessToken(creds2);
+  const shareTokenValue = await getShareToken(ref, creds2, token, timeoutMs);
+  const rows = await collectMarked(
+    async (marker) => {
+      const list = await request(`${OPEN_API}/adrive/v1.0/adrive/v2/file/list`, {
+        method: "POST",
+        headers: { ...headers(token), "x-share-token": shareTokenValue },
+        body: JSON.stringify({
+          share_id: ref.shareId,
+          parent_file_id: parentFileId,
+          limit: PAGE_SIZE6,
+          ...marker ? { marker } : {},
+          order_by: "name",
+          order_direction: "ASC"
+        }),
+        timeoutMs,
+        retries: 0
+      });
+      if (list.status < 200 || list.status >= 300) throw new Error(`aliyun share list http ${list.status}`);
+      const lj = JSON.parse(list.body);
+      return { items: Array.isArray(lj.items) ? lj.items : [], next: lj.next_marker };
+    },
+    itemKey,
+    maxPages,
+    options.state
+  );
+  return mapItems(rows);
 }
 async function api(url, creds2, method = "POST", body) {
   const cacheKey = tokenCacheKey(creds2);
@@ -10911,87 +10986,15 @@ var aliyunDriver = {
   async resolveShare(ref, creds2, options = {}) {
     const timeoutMs = options.timeoutMs ?? 15e3;
     const maxPages = Math.max(1, Math.floor(options.maxPages ?? MAX_PAGES8));
-    const token = await refreshAccessToken(creds2);
-    const shareToken = await request(`${OPEN_API}/adrive/v1.0/share_link/get_share_token`, {
-      method: "POST",
-      headers: headers(token),
-      body: JSON.stringify({ share_id: ref.shareId, share_pwd: ref.pwd ?? "" }),
-      timeoutMs,
-      retries: 0
-    });
-    if (shareToken.status >= 400) throw new Error(`aliyun share_link http ${shareToken.status}`);
-    const st = JSON.parse(shareToken.body);
-    if (!st.share_token) throw new Error("aliyun share_token 缺失");
-    const shareTokenValue = st.share_token;
-    const rows = await collectMarked(
-      async (marker) => {
-        const list = await request(`${OPEN_API}/adrive/v1.0/adrive/v2/file/list`, {
-          method: "POST",
-          headers: { ...headers(token), "x-share-token": shareTokenValue },
-          body: JSON.stringify({
-            share_id: ref.shareId,
-            parent_file_id: "root",
-            limit: PAGE_SIZE6,
-            ...marker ? { marker } : {},
-            order_by: "name",
-            order_direction: "ASC"
-          }),
-          timeoutMs,
-          retries: 0
-        });
-        if (list.status < 200 || list.status >= 300) throw new Error(`aliyun share list http ${list.status}`);
-        const lj = JSON.parse(list.body);
-        return { items: Array.isArray(lj.items) ? lj.items : [], next: lj.next_marker };
-      },
-      itemKey,
-      maxPages,
-      options.state
-    );
     return {
       ref,
-      files: mapItems(rows)
+      files: await listShareChildren(ref, creds2, "root", options, timeoutMs, maxPages)
     };
   },
   async listShareDir(ref, dirFid, creds2, options = {}) {
     const timeoutMs = options.timeoutMs ?? 15e3;
     const maxPages = Math.max(1, Math.floor(options.maxPages ?? MAX_PAGES8));
-    const token = await refreshAccessToken(creds2);
-    const shareToken = await request(`${OPEN_API}/adrive/v1.0/share_link/get_share_token`, {
-      method: "POST",
-      headers: headers(token),
-      body: JSON.stringify({ share_id: ref.shareId, share_pwd: ref.pwd ?? "" }),
-      timeoutMs,
-      retries: 0
-    });
-    if (shareToken.status >= 400) throw new Error(`aliyun share_link http ${shareToken.status}`);
-    const st = JSON.parse(shareToken.body);
-    if (!st.share_token) throw new Error("aliyun share_token 缺失");
-    const shareTokenValue = st.share_token;
-    const rows = await collectMarked(
-      async (marker) => {
-        const list = await request(`${OPEN_API}/adrive/v1.0/adrive/v2/file/list`, {
-          method: "POST",
-          headers: { ...headers(token), "x-share-token": shareTokenValue },
-          body: JSON.stringify({
-            share_id: ref.shareId,
-            parent_file_id: dirFid,
-            limit: PAGE_SIZE6,
-            ...marker ? { marker } : {},
-            order_by: "name",
-            order_direction: "ASC"
-          }),
-          timeoutMs,
-          retries: 0
-        });
-        if (list.status < 200 || list.status >= 300) throw new Error(`aliyun share list http ${list.status}`);
-        const lj = JSON.parse(list.body);
-        return { items: Array.isArray(lj.items) ? lj.items : [], next: lj.next_marker };
-      },
-      itemKey,
-      maxPages,
-      options.state
-    );
-    return mapItems(rows);
+    return listShareChildren(ref, creds2, dirFid, options, timeoutMs, maxPages);
   },
   async saveToTemp(tree, creds2, dirPath) {
     throw new Error("阿里云盘暂不支持逐文件转存，未执行任何写入");
@@ -11216,6 +11219,10 @@ function createAliyunDriver(getCreds = () => ({})) {
 
 // src/engine/sites/_bases/pan/install.ts
 var cached = null;
+var snapshotHubs = new TtlLru({
+  maxEntries: 8,
+  ttlMs: 10 * 60 * 1e3
+});
 var activeCreds = {};
 var KEY_MAP = {
   Wex_baidu_cookie: { pan: "baidu", field: "cookie" },
@@ -11299,10 +11306,15 @@ function makeSettingGetter(localCreds) {
 function getPanHub() {
   const snapshot = cloneCreds(activeCreds);
   if (Object.keys(snapshot).length > 0) {
-    return createPanHub(buildPanDrivers(snapshot), {
+    const key = accountFingerprint(snapshot);
+    const hit = snapshotHubs.get(key);
+    if (hit) return hit;
+    const hub = createPanHub(buildPanDrivers(snapshot), {
       getSetting: makeSettingGetter(snapshot),
       ucPanCookieConfigured: Boolean((readCredsFrom(snapshot, "uc")?.cookie ?? "").trim())
     });
+    snapshotHubs.set(key, hub);
+    return hub;
   }
   if (cached) return cached;
   bindPan369Settings(
@@ -11326,6 +11338,98 @@ function getPanHub() {
     ucPanCookieConfigured: Boolean((readCreds("uc")?.cookie ?? "").trim())
   });
   return cached;
+}
+
+// src/engine/sites/_bases/pan/expand.ts
+function panExpandOptions(ctx) {
+  const opts = ctx.opts ?? {};
+  const pwd = String(opts.sharePassword ?? opts.pwd ?? "").trim();
+  return {
+    ...pwd ? { sharePassword: pwd } : {}
+  };
+}
+async function expandPanVod(vod, links, ctx, options = {}) {
+  setActiveCreds(ctx.creds);
+  try {
+    const hub = getPanHub();
+    const r = await hub.resolveShareToVod(
+      vod,
+      links,
+      panExpandOptions(ctx)
+    );
+    if (r.failedShares?.length) vod.failedShares = r.failedShares;
+    else delete vod.failedShares;
+    const extra = {
+      ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
+      ...r.truncated ? { truncated: true } : {}
+    };
+    if (r.ok) return { list: [vod], ...extra };
+    const msg = r.message || "网盘解析失败";
+    const code = r.error_code ?? classifyPanFailure(msg);
+    return {
+      list: options.keepVodOnFailure ? [vod] : [],
+      error_code: code,
+      message: msg,
+      ...r.pan ? { pan: r.pan } : {},
+      ...extra
+    };
+  } catch (e) {
+    const info = contractErrorFrom(e);
+    return {
+      list: options.keepVodOnFailure ? [vod] : [],
+      error_code: info.code,
+      message: info.message || "网盘解析失败",
+      ...info.pan ? { pan: info.pan } : {}
+    };
+  }
+}
+
+// src/engine/sites/_bases/pan/play.ts
+function parsePanToken(tok) {
+  try {
+    const raw = JSON.parse(b64decode(String(tok ?? "").trim()));
+    if (!raw || typeof raw !== "object") return null;
+    return {
+      a: String(raw.a ?? ""),
+      b: String(raw.b ?? ""),
+      c: String(raw.c ?? ""),
+      d: String(raw.d ?? "")
+    };
+  } catch {
+    return null;
+  }
+}
+async function playPanToken(ctx, tok, _flag) {
+  setActiveCreds(ctx.creds);
+  const t = parsePanToken(String(tok ?? ""));
+  if (!t) {
+    return {
+      kind: "error",
+      parse: 0,
+      url: "",
+      error_code: "EPISODE_UNAVAILABLE",
+      message: "播放参数无效或已过期，请重新获取剧集"
+    };
+  }
+  try {
+    const hub = getPanHub();
+    const r = await hub.resolvePlay(t);
+    if (!r.url) {
+      return {
+        kind: "error",
+        parse: 0,
+        url: "",
+        error_code: "EPISODE_UNAVAILABLE",
+        message: "播放失败：网盘未返回可播地址"
+      };
+    }
+    const out = { parse: 0, url: r.url };
+    if (r.headers && Object.keys(r.headers).length > 0) out.header = r.headers;
+    if (r.type) out.format = r.type;
+    return out;
+  } catch (e) {
+    return panPlayFailure(e);
+  }
 }
 
 // src/engine/sites/pan4k/shared.ts
@@ -11469,13 +11573,6 @@ function extractShareLinks(html) {
   for (const m of decodedSource.matchAll(/ydyp_[a-f0-9]+/gi)) push(m[0]);
   return orderShareLinks([...seen]);
 }
-function panExpandOptions(ctx) {
-  const opts = ctx.opts ?? {};
-  const pwd = String(opts.sharePassword ?? opts.pwd ?? "").trim();
-  return {
-    ...pwd ? { sharePassword: pwd } : {}
-  };
-}
 function textOf3(html) {
   return html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 }
@@ -11483,15 +11580,6 @@ function textOf3(html) {
 // src/engine/sites/pan4k/cms.ts
 function stripNoise(html) {
   return html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ");
-}
-function parseToken(tok) {
-  try {
-    const raw = JSON.parse(b64decode(tok));
-    if (!raw || typeof raw !== "object") return null;
-    return { a: String(raw.a ?? ""), b: String(raw.b ?? ""), c: String(raw.c ?? ""), d: String(raw.d ?? "") };
-  } catch {
-    return null;
-  }
 }
 function positiveInt(value2) {
   const n = Number(value2);
@@ -12067,71 +12155,10 @@ function createPanCmsSite(cfg) {
     return expand5(vod, links, ctx);
   }
   async function expand5(vod, links, ctx) {
-    setActiveCreds(ctx.creds);
-    try {
-      const hub = getPanHub();
-      const r = await hub.resolveShareToVod(
-        vod,
-        links,
-        panExpandOptions(ctx)
-      );
-      if (r.failedShares?.length) vod.failedShares = r.failedShares;
-      else delete vod.failedShares;
-      const extra = {
-        ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
-        ...r.truncated ? { truncated: true } : {}
-      };
-      if (r.ok) return { list: [vod], ...extra };
-      const msg = r.message || "网盘解析失败";
-      const code = r.error_code ?? classifyPanFailure(msg);
-      return {
-        list: [],
-        error_code: code,
-        message: msg,
-        ...r.pan ? { pan: r.pan } : {},
-        ...extra
-      };
-    } catch (e) {
-      const info = contractErrorFrom(e);
-      return {
-        list: [],
-        error_code: info.code,
-        message: info.message || "网盘解析失败",
-        ...info.pan ? { pan: info.pan } : {}
-      };
-    }
+    return expandPanVod(vod, links, ctx);
   }
-  async function play29(ctx, tok, _flag) {
-    setActiveCreds(ctx.creds);
-    const t = parseToken(String(tok ?? ""));
-    if (!t) {
-      return {
-        kind: "error",
-        parse: 0,
-        url: "",
-        error_code: "EPISODE_UNAVAILABLE",
-        message: "播放参数无效或已过期，请重新获取剧集"
-      };
-    }
-    try {
-      const hub = getPanHub();
-      const r = await hub.resolvePlay(t);
-      if (!r.url) {
-        return {
-          kind: "error",
-          parse: 0,
-          url: "",
-          error_code: "EPISODE_UNAVAILABLE",
-          message: "播放失败：网盘未返回可播地址"
-        };
-      }
-      const out = { parse: 0, url: r.url };
-      if (r.headers && Object.keys(r.headers).length > 0) out.header = r.headers;
-      if (r.type) out.format = r.type;
-      return out;
-    } catch (e) {
-      return panPlayFailure(e);
-    }
+  async function play29(ctx, tok, flag) {
+    return playPanToken(ctx, tok, flag);
   }
   return { search: search29, detail: detail29, play: play29 };
 }
@@ -12154,13 +12181,9 @@ var OPEN_PER_PROVIDER = 2;
 var MAX_OPEN_CANDIDATES = 8;
 var OPEN_POOL_SIZE = 4;
 var OPEN_PHASE_BUDGET_MS = 12e3;
-var EXPAND_PHASE_BUDGET_MS = 8e3;
-var EXPAND_PRIMARY_LINKS = 4;
-var EXPAND_SECONDARY_GRACE_MS = 5e3;
 var TRANSIENT_RETRY_DELAY_MS = 350;
 var MAX_REPORTED_OPEN_ERRORS = 5;
 var OPEN_TIMEOUT_NOTE = "盘库资源打开超出时间预算";
-var EXPAND_TIMEOUT_NOTE = "部分网盘分享展开超出时间预算";
 var PROVIDER_ORDER = [
   "quark",
   "uc",
@@ -13156,146 +13179,16 @@ async function openCandidates(ctx, base2, session, candidates, deadline = Date.n
   }
   return { opened, errors, gateMessage };
 }
-function panErrorInfo(message) {
-  const code = classifyPanFailure(message);
-  return code === "SITE_UNAVAILABLE" ? { message } : { message, error_code: code };
-}
 function summarizeOpenErrors(errors) {
   const picked = errors.slice(0, MAX_REPORTED_OPEN_ERRORS);
   const suffix = errors.length > picked.length ? "；另有 " + String(errors.length - picked.length) + " 个错误" : "";
   return picked.join("；") + suffix;
 }
-function emptyExpandGroup(timedOut = false) {
-  return { nodes: [], errors: [], timedOut };
-}
-function normalizeExpandResult(value2) {
-  const obj = asObject2(value2) ?? {};
-  const rawNodes = Array.isArray(obj.nodes) ? obj.nodes : [];
-  const nodes2 = rawNodes.filter((node) => {
-    const record = asObject2(node);
-    return record !== null && Array.isArray(record.files) && record.files.length > 0;
-  });
-  const errors = Array.isArray(obj.errors) ? obj.errors.filter((message) => typeof message === "string" && message.length > 0) : [];
-  return { nodes: nodes2, errors, timedOut: false };
-}
-async function resolveGroupWithin(hub, links, deadline) {
-  if (links.length === 0) return emptyExpandGroup();
-  const remaining = deadline - Date.now();
-  if (remaining <= 0) return emptyExpandGroup(true);
-  let timer;
-  try {
-    const resolved = hub.resolveShare([...links]).then(
-      (value2) => ({ kind: "done", value: value2 }),
-      (error) => ({ kind: "error", error })
-    );
-    const timeout = new Promise((resolve) => {
-      timer = setTimeout(() => resolve({ kind: "timeout" }), remaining);
-    });
-    const raced = await Promise.race([resolved, timeout]);
-    if (raced.kind === "timeout") return emptyExpandGroup(true);
-    if (raced.kind === "error") {
-      return {
-        nodes: [],
-        errors: [errorMessage(raced.error, "网盘解析失败")],
-        timedOut: false
-      };
-    }
-    return normalizeExpandResult(raced.value);
-  } catch (error) {
-    return {
-      nodes: [],
-      errors: [errorMessage(error, "网盘解析失败")],
-      timedOut: false
-    };
-  } finally {
-    if (timer !== void 0) clearTimeout(timer);
-  }
-}
-async function waitForExpandGroup(group, timeoutMs) {
-  if (timeoutMs <= 0) {
-    group.catch(() => void 0);
-    return emptyExpandGroup(true);
-  }
-  let timer;
-  try {
-    const settled = group.then(
-      (result) => ({ kind: "done", result }),
-      () => ({
-        kind: "done",
-        result: emptyExpandGroup(true)
-      })
-    );
-    const timeout = new Promise((resolve) => {
-      timer = setTimeout(() => resolve({ kind: "timeout" }), timeoutMs);
-    });
-    const raced = await Promise.race([settled, timeout]);
-    if (raced.kind === "timeout") return emptyExpandGroup(true);
-    return raced.result;
-  } finally {
-    if (timer !== void 0) clearTimeout(timer);
-  }
-}
 async function expandShareLinks(vod, links, ctx) {
   if (links.length === 0) {
     return { list: [vod], message: "没有可交给网盘中枢的分享链接", error_code: "SITE_UNAVAILABLE" };
   }
-  setActiveCreds(ctx.creds);
-  try {
-    const hub = getPanHub();
-    if (typeof hub.resolveShareToVod === "function") {
-      const r = await hub.resolveShareToVod(
-        vod,
-        links,
-        panExpandOptions(ctx)
-      );
-      if (r.failedShares?.length) vod.failedShares = r.failedShares;
-      else delete vod.failedShares;
-      const extra = {
-        ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
-        ...r.truncated ? { truncated: true } : {}
-      };
-      if (r.ok) return { list: [vod], ...extra };
-      const msg = r.message || "网盘解析失败";
-      const code = r.error_code ?? classifyPanFailure(msg);
-      return {
-        list: [vod],
-        message: msg,
-        error_code: code,
-        ...r.pan ? { pan: r.pan } : {},
-        ...extra
-      };
-    }
-    const deadline = Date.now() + EXPAND_PHASE_BUDGET_MS;
-    const primaryCount = Math.min(links.length, EXPAND_PRIMARY_LINKS);
-    const primaryPromise = resolveGroupWithin(hub, links.slice(0, primaryCount), deadline);
-    const hasSecondary = primaryCount < links.length;
-    const secondaryPromise = hasSecondary ? resolveGroupWithin(hub, links.slice(primaryCount), deadline) : Promise.resolve(emptyExpandGroup());
-    const primary = await primaryPromise;
-    let secondary = emptyExpandGroup();
-    if (hasSecondary) {
-      const remaining = deadline - Date.now();
-      const waitMs = primary.nodes.length > 0 ? Math.min(remaining, EXPAND_SECONDARY_GRACE_MS) : remaining;
-      secondary = await waitForExpandGroup(secondaryPromise, waitMs);
-    }
-    const nodes2 = [...primary.nodes, ...secondary.nodes];
-    const errors = [...primary.errors, ...secondary.errors];
-    if (primary.timedOut || secondary.timedOut) errors.push(EXPAND_TIMEOUT_NOTE);
-    if (nodes2.length === 0) {
-      const message = errors.length > 0 ? errors.join("；") : "没有找到可播放的网盘资源";
-      const info = panErrorInfo(message);
-      return { list: [vod], message: info.message, error_code: info.error_code ?? "SITE_UNAVAILABLE" };
-    }
-    hub.buildPlayLines(vod, nodes2);
-    if (!vod.vod_play_url) {
-      return { list: [vod], message: "网盘解析没有生成可播放线路", error_code: "SITE_UNAVAILABLE" };
-    }
-    if (errors.length > 0) return { list: [vod], message: errors.join("；") };
-    return { list: [vod] };
-  } catch (error) {
-    const message = errorMessage(error, "网盘解析失败");
-    const info = panErrorInfo(message);
-    return { list: [vod], message: info.message, error_code: info.error_code ?? "SITE_UNAVAILABLE" };
-  }
+  return expandPanVod(vod, links, ctx, { keepVodOnFailure: true });
 }
 async function detail(ctx, rawId2) {
   const raw = String(rawId2 ?? "").trim();
@@ -13375,7 +13268,7 @@ async function detail(ctx, rawId2) {
   if (messages.length > 0) expanded.message = messages.join("；");
   return expanded;
 }
-function parseToken2(tok) {
+function parseToken(tok) {
   try {
     const raw = JSON.parse(b64decode(tok));
     if (!isRecord3(raw)) return null;
@@ -13391,7 +13284,7 @@ function parseToken2(tok) {
 }
 async function play(ctx, tok, _flag) {
   setActiveCreds(ctx.creds);
-  const token = parseToken2(String(tok ?? ""));
+  const token = parseToken(String(tok ?? ""));
   if (!token) {
     return {
       kind: "error",
@@ -14190,39 +14083,7 @@ async function withSession2(ctx, task) {
   throw new SiteRequestError("transport", last || "站点没有可用域名");
 }
 async function expand(vod, links, ctx) {
-  setActiveCreds(ctx.creds);
-  try {
-    const hub = getPanHub();
-    const r = await hub.resolveShareToVod(
-      vod,
-      links,
-      panExpandOptions(ctx)
-    );
-    if (r.failedShares?.length) vod.failedShares = r.failedShares;
-    else delete vod.failedShares;
-    const extra = {
-      ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
-      ...r.truncated ? { truncated: true } : {}
-    };
-    if (r.ok) return { list: [vod], ...extra };
-    const msg = r.message || "网盘解析失败";
-    const code = r.error_code ?? classifyPanFailure(msg);
-    return {
-      list: [],
-      error_code: code,
-      message: msg,
-      ...r.pan ? { pan: r.pan } : {},
-      ...extra
-    };
-  } catch (e) {
-    const info = contractErrorFrom(e);
-    return {
-      list: [],
-      error_code: info.code,
-      message: info.message || "网盘解析失败",
-      ...info.pan ? { pan: info.pan } : {}
-    };
-  }
+  return expandPanVod(vod, links, ctx);
 }
 async function search2(ctx, wd, pg) {
   const pageNum = Number.isFinite(pg) && pg > 0 ? Math.floor(pg) : 1;
@@ -14417,7 +14278,7 @@ async function detail2(ctx, id) {
     return { list: [], error_code: classifyPanFailure(errorMessage2(e)), message: errorMessage2(e) };
   }
 }
-function parseToken3(tok) {
+function parseToken2(tok) {
   try {
     const raw = JSON.parse(b64decode(tok));
     if (!raw || typeof raw !== "object") return null;
@@ -14433,7 +14294,7 @@ function parseToken3(tok) {
 }
 async function play2(ctx, tok, _flag) {
   setActiveCreds(ctx.creds);
-  const t = parseToken3(strOf(tok));
+  const t = parseToken2(strOf(tok));
   if (!t) {
     return {
       kind: "error",
@@ -15081,49 +14942,8 @@ function parseDetailMeta(html) {
     ...remarks ? { remarks: remarks.slice(0, 60) } : {}
   };
 }
-function parseToken4(tok) {
-  try {
-    const raw = JSON.parse(b64decode(tok));
-    if (!raw || typeof raw !== "object") return null;
-    return { a: String(raw.a ?? ""), b: String(raw.b ?? ""), c: String(raw.c ?? ""), d: String(raw.d ?? "") };
-  } catch {
-    return null;
-  }
-}
 async function expand2(vod, links, ctx) {
-  setActiveCreds(ctx.creds);
-  try {
-    const hub = getPanHub();
-    const r = await hub.resolveShareToVod(
-      vod,
-      links,
-      panExpandOptions(ctx)
-    );
-    if (r.failedShares?.length) vod.failedShares = r.failedShares;
-    else delete vod.failedShares;
-    const extra = {
-      ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
-      ...r.truncated ? { truncated: true } : {}
-    };
-    if (r.ok) return { list: [vod], ...extra };
-    const msg = r.message || "网盘解析失败";
-    const code = r.error_code ?? classifyPanFailure(msg);
-    return {
-      list: [],
-      error_code: code,
-      message: msg,
-      ...r.pan ? { pan: r.pan } : {},
-      ...extra
-    };
-  } catch (e) {
-    const info = contractErrorFrom(e);
-    return {
-      list: [],
-      error_code: info.code,
-      message: info.message || "网盘解析失败",
-      ...info.pan ? { pan: info.pan } : {}
-    };
-  }
+  return expandPanVod(vod, links, ctx);
 }
 async function search3(ctx, wd, pg) {
   const pageNo = Math.max(1, Number(pg) || 1);
@@ -15208,37 +15028,8 @@ async function detail3(ctx, id) {
   }
   return expand2(vod, links, ctx);
 }
-async function play3(ctx, tok, _flag) {
-  setActiveCreds(ctx.creds);
-  const t = parseToken4(String(tok ?? ""));
-  if (!t) {
-    return {
-      kind: "error",
-      parse: 0,
-      url: "",
-      error_code: "EPISODE_UNAVAILABLE",
-      message: "播放参数无效或已过期，请重新获取剧集"
-    };
-  }
-  try {
-    const hub = getPanHub();
-    const r = await hub.resolvePlay(t);
-    if (!r.url) {
-      return {
-        kind: "error",
-        parse: 0,
-        url: "",
-        error_code: "EPISODE_UNAVAILABLE",
-        message: "播放失败：网盘未返回可播地址"
-      };
-    }
-    const out = { parse: 0, url: r.url };
-    if (r.headers && Object.keys(r.headers).length > 0) out.header = r.headers;
-    if (r.type) out.format = r.type;
-    return out;
-  } catch (e) {
-    return panPlayFailure(e);
-  }
+async function play3(ctx, tok, flag) {
+  return playPanToken(ctx, tok, flag);
 }
 var jutouModule = { search: search3, detail: detail3, play: play3 };
 
@@ -15538,7 +15329,7 @@ function isVerificationRequired(res) {
 function isWafBlocked(res) {
   return res.status === 403 && /blocked by waf/i.test(res.body ?? "");
 }
-function solvePow2(challenge) {
+async function solvePow2(challenge) {
   const started = Date.now();
   const host2 = getHost();
   const sig = challenge.sig;
@@ -15549,8 +15340,11 @@ function solvePow2(challenge) {
     if (hash.startsWith(diff)) {
       return { ok: true, nonce: i, hash, solveMs: Date.now() - started, iterations: i + 1, timedOut: false };
     }
-    if ((i & 2047) === 2047 && Date.now() - started > POW_TIME_BUDGET_MS) {
-      return { ok: false, solveMs: Date.now() - started, iterations: i + 1, timedOut: true };
+    if ((i & 2047) === 2047) {
+      if (Date.now() - started > POW_TIME_BUDGET_MS) {
+        return { ok: false, solveMs: Date.now() - started, iterations: i + 1, timedOut: true };
+      }
+      await sleep4(0);
     }
   }
   return { ok: false, solveMs: Date.now() - started, iterations: max, timedOut: false };
@@ -15647,7 +15441,7 @@ async function acquireVerification(ctx, session, forceFresh) {
         };
       }
       invalidateVerification(session);
-      const attempt = solvePow2(challenge);
+      const attempt = await solvePow2(challenge);
       lastChallenge = challenge;
       lastAttempt = attempt;
       solvedRounds++;
@@ -16129,48 +15923,7 @@ function parseDetailHtml2(html, base2, rawId2) {
   return { vod, links, ctaLinks };
 }
 async function expand3(vod, links, ctx) {
-  setActiveCreds(ctx.creds);
-  try {
-    const hub = getPanHub();
-    const r = await hub.resolveShareToVod(
-      vod,
-      links,
-      panExpandOptions(ctx)
-    );
-    if (r.failedShares?.length) vod.failedShares = r.failedShares;
-    else delete vod.failedShares;
-    const extra = {
-      ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
-      ...r.truncated ? { truncated: true } : {}
-    };
-    if (r.ok) return { list: [vod], ...extra };
-    const msg = r.message || "网盘解析失败";
-    const code = r.error_code ?? classifyPanFailure(msg);
-    return {
-      list: [],
-      error_code: code,
-      message: msg,
-      ...r.pan ? { pan: r.pan } : {},
-      ...extra
-    };
-  } catch (e) {
-    const info = contractErrorFrom(e);
-    return {
-      list: [],
-      error_code: info.code,
-      message: info.message || "网盘解析失败",
-      ...info.pan ? { pan: info.pan } : {}
-    };
-  }
-}
-function parseToken5(tok) {
-  try {
-    const raw = JSON.parse(b64decode(tok));
-    if (!raw || typeof raw !== "object") return null;
-    return { a: String(raw.a ?? ""), b: String(raw.b ?? ""), c: String(raw.c ?? ""), d: String(raw.d ?? "") };
-  } catch {
-    return null;
-  }
+  return expandPanVod(vod, links, ctx);
 }
 function detailIdFrom(raw) {
   const text3 = String(raw ?? "").trim();
@@ -16271,37 +16024,8 @@ async function detail4(ctx, id) {
     message: `所有候选域名均未返回可用详情页：${failures.join("; ")}`.slice(0, 900)
   };
 }
-async function play4(ctx, tok, _flag) {
-  setActiveCreds(ctx.creds);
-  const t = parseToken5(String(tok ?? ""));
-  if (!t) {
-    return {
-      kind: "error",
-      parse: 0,
-      url: "",
-      error_code: "EPISODE_UNAVAILABLE",
-      message: "播放参数无效或已过期，请重新获取剧集"
-    };
-  }
-  try {
-    const hub = getPanHub();
-    const r = await hub.resolvePlay(t);
-    if (!r.url) {
-      return {
-        kind: "error",
-        parse: 0,
-        url: "",
-        error_code: "EPISODE_UNAVAILABLE",
-        message: "播放失败：网盘未返回可播地址"
-      };
-    }
-    const out = { parse: 0, url: r.url };
-    if (r.headers && Object.keys(r.headers).length > 0) out.header = r.headers;
-    if (r.type) out.format = r.type;
-    return out;
-  } catch (e) {
-    return panPlayFailure(e);
-  }
+async function play4(ctx, tok, flag) {
+  return playPanToken(ctx, tok, flag);
 }
 var libvioModule = { search: search4, detail: detail4, play: play4 };
 
@@ -16829,7 +16553,7 @@ function parseSearchResults(html, baseUrl) {
 function inferPageCount4(html, itemCount, pg) {
   let max = pg;
   const totalMatch = /为您找到\s*(\d+)\s*条/.exec(html);
-  if (totalMatch?.[1] && itemCount > 0) {
+  if (pg === 1 && totalMatch?.[1] && itemCount > 0) {
     const total = Number(totalMatch[1]);
     if (Number.isFinite(total) && total > 0) max = Math.max(max, Math.ceil(total / itemCount));
   }
@@ -17126,39 +16850,7 @@ async function fetchQiweiDetailPage(ctx, detailId) {
   };
 }
 async function expand4(vod, links, ctx) {
-  setActiveCreds(ctx.creds);
-  try {
-    const hub = getPanHub();
-    const r = await hub.resolveShareToVod(
-      vod,
-      links,
-      panExpandOptions(ctx)
-    );
-    if (r.failedShares?.length) vod.failedShares = r.failedShares;
-    else delete vod.failedShares;
-    const extra = {
-      ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
-      ...r.truncated ? { truncated: true } : {}
-    };
-    if (r.ok) return { list: [vod], ...extra };
-    const msg = r.message || "网盘解析失败";
-    const code = r.error_code ?? classifyPanFailure(msg);
-    return {
-      list: [],
-      error_code: code,
-      message: msg,
-      ...r.pan ? { pan: r.pan } : {},
-      ...extra
-    };
-  } catch (e) {
-    const info = contractErrorFrom(e);
-    return {
-      list: [],
-      error_code: info.code,
-      message: info.message || "网盘解析失败",
-      ...info.pan ? { pan: info.pan } : {}
-    };
-  }
+  return expandPanVod(vod, links, ctx);
 }
 async function search5(ctx, wd, pg) {
   const keyword = String(wd ?? "").trim();
@@ -17256,37 +16948,8 @@ async function detail5(ctx, id) {
   }
   return expand4(vod, links, ctx);
 }
-async function play5(ctx, tok, _flag) {
-  setActiveCreds(ctx.creds);
-  const t = parseToken(String(tok ?? ""));
-  if (!t) {
-    return {
-      kind: "error",
-      parse: 0,
-      url: "",
-      error_code: "EPISODE_UNAVAILABLE",
-      message: "播放参数无效或已过期，请重新获取剧集"
-    };
-  }
-  try {
-    const hub = getPanHub();
-    const r = await hub.resolvePlay(t);
-    if (!r.url) {
-      return {
-        kind: "error",
-        parse: 0,
-        url: "",
-        error_code: "EPISODE_UNAVAILABLE",
-        message: "播放失败：网盘未返回可播地址"
-      };
-    }
-    const out = { parse: 0, url: r.url };
-    if (r.headers && Object.keys(r.headers).length > 0) out.header = r.headers;
-    if (r.type) out.format = r.type;
-    return out;
-  } catch (e) {
-    return panPlayFailure(e);
-  }
+async function play5(ctx, tok, flag) {
+  return playPanToken(ctx, tok, flag);
 }
 var qiweiModule = { search: search5, detail: detail5, play: play5 };
 async function fetchQiweiDetailRaw(ctx, idOrUrl) {
@@ -19945,7 +19608,7 @@ async function ensureChallengeCookie(ctx, origin, force = false) {
 }
 async function fetchOriginHtml(ctx, origin, path3, referer, timeoutMs) {
   const target = `${origin}${path3}`;
-  const get2 = async (cookie2) => {
+  const get = async (cookie2) => {
     const res = await request(target, {
       headers: {
         "User-Agent": MAGNET_UA,
@@ -19963,10 +19626,10 @@ async function fetchOriginHtml(ctx, origin, path3, referer, timeoutMs) {
     return { html: res.body, base: originOfUrl2(finalUrl) || origin, finalUrl, truncated: res.truncated };
   };
   let cookie = await ensureChallengeCookie(ctx, origin);
-  let page = await get2(cookie);
+  let page = await get(cookie);
   if (isChallengeHtml(page.html)) {
     cookie = await ensureChallengeCookie(ctx, origin, true);
-    page = await get2(cookie);
+    page = await get(cookie);
   }
   if (isChallengeHtml(page.html)) throw new Error("磁力狗访问验证未通过");
   return page;
@@ -29731,29 +29394,6 @@ var skrModule = {
 init_fetch();
 
 // src/engine/sites/online/panShare.ts
-function parsePanToken(tok) {
-  try {
-    const raw = JSON.parse(b64decode(String(tok ?? "").trim()));
-    if (!raw || typeof raw !== "object") return null;
-    return {
-      a: String(raw.a ?? ""),
-      b: String(raw.b ?? ""),
-      c: String(raw.c ?? ""),
-      d: String(raw.d ?? "")
-    };
-  } catch {
-    return null;
-  }
-}
-function panDetailError(msg) {
-  if (/过期|expired|重新登录/i.test(msg)) return { error_code: "PAN_AUTH_EXPIRED", message: msg };
-  if (/未配置|Cookie|凭证|登录|授权/i.test(msg)) return { error_code: "PAN_AUTH_REQUIRED", message: msg };
-  if (/空间不足|转存次数|容量|quota/i.test(msg)) return { error_code: "PAN_QUOTA_FULL", message: msg };
-  if (/分享|链接|share/i.test(msg) && /(?:失效|过期|不存在|删除|取消|invalid|expired|not\s*found)/i.test(msg)) {
-    return { error_code: "SHARE_INVALID", message: msg };
-  }
-  return { error_code: "SITE_UNAVAILABLE", message: msg };
-}
 async function expandShareToVod(vod, links, ctx) {
   const unique = [];
   const seen = /* @__PURE__ */ new Set();
@@ -29764,17 +29404,9 @@ async function expandShareToVod(vod, links, ctx) {
     unique.push(link);
   }
   if (unique.length === 0) return errorDetail("SHARE_INVALID", "详情页未找到网盘分享链接");
-  setActiveCreds(ctx.creds);
-  try {
-    const hub = getPanHub();
-    const r = await hub.resolveShareToVod(vod, unique);
-    if (r.ok) return { list: [vod] };
-    return { list: [], ...panDetailError(r.message || "网盘解析失败") };
-  } catch (e) {
-    return { list: [], ...panDetailError(e instanceof Error && e.message ? e.message : "网盘解析失败") };
-  }
+  return expandPanVod(vod, unique, ctx);
 }
-async function playPanToken(ctx, tok, _flag) {
+async function playPanToken2(ctx, tok, _flag) {
   setActiveCreds(ctx.creds);
   const t = parsePanToken(String(tok ?? ""));
   if (!t) return errorPlay("播放参数无效", "EPISODE_UNAVAILABLE");
@@ -30001,7 +29633,7 @@ async function detail24(ctx, id) {
   return expandShareToVod(vod, links, ctx);
 }
 async function play24(ctx, tok, flag) {
-  return playPanToken(ctx, tok, flag);
+  return playPanToken2(ctx, tok, flag);
 }
 var aipanModule = { search: search24, detail: detail24, play: play24 };
 
@@ -30121,7 +29753,7 @@ async function detail25(ctx, id) {
   return expandShareToVod(vod, parsed.links, ctx);
 }
 async function play25(ctx, tok, flag) {
-  return playPanToken(ctx, tok, flag);
+  return playPanToken2(ctx, tok, flag);
 }
 var yingmaoModule = { search: search25, detail: detail25, play: play25 };
 
@@ -31626,49 +31258,8 @@ function setupHost() {
 
 // scripts/health-probe.ts
 init_log();
-function readJson(p, fallback = null) {
-  try {
-    return JSON.parse(fs2.readFileSync(p, "utf8"));
-  } catch {
-    return fallback;
-  }
-}
-function writeJson(p, obj, indent = 1) {
-  fs2.mkdirSync(path2.dirname(p), { recursive: true });
-  fs2.writeFileSync(p, JSON.stringify(obj, null, indent) + "\n", "utf8");
-}
-function md5(p) {
-  return crypto.createHash("md5").update(fs2.readFileSync(p)).digest("hex");
-}
-function sha2562(p) {
-  return crypto.createHash("sha256").update(fs2.readFileSync(p)).digest("hex");
-}
-function errorText3(error) {
-  return String(error?.message ?? error);
-}
-var creds = void 0;
-var KEYWORDS = {
-  1: ["庆余年", "爱", "流浪地球"],
-  2: ["庆余年", "流浪地球", "三体"],
-  3: ["庆余年", "流浪地球", "三体", "爱", "1"],
-  4: ["庆余年", "流浪地球", "三体"]
-};
-var SITE_TIMEOUT_MS = { 1: 22e4, 2: 16e4, 3: 12e4, 4: 9e4 };
-var TIER1_MAX_RESULTS = 4;
-var NON_PAN_MAX_RESULTS = 3;
-var PAN_AGGREGATOR_KEYS = /* @__PURE__ */ new Set(["aipan-me-25", "yingmao-cangku"]);
-function makeCtx(site) {
-  return {
-    site: {
-      ...site,
-      hosts: (site.hosts ?? []).map((h) => String(h).replace(/\/+$/, "")).filter(Boolean),
-      headers: site.headers ?? {},
-      routes: site.routes ?? {},
-      limits: site.limits ?? { timeoutMs: 15e3, maxQps: 4, maxPages: 3 }
-    },
-    creds
-  };
-}
+
+// scripts/health-probe-hosts.ts
 function hostOriginKey(raw) {
   const m = /^(https?):\/\/([^/?#]+)/i.exec(String(raw ?? "").trim());
   if (!m) return "";
@@ -31691,8 +31282,9 @@ function summarizeHostAttempts(host2, attempts) {
   const successes = valid.filter((a) => a.status >= 200 && a.status < 400);
   const latencies = successes.map((a) => a.latencyMs).filter((ms) => Number.isFinite(ms) && ms >= 0);
   const latencyMs = median(latencies);
+  const direct = valid.filter((a) => a.viaRelay !== true);
   let failures = 0;
-  for (const a of valid) {
+  for (const a of direct) {
     if (a.status >= 200 && a.status < 400) failures = 0;
     else failures += 1;
   }
@@ -31703,35 +31295,40 @@ function summarizeHostAttempts(host2, attempts) {
     ...latencyMs !== void 0 ? { latencyMs } : {},
     ok: successes.length > 0,
     failures,
-    forbidden: valid.some((a) => a.status === 403),
+    forbidden: direct.some((a) => a.status === 403),
     attempts: valid.length
   };
 }
 function createHostAttemptCollector(knownOrigins = /* @__PURE__ */ new Set()) {
   const byOrigin = /* @__PURE__ */ new Map();
-  const targetUrl = (rawUrl) => {
+  const resolveTarget = (rawUrl) => {
     const raw = String(rawUrl ?? "").trim();
     const outer = hostOriginKey(raw);
-    if (!outer || knownOrigins.size === 0 || knownOrigins.has(outer)) return raw;
+    if (!outer || knownOrigins.size === 0 || knownOrigins.has(outer)) {
+      return { target: raw, viaRelay: false };
+    }
     const m = /[?&]u=([^&#]+)/.exec(raw);
-    if (!m) return raw;
+    if (!m) return { target: raw, viaRelay: false };
     try {
       const decoded = decodeURIComponent(m[1].replace(/\+/g, " "));
       const inner4 = hostOriginKey(decoded);
-      if (inner4 && knownOrigins.has(inner4)) return decoded;
+      if (inner4 && knownOrigins.has(inner4)) return { target: decoded, viaRelay: true };
     } catch {
     }
-    return raw;
+    return { target: raw, viaRelay: false };
   };
   return {
     record(url, status, latencyMs, errorType) {
-      const origin = hostOriginKey(targetUrl(url));
+      const { target, viaRelay } = resolveTarget(url);
+      const origin = hostOriginKey(target);
       if (!origin) return;
+      if (knownOrigins.size > 0 && !knownOrigins.has(origin)) return;
       const list = byOrigin.get(origin) ?? [];
       list.push({
         status: Number.isFinite(status) ? status : 0,
         latencyMs: Number.isFinite(latencyMs) ? Math.max(0, latencyMs) : Number.NaN,
-        ...errorType ? { errorType } : {}
+        ...errorType ? { errorType } : {},
+        ...viaRelay ? { viaRelay: true } : {}
       });
       byOrigin.set(origin, list);
     },
@@ -31758,7 +31355,7 @@ function normalizeFailureThreshold(value2) {
 function hostReorderOptionsFromEnv(env = process.env) {
   const rawThreshold = env.IRIS_HEALTH_HOST_FAIL_THRESHOLD;
   const parsed = rawThreshold === void 0 || rawThreshold === "" ? 2 : Number(rawThreshold);
-  const failureThreshold = Number.isFinite(parsed) && parsed >= 0 ? Math.floor(parsed) : 2;
+  const failureThreshold = normalizeFailureThreshold(Number.isNaN(parsed) ? void 0 : parsed);
   const rawDrop = String(env.IRIS_HEALTH_HOST_DROP_403 ?? "1").trim().toLowerCase();
   const dropForbidden = !(rawDrop === "0" || rawDrop === "false" || rawDrop === "off" || rawDrop === "no");
   return { failureThreshold, dropForbidden };
@@ -31821,6 +31418,53 @@ function toHealthProbeRecord(item) {
   if (!item.hostResults) return item;
   const { hostResults: _hostResults, ...rest } = item;
   return rest;
+}
+
+// scripts/health-probe.ts
+function readJson(p, fallback = null) {
+  try {
+    return JSON.parse(fs2.readFileSync(p, "utf8"));
+  } catch (error) {
+    if (error?.code === "ENOENT") return fallback;
+    throw new Error(`读取 ${p} 失败：${errorText3(error)}`);
+  }
+}
+function writeJson(p, obj, indent = 1) {
+  fs2.mkdirSync(path2.dirname(p), { recursive: true });
+  fs2.writeFileSync(p, JSON.stringify(obj, null, indent) + "\n", "utf8");
+}
+function md5(p) {
+  return crypto.createHash("md5").update(fs2.readFileSync(p)).digest("hex");
+}
+function sha2562(p) {
+  return crypto.createHash("sha256").update(fs2.readFileSync(p)).digest("hex");
+}
+function errorText3(error) {
+  return String(error?.message ?? error);
+}
+var creds = void 0;
+var KEYWORDS = {
+  1: ["庆余年", "爱", "流浪地球"],
+  2: ["庆余年", "流浪地球", "三体"],
+  3: ["庆余年", "流浪地球", "三体", "爱", "1"],
+  4: ["庆余年", "流浪地球", "三体"]
+};
+var SITE_TIMEOUT_MS = { 1: 22e4, 2: 16e4, 3: 12e4, 4: 9e4 };
+var TIER1_MAX_RESULTS = 4;
+var NON_PAN_MAX_RESULTS = 3;
+var PAN_AGGREGATOR_KEYS = /* @__PURE__ */ new Set(["aipan-me-25", "yingmao-cangku"]);
+function makeCtx(site) {
+  const hosts = Array.isArray(site.hosts) ? site.hosts : [];
+  return {
+    site: {
+      ...site,
+      hosts: hosts.map((h) => String(h).replace(/\/+$/, "")).filter(Boolean),
+      headers: site.headers ?? {},
+      routes: site.routes ?? {},
+      limits: site.limits ?? { timeoutMs: 15e3, maxQps: 4, maxPages: 3 }
+    },
+    creds
+  };
 }
 function firstEpisode(vod) {
   const playUrl = String(vod?.vod_play_url ?? "");
@@ -31911,14 +31555,17 @@ async function probeOne(site, deps) {
   const panStyle = tier === 1 || PAN_AGGREGATOR_KEYS.has(site.key);
   let best = { search: 0, lines: 0, play: null, stage: "search", reason: "no result", keyword: "" };
   let ok = null;
+  let stopped = false;
   try {
     await withTimeout(
       (async () => {
         for (const kw of kws) {
+          if (stopped) return;
           let list = [];
           let searchErr = "";
           try {
             const r = await mod.search(ctx, kw, 1);
+            if (stopped) return;
             list = Array.isArray(r?.list) ? r.list : [];
             const code = typeof r?.error_code === "string" ? r.error_code : "";
             const msg = typeof r?.message === "string" ? r.message : "";
@@ -31935,10 +31582,12 @@ async function probeOne(site, deps) {
           best.keyword = kw;
           const items = list.slice(0, panStyle ? TIER1_MAX_RESULTS : NON_PAN_MAX_RESULTS);
           for (const item of items) {
+            if (stopped) return;
             let d;
             try {
               const rawItem = item;
               d = await mod.detail(ctx, String(rawItem.vod_id ?? rawItem.vodId ?? ""));
+              if (stopped) return;
             } catch (e) {
               best = { ...best, stage: "detail", keyword: kw, reason: errorText3(e).slice(0, 140) };
               continue;
@@ -31965,6 +31614,7 @@ async function probeOne(site, deps) {
             let p;
             try {
               p = await mod.play(ctx, tok, flag);
+              if (stopped) return;
             } catch (e) {
               best = { ...best, stage: "play", keyword: kw, reason: errorText3(e).slice(0, 140) };
               continue;
@@ -31972,6 +31622,7 @@ async function probeOne(site, deps) {
             let pOk = playOk(p);
             if (pOk && tier === 2 && p?.parse !== 1 && typeof p?.url === "string") {
               const reachable = await checkMedia(p.url, p.header);
+              if (stopped) return;
               if (!reachable) {
                 pOk = false;
                 best = { ...best, stage: "play", keyword: kw, reason: "media unreachable (stream check failed)" };
@@ -32002,6 +31653,7 @@ async function probeOne(site, deps) {
       site.key
     );
   } catch (e) {
+    stopped = true;
     best.reason = errorText3(e).slice(0, 140);
   }
   const takeOk = () => ok;
@@ -32068,10 +31720,16 @@ function installHostObserver(collector) {
     const started = Date.now();
     try {
       const res = await original.call(host2, req);
-      collector.record(req.url, Number(res?.status) || 0, Date.now() - started, res?.errorType);
+      try {
+        collector.record(req.url, Number(res?.status) || 0, Date.now() - started, res?.errorType);
+      } catch {
+      }
       return res;
     } catch (error) {
-      collector.record(req.url, 0, Date.now() - started, "exception");
+      try {
+        collector.record(req.url, 0, Date.now() - started, "exception");
+      } catch {
+      }
       throw error;
     }
   };
@@ -32144,7 +31802,28 @@ async function main() {
     items = await runPool(
       targets,
       async (s) => {
-        const r = await probeOne(s, { modules: PORTED, prevMap });
+        let r;
+        try {
+          r = await probeOne(s, { modules: PORTED, prevMap });
+        } catch (error) {
+          const prev = prevMap.get(s.key);
+          r = {
+            key: s.key,
+            tier: Number(s.tier) || 0,
+            name: s.name,
+            module: s.module ?? s.key,
+            checkedAt: (/* @__PURE__ */ new Date()).toISOString(),
+            state: "down",
+            stage: "module",
+            reason: `probe exception: ${errorText3(error)}`.slice(0, 140),
+            search: 0,
+            lines: 0,
+            play: null,
+            probe: null,
+            lastOkAt: prev?.lastOkAt ?? null,
+            consecutiveFails: (prev?.consecutiveFails ?? 0) + 1
+          };
+        }
         done += 1;
         console.log(
           `[${String(done).padStart(3)}/${targets.length}] t${r.tier} ${String(r.key).padEnd(18)} ${r.state === "ok" ? "OK  " : "DOWN"} stage=${String(r.stage).padEnd(6)} s=${String(r.search).padStart(3)} l=${String(r.lines).padStart(3)} p=${String(r.play ?? "-").padEnd(12)} ${r.reason ? String(r.reason).slice(0, 60) : ""} ${r.elapsedMs ?? 0}ms`
@@ -32302,7 +31981,11 @@ async function main() {
     const versionPath = path2.join(DIST, "version.json");
     const vdoc = readJson(versionPath, null);
     if (vdoc) {
-      const names = new Set((vdoc.files || []).map((f) => f.name));
+      const currentArtifacts = [manifest.bundle?.url, manifest.sitesConfig?.url, manifest.pools?.url].filter((u) => typeof u === "string" && u.length > 0).map((u) => u.replace(/^\.\//, ""));
+      const names = new Set(currentArtifacts.length > 0 ? currentArtifacts : []);
+      if (names.size === 0) {
+        for (const f of vdoc.files || []) names.add(f.name);
+      }
       names.add("health.json");
       names.add("manifest.json");
       const files = [...names].filter((n) => fs2.existsSync(path2.join(DIST, n))).map((n) => {
