@@ -2419,9 +2419,6 @@ var PAN_SHOW_TRANSCODE_DEFAULT = "false";
 var PAN_SHARE_TIMEOUT_MS = 15e3;
 var PAN_MAX_SHARES_PER_PROVIDER = 3;
 var PAN_POOL_SIZE = 6;
-var PAN_FAST_TIMEOUT_MS = 8e3;
-var PAN_SINGLE_SHARE_TIMEOUT_MS = 1e4;
-var PAN_FAST_MAX_SHARES_PER_PROVIDER = 2;
 var UNSUPPORTED_PROVIDER = "Unsupported provider";
 var NO_PAN_RESOURCE = "没有找到可播放的网盘资源";
 var RESOLVE_TIMEOUT_SUFFIX = ": resolve timeout";
@@ -2766,10 +2763,8 @@ function withSharePassword(url, provider, pwd) {
   if (existing.test(url)) return url.replace(existing, `$1${param}=${encodeURIComponent(value2)}`);
   return `${url}${url.includes("?") ? "&" : "?"}${param}=${encodeURIComponent(value2)}`;
 }
-function setVodShareMeta(vod, pending, failed) {
+function setVodShareMeta(vod, failed) {
   const target = vod;
-  if (pending.length > 0) target.pendingShares = [...pending];
-  else delete target.pendingShares;
   if (failed.length > 0) target.failedShares = [...failed];
   else delete target.failedShares;
 }
@@ -2882,225 +2877,18 @@ function failedSharesFromOutcomes(outcomes) {
   }
   return out;
 }
-async function resolveFastGroup(registry2, entries, timeoutMs, sharePassword) {
-  const pendingMap = /* @__PURE__ */ new Map();
-  for (const entry of entries) {
-    const url = withSharePassword(entry.url, entry.provider, sharePassword);
-    const task = resolveShare(registry2, [url], {
-      pool: 1,
-      timeoutMs,
-      maxSharesPerProvider: 1
-    }).then((result) => {
-      const outcome = result.outcomes?.[0] ?? {
-        provider: entry.provider,
-        url,
-        node: null,
-        error: result.errors[0] ?? NO_PAN_RESOURCE,
-        code: result.codes?.[0]
-      };
-      return { entry, outcome };
-    }).catch(
-      (error) => ({
-        entry,
-        outcome: {
-          provider: entry.provider,
-          url,
-          node: null,
-          error: messageOf3(error),
-          code: 15
-        }
-      })
-    );
-    pendingMap.set(entry, task);
-  }
-  const failures = [];
-  let timer;
-  const deadline = new Promise((resolve) => {
-    timer = setTimeout(() => resolve("__deadline__"), timeoutMs);
-  });
-  try {
-    while (pendingMap.size > 0) {
-      const racers = [...pendingMap.values()].map(
-        (task) => task.then((res) => ({ tag: "result", res }))
-      );
-      const winner = await Promise.race([
-        ...racers,
-        deadline.then(() => ({ tag: "timeout" }))
-      ]);
-      if (winner.tag === "timeout") break;
-      pendingMap.delete(winner.res.entry);
-      if (winner.res.outcome.node && winner.res.outcome.node.files.length > 0) {
-        return { success: winner.res, failures, pending: [...pendingMap.keys()] };
-      }
-      failures.push(winner.res);
-    }
-  } finally {
-    if (timer !== void 0) clearTimeout(timer);
-  }
-  const timedOut = [...pendingMap.keys()].map((entry) => ({
-    entry,
-    outcome: {
-      provider: entry.provider,
-      url: entry.url,
-      node: null,
-      error: entry.provider + RESOLVE_TIMEOUT_SUFFIX,
-      code: 10
-    }
-  }));
-  return { success: null, failures: [...failures, ...timedOut], pending: [] };
-}
-async function resolveShareToVodFast(vod, registry2, list, options) {
-  const rawList = (list ?? []).map((item) => String(item ?? "").trim()).filter(Boolean);
-  const uniqueInput = [...new Set(rawList)];
-  if (uniqueInput.length === 0) return null;
-  const seen = /* @__PURE__ */ new Set();
-  const counts = /* @__PURE__ */ new Map();
-  const entries = [];
-  for (const item of rawList) {
-    if (seen.has(item)) continue;
-    seen.add(item);
-    const driver = dispatch(registry2, item);
-    if (driver === null) continue;
-    const provider = driver.id();
-    const panId = clientPanIdOf(provider);
-    if (panId === null) continue;
-    const index = (counts.get(provider) ?? 0) + 1;
-    counts.set(provider, index);
-    entries.push({ provider, panId, label: providerName(provider), url: item, index });
-  }
-  if (entries.length === 0) return null;
-  const settings = options.settings ?? readPanSettings((_key, fallback) => fallback);
-  const configured = options.configuredPans;
-  const restrictToConfigured = configured !== void 0 && configured.size > 0;
-  const isConfigured = (provider) => !restrictToConfigured ? true : configured.has(provider);
-  const maxPerProvider = Math.max(
-    1,
-    Math.floor(options.maxSharesPerProvider ?? PAN_FAST_MAX_SHARES_PER_PROVIDER)
-  );
-  const kept = entries.filter((entry) => entry.index <= maxPerProvider);
-  const sorted = kept.slice().sort((a, b) => {
-    const ca = isConfigured(a.provider) ? 0 : 1;
-    const cb = isConfigured(b.provider) ? 0 : 1;
-    if (ca !== cb) return ca - cb;
-    return priorityRank(settings, a.provider) - priorityRank(settings, b.provider);
-  });
-  const single = options.singleShare === true || kept.length === 1;
-  const timeoutMs = single ? options.singleTimeoutMs ?? PAN_SINGLE_SHARE_TIMEOUT_MS : options.fastTimeoutMs ?? PAN_FAST_TIMEOUT_MS;
-  const failed = [];
-  const failedCodes = [];
-  const failureOf = (entry, outcome, fallback, fallbackCode) => {
-    const message = outcome?.error || fallback || NO_PAN_RESOURCE;
-    const numeric = outcome?.code ?? fallbackCode;
-    const code = classifyPanFailure(message, numeric);
-    failed.push({
-      pan: entry.panId,
-      label: entry.label,
-      url: entry.url,
-      error_code: code,
-      message
-    });
-    failedCodes.push(numeric ?? 15);
-  };
-  if (single) {
-    const entry = kept[0];
-    if (!isConfigured(entry.provider)) {
-      setVodShareMeta(vod, [], []);
-      return {
-        ok: false,
-        message: `未配置${entry.label}网盘凭据，请先登录后再展开该分享`,
-        error_code: "PAN_AUTH_REQUIRED",
-        pan: entry.panId
-      };
-    }
-    const url = withSharePassword(entry.url, entry.provider, options.sharePassword);
-    const result = await resolveShare(registry2, [url], {
-      pool: 1,
-      timeoutMs,
-      maxSharesPerProvider: 1
-    });
-    const outcome = result.outcomes?.[0];
-    if (outcome?.node && outcome.node.files.length > 0) {
-      buildPlayLines(vod, [outcome.node], settings, {
-        append: false,
-        ucPanCookieConfigured: options.ucPanCookieConfigured === true
-      });
-      setVodShareMeta(vod, [], []);
-      if (outcome.node.truncated === true) vod.truncated = true;
-      return { ok: true, message: "", ...outcome.node.truncated === true ? { truncated: true } : {} };
-    }
-    failureOf(entry, outcome, result.errors[0] ?? "", result.codes?.[0]);
-    setVodShareMeta(vod, [], failed);
-    return failureFromResolve(failed.map((item) => item.message), failedCodes, {}, failed);
-  }
-  const groups = [];
-  for (const entry of sorted) {
-    const last = groups[groups.length - 1];
-    if (last && last.provider === entry.provider) last.entries.push(entry);
-    else groups.push({ provider: entry.provider, entries: [entry] });
-  }
-  const settledUrls = /* @__PURE__ */ new Set();
-  let nodes2 = [];
-  for (const group of groups) {
-    if (!isConfigured(group.provider)) continue;
-    const groupResult = await resolveFastGroup(
-      registry2,
-      group.entries,
-      timeoutMs,
-      options.sharePassword
-    );
-    for (const item of groupResult.failures) {
-      failureOf(item.entry, item.outcome, item.outcome.error, item.outcome.code);
-      settledUrls.add(item.entry.url);
-    }
-    if (groupResult.success?.outcome.node) {
-      settledUrls.add(groupResult.success.entry.url);
-      nodes2 = [groupResult.success.outcome.node];
-      break;
-    }
-  }
-  const pending = sorted.filter((entry) => !settledUrls.has(entry.url)).map((entry) => ({ pan: entry.panId, label: entry.label, url: entry.url, index: entry.index }));
-  if (nodes2.length > 0) {
-    buildPlayLines(vod, nodes2, settings, {
-      append: false,
-      ucPanCookieConfigured: options.ucPanCookieConfigured === true
-    });
-    setVodShareMeta(vod, pending, failed);
-    const truncated = nodes2.some((node) => node.truncated === true);
-    if (truncated) vod.truncated = true;
-    return {
-      ok: true,
-      message: "",
-      ...truncated ? { truncated: true } : {},
-      ...pending.length > 0 ? { pendingShares: pending } : {},
-      ...failed.length > 0 ? { failedShares: failed } : {}
-    };
-  }
-  setVodShareMeta(vod, pending, failed);
-  if (failed.length === 0 && pending.length > 0) {
-    const first = pending[0];
-    return {
-      ok: false,
-      message: `没有已配置凭据的网盘（待展开 ${pending.length} 条分享）`,
-      error_code: "PAN_AUTH_REQUIRED",
-      pan: first.pan,
-      pendingShares: pending
-    };
-  }
-  return failureFromResolve(failed.map((item) => item.message), failedCodes, {
-    ...pending.length > 0 ? { pendingShares: pending } : {}
-  }, failed);
-}
 async function resolveShareToVod(vod, registry2, list, options = {}) {
-  const mode = options.mode === "full" ? "full" : "fast";
-  if (mode === "fast") {
-    const fast = await resolveShareToVodFast(vod, registry2, list, options);
-    if (fast !== null) return fast;
-  }
-  setVodShareMeta(vod, [], []);
-  const result = await resolveShare(registry2, list, options);
+  const suppliedPwd = String(options.sharePassword ?? "").trim();
+  const shareList = suppliedPwd && list ? list.map((item) => {
+    const url = String(item ?? "").trim();
+    const driver = dispatch(registry2, url);
+    return driver ? withSharePassword(url, driver.id(), suppliedPwd) : item;
+  }) : list;
+  setVodShareMeta(vod, []);
+  const result = await resolveShare(registry2, shareList, options);
   if (resolveFailed(result)) {
     const failedShares = failedSharesFromOutcomes(result.outcomes);
-    setVodShareMeta(vod, [], failedShares);
+    setVodShareMeta(vod, failedShares);
     return failureFromResolve(
       result.errors,
       result.codes,
@@ -3166,7 +2954,6 @@ function createPanHub(drivers, options = {}) {
   const ucPanCookieConfigured = options.ucPanCookieConfigured === true;
   const log = options.log ?? ((_message) => {
   });
-  const configuredPans = options.configuredPans;
   const settings = () => readPanSettings(getSetting);
   return {
     registry: registry2,
@@ -3182,10 +2969,7 @@ function createPanHub(drivers, options = {}) {
       timeoutMs,
       settings: settings(),
       ucPanCookieConfigured,
-      ...callOptions,
-      ...configuredPans !== void 0 ? {
-        configuredPans: typeof configuredPans === "function" ? configuredPans() : configuredPans
-      } : {}
+      ...callOptions
     }),
     credentialProviders: () => collectCredentialProviders(registry2, options.builtinCredentials ?? [])
   };
@@ -11466,30 +11250,6 @@ function readCredsFrom(localMap, panId) {
   if (local && Object.keys(local).length > 0) return local;
   return hostCredsFor(panId);
 }
-var PROVIDER_CRED_KEY = {
-  quark: "quark",
-  uc: "uc",
-  baidu: "baidu",
-  aliyun: "aliyun",
-  pan189: "p189",
-  pan139: "p139",
-  pan115: "p115",
-  pan123: "p123",
-  guangya: "guangya",
-  thunder: "thunder"
-};
-function hasAnyCredValue(creds2) {
-  if (!creds2) return false;
-  return Object.keys(creds2).some((key) => String(creds2[key] ?? "").trim().length > 0);
-}
-function configuredProviders(localMap) {
-  const out = /* @__PURE__ */ new Set();
-  for (const [provider, credKey] of Object.entries(PROVIDER_CRED_KEY)) {
-    const creds2 = localMap ? readCredsFrom(localMap, credKey) : hostCredsFor(credKey);
-    if (hasAnyCredValue(creds2)) out.add(provider);
-  }
-  return out;
-}
 function readCreds(panId) {
   return readCredsFrom(activeCreds, panId);
 }
@@ -11541,8 +11301,7 @@ function getPanHub() {
   if (Object.keys(snapshot).length > 0) {
     return createPanHub(buildPanDrivers(snapshot), {
       getSetting: makeSettingGetter(snapshot),
-      ucPanCookieConfigured: Boolean((readCredsFrom(snapshot, "uc")?.cookie ?? "").trim()),
-      configuredPans: configuredProviders(snapshot)
+      ucPanCookieConfigured: Boolean((readCredsFrom(snapshot, "uc")?.cookie ?? "").trim())
     });
   }
   if (cached) return cached;
@@ -11564,8 +11323,7 @@ function getPanHub() {
   );
   cached = createPanHub(buildPanDrivers(), {
     getSetting: makeSettingGetter(null),
-    ucPanCookieConfigured: Boolean((readCreds("uc")?.cookie ?? "").trim()),
-    configuredPans: () => configuredProviders(null)
+    ucPanCookieConfigured: Boolean((readCreds("uc")?.cookie ?? "").trim())
   });
   return cached;
 }
@@ -11715,7 +11473,6 @@ function panExpandOptions(ctx) {
   const opts = ctx.opts ?? {};
   const pwd = String(opts.sharePassword ?? opts.pwd ?? "").trim();
   return {
-    mode: opts.mode === "full" ? "full" : "fast",
     ...pwd ? { sharePassword: pwd } : {}
   };
 }
@@ -12318,12 +12075,9 @@ function createPanCmsSite(cfg) {
         links,
         panExpandOptions(ctx)
       );
-      if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
-      else delete vod.pendingShares;
       if (r.failedShares?.length) vod.failedShares = r.failedShares;
       else delete vod.failedShares;
       const extra = {
-        ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
         ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
         ...r.truncated ? { truncated: true } : {}
       };
@@ -12331,7 +12085,7 @@ function createPanCmsSite(cfg) {
       const msg = r.message || "网盘解析失败";
       const code = r.error_code ?? classifyPanFailure(msg);
       return {
-        list: r.pendingShares?.length ? [vod] : [],
+        list: [],
         error_code: code,
         message: msg,
         ...r.pan ? { pan: r.pan } : {},
@@ -13494,12 +13248,9 @@ async function expandShareLinks(vod, links, ctx) {
         links,
         panExpandOptions(ctx)
       );
-      if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
-      else delete vod.pendingShares;
       if (r.failedShares?.length) vod.failedShares = r.failedShares;
       else delete vod.failedShares;
       const extra = {
-        ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
         ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
         ...r.truncated ? { truncated: true } : {}
       };
@@ -14447,12 +14198,9 @@ async function expand(vod, links, ctx) {
       links,
       panExpandOptions(ctx)
     );
-    if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
-    else delete vod.pendingShares;
     if (r.failedShares?.length) vod.failedShares = r.failedShares;
     else delete vod.failedShares;
     const extra = {
-      ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
       ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
       ...r.truncated ? { truncated: true } : {}
     };
@@ -14460,7 +14208,7 @@ async function expand(vod, links, ctx) {
     const msg = r.message || "网盘解析失败";
     const code = r.error_code ?? classifyPanFailure(msg);
     return {
-      list: r.pendingShares?.length ? [vod] : [],
+      list: [],
       error_code: code,
       message: msg,
       ...r.pan ? { pan: r.pan } : {},
@@ -15351,12 +15099,9 @@ async function expand2(vod, links, ctx) {
       links,
       panExpandOptions(ctx)
     );
-    if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
-    else delete vod.pendingShares;
     if (r.failedShares?.length) vod.failedShares = r.failedShares;
     else delete vod.failedShares;
     const extra = {
-      ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
       ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
       ...r.truncated ? { truncated: true } : {}
     };
@@ -15364,7 +15109,7 @@ async function expand2(vod, links, ctx) {
     const msg = r.message || "网盘解析失败";
     const code = r.error_code ?? classifyPanFailure(msg);
     return {
-      list: r.pendingShares?.length ? [vod] : [],
+      list: [],
       error_code: code,
       message: msg,
       ...r.pan ? { pan: r.pan } : {},
@@ -16392,12 +16137,9 @@ async function expand3(vod, links, ctx) {
       links,
       panExpandOptions(ctx)
     );
-    if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
-    else delete vod.pendingShares;
     if (r.failedShares?.length) vod.failedShares = r.failedShares;
     else delete vod.failedShares;
     const extra = {
-      ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
       ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
       ...r.truncated ? { truncated: true } : {}
     };
@@ -16405,7 +16147,7 @@ async function expand3(vod, links, ctx) {
     const msg = r.message || "网盘解析失败";
     const code = r.error_code ?? classifyPanFailure(msg);
     return {
-      list: r.pendingShares?.length ? [vod] : [],
+      list: [],
       error_code: code,
       message: msg,
       ...r.pan ? { pan: r.pan } : {},
@@ -17392,12 +17134,9 @@ async function expand4(vod, links, ctx) {
       links,
       panExpandOptions(ctx)
     );
-    if (r.pendingShares?.length) vod.pendingShares = r.pendingShares;
-    else delete vod.pendingShares;
     if (r.failedShares?.length) vod.failedShares = r.failedShares;
     else delete vod.failedShares;
     const extra = {
-      ...r.pendingShares?.length ? { pendingShares: r.pendingShares } : {},
       ...r.failedShares?.length ? { failedShares: r.failedShares } : {},
       ...r.truncated ? { truncated: true } : {}
     };
@@ -17405,7 +17144,7 @@ async function expand4(vod, links, ctx) {
     const msg = r.message || "网盘解析失败";
     const code = r.error_code ?? classifyPanFailure(msg);
     return {
-      list: r.pendingShares?.length ? [vod] : [],
+      list: [],
       error_code: code,
       message: msg,
       ...r.pan ? { pan: r.pan } : {},
