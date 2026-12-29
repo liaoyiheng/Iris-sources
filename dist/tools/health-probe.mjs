@@ -3148,11 +3148,11 @@ var USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (
 var SHARE_LINK_RE = /pan\.quark\.cn\/s\/([A-Za-z0-9]+)/;
 var SHARE_STAGES = ["shareToken", "shareDetail"];
 var TEMP_DIR_NAME = "IrisopticTemp";
-var MAX_DEPTH = 3;
-var MAX_PAGES = 5;
-var MAX_DIRS = 12;
+var MAX_DEPTH = 10;
+var MAX_PAGES = 20;
+var MAX_DIRS = Number.POSITIVE_INFINITY;
 var OWN_MAX_PAGES = 20;
-var DETAIL_TIMEOUT_MS = 6e3;
+var DETAIL_TIMEOUT_MS = 15e3;
 var DETAIL_REQUEST = { timeoutMs: DETAIL_TIMEOUT_MS, retries: 0 };
 var LIST_PAGE_SIZE = 100;
 var TASK_POLL_LIMIT = 20;
@@ -4135,11 +4135,11 @@ var MEDIA_EXTS = [
 ];
 var SUB_EXTS = ["srt", "ass", "ssa", "vtt", "sup", "sub", "idx"];
 var PAGE_SIZE = 100;
-var MAX_PAGES2 = 5;
-var MAX_DEPTH2 = 3;
-var MAX_DIRS2 = 12;
+var MAX_PAGES2 = 20;
+var MAX_DEPTH2 = 10;
+var MAX_DIRS2 = Number.POSITIVE_INFINITY;
 var OWN_MAX_PAGES2 = 20;
-var DETAIL_TIMEOUT_MS2 = 6e3;
+var DETAIL_TIMEOUT_MS2 = 15e3;
 var SAVE_DIR_NAME = "IrisopticTemp";
 var TASK_POLL_LIMIT2 = 20;
 var TASK_POLL_INTERVAL_MS2 = 500;
@@ -5042,11 +5042,11 @@ var UA_WEB = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTM
 var SHARE_LINK_RE2 = /pan\.baidu\.com\/s\/([A-Za-z0-9_-]+)/;
 var SHARE_PATH_RE = /\/s\/1?([A-Za-z0-9_-]+)/;
 var PAGE_SIZE2 = 100;
-var MAX_PAGES3 = 5;
-var MAX_DEPTH3 = 3;
-var MAX_DIRS3 = 12;
+var MAX_PAGES3 = 20;
+var MAX_DEPTH3 = 10;
+var MAX_DIRS3 = Number.POSITIVE_INFINITY;
 var OWN_MAX_PAGES3 = 20;
-var DETAIL_TIMEOUT_MS3 = 6e3;
+var DETAIL_TIMEOUT_MS3 = 15e3;
 var DETAIL_REQUEST2 = { timeoutMs: DETAIL_TIMEOUT_MS3, retries: 0 };
 var SAVE_DIR = "/IrisopticTemp";
 var UNLIMITED_DEVUID = "73CED981D0F186D12BC18CAE1684FFD5|VSRCQTF6W";
@@ -5898,11 +5898,11 @@ var UA_LOGIN = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KH
 var LOGIN_REFERER = "https://login.123pan.com/centerlogin?redirect_url=https%3A%2F%2Fwww.123684.com&source_page=website";
 var SHARE_LINK_RE3 = /(?:^|[^A-Za-z0-9.-])(?:https?:\/\/)?(?:(?:www\.)?123(?:684|865|912|592|pan)\.(?:com|cn)|[A-Za-z0-9]+\.share\.[A-Za-z0-9.-]+)(?::\d+)?\/(?:s|123pan)\/([A-Za-z0-9_-]+)(?:\.html)?/i;
 var PAGE_SIZE3 = 100;
-var MAX_PAGES_PER_DIR = 5;
-var MAX_DEPTH4 = 3;
-var MAX_DIRS4 = 12;
+var MAX_PAGES_PER_DIR = 100;
+var MAX_DEPTH4 = 10;
+var MAX_DIRS4 = Number.POSITIVE_INFINITY;
 var MAX_MEDIA_FILES = 5e3;
-var DETAIL_TIMEOUT_MS4 = 6e3;
+var DETAIL_TIMEOUT_MS4 = 15e3;
 var MEDIA_EXTENSIONS = [
   "mp4",
   "mkv",
@@ -6850,10 +6850,10 @@ var CODE_RE = /\/s\/([A-Za-z0-9_-]+)/i;
 var PWD_QUERY_RE = /[?&#](?:password|pwd|passcode|receive_code)=([A-Za-z0-9]+)/i;
 var PWD_TEXT_RE = /(?:提取码|访问码|密码)\s*[:：]?\s*([A-Za-z0-9]{4,8})/i;
 var PAGE_SIZE4 = 40;
-var MAX_PAGES4 = 5;
-var MAX_DEPTH5 = 3;
-var MAX_DIRS5 = 12;
-var DETAIL_TIMEOUT_MS5 = 6e3;
+var MAX_PAGES4 = 50;
+var MAX_DEPTH5 = 10;
+var MAX_DIRS5 = Number.POSITIVE_INFINITY;
+var DETAIL_TIMEOUT_MS5 = 15e3;
 var VIDEO_SUFFIXES2 = [
   ".mp4",
   ".mkv",
@@ -7222,10 +7222,10 @@ var PASSWORD_RE = /(?:提取码|访问码|密码|pwd|pass(?:code)?)\s*[:：=]?\s
 var ENCRYPTED_SHARE_RE = /ydyp_([a-f0-9]+)/i;
 var VIDEO_NAME_RE = /\.(mp4|mkv|avi|mov|wmv|flv|webm|m4v|ts|m2ts|iso|mpg|mpeg|rmvb)$/;
 var LIST_PAGE_SIZE2 = 200;
-var MAX_PAGES5 = 5;
-var MAX_DEPTH6 = 3;
-var MAX_DIRS6 = 12;
-var DETAIL_TIMEOUT_MS6 = 6e3;
+var MAX_PAGES5 = 50;
+var MAX_DEPTH6 = 10;
+var MAX_DIRS6 = Number.POSITIVE_INFINITY;
+var DETAIL_TIMEOUT_MS6 = 15e3;
 var DETAIL_REQUEST3 = { timeoutMs: DETAIL_TIMEOUT_MS6, retries: 0 };
 var EXPIRY_SKEW_MS = 3e5;
 var PLAYBACK_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Safari/537.36 115Browser/26.0.7.2";
@@ -8003,10 +8003,10 @@ var FILES_FILTER_COMPLETE = encodeURIComponent(
 var FILES_FILTER_ACTIVE = encodeURIComponent(JSON.stringify({ trashed: { eq: false } }));
 var TEMP_DIR_NAME2 = "IrisopticTemp";
 var MAX_PAGES6 = 200;
-var DETAIL_MAX_PAGES = 5;
-var MAX_DIR_DEPTH = 3;
-var MAX_DIRS7 = 12;
-var DETAIL_TIMEOUT_MS7 = 6e3;
+var DETAIL_MAX_PAGES = 200;
+var MAX_DIR_DEPTH = 10;
+var MAX_DIRS7 = Number.POSITIVE_INFINITY;
+var DETAIL_TIMEOUT_MS7 = 15e3;
 var DETAIL_REQUEST4 = { timeoutMs: DETAIL_TIMEOUT_MS7, retries: 0 };
 var RESTORE_POLL_ATTEMPTS = 15;
 var RESTORE_POLL_INTERVAL_MS = 300;
@@ -9115,10 +9115,10 @@ var OPEN_APP_KEY = "600100422";
 var PC_APP_ID = "8025431004";
 var PC_CLIENT_SUFFIX = "clientType=TELEPC&version=6.2&channelId=web_cloud.189.cn";
 var LIST_PAGE_SIZE3 = 60;
-var MAX_LIST_PAGES = 5;
-var MAX_DEPTH7 = 3;
-var MAX_DIRS8 = 12;
-var DETAIL_TIMEOUT_MS8 = 6e3;
+var MAX_LIST_PAGES = 200;
+var MAX_DEPTH7 = 10;
+var MAX_DIRS8 = Number.POSITIVE_INFINITY;
+var DETAIL_TIMEOUT_MS8 = 15e3;
 var DETAIL_REQUEST5 = { timeoutMs: DETAIL_TIMEOUT_MS8, retries: 0 };
 var MEDIA_EXTS3 = [
   "mp4",
@@ -9962,13 +9962,13 @@ var SHARE_LINK_RE6 = /https?:\/\/(?:www\.)?guangyapan\.com\/s\/[^\s]+/i;
 var SHARE_ID_RE = /\/s\/([^#?\s]+)/;
 var SHARE_CODE_RE = /[?&]code=([A-Za-z0-9]{4})/;
 var PAGE_SIZE5 = 50;
-var MAX_PAGES7 = 5;
-var MAX_DEPTH8 = 3;
-var MAX_DIRS9 = 12;
+var MAX_PAGES7 = 20;
+var MAX_DEPTH8 = 10;
+var MAX_DIRS9 = Number.POSITIVE_INFINITY;
 var TASK_POLL_LIMIT3 = 10;
 var TASK_POLL_INTERVAL_MS3 = 500;
 var REQUEST_TIMEOUT_MS = 15e3;
-var DETAIL_TIMEOUT_MS9 = 6e3;
+var DETAIL_TIMEOUT_MS9 = 15e3;
 var TOKEN_REFRESH_LEEWAY_SECONDS = 300;
 var VIP_CACHE_TTL_MS = 6 * 60 * 60 * 1e3;
 var CLEANUP_DELAY_MS = 6e4;
@@ -11074,9 +11074,9 @@ var META2 = { key: PROVIDER8, name: "阿里云盘" };
 var SHARE_RE2 = /https?:\/\/(?:www\.)?(?:aliyundrive|alipan)\.com\/s\/([A-Za-z0-9_-]+)/i;
 var PWD_RE = /[?&](?:pwd|password|code)=([^&#\s]+)/i;
 var MEDIA_RE = /\.(?:mp4|mkv|mov|ts|m2ts|avi|flv|wmv|webm|iso|mpg|mpeg|rmvb|m4v|3gp)$/i;
-var MAX_DEPTH9 = 3;
-var MAX_DIRS10 = 12;
-var DETAIL_SHARE_LIST_OPTIONS = { maxPages: 5, timeoutMs: 6e3 };
+var MAX_DEPTH9 = 10;
+var MAX_DIRS10 = Number.POSITIVE_INFINITY;
+var DETAIL_SHARE_LIST_OPTIONS = { maxPages: 50, timeoutMs: 15e3 };
 var coreShareApi = aliyunDriver;
 function mapError(err, stage) {
   if (err instanceof PanError2) return err;
@@ -12142,7 +12142,7 @@ function createPanCmsSite(cfg) {
     }
     const digits = extractDetailId2(raw);
     if (!digits) return { list: [], error_code: "SITE_UNAVAILABLE", message: "影片 ID 无效" };
-    const hit = await fetchPath(ctx, detailPath.replace("{id}", digits), 5e3);
+    const hit = await fetchPath(ctx, detailPath.replace("{id}", digits), 15e3);
     if (!hit) return { list: [], error_code: "SITE_UNAVAILABLE", message: "详情页获取失败（站点不可用或已更换域名）" };
     const { vod, links } = parsePanDetailHtml(hit.text, hit.base, raw, cfg.fallbackName ?? "");
     if (links.length === 0) {
@@ -16034,8 +16034,8 @@ init_log();
 var REQUEST_TIMEOUT_MS3 = 15e3;
 var OCR_TIMEOUT_MS = 25e3;
 var PAGE_BUDGET_MS = 45e3;
-var DETAIL_REQUEST_TIMEOUT_MS = 6e3;
-var DETAIL_BUDGET_MS = 15e3;
+var DETAIL_REQUEST_TIMEOUT_MS = 15e3;
+var DETAIL_BUDGET_MS = 6e4;
 var DETAIL_RACE_WIDTH = 2;
 var FORBIDDEN_COOLDOWN_MS = 10 * 60 * 1e3;
 var CAPTCHA_ROUNDS = 3;
