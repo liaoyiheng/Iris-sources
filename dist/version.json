@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packId": "irisoptic-sources-official",
   "version": "2026.12.28.3",
-  "sitesVersion": "2026.12.28.3.3",
+  "sitesVersion": "2026.12.28.3.4",
   "publishedAt": "2026-12-28T15:35:05.708Z",
   "releaseNotes": "sites=80 enabled=80 tiers={\"1\":10,\"2\":39,\"3\":16,\"4\":15}",
   "files": [
@@ -14,9 +14,9 @@
     },
     {
       "name": "2026.12.28.3/sites.json",
-      "size": 63682,
-      "md5": "50993e28498ded8a9d2bf753b003e1f5",
-      "sha256": "d4bef7779dafc395ad22d16b2c09d1dcfcbd3f0e28dcc08e09a745bc30cdddb0"
+      "size": 63814,
+      "md5": "accbc0321953d9068de8536e8e526aa6",
+      "sha256": "e99c371f9b72ae47d88e063fdc6334150381a22dbdb4d7cc23cbfcd39f394da9"
     },
     {
       "name": "2026.12.28.3/pools.json",
@@ -26,22 +26,22 @@
     },
     {
       "name": "health.json",
-      "size": 45952,
-      "md5": "c4005165104dc7d3a40102e48b02ae84",
-      "sha256": "bb734462a810b0b347b0bd7f89142cd2513ac644c6d038f2ceac44ac8b7959e7"
+      "size": 46061,
+      "md5": "29c54ae19a8b079231911b7760254b22",
+      "sha256": "b9c22aafe7eb88cb1a14d325b3ef0d8bb0df6b006686732c27f32866922113a7"
     },
     {
       "name": "manifest.json",
       "size": 1433,
-      "md5": "c060a2ffb7de37ee3e773cd22448e1b4",
-      "sha256": "209094a30469fd59fea5a79537c32889e2bf4045424fa6deec27951dddb35e03"
+      "md5": "50890d769bdc10d465cdd9cdbc8a22c4",
+      "sha256": "94e984b14761688d9a63b01cb3ce24149175323b41c34b15a5f5f9529f2a1587"
     }
   ],
   "bundleMd5": "edbe7f82e5a9547fe5f37e4fc4e78d35",
-  "sitesMd5": "50993e28498ded8a9d2bf753b003e1f5",
-  "healthMd5": "c4005165104dc7d3a40102e48b02ae84",
+  "sitesMd5": "accbc0321953d9068de8536e8e526aa6",
+  "healthMd5": "29c54ae19a8b079231911b7760254b22",
   "health": {
-    "generatedAt": "2026-12-28T15:47:56.874Z",
+    "generatedAt": "2026-12-29T02:38:36.377Z",
     "version": "2026.12.28.3",
     "total": 89,
     "ok": 80,
@@ -65,5 +65,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T15:47:56.874Z"
+  "updatedAt": "2026-12-29T02:38:36.377Z"
 }
