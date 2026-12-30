@@ -7,13 +7,13 @@
   "contractVersion": 2,
   "playMode": "pack",
   "publishedAt": "2026-12-29T13:57:33.101Z",
-  "releaseNotes": "sites=80 enabled=80 tiers={\"1\":10,\"2\":39,\"3\":16,\"4\":15}",
+  "releaseNotes": "sites=79 enabled=79 tiers={\"1\":10,\"2\":39,\"3\":15,\"4\":15}",
   "health": {
-    "generatedAt": "2026-12-29T14:04:01.351Z",
+    "generatedAt": "2026-12-30T01:00:18.292Z",
     "version": "2026.12.29",
     "total": 89,
-    "ok": 80,
-    "down": 9,
+    "ok": 79,
+    "down": 10,
     "byTier": {
       "1": {
         "ok": 10,
@@ -24,7 +24,7 @@
         "total": 43
       },
       "3": {
-        "ok": 16,
+        "ok": 15,
         "total": 16
       },
       "4": {
@@ -41,10 +41,10 @@
   },
   "sitesConfig": {
     "url": "./2026.12.29/sites.json",
-    "sha256": "175014a1e2e8b7cf1c86f02ea758f42c79c6b37965fe190f40b176e2545b9cce",
-    "md5": "e3d093719da2d2c8a1c0a11dda4ec325",
-    "size": 64252,
-    "version": "2026.12.29.2"
+    "sha256": "18c274a5e52fd24c26c1ae50ad1d66ab8903ecfe9542454a6030f942764d0dcb",
+    "md5": "02839c5c5072bc1adafd88252f12a48b",
+    "size": 63722,
+    "version": "2026.12.29.3"
   },
   "pools": {
     "url": "./2026.12.29/pools.json",
@@ -52,5 +52,5 @@
     "md5": "e7ce1b91c306414f2e52c96ed0d3ec8d",
     "size": 18871
   },
-  "updatedAt": "2026-12-29T14:04:01.351Z"
+  "updatedAt": "2026-12-30T01:00:18.292Z"
 }
