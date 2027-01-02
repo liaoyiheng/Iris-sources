@@ -9,7 +9,7 @@
   "publishedAt": "2026-12-29T13:57:33.101Z",
   "releaseNotes": "sites=79 enabled=79 tiers={\"1\":10,\"2\":39,\"3\":15,\"4\":15}",
   "health": {
-    "generatedAt": "2027-01-01T00:56:21.987Z",
+    "generatedAt": "2027-01-02T00:56:59.349Z",
     "version": "2026.12.29",
     "total": 89,
     "ok": 79,
@@ -41,10 +41,10 @@
   },
   "sitesConfig": {
     "url": "./2026.12.29/sites.json",
-    "sha256": "6a7ebfb29a8b315b7dc5435010a0394ae876dbdfcdf9722f7dd2777747071697",
-    "md5": "77132384b35f78cc897bf08c214d74b7",
-    "size": 63418,
-    "version": "2026.12.29.5"
+    "sha256": "3bb77d75003e6e6856f5832642cb10babd533f69acecfb61a25f8f5a7f1c3855",
+    "md5": "a04d04a7f9459fa324e357ccea9faf26",
+    "size": 63623,
+    "version": "2026.12.29.6"
   },
   "pools": {
     "url": "./2026.12.29/pools.json",
@@ -52,5 +52,5 @@
     "md5": "e7ce1b91c306414f2e52c96ed0d3ec8d",
     "size": 18871
   },
-  "updatedAt": "2027-01-01T00:56:21.987Z"
+  "updatedAt": "2027-01-02T00:56:59.349Z"
 }

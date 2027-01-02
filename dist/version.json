@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "packId": "irisoptic-sources-official",
   "version": "2026.12.29",
-  "sitesVersion": "2026.12.29.5",
+  "sitesVersion": "2026.12.29.6",
   "publishedAt": "2026-12-29T13:57:33.101Z",
   "releaseNotes": "sites=79 enabled=79 tiers={\"1\":10,\"2\":39,\"3\":15,\"4\":15}",
   "files": [
@@ -14,9 +14,9 @@
     },
     {
       "name": "2026.12.29/sites.json",
-      "size": 63418,
-      "md5": "77132384b35f78cc897bf08c214d74b7",
-      "sha256": "6a7ebfb29a8b315b7dc5435010a0394ae876dbdfcdf9722f7dd2777747071697"
+      "size": 63623,
+      "md5": "a04d04a7f9459fa324e357ccea9faf26",
+      "sha256": "3bb77d75003e6e6856f5832642cb10babd533f69acecfb61a25f8f5a7f1c3855"
     },
     {
       "name": "2026.12.29/pools.json",
@@ -26,22 +26,22 @@
     },
     {
       "name": "health.json",
-      "size": 46386,
-      "md5": "83bb2bb5973fc82dd311e8a9dd3d4cba",
-      "sha256": "e56dbb0650a5496deb243e0f7f45b1e2eae35396d75c83404995b84156afe2a6"
+      "size": 46549,
+      "md5": "dc90918f38eb28ac71795d6c7b7d1c87",
+      "sha256": "367ee14feef3fc1dd37a80e19b768cc72efdab19d43feee9e12460f6a1b792b4"
     },
     {
       "name": "manifest.json",
       "size": 1422,
-      "md5": "e35736e8eecf4e15a047035ed99bca4d",
-      "sha256": "bb25dd0411ef2b6ad8e8006107c4e73165eab1a88cddeb266b9f0a04ca88ff4e"
+      "md5": "e09cbd0a9e1dc50d07ce3524f3f1aaeb",
+      "sha256": "03acca8f85834d8b10c793ea3d46784f6b6aa93343bed510ba476f3ac3508129"
     }
   ],
   "bundleMd5": "60ce5b6587d2b80268a411056c9850ba",
-  "sitesMd5": "77132384b35f78cc897bf08c214d74b7",
-  "healthMd5": "83bb2bb5973fc82dd311e8a9dd3d4cba",
+  "sitesMd5": "a04d04a7f9459fa324e357ccea9faf26",
+  "healthMd5": "dc90918f38eb28ac71795d6c7b7d1c87",
   "health": {
-    "generatedAt": "2027-01-01T00:56:21.987Z",
+    "generatedAt": "2027-01-02T00:56:59.349Z",
     "version": "2026.12.29",
     "total": 89,
     "ok": 79,
@@ -65,5 +65,5 @@
       }
     }
   },
-  "updatedAt": "2027-01-01T00:56:21.987Z"
+  "updatedAt": "2027-01-02T00:56:59.349Z"
 }
